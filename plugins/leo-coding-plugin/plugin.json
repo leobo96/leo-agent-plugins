@@ -1,9 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-coding-harness",
+  "name": "leo-coding-plugin",
   "version": "0.6.1",
   "description": "Leo's TypeScript coding preferences, one skill per technology or topic: always-loaded core, post-edit style checks, and on-demand skills.",
-  "author": {"name": "Leo", "email": "", "url": ""},
+  "author": {
+    "name": "Leo",
+    "email": "",
+    "url": ""
+  },
   "license": "MIT",
-  "extensions": {"com.nousresearch.hermes": {"skills": "skills"}}
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  }
 }
