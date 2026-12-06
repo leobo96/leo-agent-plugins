@@ -1,6 +1,7 @@
----
+﻿---
+
 name: leo-preflight
-description: Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix: checks overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership, issue status. Report-only.
+description: "Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix: checks overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership, issue status. Report-only."
 disallowed-tools: Edit Write NotebookEdit
 ---
 

@@ -1,6 +1,7 @@
----
+﻿---
+
 name: leo-hotfix
-description: Use when a fix must reach production without waiting for the next integration-to-base promotion: branches from the base branch, opens a draft PR into it, then back-ports. Needs an `Integration branch` key.
+description: "Use when a fix must reach production without waiting for the next integration-to-base promotion: branches from the base branch, opens a draft PR into it, then back-ports. Needs an `Integration branch` key."
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,7 @@
----
+﻿---
+
 name: leo-audit-prompts
-description: Use when asked to audit session logs for prompts the user always answers the same way, or to make the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies, hook denials, then proposes silent defaults and applies the approved ones.
+description: "Use when asked to audit session logs for prompts the user always answers the same way, or to make the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies, hook denials, then proposes silent defaults and applies the approved ones."
 ---
 
 # Audit prompts

@@ -1,6 +1,7 @@
----
+﻿---
+
 name: leo-declutter
-description: Use when asked to declutter, tidy, "marie kondo" or prune the repo: branches and worktrees (judged by merge status), dead code, unused dependencies, stale comments, Claude config, the memory dir; also for a periodic hygiene sweep.
+description: "Use when asked to declutter, tidy, \"marie kondo\" or prune the repo: branches and worktrees (judged by merge status), dead code, unused dependencies, stale comments, Claude config, the memory dir; also for a periodic hygiene sweep."
 ---
 
 # Declutter

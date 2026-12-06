@@ -1,7 +1,8 @@
----
+﻿---
+
 name: leo-new-module
-description: Use when scaffolding a new backend module (gen:module) or, with the es argument, a new event-sourced subdomain (gen:es-module); installs the generator from the plugin if the repo lacks it.
-argument-hint: [es] <name, kebab, plural> [--prefix <id prefix>]
+description: "Use when scaffolding a new backend module (gen:module) or, with the es argument, a new event-sourced subdomain (gen:es-module); installs the generator from the plugin if the repo lacks it."
+argument-hint: "[es] <name, kebab, plural> [--prefix <id prefix>]"
 disable-model-invocation: true
 ---
 

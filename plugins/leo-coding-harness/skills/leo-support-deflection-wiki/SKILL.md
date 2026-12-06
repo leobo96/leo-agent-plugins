@@ -1,12 +1,7 @@
 ---
 name: leo-support-deflection-wiki
 description: Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.
-allowed-tools:
-  - mcp__intercom__search_conversations
-  - mcp__intercom__get_conversation
-  - mcp__intercom__list_articles
-  - mcp__intercom__search_articles
-  - mcp__intercom__get_article
+allowed-tools: 'mcp__intercom__search_conversations, mcp__intercom__get_conversation, mcp__intercom__list_articles, mcp__intercom__search_articles, mcp__intercom__get_article'
 ---
 
 # Support deflection wiki

@@ -1,6 +1,7 @@
----
+﻿---
+
 name: leo-coder-workflow
-description: Use when implementing or refactoring code as a coder subagent (backend, frontend or any other type): research, scope, test-first, verification, git and report rules shared by every coder.
+description: "Use when implementing or refactoring code as a coder subagent (backend, frontend or any other type): research, scope, test-first, verification, git and report rules shared by every coder."
 ---
 
 # Coder workflow (shared by every coder agent)

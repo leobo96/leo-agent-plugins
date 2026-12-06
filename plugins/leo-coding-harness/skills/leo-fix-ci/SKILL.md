@@ -1,6 +1,7 @@
----
+﻿---
+
 name: leo-fix-ci
-description: Use when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit: diagnose each failing shard in parallel, fix only new failures, verify on CI only. Argument `watch` only watches the running CI.
+description: "Use when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit: diagnose each failing shard in parallel, fix only new failures, verify on CI only. Argument `watch` only watches the running CI."
 argument-hint: [watch]
 ---
 

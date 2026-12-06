@@ -1,6 +1,7 @@
----
+﻿---
+
 name: leo-ship
-description: Use when asked to ship or merge and clean up a PR: opens the PR if none exists, runs the local gates, squash-merges, cleans up branch and worktree, back-ports, opens the draft promotion PR and documents the work in the tracker.
+description: "Use when asked to ship or merge and clean up a PR: opens the PR if none exists, runs the local gates, squash-merges, cleans up branch and worktree, back-ports, opens the draft promotion PR and documents the work in the tracker."
 disable-model-invocation: true
 ---
 
