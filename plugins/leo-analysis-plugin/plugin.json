@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-analysis-plugin",
+  "version": "0.1.0",
+  "description": "Codebase health analysis skills: produce scored reports on testing strategy, conventions, analytics tracking, dependency health, frontend performance, error triage and prompt hygiene. Read-only — writes reports and scores, never production code. Feeds leo-design-plugin and leo-coding-plugin.",
+  "author": {"name": "Leo", "email": "", "url": ""},
+  "license": "MIT",
+  "extensions": {"com.nousresearch.hermes": {"skills": "skills"}}
+}

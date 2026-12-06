@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-design-plugin",
+  "version": "0.1.0",
+  "description": "Canvas design skills: produce visual designs, component layouts and interaction flows before implementation. Feeds leo-coding-plugin skills; never edits code itself.",
+  "author": {"name": "Leo", "email": "", "url": ""},
+  "license": "MIT",
+  "extensions": {"com.nousresearch.hermes": {"skills": "skills"}}
+}
