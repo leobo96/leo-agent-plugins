@@ -9,17 +9,11 @@ disallowed-tools: Edit Write NotebookEdit
 
 Report-only: fix nothing. Work from the repo root of the current worktree (`pwd` first; use absolute paths).
 
-Run each command bare, in the foreground, with a long timeout, one at a time — never through a pipe or a trailing `echo` (`leo-shell-safety`). Read the Bash tool's own exit report:
+Run each command bare, in the foreground, with a long timeout, one at a time — never through a pipe or a trailing `echo` (`leo-shell-safety`). Read the Bash tool's own exit report.
 
 ## Steps
 
-1. The repo's `Typecheck command`, all packages, from the root, never filtered. With `Typecheck policy` `pre-push hook`, skip it and say so
-2. The repo's Lint command (Orchestrator key). If it autofixes (e.g. `pnpm lint`), run its check-only form instead (e.g. `pnpm exec biome check .`) so nothing is rewritten
-3. The repo's Dead-code command (Orchestrator key; e.g. `pnpm knip` and `pnpm sherif`, one step each)
-
-Also: `git status --porcelain` (dirty?), current branch vs `origin/<branch>`, base is the repo's Base branch (Orchestrator key).
-
-PR body: when `$ARGUMENTS` names a PR number or a body file, or a PR is already open for the branch, also run the checks in `references/pr-body.md` and add one row per check to the table. With `$ARGUMENTS` and nothing else asked, run only those checks.
+see `references/pre-pr-execution.md`.
 
 Then dispatch one `leo-reviewer` (opus, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
 

@@ -9,7 +9,9 @@ disable-model-invocation: true
 Roles come from the repo's `## Orchestrator` section (`leo-vocabulary`): `<base>` is `Base branch`, `<integ>` is `Integration branch`, `<release>` is `Release branch` when set. `$ARGUMENTS` is the issue keys or a short description. Use only when the developer says hotfix, base or prod; otherwise PRs go the normal route.
 
 ## 1. Scope the divergence first
-- `git fetch origin <base> <integ> -q`, then `git merge-base --is-ancestor origin/<base> origin/<integ>` and `git rev-list --count origin/<base>..origin/<integ>`.
+
+see `references/hotfix-execution.md`.
+
 - `<base>` contained in `<integ>`: clean, proceed. `<base>` has its own commits: earlier hotfixes were never back-ported. Do not blind-rebase (`--onto` silently auto-merges them); report the divergence and ask how to proceed.
 - Confirm the bug exists on `<base>`: it is older than `<integ>`, so a diagnosis on `<integ>` may not hold. Check the real lines with `git show origin/<base>:<path>`. A fix already there is dropped from scope.
 
