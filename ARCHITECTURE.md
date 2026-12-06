@@ -1,0 +1,146 @@
+# Architecture
+
+Why this repo is shaped the way it is. For *how* to work in it, see
+[CONTRIBUTING.md](CONTRIBUTING.md); for the exhaustive file map, see
+[docs/layout.md](docs/layout.md).
+
+## The problem this repo solves
+
+One set of coding preferences has to work in many repos, on two agent harnesses, without
+drifting. Drift comes from three places:
+
+1. **The same rule, written twice** in two places that disagree.
+2. **A rule and the command that implements it** living in one file, so a change to the
+   tooling rewrites the rule (and a change to the rule churns the tooling).
+3. **A harness-specific detail** (a variable only one harness expands, a path only one
+   harness knows) leaking into shared text, so the shared text only works on one machine.
+
+The architecture below is three decisions, one for each.
+
+## Decision 1: policy and mechanism live apart
+
+Every skill is split in two.
+
+| Layer | Where | Holds | Changes when |
+|---|---|---|---|
+| **Policy** | `skills/<name>/SKILL.md` | When to use the skill, the rules, the consent boundary, the output contract | the *standard* changes |
+| **Mechanism** | `skills/<name>/references/*.md`, `skills/<name>/scripts/*` | The commands, the flags, the queries, the ids | the *tooling* changes |
+
+A rule is a statement about what must be true. A mechanism is the thing that does it. The
+policy never carries a command; the mechanism never carries a rule.
+
+**Why.** A standard change and a tooling change are different kinds of work, with
+different risk, and they should not share a diff:
+
+- Changing the CI policy edits prose. It cannot break the CI tooling, because the tooling
+  is not in the file.
+- Changing the CI tooling edits code. It cannot silently change what the agent is
+  allowed to do, because the rule is not in the file.
+
+It also shrinks what the model reads. `leo-fix-ci/SKILL.md` went from 9.6 KB to 5.5 KB
+when its commands moved to `references/`. The always-loaded part of a skill should carry
+the rules, not the shell.
+
+And it makes mechanics testable. A rule cannot be unit-tested; a script can. Moving the
+failing-job lookup out of the prompt and into `skills/leo-fix-ci/scripts/leo-ci-failures.py`
+turned an untestable instruction into something with an exit code, three input modes
+(`--sha`, `--run`, `--pr`) and verifiable output. The script exits 1 on error, so a
+failed query is never read as "green".
+
+**The rule of thumb.** If you can write it as a rule, it belongs in `SKILL.md`. If it is a
+command, a flag, a query or an id, it belongs in `references/` or `scripts/`.
+
+**What was rejected.** Keeping the commands inline in `SKILL.md` and hoping the model
+runs them correctly: the failure mode is silent and invisible (a mistyped flag, a
+pipeline that returns nothing, a job id that is actually a check id). A script fails
+loudly and is checked by a test.
+
+## Decision 2: the script lives inside the skill
+
+A skill that needs code puts it in `skills/<name>/scripts/`, not in the plugin's `bin/`.
+
+**Why.** The script then travels with the skill, so its path is relative to the skill
+folder — `scripts/<name>.py` — and resolves the same way in every harness. The plugin's
+`bin/` stays for scripts genuinely shared by several skills (`leo-install.py`,
+`leo-add-rule.py`, `leo-link-team-skills.sh`).
+
+This is what keeps the payload portable across harnesses. A path built from a
+harness-specific variable would have to be written twice.
+
+## Decision 3: one payload, two harnesses
+
+The same plugin directory serves Claude Code and Hermes. Two manifests, one payload.
+
+| File | Claude Code | Hermes |
+|---|---|---|
+| `.claude-plugin/plugin.json` | the manifest | ignored (Hermes skips `.claude-plugin` as a foreign harness dir) |
+| `plugin.json` (plugin root) | ignored | Agent Plugins v1 manifest |
+| `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `leo-coding-plugin:<name>` |
+| `hooks/hooks.json` | the hooks | the same hooks; Claude's event names are translated |
+| `agents/*.md` | subagents | read by the orchestrator, which dispatches them |
+
+Both manifests carry the same `name` and `version`; `tests/cases/07-marketplace-manifest.sh`
+keeps them in step.
+
+**The invariants that keep one payload working in both:**
+
+- **Frontmatter stays plain.** Line 1 `---`, line 2 `name:`, line 3 `description: Use
+  when ...`, then the rest, then `---`. A plain YAML scalar may not contain `": "`, so a
+  description with a colon in it is **reworded** (the colon becomes a dash or a comma),
+  never quoted: `tests/cases/01` requires the unquoted `description: Use when ...` form,
+  and quoting it would fail that check.
+- **`allowed-tools` is a comma-separated string**, never a YAML list — Hermes' portable
+  validator requires a string.
+- **`argument-hint` is quoted** when YAML would read it as a flow sequence (`[watch]`).
+- **No harness-only variable in a shared path.** `${CLAUDE_PLUGIN_ROOT}` is Claude Code's
+  plugin-root variable; Hermes does not expand it. Use a path relative to the skill
+  folder, or a variable both harnesses expand. Both harnesses report the skill's
+  directory when the skill loads (Claude Code shows the skill's file path, Hermes reports
+  `skill_dir` in the `skill_view` result), so `python3 <skill dir>/scripts/x.py` resolves
+  without a harness-specific variable.
+
+**Why not two copies?** A vendored copy of the plugin is already the norm in a target repo
+(`.agents/plugins/<plugin>/`), and it is how the rules reach a repo that does not install
+the plugin. Two maintained copies would be a third, worse one.
+
+## Layers
+
+The plugin is layered by *when* a thing is loaded, and each layer has one home. The full
+table is in [docs/layout.md](docs/layout.md); the shape is:
+
+| Layer | When | Where |
+|---|---|---|
+| Always loaded | every session | `rules/leo-core.md` (injected at SessionStart) |
+| On demand | a skill is invoked | `skills/<name>/SKILL.md` |
+| Mechanic | the skill needs it | `skills/<name>/references/`, `skills/<name>/scripts/` |
+| Event-driven | SessionStart, PreToolUse, PostToolUse, Stop, UserPromptSubmit | `hooks/` |
+| Enforced | on lint, typecheck or test | `hooks/guards/`, `hooks/checks/`, `biome-plugins/` |
+
+A rule has exactly one home (`tests/cases/21`). When two places seem to need the same
+rule, one of them is wrong: it is a reference, not a second copy.
+
+## What a skill looks like now
+
+```
+skills/leo-fix-ci/
+  SKILL.md                              policy: rules, output contract, guardrails
+  references/ci-diagnosis-execution.md  mechanism: the commands, in order
+  references/triage-sweep.md            mechanism: the sweep variant
+  references/watch.md                   mechanism: the watch-only variant
+  scripts/leo-ci-failures.py            mechanism: the failing-job lookup
+```
+
+## Consequences to keep in mind
+
+- **A skill's `SKILL.md` must not grow commands.** If it needs one, it needs a
+  `references/` file, and the reference owns the command.
+- **A script must not carry a rule.** If it needs one, the rule stays in `SKILL.md` and the
+  script enforces a decision the policy already made.
+- **Renaming the plugin is not a manifest edit.** It also touches the marketplace entry,
+  `tests/lib.sh` (the suite points at the plugin folder), the vendored-copy detection in
+  `hooks/leo-prereqs.py` and `hooks/leo-lib.sh`, and any plugin that depends on it. The
+  row in `archive/leo-renames.tsv` makes the vendored copies in other repos update with
+  one script run.
+- **The frontmatter constraint is a real constraint.** A colon in a description is not a
+  cosmetic problem: it breaks the YAML parse in one harness or fails the repo's own test
+  in the other. Reword it.

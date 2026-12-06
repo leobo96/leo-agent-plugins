@@ -18,7 +18,8 @@ A local-path marketplace serves the working tree, so uncommitted edits go live; 
 `claude --plugin-dir /path/to/leo-coding-plugin`
 
 ## Docs
-- [Contributing](CONTRIBUTING.md): the policy/mechanism split, the two-harness rules, how to add a skill, rename something and release
+- [Architecture](ARCHITECTURE.md): why the plugin is shaped this way (the policy/mechanism split, one payload for two harnesses)
+- [Contributing](CONTRIBUTING.md): how to work in this repo (add a skill, change a rule, rename, release)
 - [Layout and layers](docs/layout.md): what lives where (hooks, skills, agents, lint, prerequisites, tests)
 - [Skills and agents](docs/skills.md)
 - [Repo values (`## Orchestrator` keys)](docs/repo-values.md)
