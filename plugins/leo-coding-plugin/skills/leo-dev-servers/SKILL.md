@@ -7,7 +7,7 @@ description: Use when starting the dev servers or Storybook for the current work
 
 Keys: `Dev servers` (one command per server, with its ready and failure log patterns), `Local env files` (gitignored files a worktree needs, copied from the primary checkout), `Dev server preflight` (extra repo checks, optional), `Install command`. One undefined: `leo-vocabulary`.
 
-"Start dev servers" means ALL servers in `Dev servers`, run from the worktree the session works in. Absolute paths: `P=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')` is the primary checkout, `W=$(git rev-parse --show-toplevel)` the worktree. Never echo a secret value; check files by existence, never `cat` them.
+"Start dev servers" means ALL servers in `Dev servers`, run from the worktree the session works in. Absolute paths: see `references/dev-servers-execution.md`. Never echo a secret value; check files by existence, never `cat` them.
 
 ## 1. Env files: copy what is missing, never overwrite
 For each file in `Local env files`: present in `$W` means keep it (`cp -n`), since the worktree copy is often newer than the primary's. Missing in both: report `❌ <file> missing in primary` and stop.

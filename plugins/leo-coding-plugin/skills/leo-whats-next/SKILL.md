@@ -9,10 +9,9 @@ disallowed-tools: Edit Write NotebookEdit
 Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (`leo-vocabulary`).
 
 ## Read in this order
-- **Open PRs:** the PRs this session opened or the user named (`gh pr view`), with draft or ready and the check state. `gh pr list --author @me` only counts the rest.
-- **Runs:** `gh run list --branch <base> --limit 5`, and the same for each branch in play.
-- **Worktrees and branches:** `git worktree list`, `git status --porcelain` per tree, and unmerged local branches.
-- **Conversation:** pending asks, unverified claims, follow-up tickets.
+
+see `references/whats-next-execution.md`.
+
 
 ## Output
 - A numbered list of at most 5 next actions, most important first.
