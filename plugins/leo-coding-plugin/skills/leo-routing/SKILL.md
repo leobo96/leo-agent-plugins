@@ -1,7 +1,6 @@
-﻿---
-
+---
 name: leo-routing
-description: "Use when writing or reviewing routing code: TanStack Router code-based route trees, layout guards, typed navigation and the link wrapper, or Next.js Pages Router pages, query params, auth and navigation callbacks. Pages layer versus framework-agnostic modules."
+description: Use when writing or reviewing routing code - TanStack Router code-based route trees, layout guards, typed navigation and the link wrapper, or Next.js Pages Router pages, query params, auth and navigation callbacks. Pages layer versus framework-agnostic modules.
 ---
 
 # Routing

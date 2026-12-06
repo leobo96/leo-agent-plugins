@@ -1,7 +1,14 @@
 # Changelog
 
+## Unreleased: plugin renamed to leo-coding-plugin, policy split from mechanism
+The generic plugin `leo-coding-harness` is now `leo-coding-plugin` (folder, both manifests, the marketplace entry, the slash names `/leo-coding-plugin:<skill>`, the vendored-copy detection in `hooks/leo-prereqs.py` and `hooks/leo-lib.sh`, and the dependency in `leo-orchestration-helpers`); the row is in `archive/leo-renames.tsv`, so the vendored copies in other repos update with one script run. The repo itself is `leo-agent-plugins`. <!-- renames-skip -->
+
+Skills now split policy from mechanism: `SKILL.md` carries the rules and the output contract, `references/` carries the commands, and `scripts/` carries the code. `leo-fix-ci` is the first: its `SKILL.md` drops from 9.6 KB to 5.5 KB, the failing-job lookup moves to `skills/leo-fix-ci/scripts/leo-ci-failures.py` (`--sha`, `--run`, `--pr`, `--json`; it resolves the job id `gh run view --log-failed --job` needs, and exits 1 on error so a failed query is never read as green), and the second pass, fan-out mandate, coordinator merge, targeted verification and push move to `references/ci-diagnosis-execution.md`. The reasoning and the rules for splitting a skill this way are in `CONTRIBUTING.md`.
+
+Twenty-one skill descriptions are reworded so their plain YAML scalar holds no `": "` (a dash or a comma instead of a colon), the `argument-hint` values that YAML read as flow sequences are quoted, and `leo-support-deflection-wiki`'s `allowed-tools` becomes the comma-separated string. The frontmatter the harness parses stays `description: Use when ...` unquoted, as the test suite requires.
+
 ## Unreleased: leo-personal-life-harness plugin
-New optional plugin `leo-personal-life-harness` for personal tooling outside the coding plugin: `leo-todoist` and `leo-notion` drive the official `td` and `ntn` CLIs (setup, auth, parseable output, read-before-write rules). The `tech-resume-optimizer`, `resume-ats-optimizer` and `cover-letter-generator` skills move into the plugin as `leo-*` skills (upstream MIT licences kept; provenance in `plugins/leo-personal-life-harness/THIRD-PARTY.md`). `find-skills` moves into the main `leo-coding-harness` plugin as `leo-find-skills` (provenance in `plugins/leo-coding-harness/THIRD-PARTY.md`), and the `third-party/` folder is removed.
+New optional plugin `leo-personal-life-harness` for personal tooling outside the coding plugin: `leo-todoist` and `leo-notion` drive the official `td` and `ntn` CLIs (setup, auth, parseable output, read-before-write rules). The `tech-resume-optimizer`, `resume-ats-optimizer` and `cover-letter-generator` skills move into the plugin as `leo-*` skills (upstream MIT licences kept; provenance in `plugins/leo-personal-life-harness/THIRD-PARTY.md`). `find-skills` moves into the main `leo-coding-plugin` plugin as `leo-find-skills` (provenance in `plugins/leo-coding-plugin/THIRD-PARTY.md`), and the `third-party/` folder is removed.
 
 ## Unreleased: leo-ddd-fcis within the skill budget
 `leo-ddd-fcis` moved the handler-layout, handler-file and flows-vs-commands rules into `references/cqrs-and-fcis.md` to stay under the 9.5 KB skill budget.

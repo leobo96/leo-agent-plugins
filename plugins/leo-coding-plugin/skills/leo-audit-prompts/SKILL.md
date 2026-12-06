@@ -1,7 +1,6 @@
-﻿---
-
+---
 name: leo-audit-prompts
-description: "Use when asked to audit session logs for prompts the user always answers the same way, or to make the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies, hook denials, then proposes silent defaults and applies the approved ones."
+description: Use when asked to audit session logs for prompts the user always answers the same way, or to make the orchestrator ask less by finding options accepted every time, manual approvals, one-word replies and hook denials, then proposing silent defaults and applying the approved ones.
 ---
 
 # Audit prompts
@@ -16,7 +15,7 @@ Goal: fewer prompts to the user, by deciding silently where the answer never cha
    - **Hook messages, by sessions:** a hook that asks (`permissionDecision: ask`) is a user prompt; one that denies is a wasted turn. Test a suspected false positive by piping sample commands into the hook script before changing it.
    - **Short replies and interrupts:** "go", "ship", "check" mean a follow-up the agent could take on its own. An interrupt right after a tool is usually a rejected prompt.
 3. Present the ranked list and the proposed edits, then ask with `AskUserQuestion`. Never apply a silent default the user has said to keep asking (check memory feedback files first).
-4. Apply approved edits: playbook and agent text under `plugins/leo-coding-harness/`, user-level allowlist and env in `~/.claude/settings.json`, never the repo's `.claude/settings.json`. Commit explicit paths and push; the leo-coding-harness plugin repo takes direct pushes, no PR.
+4. Apply approved edits: playbook and agent text under `plugins/leo-coding-plugin/`, user-level allowlist and env in `~/.claude/settings.json`, never the repo's `.claude/settings.json`. Commit explicit paths and push; the leo-coding-plugin plugin repo takes direct pushes, no PR.
 5. Report what changed and what was left. Remind the user to watch the next few sessions for overrides and add a question back when one appears.
 
 ## Limits

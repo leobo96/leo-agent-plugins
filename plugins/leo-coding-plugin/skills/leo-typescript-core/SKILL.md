@@ -67,4 +67,3 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 ## References
 - **Typing traps and safe edits** (`references/typing-and-safe-edits.md`): `Extract` over a generic key collapses to an intersection; explicit, fail-closed lists over computed complements; YAGNI on provider-neutral types; no blind literal replace across files.
 - **Monorepo `tsc` speed** (`references/tsc-build-performance.md`): flatten sub-barrels, never package roots; per-symbol exports; no project references.
-

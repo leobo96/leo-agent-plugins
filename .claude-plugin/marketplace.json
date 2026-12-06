@@ -5,15 +5,15 @@
   },
   "plugins": [
     {
-      "name": "leo-coding-harness",
-      "source": "./plugins/leo-coding-harness",
+      "name": "leo-coding-plugin",
+      "source": "./plugins/leo-coding-plugin",
       "description": "Leo's TypeScript coding preferences, one skill per technology or topic: always-loaded core, post-edit style checks, and on-demand skills.",
       "version": "0.6.1"
     },
     {
       "name": "leo-orchestration-helpers",
       "source": "./plugins/leo-orchestration-helpers",
-      "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional; needs the leo-coding-harness plugin.",
+      "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional; needs the leo-coding-plugin plugin.",
       "version": "0.1.0"
     },
     {

@@ -1,6 +1,6 @@
 ---
 name: leo-bootstrap
-description: Use when the session reports missing prerequisites from the leo-coding-harness plugin, a hook says an edit relies on a missing util, or when asked to set this repo up for the user's rules. Installs the shipped utils from templates, listing them first and never overwriting a file.
+description: Use when the session reports missing prerequisites from the leo-coding-plugin plugin, a hook says an edit relies on a missing util, or when asked to set this repo up for the user's rules. Installs the shipped utils from templates, listing them first and never overwriting a file.
 ---
 
 # Bootstrap prerequisites

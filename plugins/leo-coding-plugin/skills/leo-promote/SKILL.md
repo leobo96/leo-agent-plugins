@@ -1,8 +1,7 @@
-﻿---
-
+---
 name: leo-promote
 description: Use when opening or updating a promotion draft PR between long-lived branches (changelog by tracker issue), or verifying a release deploy. Needs a `Release branch` or `Integration branch`.
-argument-hint: "[integration | merged]   (default: base to release)"
+argument-hint: '[integration | merged]   (default: base to release)'
 ---
 
 # Promotion PR

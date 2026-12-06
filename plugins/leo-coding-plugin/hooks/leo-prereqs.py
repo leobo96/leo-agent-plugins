@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prerequisite scanner for the leo-coding-harness plugin.
+"""Prerequisite scanner for the leo-coding-plugin plugin.
 
   leo-prereqs.py session   SessionStart hook: report missing prerequisites.
   leo-prereqs.py list      Print missing prerequisites as JSON (used by the bootstrap skill).
@@ -22,12 +22,12 @@ import time
 PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 def _vendored_duplicate():
-    if "/.agents/plugins/leo-coding-harness/" not in os.path.abspath(__file__):
+    if "/.agents/plugins/leo-coding-plugin/" not in os.path.abspath(__file__):
         return False
     try:
         cfg = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "settings.json")
         plugins = json.load(open(cfg)).get("enabledPlugins") or {}
-        return any(k.startswith("leo-coding-harness@") and v for k, v in plugins.items())
+        return any(k.startswith("leo-coding-plugin@") and v for k, v in plugins.items())
     except (OSError, ValueError, AttributeError):
         return False
 

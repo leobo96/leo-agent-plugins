@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic installer for the leo-coding-harness plugin's prerequisites.
+"""Deterministic installer for the leo-coding-plugin plugin's prerequisites.
 
   leo-install.py install <id> [--dry-run]     copy a template into the repo (never overwrites)
   leo-install.py biome-pack [--biome BIN] [--threshold N] [--dry-run]

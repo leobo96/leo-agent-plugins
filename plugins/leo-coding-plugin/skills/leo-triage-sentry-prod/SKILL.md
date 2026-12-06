@@ -1,7 +1,6 @@
-﻿---
-
+---
 name: leo-triage-sentry-prod
-description: "Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact), or when findings (triage, audit, review) need root-causing and one umbrella PR with one sub-PR per fix: plans first, builds only after the user says yes."
+description: Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact), or when findings (triage, audit, review) need root-causing and one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes.
 argument-hint: "[error-monitoring issue ids, or empty = the findings in this conversation]"
 ---
 

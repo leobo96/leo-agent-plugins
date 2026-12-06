@@ -109,7 +109,7 @@ def main():
         targets.append(("plugin", os.path.join(skill_dir(os.path.join(plugin, "skills"), args.skill), args.file)))
     if not args.plugin_only:
         repo = repo_root(args.repo)
-        mirror = skill_dir(os.path.join(repo, ".agents", "plugins", "leo-coding-harness", "skills"), args.skill)
+        mirror = skill_dir(os.path.join(repo, ".agents", "plugins", "leo-coding-plugin", "skills"), args.skill)
         own = os.path.join(repo, ".agents", "skills", args.skill)
         targets.append(("repo", os.path.join(mirror if os.path.isdir(mirror) else own, args.file)))
 

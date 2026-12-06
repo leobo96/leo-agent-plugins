@@ -103,9 +103,9 @@ leo_typecheck_cmd() {
   pm=$(leo_pkg_manager "$root"); printf '%s run check' "${pm:-pnpm}"
 }
 # leo_skip_vendored_dup "$0": a repo that vendors the plugin wires the same hooks as the enabled plugin, so each would fire twice.
-# The vendored copy (path contains /.agents/plugins/leo-coding-harness/) steps aside when the user has the plugin enabled; the plugin's own copy runs.
+# The vendored copy (path contains /.agents/plugins/leo-coding-plugin/) steps aside when the user has the plugin enabled; the plugin's own copy runs.
 leo_skip_vendored_dup() {
-  case "$1" in */.agents/plugins/leo-coding-harness/*) ;; *) return 0 ;; esac
-  jq -e '[.enabledPlugins // {} | to_entries[] | select(.key | startswith("leo-coding-harness@")) | .value] | any' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" >/dev/null 2>&1 && exit 0
+  case "$1" in */.agents/plugins/leo-coding-plugin/*) ;; *) return 0 ;; esac
+  jq -e '[.enabledPlugins // {} | to_entries[] | select(.key | startswith("leo-coding-plugin@")) | .value] | any' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" >/dev/null 2>&1 && exit 0
   return 0
 }

@@ -1,9 +1,9 @@
 # Companions and prerequisites
 
 ## Superpowers: recommended companion, with fallback
-`leo-coding-harness` works with the `superpowers` plugin but does not require it. Install it for the full workflow: `claude plugin install superpowers@claude-plugins-official`.
+`leo-coding-plugin` works with the `superpowers` plugin but does not require it. Install it for the full workflow: `claude plugin install superpowers@claude-plugins-official`.
 
-- **Why not a manifest dependency:** `plugin.json` `dependencies` are always hard. A hard dependency would disable `leo-coding-harness` whenever `superpowers` is off, and the fallback would never run.
+- **Why not a manifest dependency:** `plugin.json` `dependencies` are always hard. A hard dependency would disable `leo-coding-plugin` whenever `superpowers` is off, and the fallback would never run.
 - **With superpowers:** its skills (brainstorming, writing-plans, TDD, debugging, review, ...) are used, under the user's rules (5-bullet plan and "go" gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
 - **Without it:** `leo-superpowers-fallback` maps each superpowers skill to a stand-in: `leo-coder-workflow`, `leo-debugging-and-verification`, `leo-agent-working-style`, `leo-git-and-release-workflow`, or a compact section in the fallback skill itself (brainstorm, plan, subagent and inline execution, request and receive review, finish a branch, write a skill).
 - **Adding a leo skill that overlaps a superpowers one:** add a row to the coverage map in `skills/leo-superpowers-fallback/SKILL.md`.

@@ -1,7 +1,6 @@
-﻿---
-
+---
 name: leo-whats-next
-description: "Use when asked what is next, where things stand, or for a progress bar (\"pb\"): reports open PRs, runs, worktrees and open items and ranks at most five next actions, or prints a 20-cell progress bar with percent and one next action. Report-only."
+description: Use when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.
 disallowed-tools: Edit Write NotebookEdit
 ---
 
