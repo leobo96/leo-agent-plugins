@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "workflow",
   "quality": "showcase",
-  "startedAt": "2026-12-07T10:18:28.414Z",
+  "startedAt": "2026-12-07T10:24:31.533Z",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
-    "sha256": "8f59d49054f17eb33d0184e5483b0ecabbbe182fd2bcd2dd14e13e5b347a367e",
-    "bytes": 6019
+    "sha256": "2d5d57333040581833113fc6fe03efcc34ae457bd90ec5393fc61c65453a8d51",
+    "bytes": 7306
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
-    "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
-    "bytes": 949757
+    "sha256": "76ee596e4ab02106f44848aa45012dedb96a87f7ff0c6cb4d5ca74cc5a73c13b",
+    "bytes": 959261
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "8f59d49054f17eb33d0184e5483b0ecabbbe182fd2bcd2dd14e13e5b347a367e",
-          "bytes": 6019
+          "sha256": "2d5d57333040581833113fc6fe03efcc34ae457bd90ec5393fc61c65453a8d51",
+          "bytes": 7306
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 467,
+      "durationMs": 415,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "658d70a5-1fcd-43dd-a1a3-77d4dd6061f2",
+        "receiptId": "60c319d7-4882-4d83-9afa-1c69957c07b6",
         "ok": true,
         "command": "deliver",
         "type": "workflow",
         "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
         "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
         "specification": {
-          "sha256": "8f59d49054f17eb33d0184e5483b0ecabbbe182fd2bcd2dd14e13e5b347a367e",
-          "bytes": 6019
+          "sha256": "2d5d57333040581833113fc6fe03efcc34ae457bd90ec5393fc61c65453a8d51",
+          "bytes": 7306
         },
         "artifact": {
-          "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
-          "bytes": 949757
+          "sha256": "76ee596e4ab02106f44848aa45012dedb96a87f7ff0c6cb4d5ca74cc5a73c13b",
+          "bytes": 959261
         },
         "validation": {
           "checksPassed": 9,
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 170,
+      "durationMs": 166,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
         "artifact": {
-          "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
-          "bytes": 949757
+          "sha256": "76ee596e4ab02106f44848aa45012dedb96a87f7ff0c6cb4d5ca74cc5a73c13b",
+          "bytes": 959261
         },
         "checks": [
           {
@@ -189,15 +189,15 @@
             "minLabelRouteClearance": null,
             "desktopReadabilityIssues": 0,
             "viewportHeightIssues": 0,
-            "minProjectedNodeTextPx": 6.249336870026525,
+            "minProjectedNodeTextPx": 6.14804469273743,
             "maxBends": 0,
             "routesOverSuggestedBends": 0,
             "maxStretch": 1,
             "routesOverSuggestedStretch": 0,
-            "minSegmentPx": 32,
+            "minSegmentPx": 8,
             "minInteriorSegmentPx": null,
-            "shortSegmentCount": 0,
-            "shortEndpointSegmentCount": 0,
+            "shortSegmentCount": 2,
+            "shortEndpointSegmentCount": 2,
             "shortInteriorSegmentCount": 0,
             "microSegmentCount": 0
           },
@@ -227,22 +227,22 @@
             "hardFloorMet": true,
             "minimumOwner": {
               "kind": "node",
-              "id": "hygiene-ship"
+              "id": "improve-skills"
             },
-            "minimumSourceTextPx": 7.6,
-            "minimumProjectedTextPx": 6.249336870026525,
-            "semanticTextCount": 36
+            "minimumSourceTextPx": 7.1,
+            "minimumProjectedTextPx": 6.14804469273743,
+            "semanticTextCount": 48
           },
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "658d70a5-1fcd-43dd-a1a3-77d4dd6061f2"
+        "deliveryReceiptId": "60c319d7-4882-4d83-9afa-1c69957c07b6"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2307,
+      "durationMs": 2312,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -260,11 +260,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "658d70a5-1fcd-43dd-a1a3-77d4dd6061f2",
+        "deliveryReceiptId": "60c319d7-4882-4d83-9afa-1c69957c07b6",
         "artifact": {
           "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
-          "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
-          "bytes": 949757
+          "sha256": "76ee596e4ab02106f44848aa45012dedb96a87f7ff0c6cb4d5ca74cc5a73c13b",
+          "bytes": 959261
         },
         "state": {
           "detail": "read",
@@ -286,14 +286,14 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 900,
+              "scrollHeight": 1607,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
@@ -305,69 +305,98 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 78,
                 "diagramChromePx": 78,
-                "svgPx": 628,
+                "svgPx": 1439,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 124,
-                  "nodeCount": 6,
+                  "heightPx": 130,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 124,
-                  "nodeCount": 6,
+                  "heightPx": 130,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
-                  ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
-                },
-                {
-                  "frameId": "lane-2",
-                  "heightPx": 124,
-                  "nodeCount": 6,
-                  "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
+                    "build-test",
+                    "hygiene-ship",
                     "ship-pr",
                     "promote"
                   ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 130,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "analytics",
+                    "support"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 130,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 130,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 130,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -390,14 +419,14 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 1000,
+              "scrollHeight": 1844,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
@@ -409,69 +438,98 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 703,
+                "svgPx": 1610,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
+                    "build-test",
+                    "hygiene-ship",
+                    "ship-pr",
+                    "promote"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 2,
                   "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
-                    "ship-pr",
-                    "promote"
+                    "analytics",
+                    "support"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 146,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 146,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 146,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -494,88 +552,117 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 1080,
+              "scrollHeight": 1957,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1817,
-              "diagramWidth": 1787,
+              "readerWidth": 1856,
+              "diagramWidth": 1611,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 834,
+                "svgPx": 1722,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
+                    "build-test",
+                    "hygiene-ship",
+                    "ship-pr",
+                    "promote"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 2,
                   "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
-                    "ship-pr",
-                    "promote"
+                    "analytics",
+                    "support"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -598,88 +685,117 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1320,
+              "scrollHeight": 1974,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1920,
-              "diagramWidth": 1870,
+              "diagramWidth": 1611,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 94,
                 "diagramChromePx": 94,
-                "svgPx": 873,
+                "svgPx": 1722,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 172,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 172,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
-                  ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
-                },
-                {
-                  "frameId": "lane-2",
-                  "heightPx": 172,
-                  "nodeCount": 6,
-                  "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
+                    "build-test",
+                    "hygiene-ship",
                     "ship-pr",
                     "promote"
                   ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "analytics",
+                    "support"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -755,14 +871,14 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 900,
+              "scrollHeight": 1607,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
@@ -774,69 +890,98 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 78,
                 "diagramChromePx": 78,
-                "svgPx": 628,
+                "svgPx": 1439,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 124,
-                  "nodeCount": 6,
+                  "heightPx": 130,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 124,
-                  "nodeCount": 6,
+                  "heightPx": 130,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
-                  ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
-                },
-                {
-                  "frameId": "lane-2",
-                  "heightPx": 124,
-                  "nodeCount": 6,
-                  "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
+                    "build-test",
+                    "hygiene-ship",
                     "ship-pr",
                     "promote"
                   ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 130,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "analytics",
+                    "support"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 130,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 130,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 130,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -859,14 +1004,14 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 1000,
+              "scrollHeight": 1844,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
@@ -878,69 +1023,98 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 703,
+                "svgPx": 1610,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
+                    "build-test",
+                    "hygiene-ship",
+                    "ship-pr",
+                    "promote"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 2,
                   "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
-                    "ship-pr",
-                    "promote"
+                    "analytics",
+                    "support"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 146,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 146,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 146,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -963,88 +1137,117 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 1080,
+              "scrollHeight": 1957,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1817,
-              "diagramWidth": 1787,
+              "readerWidth": 1856,
+              "diagramWidth": 1611,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 834,
+                "svgPx": 1722,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
+                    "build-test",
+                    "hygiene-ship",
+                    "ship-pr",
+                    "promote"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 2,
                   "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
-                    "ship-pr",
-                    "promote"
+                    "analytics",
+                    "support"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1067,88 +1270,117 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1320,
+              "scrollHeight": 1974,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1920,
-              "diagramWidth": 1870,
+              "diagramWidth": 1611,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 94,
                 "diagramChromePx": 94,
-                "svgPx": 873,
+                "svgPx": 1722,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 172,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 172,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
-                  ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
-                },
-                {
-                  "frameId": "lane-2",
-                  "heightPx": 172,
-                  "nodeCount": 6,
-                  "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
+                    "build-test",
+                    "hygiene-ship",
                     "ship-pr",
                     "promote"
                   ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "analytics",
+                    "support"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1176,14 +1408,14 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 900,
+              "scrollHeight": 1607,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
@@ -1195,69 +1427,98 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 78,
                 "diagramChromePx": 78,
-                "svgPx": 628,
+                "svgPx": 1439,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 124,
-                  "nodeCount": 6,
+                  "heightPx": 130,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 124,
-                  "nodeCount": 6,
+                  "heightPx": 130,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
-                  ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
-                },
-                {
-                  "frameId": "lane-2",
-                  "heightPx": 124,
-                  "nodeCount": 6,
-                  "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
+                    "build-test",
+                    "hygiene-ship",
                     "ship-pr",
                     "promote"
                   ],
-                  "nodeSpanPx": 62,
-                  "spaceAboveNodesPx": 49,
-                  "spaceBelowNodesPx": 13
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 130,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "analytics",
+                    "support"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 130,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 130,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 130,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 65,
+                  "spaceAboveNodesPx": 51,
+                  "spaceBelowNodesPx": 14
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1280,14 +1541,14 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 1000,
+              "scrollHeight": 1844,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
@@ -1299,69 +1560,98 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 703,
+                "svgPx": 1610,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
+                    "build-test",
+                    "hygiene-ship",
+                    "ship-pr",
+                    "promote"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 138,
-                  "nodeCount": 6,
+                  "heightPx": 146,
+                  "nodeCount": 2,
                   "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
-                    "ship-pr",
-                    "promote"
+                    "analytics",
+                    "support"
                   ],
-                  "nodeSpanPx": 69,
-                  "spaceAboveNodesPx": 55,
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 146,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 146,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 146,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 73,
+                  "spaceAboveNodesPx": 57,
                   "spaceBelowNodesPx": 15
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1384,88 +1674,117 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 1080,
+              "scrollHeight": 1957,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1817,
-              "diagramWidth": 1787,
+              "readerWidth": 1856,
+              "diagramWidth": 1611,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 834,
+                "svgPx": 1722,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
+                    "build-test",
+                    "hygiene-ship",
+                    "ship-pr",
+                    "promote"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 164,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 2,
                   "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
-                    "ship-pr",
-                    "promote"
+                    "analytics",
+                    "support"
                   ],
-                  "nodeSpanPx": 82,
-                  "spaceAboveNodesPx": 65,
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1488,88 +1807,117 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1320,
+              "scrollHeight": 1974,
               "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
               "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": null,
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
               "diagramType": "workflow",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1920,
-              "diagramWidth": 1870,
+              "diagramWidth": 1611,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 94,
                 "diagramChromePx": 94,
-                "svgPx": 873,
+                "svgPx": 1722,
                 "cardsPx": 0,
-                "viewBoxHeight": 528
+                "viewBoxHeight": 1148
               },
-              "viewBoxWidth": 1131,
+              "viewBoxWidth": 1074,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 172,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 3,
                   "nodeIds": [
                     "entry-points",
                     "prd",
-                    "tracker-work",
-                    "build-test",
-                    "hygiene-ship",
-                    "promotion-analytics-support"
+                    "tracker-work"
                   ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 172,
-                  "nodeCount": 6,
+                  "heightPx": 156,
+                  "nodeCount": 4,
                   "nodeIds": [
-                    "backend-service",
-                    "serverless-backend",
-                    "ddd-cqrs",
-                    "frontend-api",
-                    "ci-debug-monorepo",
-                    "sst-schema"
-                  ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
-                },
-                {
-                  "frameId": "lane-2",
-                  "heightPx": 172,
-                  "nodeCount": 6,
-                  "nodeIds": [
-                    "preflight",
-                    "spec-driven",
-                    "write-tests",
-                    "pre-pr-gate",
+                    "build-test",
+                    "hygiene-ship",
                     "ship-pr",
                     "promote"
                   ],
-                  "nodeSpanPx": 86,
-                  "spaceAboveNodesPx": 68,
-                  "spaceBelowNodesPx": 18
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "analytics",
+                    "support"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-3",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "improve-skills",
+                    "set-context",
+                    "change-model-mix"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-4",
+                  "heightPx": 156,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "dora",
+                    "spend",
+                    "llm-scores"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-5",
+                  "heightPx": 156,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "factory-prs",
+                    "factory-definition"
+                  ],
+                  "nodeSpanPx": 78,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.6,
-              "minimumProjectedNonEdgeTextPx": 7.6,
+              "minimumProjectedNodeTextPx": 7.1,
+              "minimumProjectedNonEdgeTextPx": 7.1,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeText": "Upgrade agent capabilities",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "hygiene-ship"
+                "id": "improve-skills"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1610,8 +1958,8 @@
     "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T10:18:31.535Z",
-  "durationMs": 3120,
+  "finishedAt": "2026-12-07T10:24:34.664Z",
+  "durationMs": 3130,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

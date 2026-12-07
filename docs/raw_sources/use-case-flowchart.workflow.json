@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "AI Engineer Use-Case Flowchart",
-    "subtitle": "Linear left-to-right flows • product (blue, fullstack) · factory (purple) · shared (amber)",
+    "subtitle": "Separate lanes per job type • product (blue) · factory (purple) · shared (amber)",
     "animation": "none",
     "visual_preset": "signal-flow",
     "quality_profile": "showcase",
@@ -11,55 +11,75 @@
     "feedback_links": false
   },
   "lanes": [
-    { "id": "product", "label": "AI Product Engineer", "variant": "normal" },
-    { "id": "factory", "label": "AI Factory Engineer", "variant": "normal" },
+    { "id": "product-ideate", "label": "Product · Ideate & Plan", "variant": "normal" },
+    { "id": "product-build", "label": "Product · Build & Ship", "variant": "normal" },
+    { "id": "product-operate", "label": "Product · Operate & Support", "variant": "normal" },
+    { "id": "factory-improve", "label": "Factory · Improve Factory", "variant": "normal" },
+    { "id": "factory-watch", "label": "Factory · Watch Productivity", "variant": "normal" },
+    { "id": "factory-self", "label": "Factory · Self-Improvement", "variant": "normal" },
+    { "id": "factory-infra", "label": "Factory · AI Infrastructure", "variant": "normal" },
     { "id": "shared", "label": "Shared — Both Roles", "variant": "normal" }
   ],
-  "mainPath": ["entry-points", "prd", "tracker-work", "build-test", "hygiene-ship", "promotion-analytics-support"],
   "nodes": [
-    { "id": "entry-points", "lane": "product", "col": 0, "type": "external", "label": "Entry points", "sublabel": "Ideate · fix · maintain", "width": 120 },
-    { "id": "prd", "lane": "product", "col": 1, "type": "backend", "label": "leo-product-idea-to-prd", "sublabel": "PRD + decisions", "width": 151 },
-    { "id": "tracker-work", "lane": "product", "col": 2, "type": "backend", "label": "leo-prd-to-tracker-work", "sublabel": "Milestones, sub-issues", "width": 151 },
-    { "id": "build-test", "lane": "product", "col": 3, "type": "backend", "label": "Build → Test conventions", "sublabel": "Shared coder skills, tests", "width": 158 },
-    { "id": "hygiene-ship", "lane": "product", "col": 4, "type": "security", "label": "Hygiene gate → Ship", "sublabel": "Pre-PR → squash, back-port", "width": 127 },
-    { "id": "promotion-analytics-support", "lane": "product", "col": 5, "type": "backend", "label": "Promote → Analytics → Support", "sublabel": "Draft PR, scorecard, articles", "width": 192 },
+    { "id": "entry-points", "lane": "product-ideate", "col": 0, "type": "external", "label": "Entry points", "sublabel": "Ideate · fix · maintain", "width": 120 },
+    { "id": "prd", "lane": "product-ideate", "col": 1, "type": "backend", "label": "leo-product-idea-to-prd", "sublabel": "PRD + decisions", "width": 151 },
+    { "id": "tracker-work", "lane": "product-ideate", "col": 2, "type": "backend", "label": "leo-prd-to-tracker-work", "sublabel": "Milestones, sub-issues", "width": 151 },
 
-    { "id": "backend-service", "lane": "factory", "col": 0, "type": "backend", "label": "Backend service", "sublabel": "Lambda, Hono, SST", "width": 120 },
-    { "id": "serverless-backend", "lane": "factory", "col": 1, "type": "backend", "label": "leo-serverless-backend", "sublabel": "Routes, repos", "width": 144 },
-    { "id": "ddd-cqrs", "lane": "factory", "col": 2, "type": "backend", "label": "DDD/CQRS", "sublabel": "Module → DI, handlers", "width": 120 },
-    { "id": "frontend-api", "lane": "factory", "col": 3, "type": "frontend", "label": "Frontend API layer", "sublabel": "Queries, mutations", "width": 120 },
-    { "id": "ci-debug-monorepo", "lane": "factory", "col": 4, "type": "security", "label": "CI → Debug → Monorepo", "sublabel": "Fix, verify, health", "width": 137 },
-    { "id": "sst-schema", "lane": "factory", "col": 5, "type": "cloud", "label": "SST ops → Schema migration", "sublabel": "Stage ops, heal, close", "width": 171 },
+    { "id": "build-test", "lane": "product-build", "col": 0, "type": "backend", "label": "Build → Test conventions", "sublabel": "Coder skills, tests", "width": 158 },
+    { "id": "hygiene-ship", "lane": "product-build", "col": 1, "type": "security", "label": "Hygiene gate → Ship", "sublabel": "Pre-PR → squash, back-port", "width": 127 },
+    { "id": "ship-pr", "lane": "product-build", "col": 2, "type": "backend", "label": "Ship PR", "sublabel": "Squash, cleanup, tracker", "width": 120 },
+    { "id": "promote", "lane": "product-build", "col": 3, "type": "backend", "label": "Promote", "sublabel": "Draft PR, verify deploy", "width": 120 },
+
+    { "id": "analytics", "lane": "product-operate", "col": 0, "type": "backend", "label": "leo-analytics-tracking-audit", "sublabel": "Scorecard 0-10, gaps", "width": 185 },
+    { "id": "support", "lane": "product-operate", "col": 1, "type": "backend", "label": "leo-write-support-articles", "sublabel": "AI inbox deflection", "width": 171 },
+
+    { "id": "improve-skills", "lane": "factory-improve", "col": 0, "type": "backend", "label": "Improve skills", "sublabel": "Upgrade agent capabilities", "width": 120 },
+    { "id": "set-context", "lane": "factory-improve", "col": 1, "type": "backend", "label": "Set context", "sublabel": "Shape what agents know", "width": 120 },
+    { "id": "change-model-mix", "lane": "factory-improve", "col": 2, "type": "backend", "label": "Change model mix", "sublabel": "Adjust model selection", "width": 120 },
+
+    { "id": "dora", "lane": "factory-watch", "col": 0, "type": "security", "label": "DORA cycle time", "sublabel": "Delivery speed", "width": 120 },
+    { "id": "spend", "lane": "factory-watch", "col": 1, "type": "security", "label": "Spend", "sublabel": "Infrastructure cost", "width": 120 },
+    { "id": "llm-scores", "lane": "factory-watch", "col": 2, "type": "security", "label": "LLM-judged scores", "sublabel": "Agent run quality", "width": 120 },
+
+    { "id": "factory-prs", "lane": "factory-self", "col": 0, "type": "backend", "label": "Agent PRs", "sublabel": "Propose changes", "width": 120 },
+    { "id": "factory-definition", "lane": "factory-self", "col": 1, "type": "backend", "label": "Factory definition", "sublabel": "Stored in code", "width": 120 },
+
+    { "id": "infra-mgmt", "lane": "factory-infra", "col": 0, "type": "cloud", "label": "AI infrastructure mgmt", "sublabel": "Unrelated to product", "width": 144 },
 
     { "id": "preflight", "lane": "shared", "col": 0, "type": "security", "label": "Preflight checks", "sublabel": "Report-only", "width": 120 },
     { "id": "spec-driven", "lane": "shared", "col": 1, "type": "backend", "label": "Spec-driven build", "sublabel": "Brief → research → red", "width": 120 },
     { "id": "write-tests", "lane": "shared", "col": 2, "type": "backend", "label": "Write tests", "sublabel": "Layer rules, asserts", "width": 120 },
     { "id": "pre-pr-gate", "lane": "shared", "col": 3, "type": "security", "label": "Pre-PR gate", "sublabel": "Typecheck, lint, review", "width": 120 },
-    { "id": "ship-pr", "lane": "shared", "col": 4, "type": "backend", "label": "Ship PR", "sublabel": "Squash, cleanup, tracker", "width": 120 },
-    { "id": "promote", "lane": "shared", "col": 5, "type": "backend", "label": "Promote", "sublabel": "Draft PR, verify deploy", "width": 120 }
+    { "id": "shared-ship-pr", "lane": "shared", "col": 4, "type": "backend", "label": "Ship PR", "sublabel": "Squash, cleanup, tracker", "width": 120 },
+    { "id": "shared-promote", "lane": "shared", "col": 5, "type": "backend", "label": "Promote", "sublabel": "Draft PR, verify deploy", "width": 120 }
   ],
   "edges": [
     { "id": "e1", "from": "entry-points", "to": "prd", "variant": "default" },
     { "id": "e2", "from": "prd", "to": "tracker-work", "variant": "default" },
     { "id": "e3", "from": "tracker-work", "to": "build-test", "variant": "default" },
     { "id": "e4", "from": "build-test", "to": "hygiene-ship", "variant": "default" },
-    { "id": "e5", "from": "hygiene-ship", "to": "promotion-analytics-support", "variant": "default" },
+    { "id": "e5", "from": "hygiene-ship", "to": "ship-pr", "variant": "default" },
+    { "id": "e6", "from": "ship-pr", "to": "promote", "variant": "default" },
+    { "id": "e7", "from": "promote", "to": "analytics", "variant": "default" },
+    { "id": "e8", "from": "analytics", "to": "support", "variant": "default" },
 
-    { "id": "f1", "from": "backend-service", "to": "serverless-backend", "variant": "default" },
-    { "id": "f2", "from": "serverless-backend", "to": "ddd-cqrs", "variant": "default" },
-    { "id": "f3", "from": "ddd-cqrs", "to": "frontend-api", "variant": "default" },
-    { "id": "f4", "from": "frontend-api", "to": "ci-debug-monorepo", "variant": "default" },
-    { "id": "f5", "from": "ci-debug-monorepo", "to": "sst-schema", "variant": "default" },
+    { "id": "f1", "from": "improve-skills", "to": "set-context", "variant": "default" },
+    { "id": "f2", "from": "set-context", "to": "change-model-mix", "variant": "default" },
 
-    { "id": "s1", "from": "preflight", "to": "spec-driven", "variant": "default" },
-    { "id": "s2", "from": "spec-driven", "to": "write-tests", "variant": "default" },
-    { "id": "s3", "from": "write-tests", "to": "pre-pr-gate", "variant": "default" },
-    { "id": "s4", "from": "pre-pr-gate", "to": "ship-pr", "variant": "default" },
-    { "id": "s5", "from": "ship-pr", "to": "promote", "variant": "default" }
+    { "id": "w1", "from": "dora", "to": "spend", "variant": "default" },
+    { "id": "w2", "from": "spend", "to": "llm-scores", "variant": "default" },
+
+    { "id": "s1", "from": "factory-prs", "to": "factory-definition", "variant": "default" },
+
+    { "id": "sh1", "from": "preflight", "to": "spec-driven", "variant": "default" },
+    { "id": "sh2", "from": "spec-driven", "to": "write-tests", "variant": "default" },
+    { "id": "sh3", "from": "write-tests", "to": "pre-pr-gate", "variant": "default" },
+    { "id": "sh4", "from": "pre-pr-gate", "to": "shared-ship-pr", "variant": "default" },
+    { "id": "sh5", "from": "shared-ship-pr", "to": "shared-promote", "variant": "default" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "AI Product Engineer", "items": [ "Builds features, fixes bugs, does product engineering through the factory", "Work enters from Slack, Linear/Jira, GitHub PR comments; lands in one central place", "Entry → PRD → tracker → build → test → ship → promote → analytics → support", "Back edge: ship → hygiene gate (hotfix loop)" ] },
-    { "dot": "violet", "title": "AI Factory Engineer", "items": [ "Makes the factory itself better (AI infrastructure mgmt, unrelated to product)", "Improves skills, sets context, changes model mix", "Watches productivity: automation, DORA cycle time, spend, LLM-judged scores", "Self-improvement loop: agents propose PRs to change factory definition (stored in code)", "Backend → serverless → DDD/CQRS → frontend API → CI → debug → monorepo → SST → schema migration" ] },
-    { "dot": "amber", "title": "Shared — Both Roles", "items": [ "Reusable by both roles", "disable-model-invocation: true" ] }
+    { "dot": "cyan", "title": "AI Product Engineer", "items": [ "Ideate & Plan: entry → PRD → tracker", "Build & Ship: build → test → hygiene → ship → promote", "Operate & Support: analytics → support", "Back edge: ship → hygiene gate (hotfix loop)" ] },
+    { "dot": "violet", "title": "AI Factory Engineer", "items": [ "Improve Factory: skills → context → model mix", "Watch Productivity: DORA → spend → LLM scores", "Self-Improvement: agent PRs → factory definition (code)", "AI Infrastructure: infra mgmt (unrelated to product)" ] },
+    { "dot": "amber", "title": "Shared — Both Roles", "items": [ "Preflight → spec → tests → pre-PR gate → ship → promote", "disable-model-invocation: true" ] }
   ]
 }

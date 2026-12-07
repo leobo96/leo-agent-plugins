@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "ok": true,
+  "ok": false,
   "command": "finalize",
-  "status": "pass",
+  "status": "fail",
   "type": "architecture",
   "quality": "showcase",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
-    "sha256": "db14b34aad5e216eff5ad73fed289fb7cdad6c9b02c91ffc80c8dc8b8c79ab58",
-    "bytes": 5276
+    "sha256": "e51aa41d3742e8293da5fe3a67fcc621eb9a25cb168a7fd9dc4c9a825e3b6e46",
+    "bytes": 4950
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
@@ -16,21 +16,42 @@
     "bytes": 952705
   },
   "gates": {
-    "validate": "pass",
-    "deliver": "pass",
-    "check": "pass",
-    "browser-check": "pass"
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
   },
-  "diagnostics": [],
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "architecture/component-sublabel-overflow",
+      "severity": "error",
+      "message": "Sublabel \"FCIS per coder + backend, frontend\" needs ~123px at the 6px legible minimum, but component \"coder-skills\" provides 112px — shorten the sublabel or widen size.",
+      "subject": {
+        "diagramType": "architecture",
+        "nodeId": "coder-skills",
+        "path": "/components/5/sublabel"
+      },
+      "evidence": {
+        "text": "FCIS per coder + backend, frontend",
+        "minimumFontPx": 6,
+        "requiredWidthPx": 123,
+        "availableWidthPx": 112
+      },
+      "supportedFixes": [
+        "shorten component \"coder-skills\" sublabel \"FCIS per coder + backend, frontend\" while preserving its meaning",
+        "or widen component \"coder-skills\" so the sublabel keeps at least 123px of text width at the 6px legible minimum"
+      ]
+    }
+  ],
   "diagnosticSummary": {
-    "total": 0,
-    "shown": 0,
+    "total": 1,
+    "shown": 1,
     "truncated": false
   },
   "evidence": {
     "receipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize.json",
-    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize-summary.json",
-    "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.browser-check.json"
+    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize-summary.json"
   },
   "update": {
     "status": "current",
@@ -43,9 +64,15 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 3251,
+  "durationMs": 490,
   "browserCheck": {
     "requested": true,
-    "ran": true
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
   }
 }
