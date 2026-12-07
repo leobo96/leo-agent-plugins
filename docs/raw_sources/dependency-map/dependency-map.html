@@ -6270,7 +6270,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <!-- Boundaries (behind everything) -->
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Layer 1 — Base (no deps)" x="10" y="50" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="Layer 2 — Orchestrator" x="358" y="154" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="Layer 3 — Tech Lead & Product Team Lead" x="358" y="154" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="Layer 3 — Product team (PM, Design, Design-reviewer, Eng, Eng-reviewer)" x="10" y="258" width="700" height="214" rx="12" class="c-region" stroke-width="1"/>
 
@@ -6278,7 +6278,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="4" data-composition-frame-label="Layer 3 — QA (independent verification)" x="706" y="258" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="5" data-composition-frame-label="Layer 4 — Maintain" x="10" y="570" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="5" data-composition-frame-label="Layer 3 — Product Operate / SRE" x="10" y="570" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="6" data-composition-frame-label="User-Only Commands" x="10" y="674" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
 
@@ -6309,20 +6309,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </g>
 
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 160 422 L 176 422 Q 184 422 184 414 L 184 353 Q 184 345 192 345 L 614 345 Q 622 345 622 353 L 622 392" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="product-design" data-edge-to="product-design-reviewer" data-edge-label="design-review audited by" data-edge-key="5" data-edge-id="l3-design-to-design-reviewer" data-composition-points="160,422;184,422 Q 184 422 184 414 L 184 353 Q 184 345 192 345 L 614 345 Q 622 345 622 353 L 622 392" data-composition-crossover="halo" data-composition-independent="true" d="M 160 422 L 176 422 Q 184 422 184 414 L 184 353 Q 184 345 192 345 L 614 345 Q 622 345 622 353 L 622 392" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 160 422 L 176 422 Q 184 422 184 414 L 184 353 Q 184 345 192 345 L 144 345 Q 136 345 136 353 L 136 392" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="product-design" data-edge-to="product-team-lead" data-edge-label="reports when done" data-edge-key="5" data-edge-id="l3-design-to-ptl" data-composition-points="160,422;184,422 Q 184 422 184 414 L 184 353 Q 184 345 192 345 L 144 345 Q 136 345 136 353 L 136 392" data-composition-crossover="halo" data-composition-independent="true" d="M 160 422 L 176 422 Q 184 422 184 414 L 184 353 Q 184 345 192 345 L 144 345 Q 136 345 136 353 L 136 392" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
           <path data-graph-role="automatic-crossover-underlay" d="M 334 422 L 350 422 Q 358 422 358 414 L 358 376 Q 358 368 366 368 L 600 368 Q 608 368 608 376 L 608 392" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
           <path data-edge-from="product-design-reviewer" data-edge-to="product-team-lead" data-edge-label="reports when done" data-edge-key="6" data-edge-id="l3-design-reviewer-to-ptl" data-composition-points="334,422;358,422 Q 358 422 358 368 L 366 368 L 388 392 Q 400 392 400 388 L 400 392" data-composition-crossover="halo" data-composition-independent="true" d="M 334 422 L 350 422 Q 358 422 358 368 L 358 376 Q 358 368 366 368 L 388 392 Q 400 392 400 388 L 400 392" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 448 452 L 448 456 Q 448 460 452 460 L 618 460 Q 622 460 622 456 L 622 452" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="product-eng" data-edge-to="product-eng-reviewer" data-edge-label="eng-review audited by" data-edge-key="7" data-edge-id="l3-eng-to-eng-reviewer" data-composition-points="448,452;448,460 Q 448 460 452 460 L 618 460 Q 622 460 622 456 L 622 452" data-composition-crossover="halo" data-composition-independent="true" d="M 448 452 L 448 456 Q 448 460 452 460 L 618 460 Q 622 460 622 456 L 622 452" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 448 452 L 448 456 Q 448 460 452 460 L 452 460 Q 460 460 460 452 L 144 452 Q 136 452 136 460 L 136 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="product-eng" data-edge-to="product-team-lead" data-edge-label="reports when done" data-edge-key="7" data-edge-id="l3-eng-to-ptl" data-composition-points="448,452;448,456 Q 448 460 452 460 L 452 460 Q 460 460 460 452 L 144 452 Q 136 452 136 460 L 136 496" data-composition-crossover="halo" data-composition-independent="true" d="M 448 452 L 448 456 Q 448 460 452 460 L 452 460 Q 460 460 460 452 L 144 452 Q 136 452 136 460 L 136 496" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
           <path data-graph-role="automatic-crossover-underlay" d="M 636 452 L 636 622 Q 636 630 628 630 L 160 630" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
           <path data-edge-from="product-eng-reviewer" data-edge-to="product-team-lead" data-edge-label="reports when done" data-edge-key="8" data-edge-id="l4-eng-reviewer-to-ptl" data-composition-points="636,452;636,630 Q 636 630 628 630 L 274 630" data-composition-crossover="halo" data-composition-independent="true" d="M 636 452 L 636 622 Q 636 630 628 630 L 274 630" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:10">
+          <path data-graph-role="automatic-crossover-underlay" d="M 274 288 L 274 284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="product-team-lead" data-edge-to="product-design" data-edge-label="directs" data-edge-key="10" data-edge-id="l3-ptl-to-design" data-composition-points="274,288;274,284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292" data-composition-crossover="halo" data-composition-independent="true" d="M 274 288 L 274 284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:11">
+          <path data-graph-role="automatic-crossover-underlay" d="M 274 288 L 274 284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 334 292 334 348 L 334 348 Q 334 356 326 356 L 326 408" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="product-team-lead" data-edge-to="product-design-reviewer" data-edge-label="directs" data-edge-key="11" data-edge-id="l3-ptl-to-design-reviewer" data-composition-points="274,288;274,284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 334 292 334 348 L 334 348 Q 334 356 326 356 L 326 408" data-composition-crossover="halo" data-composition-independent="true" d="M 274 288 L 274 284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 334 292 334 348 L 334 348 Q 334 356 326 356 L 326 408" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:12">
+          <path data-graph-role="automatic-crossover-underlay" d="M 274 288 L 274 284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 348 292 348 348 L 348 422" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="product-team-lead" data-edge-to="product-eng" data-edge-label="directs" data-edge-key="12" data-edge-id="l3-ptl-to-eng" data-composition-points="274,288;274,284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 348 292 348 348 L 348 422" data-composition-crossover="halo" data-composition-independent="true" d="M 274 288 L 274 284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 348 292 348 348 L 348 422" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:13">
+          <path data-graph-role="automatic-crossover-underlay" d="M 274 288 L 274 284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 368 292 368 348 L 368 452" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="product-team-lead" data-edge-to="product-eng-reviewer" data-edge-label="directs" data-edge-key="13" data-edge-id="l3-ptl-to-eng-reviewer" data-composition-points="274,288;274,284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 368 292 368 348 L 368 452" data-composition-crossover="halo" data-composition-independent="true" d="M 274 288 L 274 284 Q 274 278 282 278 L 282 278 Q 286 278 286 284 L 286 292 Q 368 292 368 348 L 368 452" class="a-default" data-animate="edge" style="--step:13" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
           <path data-graph-role="automatic-crossover-underlay" d="M 40 110 L 30 110 Q 22 110 22 118 L 22 726 Q 22 734 30 734 L 40 734" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -6342,8 +6358,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="fine" x="100" y="132" class="t-backend" font-size="7" text-anchor="middle">no deps</text>
         </g>
 
-        <g id="node-tech-lead" data-node-id="tech-lead" data-node-label="tech-lead" tabindex="0" role="button" aria-label="Focus tech-lead, routes org-wide roles, impersonates each, Layer 2 — Tech Lead" aria-pressed="false" data-node-kind="backend" data-node-sublabel="routes org-wide roles, impersonates each" data-node-context="Layer 2 — Tech Lead">
-          <title>tech-lead · routes org-wide roles, impersonates each · Layer 2 — Tech Lead</title>
+        <g id="node-tech-lead" data-node-id="tech-lead" data-node-label="tech-lead" tabindex="0" role="button" aria-label="Focus tech-lead, routes org-wide roles, impersonates each, Layer 3 — Tech Lead & Product Team Lead" aria-pressed="false" data-node-kind="backend" data-node-sublabel="routes org-wide roles, impersonates each" data-node-context="Layer 3 — Tech Lead & Product Team Lead">
+          <title>tech-lead · routes org-wide roles, impersonates each · Layer 3 — Tech Lead & Product Team Lead</title>
           <rect x="388" y="184" width="120" height="60" rx="8" class="c-mask"/>
           <rect x="388" y="184" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(394 190) scale(0.6875)">
@@ -6440,8 +6456,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="622" y="436" class="t-muted" font-size="9.3" text-anchor="middle">sidecar: checks conventions, shares eng skills</text>
         </g>
 
-        <g id="node-product-operate" data-node-id="product-operate" data-node-label="product-operate" tabindex="0" role="button" aria-label="Focus product-operate, triage, Dependabot, Sentry, live product ops, Layer 4 — Product Operate / SRE" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="triage, Dependabot, Sentry, live product ops" data-node-context="Layer 4 — Product Operate / SRE">
-          <title>product-operate · triage, Dependabot, Sentry, live product ops · Layer 4 — Product Operate / SRE</title>
+        <g id="node-product-operate" data-node-id="product-operate" data-node-label="product-operate" tabindex="0" role="button" aria-label="Focus product-operate, triage, Dependabot, Sentry, live product ops, Layer 3 — Product Operate / SRE" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="triage, Dependabot, Sentry, live product ops" data-node-context="Layer 3 — Product Operate / SRE">
+          <title>product-operate · triage, Dependabot, Sentry, live product ops · Layer 3 — Product Operate / SRE</title>
           <rect x="40" y="600" width="120" height="60" rx="8" class="c-mask"/>
           <rect x="40" y="600" width="120" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:9" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(46 606) scale(0.6875)">
@@ -6451,8 +6467,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="100" y="644" class="t-muted" font-size="7.1" text-anchor="middle">triage, Dependabot, Sentry, live product ops</text>
         </g>
 
-        <g id="node-product-platform" data-node-id="product-platform" data-node-label="product-platform" tabindex="0" role="button" aria-label="Focus product-platform, ship, promote, CI/CD, git flow, back-port, SST ops, Layer 4 — Platform / DevOps" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="Release & Infra" data-node-context="Layer 4 — Platform / DevOps">
-          <title>product-platform · Ship, promote, CI/CD, git flow, SST ops · Layer 4 — Platform / DevOps</title>
+        <g id="node-product-platform" data-node-id="product-platform" data-node-label="product-platform" tabindex="0" role="button" aria-label="Focus product-platform, ship, promote, CI/CD, git flow, back-port, SST ops, Layer 3 — Platform / DevOps" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="Release & Infra" data-node-context="Layer 3 — Platform / DevOps">
+          <title>product-platform · Ship, promote, CI/CD, git flow, SST ops · Layer 3 — Platform / DevOps</title>
           <rect x="214" y="600" width="120" height="60" rx="8" class="c-mask"/>
           <rect x="214" y="600" width="120" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:9" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(220 606) scale(0.6875)">
@@ -6502,17 +6518,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text x="70" y="373" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">reports when done</text>
         </g>
 
-        <g data-detail="context" data-edge-from="product-design" data-edge-to="product-design-reviewer" data-edge-label="design-review audited by" data-edge-key="5" data-edge-id="l3-designer-ui-to-reviewer">
-          <rect x="116.6" y="363.5" width="134.8" height="14" rx="3" class="c-mask"/>
-          <text x="184" y="373.5" class="t-edge-default" font-size="10" font-weight="500" textLength="130.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">design-review audited by</text>
+        <g data-detail="context" data-edge-from="product-design" data-edge-to="product-team-lead" data-edge-label="reports when done" data-edge-key="5" data-edge-id="l3-design-to-ptl">
+          <rect x="127" y="363" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="144" y="373" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">reports when done</text>
         </g>
         <g data-detail="context" data-edge-from="product-design-reviewer" data-edge-to="product-team-lead" data-edge-label="reports when done" data-edge-key="6" data-edge-id="l3-design-reviewer-to-eng">
           <rect x="329" y="375" width="58" height="14" rx="3" class="c-mask"/>
           <text x="358" y="385" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">reports when done</text>
         </g>
-        <g data-detail="context" data-edge-from="product-eng" data-edge-to="product-eng-reviewer" data-edge-label="eng-review audited by" data-edge-key="7" data-edge-id="l3-coder-to-reviewer">
-          <rect x="474.8" y="474.65116279069923" width="120.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="535" y="484.65116279069923" class="t-edge-default" font-size="10" font-weight="500" textLength="116.39999999999999" lengthAdjust="spacingAndGlyphs" text-anchor="middle">coder-review audited by</text>
+        <g data-detail="context" data-edge-from="product-eng" data-edge-to="product-team-lead" data-edge-label="reports when done" data-edge-key="7" data-edge-id="l3-eng-to-ptl">
+          <rect x="270" y="485" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="287" y="495" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">reports when done</text>
         </g>
         <g data-detail="context" data-edge-from="product-eng-reviewer" data-edge-to="product-team-lead" data-edge-label="reports when done" data-edge-key="8" data-edge-id="l4-eng-reviewer-to-qa">
           <rect x="369" y="610" width="58" height="14" rx="3" class="c-mask"/>
@@ -6523,15 +6539,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text x="40" y="483.9999999999994" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">feeds</text>
         </g>
 
+        <g data-detail="context" data-edge-from="product-team-lead" data-edge-to="product-design" data-edge-label="directs" data-edge-key="10" data-edge-id="l3-ptl-to-design">
+          <rect x="270" y="295" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="287" y="305" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">directs</text>
+        </g>
+        <g data-detail="context" data-edge-from="product-team-lead" data-edge-to="product-design-reviewer" data-edge-label="directs" data-edge-key="11" data-edge-id="l3-ptl-to-design-reviewer">
+          <rect x="290" y="315" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="307" y="325" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">directs</text>
+        </g>
+        <g data-detail="context" data-edge-from="product-team-lead" data-edge-to="product-eng" data-edge-label="directs" data-edge-key="12" data-edge-id="l3-ptl-to-eng">
+          <rect x="290" y="315" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="307" y="325" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">directs</text>
+        </g>
+        <g data-detail="context" data-edge-from="product-team-lead" data-edge-to="product-eng-reviewer" data-edge-label="directs" data-edge-key="13" data-edge-id="l3-ptl-to-eng-reviewer">
+          <rect x="290" y="315" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="307" y="325" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">directs</text>
+        </g>
+
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
         <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="Layer 1 — Base (no deps)">
           <rect data-graph-role="structural-frame-label-mask" x="14" y="60" width="139.6" height="16" rx="3" class="c-mask"/>
           <text data-boundary-label="" x="18" y="73" class="t-cloud" font-size="9" font-weight="600">Layer 1 — Base (no deps)</text>
         </g>
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="Layer 2 — Orchestrator">
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="Layer 3 — Tech Lead & Product Team Lead">
           <rect data-graph-role="structural-frame-label-mask" x="362" y="164" width="128.8" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="366" y="177" class="t-cloud" font-size="9" font-weight="600">Layer 2 — Tech Lead</text>
+          <text data-boundary-label="" x="366" y="177" class="t-cloud" font-size="9" font-weight="600">Layer 3 — Tech Lead & Product Team Lead</text>
         </g>
 
         <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="region" data-composition-frame-label="Layer 3 — Product, Designer-UI, Designer-Review, Coder (same layer)">
@@ -6546,9 +6579,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-boundary-label="" x="714" y="280.7096774193548" class="t-cloud" font-size="8.70967741935484" font-weight="600">Layer 3 — QA (independent verification)</text>
         </g>
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="5" data-composition-frame-kind="region" data-composition-frame-label="Layer 4 — Maintain">
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="5" data-composition-frame-kind="region" data-composition-frame-label="Layer 3 — Product Operate / SRE">
           <rect data-graph-role="structural-frame-label-mask" x="24" y="580" width="107.2" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="28" y="593" class="t-cloud" font-size="9" font-weight="600">Layer 4 — Product Operate / SRE</text>
+          <text data-boundary-label="" x="28" y="593" class="t-cloud" font-size="9" font-weight="600">Layer 3 — Product Operate / SRE</text>
+        </g>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="7" data-composition-frame-label="Layer 3 — Platform / DevOps" x="204" y="570" width="200" height="110" rx="12" class="c-region" stroke-width="1"/>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="7" data-composition-frame-kind="region" data-composition-frame-label="Layer 3 — Platform / DevOps">
+          <rect data-graph-role="structural-frame-label-mask" x="208" y="580" width="152" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="212" y="593" class="t-cloud" font-size="9" font-weight="600">Layer 3 — Platform / DevOps</text>
         </g>
 
         <g data-graph-role="structural-frame-label" data-composition-frame-id="6" data-composition-frame-kind="region" data-composition-frame-label="User-Only Commands">

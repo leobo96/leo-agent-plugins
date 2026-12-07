@@ -1,6 +1,6 @@
 # Skills and agents
 
-Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-tech-lead` (`plugins/leo-tech-lead/agents/leo-tech-lead.md`, org-wide Tech Lead / EM orchestrator); `pm`, `design`, `design-reviewer`, `eng`, `eng-reviewer`, `team-lead` (`plugins/leo-product/agents/` — product team; `pm` and `team-lead` impersonate every product role); `leo-product-maintain` (`plugins/leo-product-operate/agents/leo-product-maintain.md`); `leo-codemod-reviewer` (`plugins/leo-platform-self/agents/leo-codemod-reviewer.md`).
+Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-tech-lead` (`plugins/leo-tech-lead/agents/leo-tech-lead.md`, org-wide Tech Lead / EM orchestrator); `pm`, `design`, `design-reviewer`, `eng`, `eng-reviewer`, `team-lead` (`plugins/leo-product/agents/` — product team; `pm` and `team-lead` impersonate every product role); `leo-platform` (`plugins/leo-platform/agents/leo-platform.md`, release manager / DevOps); `leo-dev-ex` and `leo-dev-ex-reviewer` (`plugins/leo-dev-ex/agents/`, DevEx and its reviewer sidecar); `leo-product-maintain` (`plugins/leo-product-operate/agents/leo-product-maintain.md`).
 
 ## Skill → plugin → role mapping
 
