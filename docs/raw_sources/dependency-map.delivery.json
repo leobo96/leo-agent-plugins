@@ -1,14 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "6556916b-c4ce-4245-a973-e89c87433154",
-  "status": "failed",
+  "receiptId": "0f0c3235-8240-40ec-bb09-72c1341fe5cc",
+  "status": "current",
   "command": "deliver",
-  "stage": "render",
+  "type": "architecture",
   "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
   "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-  "artifact": {
-    "sha256": "d16f17a721c8c9d4af344038dcca999feade2fbf1035079d54ccfc662f7f5e58",
-    "bytes": 952705
+  "specification": {
+    "sha256": "e975895a4afa82aaa85fbaeed8265a3bc374cc36be088751e1a6908bf2bd7bff",
+    "bytes": 5460
   },
-  "error": "Architecture layout validation failed:\n- Sublabel \"FCIS per coder + backend, frontend\" needs ~123px at the 6px legible minimum, but component \"coder-skills\" provides 112px — shorten the sublabel or widen size."
+  "artifact": {
+    "sha256": "85d48028c4bf0939289b159fb740665641394c9b2190219dceb4073129ec4169",
+    "bytes": 953146
+  }
 }

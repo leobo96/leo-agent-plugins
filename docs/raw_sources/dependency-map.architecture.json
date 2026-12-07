@@ -3,33 +3,33 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "Plugin Dependency Map — Modular",
-    "subtitle": "Core → Orchestrator → {Product, Designer, Coder} (same layer) → Review → Maintain • Factory independent • FCIS generic per coder",
+    "subtitle": "Core → Orchestrator → {Product, Designer, Coder} (same layer) → Review → Maintain • Reviewer = sidecar of hands • Factory independent",
     "animation": "none",
     "visual_preset": "blueprint",
     "quality_profile": "showcase",
     "output": "docs/raw_sources/dependency-map.html",
     "feedback_links": false
   },
-  "layout": { "mode": "grid", "cols": 5, "gapX": 16, "gapY": 34, "cellW": 160, "cellH": 70 },
+  "layout": { "mode": "grid", "cols": 5, "gapX": 14, "gapY": 34, "cellW": 160, "cellH": 70 },
   "components": [
     { "id": "core-plugin", "type": "backend", "label": "core-plugin", "sublabel": "Infra, hooks, rules, settings", "tag": "no deps", "row": 0, "col": 0 },
     { "id": "orchestrator", "type": "backend", "label": "orchestrator", "sublabel": "routes product vs factory work", "row": 1, "col": 2 },
     { "id": "product-engineer", "type": "frontend", "label": "product-engineer", "sublabel": "Fullstack product work", "row": 2, "col": 0 },
     { "id": "factory-engineer", "type": "backend", "label": "factory-engineer", "sublabel": "AI infrastructure mgmt", "row": 2, "col": 4 },
-    { "id": "designer", "type": "frontend", "label": "designer", "sublabel": "canvas, UI motion, ux", "row": 3, "col": 0 },
-    { "id": "coder-skills", "type": "backend", "label": "coder-skills", "sublabel": "FCIS per coder + backend, frontend", "row": 3, "col": 1 },
+    { "id": "designer", "type": "frontend", "label": "designer", "sublabel": "canvas, UI motion, ux + review", "row": 3, "col": 0 },
+    { "id": "coder-skills", "type": "backend", "label": "coder-skills", "sublabel": "coder-review, FCIS per coder", "row": 3, "col": 1 },
     { "id": "ddd-cqrs-backend", "type": "backend", "label": "ddd-cqrs-backend", "sublabel": "FCIS: modular thought, DDD/CQRS", "row": 3, "col": 2 },
-    { "id": "reviewer-skills", "type": "security", "label": "reviewer-skills", "sublabel": "audit, test, CI", "row": 5, "col": 0 },
-    { "id": "maintainer-skills", "type": "cloud", "label": "maintainer-skills", "sublabel": "triage, Dependabot, Sentry", "row": 6, "col": 0 },
-    { "id": "commands", "type": "messagebus", "label": "commands", "sublabel": "user-invoked", "row": 7, "col": 0 }
+    { "id": "reviewer-skills", "type": "security", "label": "reviewer-skills", "sublabel": "sidecar: audit hands", "row": 3, "col": 3 },
+    { "id": "maintainer-skills", "type": "cloud", "label": "maintainer-skills", "sublabel": "triage, Dependabot, Sentry", "row": 5, "col": 0 },
+    { "id": "commands", "type": "messagebus", "label": "commands", "sublabel": "user-invoked", "row": 6, "col": 0 }
   ],
   "boundaries": [
     { "kind": "region", "label": "Layer 1 — Base (no deps)", "wraps": ["core-plugin"] },
     { "kind": "region", "label": "Layer 2 — Orchestrator", "wraps": ["orchestrator"] },
     { "kind": "region", "label": "Layer 3 — Product, Designer, Coder (same layer)", "wraps": ["product-engineer", "designer", "coder-skills", "ddd-cqrs-backend"] },
+    { "kind": "region", "label": "Layer 3 — Reviewer sidecar (watches hands)", "wraps": ["reviewer-skills"] },
     { "kind": "region", "label": "Layer 3 — Factory (independent)", "wraps": ["factory-engineer"] },
-    { "kind": "region", "label": "Layer 4 — Review", "wraps": ["reviewer-skills"] },
-    { "kind": "region", "label": "Layer 5 — Maintain", "wraps": ["maintainer-skills"] },
+    { "kind": "region", "label": "Layer 4 — Maintain", "wraps": ["maintainer-skills"] },
     { "kind": "region", "label": "User-Only Commands", "wraps": ["commands"] }
   ],
   "connections": [
@@ -39,14 +39,16 @@
     { "id": "l3-product-to-designer", "from": "product-engineer", "to": "designer", "label": "feeds", "variant": "default" },
     { "id": "l3-product-to-coder", "from": "product-engineer", "to": "coder-skills", "label": "feeds", "variant": "default" },
     { "id": "l3-coder-to-ddd", "from": "coder-skills", "to": "ddd-cqrs-backend", "label": "FCIS pattern", "variant": "default" },
-    { "id": "l4-coder-to-review", "from": "coder-skills", "to": "reviewer-skills", "label": "feeds", "variant": "default" },
-    { "id": "l5-review-to-maint", "from": "reviewer-skills", "to": "maintainer-skills", "label": "feeds", "variant": "default" },
-    { "id": "l1-l5-core-to-commands", "from": "core-plugin", "to": "commands", "label": "feeds", "variant": "default" }
+    { "id": "l3-designer-to-reviewer", "from": "designer", "to": "reviewer-skills", "label": "designer-review audited by", "variant": "default" },
+    { "id": "l3-coder-to-reviewer", "from": "coder-skills", "to": "reviewer-skills", "label": "coder-review audited by", "variant": "default" },
+    { "id": "l4-reviewer-to-maint", "from": "reviewer-skills", "to": "maintainer-skills", "label": "reports to", "variant": "default" },
+    { "id": "l1-l4-core-to-commands", "from": "core-plugin", "to": "commands", "label": "feeds", "variant": "default" }
   ],
   "cards": [
     { "dot": "cyan", "title": "Product engineer", "items": [ "Builds features, fixes bugs through the factory", "Work enters from Slack, Linear/Jira, GitHub PR comments", "All work lands in one central place", "Same layer as designer and coder" ] },
     { "dot": "violet", "title": "Factory engineer", "items": [ "Makes the factory itself better (AI infrastructure mgmt, unrelated to product)", "Improves skills, sets context, changes model mix", "Watches productivity: automation, DORA cycle time, spend, LLM-judged scores", "Self-improvement loop: agents propose PRs to change factory definition (stored in code)" ] },
-    { "dot": "emerald", "title": "Designer & Coder in product layer", "items": [ "Same layer as product-engineer", "Both depend on product-engineer", "FCIS is generic per coder — ddd-cqrs-backend in coder layer" ] },
-    { "dot": "amber", "title": "Modularity guarantee", "items": [ "All edges point Layer N → Layer N+1 (or Layer 1 → Commands)", "No back edges, no skip layers", "Designer, coder, FCIS all in product layer", "Factory independent" ] }
+    { "dot": "emerald", "title": "Designer & Coder (hands)", "items": [ "Same layer as product-engineer", "Each has its own review sub-skill", "Designer: canvas, UI motion, ux + designer-review", "Coder: coder-review, FCIS per coder + backend, frontend", "FCIS is generic per coder — ddd-cqrs-backend in coder layer" ] },
+    { "dot": "rose", "title": "Reviewer (sidecar of hands)", "items": [ "Watches what designer and coder produce", "Not downstream of hands — sidecar oversight", "Audits conventions, tests, CI, sessions" ] },
+    { "dot": "amber", "title": "Modularity guarantee", "items": [ "All edges point Layer N → Layer N+1 (or Layer 1 → Commands)", "No back edges, no skip layers", "Factory independent, reviewer sidecar of hands" ] }
   ]
 }
