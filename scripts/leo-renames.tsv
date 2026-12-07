@@ -106,7 +106,7 @@ command	leo-backport-to-staging	leo-backport	word
 skill	retarget-branch	leo-retarget-branch	word
 
 plugin	leo-core	leo-shared-core	word
-plugin	leo-commands	leo-shared-commands	word
+plugin	leo-commands	leo-admin-commands	word
 plugin	leo-shared-core	leo-constitution	word
 skill	leo-shared-core-agent-behavior-rules	leo-soft-skills-agent-behavior-rules	word
 skill	leo-shared-core-engineer-roles	leo-soft-skills-engineer-roles	word
@@ -129,7 +129,9 @@ plugin	leo-product-ui	leo-product-design-ui	word
 
 plugin	leo-reviewer-code	leo-product-qa	word
 
-plugin	leo-maintainer-operate	leo-product-maintain	word
+skill	leo-maintainer-operate	leo-product-maintain	word
+skill	leo-qa-qa-sign-off	leo-qa-sign-off	word
+skill	leo-product-operate-analytics-tracking-audit	leo-dev-ex-analytics-tracking-audit	word
 
 
 command	leo-dependabot-pr-triage	leo-triage-dependabot	word

@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-shared-commands",
+  "name": "leo-admin-commands",
   "version": "0.1.0",
   "description": "User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.",
   "author": {
@@ -10,5 +10,5 @@
   "skills": [
     "./commands/"
   ],
-  "dependsOn": ["leo-constitution", "leo-soft-skills"]
+  "dependsOn": ["leo-ctpo", "leo-product", "leo-qa", "leo-platform", "leo-product-operate", "leo-dev-ex", "leo-constitution", "leo-soft-skills"]
 }

@@ -116,7 +116,7 @@
       "lane": "product-operate",
       "col": 0,
       "type": "backend",
-      "label": "leo-product-operate-analytics-tracking-audit",
+      "label": "leo-dev-ex-analytics-tracking-audit",
       "sublabel": "Scorecard 0-10, gaps",
       "width": 185
     },

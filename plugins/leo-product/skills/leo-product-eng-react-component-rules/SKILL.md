@@ -33,5 +33,5 @@ Assumes TypeScript, React 19 (compiler on), Tailwind, react-hook-form + zod. Det
 - `references/forms-and-validation.md`: RHF + form-schema setup, hydrate/submit mapping, validation placement.
 - `references/design-tokens-and-layout.md`: color/spacing/sizing/typography tokens, dates, layout, motion, Tailwind token traps.
 - `references/react19-and-traps.md`: react-hook-form render-lag trap, debugging UI/layout bugs.
-- Sibling skills: `leo-product-eng-zod-schema-rules` (schema shapes), `leo-product-eng-frontend-api-layer` (queries, mutations, optimistic updates, toasts), `leo-ui-copy-storybook` (stories, copy), `leo-product-design-ux-rules` (interaction patterns).
+- Sibling skills: `leo-product-eng-zod-schema-rules` (schema shapes), `leo-product-eng-frontend-api-layer` (queries, mutations, optimistic updates, toasts), `leo-product-eng-storybook-rules` (stories), `leo-product-design-ui-copy-rules` (copy), `leo-product-design-ux-rules` (interaction patterns).
 - `references/loading-states.md`: one loading state per surface (own markup with loading leaves), the `Loading` story, keeping it level with the loaded layout.

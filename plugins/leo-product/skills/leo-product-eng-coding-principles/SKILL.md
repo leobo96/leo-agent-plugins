@@ -19,7 +19,7 @@ Project rules override these wherever they conflict.
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.
 - **Don't force functional style.** Pure functions for small stateless helpers and calculations.
-- **Never put inline copy in components** (rule and glossary layout: `leo-ui-copy-storybook`).
+- **Never put inline copy in components** (rule and glossary layout: `leo-product-design-ui-copy-rules`).
 
 ## Object-oriented leo-design
 - **Prefer OO for core domain concepts and stateful behavior**: model entities, value objects, services, repositories, adapters and policies as classes.

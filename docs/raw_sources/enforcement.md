@@ -23,7 +23,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-constitution.
 | `leo-no-enabled-on-is-valid` | `enabled` gated on isValid alone lags useWatch; gate on a predicate derived from the watched values. | `../leo-product/skills/leo-product-eng-react-component-rules/references/react19-and-traps.md` |
 | `leo-no-enum-type-from-z-infer` | Enum types come from the const array: `(typeof X)[number]`, not z.infer of a z.enum schema. | `../leo-product/skills/leo-product-eng-typescript-rules/SKILL.md` |
 | `leo-no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/cqrs-and-fcis.md` |
-| `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../leo-shared-commands/commands/leo-ui-copy-storybook/SKILL.md` |
+| `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../leo-product/skills/leo-product-eng-storybook-rules/SKILL.md` |
 | `leo-no-fields-update` | No useFieldArray fields.update(); it remounts the row. Use setValue on the item path. | lint-only |
 | `leo-no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `leo-no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/di-and-module-interfaces.md` |

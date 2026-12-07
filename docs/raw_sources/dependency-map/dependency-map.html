@@ -6268,7 +6268,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <!-- Boundaries (behind everything) -->
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Layer 0 — Root Hubs (leo-soft-skills, leo-constitution)" x="430" y="740" width="240" height="120" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="Layer 2 — Role Plugins (product, qa, platform, product-operate, dev-ex, shared-commands)" x="10" y="400" width="1040" height="140" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="Layer 2 — Role Plugins (product, qa, platform, product-operate, dev-ex)" x="10" y="400" width="1040" height="140" rx="12" class="c-region" stroke-width="1"/>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="5" data-composition-frame-label="Layer 5 — User-Invoked Commands (admin-commands)" x="430" y="-140" width="240" height="100" rx="12" class="c-region" stroke-width="1"/>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="3" data-composition-frame-label="Layer 3 — Tech Lead / EM (ctpo)" x="430" y="40" width="240" height="100" rx="12" class="c-region" stroke-width="1"/>
 
@@ -6345,12 +6347,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path data-edge-from="leo-dev-ex" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="14" data-edge-id="e14" data-composition-crossover="halo" data-composition-independent="true" d="M 710 480 Q 640 540 580 600" class="a-emphasis" data-animate="edge" style="--step:14" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
-        <!-- leo-shared-commands → leo-constitution (depends on) -->
-        <g data-graph-role="automatic-crossover" style="--step:15">
-          <path data-graph-role="automatic-crossover-underlay" d="M 910 480 Q 760 540 520 600" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-shared-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="e15" data-composition-crossover="halo" data-composition-independent="true" d="M 910 480 Q 760 540 520 600" class="a-emphasis" data-animate="edge" style="--step:15" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
         <!-- leo-qa → leo-soft-skills (depends on) -->
         <g data-graph-role="automatic-crossover" style="--step:16">
           <path data-graph-role="automatic-crossover-underlay" d="M 90 480 Q 300 620 440 780" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -6375,10 +6371,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path data-edge-from="leo-dev-ex" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="19" data-edge-id="e19" data-composition-crossover="halo" data-composition-independent="true" d="M 690 480 Q 600 620 620 780" class="a-emphasis" data-animate="edge" style="--step:19" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
-        <!-- leo-shared-commands → leo-soft-skills (depends on) -->
+        <!-- leo-ctpo → leo-admin-commands (directs) -->
+        <g data-graph-role="automatic-crossover" style="--step:15">
+          <path data-graph-role="automatic-crossover-underlay" d="M 550 -60 Q 550 -20 550 -100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="23" data-edge-id="e23" data-composition-crossover="halo" data-composition-independent="true" d="M 550 -60 Q 550 -20 550 -100" class="a-default" data-animate="edge" style="--step:23" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- leo-product → leo-admin-commands (directs) -->
+        <g data-graph-role="automatic-crossover" style="--step:16">
+          <path data-graph-role="automatic-crossover-underlay" d="M 790 448 Q 790 -40 550 -100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-product" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="24" data-edge-id="e24" data-composition-crossover="halo" data-composition-independent="true" d="M 790 448 Q 790 -40 550 -100" class="a-default" data-animate="edge" style="--step:24" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- leo-qa → leo-admin-commands (directs) -->
+        <g data-graph-role="automatic-crossover" style="--step:17">
+          <path data-graph-role="automatic-crossover-underlay" d="M 110 480 Q 300 340 550 -100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-qa" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="25" data-edge-id="e25" data-composition-crossover="halo" data-composition-independent="true" d="M 110 480 Q 300 340 550 -100" class="a-default" data-animate="edge" style="--step:25" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- leo-platform → leo-admin-commands (directs) -->
+        <g data-graph-role="automatic-crossover" style="--step:18">
+          <path data-graph-role="automatic-crossover-underlay" d="M 310 480 Q 430 340 550 -100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-platform" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="26" data-edge-id="e26" data-composition-crossover="halo" data-composition-independent="true" d="M 310 480 Q 430 340 550 -100" class="a-default" data-animate="edge" style="--step:26" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- leo-product-operate → leo-admin-commands (directs) -->
+        <g data-graph-role="automatic-crossover" style="--step:19">
+          <path data-graph-role="automatic-crossover-underlay" d="M 510 480 Q 550 340 550 -100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-product-operate" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="27" data-edge-id="e27" data-composition-crossover="halo" data-composition-independent="true" d="M 510 480 Q 550 340 550 -100" class="a-default" data-animate="edge" style="--step:27" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- leo-dev-ex → leo-admin-commands (directs) -->
         <g data-graph-role="automatic-crossover" style="--step:20">
-          <path data-graph-role="automatic-crossover-underlay" d="M 890 480 Q 700 620 660 780" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-shared-commands" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="20" data-edge-id="e20" data-composition-crossover="halo" data-composition-independent="true" d="M 890 480 Q 700 620 660 780" class="a-emphasis" data-animate="edge" style="--step:20" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 710 480 Q 630 340 550 -100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-dev-ex" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="28" data-edge-id="e28" data-composition-crossover="halo" data-composition-independent="true" d="M 710 480 Q 630 340 550 -100" class="a-default" data-animate="edge" style="--step:28" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- leo-constitution → leo-admin-commands (depends on) -->
+        <g data-graph-role="automatic-crossover" style="--step:21">
+          <path data-graph-role="automatic-crossover-underlay" d="M 430 790 Q 430 0 550 -100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-constitution" data-edge-to="leo-admin-commands" data-edge-label="depends on" data-edge-key="29" data-edge-id="e29" data-composition-crossover="halo" data-composition-independent="true" d="M 430 790 Q 430 0 550 -100" class="a-emphasis" data-animate="edge" style="--step:29" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+
+        <!-- leo-soft-skills → leo-admin-commands (depends on) -->
+        <g data-graph-role="automatic-crossover" style="--step:22">
+          <path data-graph-role="automatic-crossover-underlay" d="M 670 790 Q 670 0 550 -100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-soft-skills" data-edge-to="leo-admin-commands" data-edge-label="depends on" data-edge-key="30" data-edge-id="e30" data-composition-crossover="halo" data-composition-independent="true" d="M 670 790 Q 670 0 550 -100" class="a-emphasis" data-animate="edge" style="--step:30" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
@@ -6463,14 +6501,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-node-label="" data-detail-anchor="" x="710" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-dev-ex</text>
         </g>
 
-        <g id="node-leo-shared-commands" data-node-id="leo-shared-commands" data-node-label="leo-shared-commands" tabindex="0" role="button" aria-label="Focus leo-shared-commands, user-invoked command aliases, Layer 2 — Leaf Role Plugins" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="command aliases" data-node-context="Layer 2 — Leaf Role Plugins">
-          <title>leo-shared-commands · command aliases · Layer 2 — Leaf Role Plugins</title>
-          <rect x="850" y="420" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="850" y="420" width="120" height="60" rx="8" class="c-messagebus" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(856 426) scale(0.6875)">
+        <g id="node-leo-admin-commands" data-node-id="leo-admin-commands" data-node-label="leo-admin-commands" tabindex="0" role="button" aria-label="Focus leo-admin-commands, user-invoked command aliases, Layer 5 — User-Invoked Commands" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="command aliases" data-node-context="Layer 5 — User-Invoked Commands">
+          <title>leo-admin-commands · command aliases · Layer 5 — User-Invoked Commands</title>
+          <rect x="490" y="-120" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="490" y="-120" width="120" height="60" rx="8" class="c-messagebus" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(496 -114) scale(0.6875)">
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5" cy="4.5" r="1" class="sigil-fill"/><circle cx="10.5" cy="8" r="1" class="sigil-fill"/><circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="910" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-shared-commands</text>
+          <text data-node-label="" data-detail-anchor="" x="550" y="-92" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-admin-commands</text>
         </g>
 
         <!-- Connection labels -->
@@ -6534,7 +6572,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text x="417" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
         </g>
 
-        <g data-detail="context" data-edge-from="leo-shared-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="l15">
+        <g data-detail="context" data-edge-from="leo-admin-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="l15">
           <rect x="400" y="775" width="34" height="14" rx="3" class="c-mask"/>
           <text x="417" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
         </g>
@@ -6559,7 +6597,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text x="657" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
         </g>
 
-        <g data-detail="context" data-edge-from="leo-shared-commands" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="20" data-edge-id="l20">
+        <g data-detail="context" data-edge-from="leo-admin-commands" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="20" data-edge-id="l20">
           <rect x="640" y="775" width="34" height="14" rx="3" class="c-mask"/>
           <text x="657" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
         </g>

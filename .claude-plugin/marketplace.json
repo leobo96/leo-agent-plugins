@@ -11,8 +11,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-shared-commands",
-      "source": "./plugins/leo-shared-commands",
+      "name": "leo-admin-commands",
+      "source": "./plugins/leo-admin-commands",
       "description": "User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.",
       "version": "0.1.0"
     },

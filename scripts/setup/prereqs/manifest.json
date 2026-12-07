@@ -604,7 +604,7 @@
       "kind": "wrapper",
       "mode": "ASK",
       "skills": [
-        "leo-ui-copy-storybook"
+        "leo-product-eng-storybook-rules"
       ],
       "rule": "One shared provider wrapper backs Storybook and component tests",
       "path": "src/testing/test-providers.tsx",
@@ -637,7 +637,7 @@
       "kind": "config",
       "mode": "ASK",
       "skills": [
-        "leo-ui-copy-storybook",
+        "leo-product-design-ui-copy-rules",
         "leo-qa-test-architecture-rules"
       ],
       "rule": "Copy lives in typed glossaries; tests read assertions from them",

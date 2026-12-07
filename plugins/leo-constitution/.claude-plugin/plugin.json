@@ -6,5 +6,5 @@
   "author": {"name": "Leo"},
   "license": "MIT",
   "skills": [],
-  "dependsOn": ["leo-soft-skills"]
+  "dependsOn": []
 }

@@ -7,7 +7,7 @@ ROOT="$SRC/plugins/leo-constitution"
 SKILL_PLUGINS=(
   "$SRC/plugins/leo-constitution"
   "$SRC/plugins/leo-soft-skills"
-  "$SRC/plugins/leo-shared-commands"
+  "$SRC/plugins/leo-admin-commands"
   "$SRC/plugins/leo-product"
   "$SRC/plugins/leo-product-operate"
   "$SRC/plugins/leo-qa"

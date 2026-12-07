@@ -39,7 +39,7 @@ GRIT = {
     'leo-no-camelcase-numeric-constant': ('leo-product-eng-typescript-rules', 'ALL_CAPS is for numbers only'),
     'leo-no-enum-type-from-z-infer': ('leo-product-eng-typescript-rules', 'Enum types come from the const array'),
     'leo-no-envelope-typed-execute': ('leo-product-eng-ddd-cqrs-backend', 'never the whole envelope'),
-    'leo-no-expect-in-story-play': ('leo-ui-copy-storybook', 'function only drives'),
+    'leo-no-expect-in-story-play': ('leo-product-eng-storybook-rules', 'function only drives'),
     'leo-no-handler-deps-on-handler': ('leo-product-eng-ddd-cqrs-backend', 'another handler'),
     'leo-no-handler-free-function-with-deps': ('leo-product-eng-ddd-cqrs-backend', 'run<'),
     'leo-no-hex-color-literal': ('leo-product-eng-react-component-rules', 'hexes'),

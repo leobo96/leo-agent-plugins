@@ -1,5 +1,5 @@
 ---
-name: leo-qa-qa-sign-off
+name: leo-qa-sign-off
 description: Use when asked to sign off a PR before shipping to prod — independent QA verification that the change is tested, verified, and safe to release. Blocks ship until QA signs off.
 argument-hint: '[PR number or branch]'
 disable-model-invocation: true

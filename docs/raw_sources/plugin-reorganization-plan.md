@@ -16,7 +16,7 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
 | leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
 | leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
-|| leo-shared-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-shared-commands/` |
+|| leo-admin-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-admin-commands/` |
 
 Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-ctpo`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.
 
@@ -64,7 +64,6 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-debug-bug-fix-verification | leo-qa-debug-bug-fix-verification |
 | leo-test-architecture-rules | leo-qa-test-architecture-rules |
 | leo-test-suite-audit | leo-qa-test-suite-audit |
-| leo-qa-sign-off | leo-qa-qa-sign-off |
 | leo-ship | leo-platform-ship |
 | leo-promote | leo-platform-promote |
 | leo-git-flow-release | leo-platform-git-flow-release |
@@ -78,7 +77,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-session-prompt-audit | leo-dev-ex-session-prompt-audit |
 | leo-monorepo-health-check | leo-dev-ex-monorepo-health-check |
 | leo-repo-declutter-cleanup | leo-dev-ex-repo-declutter-cleanup |
-| leo-analytics-tracking-audit | leo-product-operate-analytics-tracking-audit |
+| leo-analytics-tracking-audit | leo-dev-ex-analytics-tracking-audit |
 | leo-hotfix | leo-product-operate-hotfix |
 | leo-prod-error-triage | leo-product-operate-prod-error-triage |
 | leo-nonprod-error-triage | leo-product-operate-nonprod-error-triage |
@@ -99,7 +98,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 1. `git mv` the skill directory to its new name.
 2. Patch `SKILL.md` frontmatter `name:` field to the new name.
 3. Patch `description:` line to reflect the new plugin/role.
-4. Update all internal references to the old skill name (`references/`, alias files under `plugins/leo-shared-commands/commands/`, agent files that reference the skill).
+4. Update all internal references to the old skill name (`references/`, alias files under `plugins/leo-admin-commands/commands/`, agent files that reference the skill).
 
 ## Global files updated
 
@@ -109,7 +108,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 - `docs/raw_sources/plugin-reorganization-plan.md` — this file (skill → plugin mapping table)
 - `docs/raw_sources/skills.md` — skill phase groups and role annotations; every skill name listed
 - Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-product/agents/{leo-pm,leo-design,leo-design-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
-- Shared-command alias files under `plugins/leo-shared-commands/commands/`
+- Shared-command alias files under `plugins/leo-admin-commands/commands/`
 
 ## Verification
 

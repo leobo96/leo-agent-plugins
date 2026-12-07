@@ -29,9 +29,9 @@ Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`,
 
 ---
 
-## Cluster 2 — `leo-shared-commands` (user-only commands, `disable-model-invocation: true`)
+## Cluster 2 — `leo-admin-commands` (user-only commands, `disable-model-invocation: true`)
 
-Role: commands. Lives at `plugins/leo-shared-commands/commands/`
+Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
@@ -72,7 +72,8 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-product-eng-satellite-app-handoff` | `leo-product-eng-satellite-app-handoff` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
 | `leo-product-eng-react-component-rules` | `leo-product-eng-react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
 | `leo-product-eng-app-routing-rules` | `leo-product-eng-app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
-| `leo-ui-copy-storybook` | `leo-ui-copy-storybook` | Storybook stories, copy/i18n glossary, shadcn primitive wrappers. No hardcoded user-facing strings. |
+| `leo-product-design-ui-copy-rules` | `leo-product-design-ui-copy-rules` | Copy/i18n glossary, shadcn primitive wrappers, Italian copy. |
+| `leo-product-eng-storybook-rules` | `leo-product-eng-storybook-rules` | Storybook stories, test providers, test copy assertions. |
 
 ### Shared coding
 
@@ -122,7 +123,7 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 | `leo-dev-ex-monorepo-health-check` | `leo-dev-ex-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
 | `leo-qa-test-suite-audit` | `leo-qa-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
 | `leo-qa-test-architecture-rules` | `leo-qa-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
-| `leo-product-operate-analytics-tracking-audit` | `leo-product-operate-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
+| `leo-dev-ex-analytics-tracking-audit` | `leo-dev-ex-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
 
 ---
 
@@ -155,7 +156,7 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 ## Migration plan (11 steps)
 
 1. Rename `plugins/leo-core-plugin/` → `plugins/leo-core-plugin/`; patch its `plugin.json` name field.
-2. Rename `plugins/leo-shared-commands/` → `plugins/leo-shared-commands/`; patch its `plugin.json` name field.
+2. Rename `plugins/leo-admin-commands/` → `plugins/leo-admin-commands/`; patch its `plugin.json` name field.
 3. Merge `plugins/leo-coder-skills/`, `plugins/leo-coder-skills/`, `plugins/leo-coder-skills/` → `plugins/leo-coder-skills/`.
 4. Merge `plugins/leo-designer-skills/`, `plugins/leo-designer-skills/` → `plugins/leo-designer-skills/`.
 5. Rename all skill folders per the proposed-name tables above (`git mv`).

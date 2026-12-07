@@ -6,8 +6,8 @@ plugins = {
         'description': "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
         'skills': ['./skills/']
     },
-    'leo-shared-commands': {
-        'name': 'leo-shared-commands',
+    'leo-admin-commands': {
+        'name': 'leo-admin-commands',
         'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
         'skills': ['./commands/']
     },
