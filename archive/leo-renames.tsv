@@ -124,6 +124,6 @@ plugin	leo-reviewer-codebase	leo-factory-review	word
 
 plugin	leo-maintainer-operate	leo-product-maintain	word
 
+
 command	leo-dependabot-pr-triage	leo-triage-dependabot	word
-command	leo-prod-error-triage	leo-triage-sentry-prod	word
-command	leo-nonprod-error-triage	leo-triage-sentry-nonprod	word
+

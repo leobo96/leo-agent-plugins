@@ -148,8 +148,8 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-triage-sentry-nonprod` | `leo-triage-sentry-nonprod` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
-| `leo-triage-sentry-prod` | `leo-triage-sentry-prod` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
+| `leo-prod-error-triage` | `leo-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
+| `leo-nonprod-error-triage` | `leo-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
 
 ---
 
