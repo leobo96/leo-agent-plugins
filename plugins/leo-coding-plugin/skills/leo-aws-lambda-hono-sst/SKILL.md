@@ -58,5 +58,5 @@ Details in `references/`; read the one matching the file you touch.
 - **Do not fix slow wiring tests by mocking the registry**; delete the test or extract the logic.
 
 ## Type check
-- **A filtered typecheck misses sibling packages** (for example the Lambda glue, which has its own tsconfig). The root run is the gate skills' job, scoped by `Typecheck policy` (`leo-coder-workflow`: a coder never runs it).
+- **A filtered typecheck misses sibling packages** (for example the Lambda glue, which has its own tsconfig). The root run is the gate skills' job, scoped by `Typecheck policy` (`leo-spec-driven-development`: a coder never runs it).
 - **After a cross-package contract change (schema, engine input, exported type), force a fresh root check** (`leo-monorepo-and-dependencies`, Typechecking).

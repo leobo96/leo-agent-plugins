@@ -38,10 +38,10 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-triage-sentry-prod`, `leo-superpowers-fallback`, `leo-engineering-principles`, `leo-declutter` |
 | Lint and dead-code commands, the package manager and its directory flag | `Lint command`, `Dead-code command`, `Package manager` | `pnpm lint`, `pnpm knip` and `pnpm sherif`, `pnpm -C <dir>` | `leo-pre-pr`, `leo-declutter`, `leo-hotfix`, `leo-new-module` |
 | Frontend source roots and the language of user-facing copy | `Frontend paths`, `Copy language` | `apps/web`, `Italian (curly ’)` | `leo-conventions-review` |
-| E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-testing`, `leo-coder-workflow` |
+| E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-testing`, `leo-spec-driven-development` |
 | Whether CI skips draft PRs, and the host that builds and deploys | `CI skips drafts`, `Deploy host` | `yes`, `Vercel` | `leo-fix-ci`, `leo-git-and-release-workflow`, `leo-debugging-and-verification` |
 | Repositories searched for design references and the repo's own conventions skill | `Design repositories`, `Conventions skill` | `a list of repos`, `leo-working-with-<repo>` | `leo-design-review`, `leo-engineering-principles` |
-| Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-coder-workflow` |
+| Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-spec-driven-development` |
 | Team chat tool and the format of a thread title | `Team chat`, `Thread title format` | `Slack`, `🧵 <topic> e <request> @person` | `leo-team-comms` |
 | Where Storybook runs and the command that starts it narrowed to stories | `Storybook directory`, `Storybook start command` | `apps/web`, `STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open` | `leo-dev-servers` |
 | The dev servers, their log patterns, the env files a worktree needs and extra preflight | `Dev servers`, `Local env files`, `Dev server preflight`, `Install command` | `pnpm web (ready: Ready in)`, `apps/web/.env.local`, `docs/dev-server-preflight.md`, `pnpm install --frozen-lockfile --prefer-offline` | `leo-dev-servers` |
@@ -60,7 +60,7 @@ How the repo wants a behavior to run. Each has a default, so an undefined policy
 
 | Concept | Key | Values (default first) | Used by |
 |---|---|---|---|
-| When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | every skill that runs a root typecheck (`leo-coder-workflow`, `leo-ship`, `leo-pre-pr`, `leo-hotfix`, `leo-declutter`, `leo-git-and-release-workflow` and others) |
+| When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | every skill that runs a root typecheck (`leo-spec-driven-development`, `leo-ship`, `leo-pre-pr`, `leo-hotfix`, `leo-declutter`, `leo-git-and-release-workflow` and others) |
 | Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-orchestrator`, `leo-fix-ci`, `leo-git-and-release-workflow` |
 | How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-orchestrator` |
 | UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-orchestrator` |

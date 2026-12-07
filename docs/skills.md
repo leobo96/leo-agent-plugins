@@ -20,7 +20,7 @@ Agents (preloaded skills per agent are in `plugins/leo-coding-plugin/agents/`): 
 - **Setup:** `leo-bootstrap` (installs missing prerequisites)
 - **Superpowers fallback:** `leo-superpowers-fallback` (coverage map and stand-ins when `superpowers` is absent)
 - **Generalized from Plannix workflows (values in `leo-working-with-plannix`):** `leo-conventions-review` (also the frontend diff audit), `leo-declutter` (also prunes landed branches and worktrees), `leo-team-comms`, `leo-prototype-feature`, `leo-ddd-fcis`, `leo-agent-working-style`, `leo-rebase-stacked-pr`
-- **Coders:** `leo-coder-workflow` (research, scope, test-first, verify and report rules shared by every coder agent)
+- **Coders:** `leo-spec-driven-development` (research, scope, test-first, verify and report rules shared by every coder agent)
 - **Ported from personal commands:** `leo-whats-next` (report-only: open PRs, runs, worktrees, ranked next actions; also the progress bar) in `leo-coding-plugin`; `leo-dev-servers` (dev servers and Storybook: free port, narrowed globs, story links) and the corpus refresh in `leo-test-audit` (re-list, classify and republish the E2E audit artifact), all in `leo-coding-plugin`.
 - **Design references:** `leo-prototype-feature` carries the Mobbin and Refero reference search and the reference-first method in its references. The Cinema Milano rules were folded into the generic skills (`leo-react-components`, `leo-routing` `start-server-functions`, `leo-ddd-fcis`, `leo-typescript-core`, `leo-ux-principles`); its repo values are the block in `docs/repo-values.md`.
 - **Wiki curation:** `leo-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys; Plannix's values and Italian layout are in `leo-working-with-plannix` → `references/wiki-plannix.md`.
@@ -40,7 +40,7 @@ The skill folders are flat (`skills/<name>/`); the spec-driven development phase
 - **0-core:** `leo-handoff`, `leo-orchestrator-playbook`, `leo-shell-safety`, `leo-superpowers-fallback`, `leo-team-comms`, `leo-vocabulary`, `leo-whats-next`
 - **1-specify:** `leo-feature-strategy`, `leo-prototype-feature`, `leo-support-deflection-wiki`, `leo-ux-principles`
 - **2-plan:** `leo-create-linear-issue`, `leo-engineering-principles`, `leo-feature-ops`, `leo-triage-sentry-prod`, `leo-triage-sentry-nonprod`, `leo-triage-dependabot`, `leo-preflight`, `leo-stored-shape-migration`
-- **3-implement:** `leo-aws-lambda-hono-sst`, `leo-coder-workflow`, `leo-ddd-fcis`, `leo-design-motion`, `leo-frontend-performance`, `leo-new-module`, `leo-react-components`, `leo-react-query-and-forms`, `leo-routing`, `leo-storybook-and-i18n`, `leo-typescript-core`, `leo-zod-schemas`
+- **3-implement:** `leo-aws-lambda-hono-sst`, `leo-spec-driven-development`, `leo-ddd-fcis`, `leo-design-motion`, `leo-frontend-performance`, `leo-new-module`, `leo-react-components`, `leo-react-query-and-forms`, `leo-routing`, `leo-storybook-and-i18n`, `leo-typescript-core`, `leo-zod-schemas`
 - **4-verify:** `leo-conventions-review`, `leo-debugging-and-verification`, `leo-design-review`, `leo-pre-pr`, `leo-testing`
 - **5-ship:** `leo-git-and-release-workflow`, `leo-promote`, `leo-backport-base`, `leo-rebase-stacked-pr`, `leo-ship`
 - **6-maintain:** `leo-bootstrap`, `leo-curate-wiki`, `leo-fix-ci`, `leo-hotfix`, `leo-sst-ops`

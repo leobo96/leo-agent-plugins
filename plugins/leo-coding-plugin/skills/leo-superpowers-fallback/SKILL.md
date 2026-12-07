@@ -20,7 +20,7 @@ The `superpowers` plugin is a recommended companion of `leo`, not a hard depende
 | `receiving-code-review` | §5 below |
 | `finishing-a-development-branch` | §6 below |
 | `writing-skills` | §7 below |
-| `test-driven-development` | `leo-coder-workflow` (Red first) |
+| `test-driven-development` | `leo-spec-driven-development` (Red first) |
 | `systematic-debugging` | `leo-debugging-and-verification` → Fallback process |
 | `verification-before-completion` | `leo-debugging-and-verification` → Verification standard |
 | `dispatching-parallel-agents` | orchestrator → Agent budget (the user picks the cap; disjoint file sets) |

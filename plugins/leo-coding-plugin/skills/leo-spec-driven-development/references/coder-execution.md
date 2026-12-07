@@ -1,6 +1,6 @@
-# Coder workflow execution
+# Spec-driven development execution
 
-Commands and invocation mechanics behind the `leo-coder-workflow` policy. `SKILL.md` carries the rules; this file carries the how.
+Commands and invocation mechanics behind the `leo-spec-driven-development` policy. `SKILL.md` carries the rules; this file carries the how.
 
 ## Shell commands
 

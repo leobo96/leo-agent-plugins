@@ -6,7 +6,7 @@ The residual pass in step 4 uses the same brief, with only the rows still below 
 
 ---
 
-Load `{{conventions skill}}`, `leo-testing` and `leo-coder-workflow` first.
+Load `{{conventions skill}}`, `leo-testing` and `leo-spec-driven-development` first.
 
 - **Worktree:** `{{worktree}}` (branch `{{branch}}`). Other coders work on other journeys in parallel.
 - **What you may touch:**

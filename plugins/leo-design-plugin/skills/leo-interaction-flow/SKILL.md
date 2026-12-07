@@ -5,7 +5,7 @@ description: Use when asked to design an interaction flow (user journey with sta
 
 # Interaction flow design
 
-Produce an **interaction flow spec** — the states, transitions and edge cases of a user journey — that `leo-coding-plugin:leo-routing` (navigation) and `leo-coding-plugin:leo-coder-workflow` (behavior) can implement.
+Produce an **interaction flow spec** — the states, transitions and edge cases of a user journey — that `leo-coding-plugin:leo-routing` (navigation) and `leo-coding-plugin:leo-spec-driven-development` (behavior) can implement.
 
 ## Output shape
 

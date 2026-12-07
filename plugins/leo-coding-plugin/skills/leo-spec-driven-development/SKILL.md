@@ -1,9 +1,9 @@
 ---
-name: leo-coder-workflow
-description: Use when implementing or refactoring code as a coder subagent (backend, frontend or any other type) - research, scope, test-first, verification, git and report rules shared by every coder.
+name: leo-spec-driven-development
+description: Use when implementing or refactoring code as a coder subagent (backend, frontend or any other type) - research, scope, spec-first, verification, git and report rules shared by every coder.
 ---
 
-# Coder workflow (shared by every coder agent)
+# Spec-driven development (shared by every coder agent)
 
 Domain conventions come from the agent's other preloaded skills. Test layers and test style are in `leo-testing`. This skill is the process every coder follows, and the only home of the check commands and the forbidden-runs list.
 
