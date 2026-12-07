@@ -14,6 +14,10 @@ Personal-life tooling that does not belong in the coding plugin.
 
 The two CLI skills expect the tools to be installed and authenticated once; they never store credentials themselves.
 
+## Vendored archive tooling
+
+`tools/archive/` contains `leo-apply-renames.py` and `leo-renames.tsv` — the repo's skill/command rename-and-reference-rewrite migration tooling, copied from the root `archive/` folder. It is idempotent: run `python3 tools/archive/leo-apply-renames.py <path>... [--dry-run]` on this plugin or any repo that vendors it.
+
 ```sh
 # Todoist
 npm install --global @todoist/cli
