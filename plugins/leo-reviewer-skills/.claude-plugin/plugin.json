@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-reviewer-skills",
+  "version": "0.1.0",
+  "description": "Reviewer skills: audit conventions, tests, tracking, dependencies, performance and triage errors.",
+  "author": {
+    "name": "Leo",
+    "email": "",
+    "url": ""
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  },
+  "skills": [
+    "./skills/"
+  ]
+}

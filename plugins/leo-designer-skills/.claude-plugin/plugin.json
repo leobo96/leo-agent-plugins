@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-designer-skills",
+  "version": "0.1.0",
+  "description": "Designer skills: canvas design, interaction flow, UI motion and prototype specs.",
+  "author": {
+    "name": "Leo",
+    "email": "",
+    "url": ""
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  },
+  "skills": [
+    "./skills/"
+  ]
+}

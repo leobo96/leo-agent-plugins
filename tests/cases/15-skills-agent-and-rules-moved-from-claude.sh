@@ -13,6 +13,6 @@ for file in "${LEO_SKILL_FILES[@]}"; do
   [[ $FAIL -eq $before ]] && ok
 done
 grep -qE '/Users/|~/\.claude/scripts' "${LEO_SKILL_FILES[@]}" && bad "skill bodies must not carry personal paths" || ok
-grep -rqiE 'plannix|leo-px-' "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$ROOT/rules" && bad "the generic leo-coding-plugin plugin must not mention Plannix or its px skills" || ok
+grep -RqiE 'plannix|leo-px-' "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$ROOT/rules" && bad "the generic leo-coding-plugin plugin must not mention Plannix or its px skills" || ok
 jq -e 'has("extraKnownMarketplaces")' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must not carry extraKnownMarketplaces" || ok
 jq -e 'has("env") or has("hooks") or has("pluginConfigs") or (.permissions | has("allow") or has("deny"))' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must hold only portable keys" || ok

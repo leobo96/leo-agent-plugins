@@ -1,7 +1,10 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== marketplace manifest"
 MKT="$SRC/.claude-plugin/marketplace.json"; PJ="$ROOT/.claude-plugin/plugin.json"
+ROOT_NAME="$(jq -r '.name' "$PJ")"
+ROOT_VERSION="$(jq -r '.version' "$PJ")"
+ROOT_SOURCE="./plugins/$(basename "$ROOT")"
 jq -e . "$MKT" >/dev/null && ok || bad "marketplace.json invalid"
-check "marketplace plugin name matches plugin.json" "$(jq -r '.plugins[0].name' "$MKT")" "$(jq -r '.name' "$PJ")"
-check "marketplace plugin version matches plugin.json" "$(jq -r '.plugins[0].version' "$MKT")" "$(jq -r '.version' "$PJ")"
-check "marketplace source resolves to the leo-coding-plugin plugin" "$(cd "$SRC/$(jq -r '.plugins[0].source' "$MKT")" && pwd)" "$ROOT"
+check "marketplace has entry for ROOT plugin" "$(jq -r --arg n "$ROOT_NAME" '.plugins[] | select(.name==$n) | .name' "$MKT")" "$ROOT_NAME"
+check "marketplace version matches plugin.json" "$(jq -r --arg n "$ROOT_NAME" '.plugins[] | select(.name==$n) | .version' "$MKT")" "$ROOT_VERSION"
+check "marketplace source resolves to the ROOT plugin" "$(cd "$SRC/$(jq -r --arg n "$ROOT_NAME" '.plugins[] | select(.name==$n) | .source' "$MKT")" && pwd)" "$ROOT"

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-coding-frontend-skills",
+  "version": "0.1.0",
+  "description": "Frontend coder skills: React components, React Query/forms, routing, app linking, Storybook/i18n.",
+  "author": {
+    "name": "Leo",
+    "email": "",
+    "url": ""
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  },
+  "skills": [
+    "./skills/"
+  ]
+}
