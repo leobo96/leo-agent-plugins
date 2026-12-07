@@ -23,7 +23,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-shared-core.m
 | `leo-no-enabled-on-is-valid` | `enabled` gated on isValid alone lags useWatch; gate on a predicate derived from the watched values. | `../leo-product-code/skills/leo-react-component-rules/references/react19-and-traps.md` |
 | `leo-no-enum-type-from-z-infer` | Enum types come from the const array: `(typeof X)[number]`, not z.infer of a z.enum schema. | `../leo-product-code/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `../leo-product-code/skills/leo-ddd-cqrs-backend/references/cqrs-and-fcis.md` |
-| `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../leo-product-code/skills/leo-ui-copy-storybook/SKILL.md` |
+| `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../leo-shared-commands/commands/leo-ui-copy-storybook/SKILL.md` |
 | `leo-no-fields-update` | No useFieldArray fields.update(); it remounts the row. Use setValue on the item path. | lint-only |
 | `leo-no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `../leo-product-code/skills/leo-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `leo-no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `../leo-product-code/skills/leo-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
@@ -72,7 +72,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-shared-core.m
 | PreToolUse | `Bash` | `leo-pre-push-typecheck.sh` | PreToolUse hook on Bash: blocks git push if there are type errors. | hook-only |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `leo-guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
-| PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `../leo-product-code/skills/leo-git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `../leo-platform/skills/leo-git-flow-release/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `leo-guard-aws-stripe-destructive.sh` | Asks before destructive aws verbs and Stripe live-mode/write calls (settings allow aws:* and stripe:* wholesale). | hook-only |
-| PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../leo-product-code/skills/leo-git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../leo-platform/skills/leo-git-flow-release/references/branches-and-merges.md` |
 | Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUs | `skills/leo-agent-behavior-rules/SKILL.md` |

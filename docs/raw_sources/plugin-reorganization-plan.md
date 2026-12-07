@@ -71,14 +71,14 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-orchestrator-sync-personal | leo-orchestrator-plan | Orchestrator · Sync personal |
 | leo-skill-policy-exec-refactor | leo-orchestrator-plan | Orchestrator · Policy/exec refactor |
 | leo-add-rule | leo-platform-improve | Platform improve · Add rule |
-| leo-backport | leo-shared-commands | Commands · Merge base |
+| leo-backport | leo-platform | Platform · Release · Merge base |
 | leo-curate-wiki | leo-shared-commands | Commands · Curate wiki |
 | leo-find-enforcement-opportunities | leo-platform-improve | Platform improve · Find enforcement |
 | leo-fold-corpus-rules | leo-platform-improve | Platform improve · Fold corpus |
 | leo-handoff | leo-shared-commands | Commands · Handoff note |
 | leo-hotfix | leo-shared-commands | Commands · Production hotfix |
 | leo-scaffold-backend-module | leo-shared-commands | Commands · Scaffold backend |
-| leo-retarget-branch | leo-shared-commands | Commands · Rebase PR stack |
+| leo-retarget-branch | leo-platform | Platform · Release · Rebase PR stack |
 | leo-sst-stage-ops | leo-platform | Platform · Infra ops |
 | leo-check-learnings | leo-shared-commands | Commands · Capture learnings |
 | leo-whats-next | leo-shared-commands | Commands · Rank next actions |
@@ -90,9 +90,9 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-zod-schema-rules | leo-shared-commands | Commands · Zod schemas |
 | leo-create-tracker-issue | leo-shared-commands | Commands · Create tracker issue |
 | leo-extract-components | leo-shared-commands | Commands · Extract shared UI |
-| leo-git-flow-release | leo-product-code | Product · Build & Ship |
+| leo-git-flow-release | leo-platform | Platform · Release · Git flow |
 | leo-install-prerequisites | leo-shared-commands | Commands · Install prerequisites |
-| leo-persisted-schema-migration | leo-shared-commands | Commands · Persisted schema migration |
+| leo-persisted-schema-migration | leo-platform | Platform · Release · Schema migration |
 | leo-terminal-notion | leo-personal-life | Personal · Terminal notion |
 | leo-terminal-todoist | leo-personal-life | Personal · Terminal todoist |
 | leo-tech-resume-writer | leo-personal-life | Personal · Tech resume writer |

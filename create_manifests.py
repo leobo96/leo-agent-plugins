@@ -48,7 +48,7 @@ plugins = {
     },
     'leo-product-code': {
         'name': 'leo-product-code',
-        'description': 'Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, plus DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.',
+        'description': 'Product build skills: spec-driven coding, debug/verify, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.',
         'skills': ['./skills/']
     },
     'leo-product-operate': {
@@ -58,7 +58,7 @@ plugins = {
     },
     'leo-platform': {
         'name': 'leo-platform',
-        'description': 'Platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs — platform/release manager for prod deployments.',
+        'description': 'Platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.',
         'skills': ['./skills/']
     },
     'leo-platform-improve': {

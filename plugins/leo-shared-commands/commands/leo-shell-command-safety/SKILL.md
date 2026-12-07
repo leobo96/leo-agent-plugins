@@ -1,6 +1,7 @@
 ---
 name: leo-shell-command-safety
 description: Use when running destructive, long-running or background shell commands, builds, browser sweeps, writing hook scripts, editing env or secret files, or bulk-rewriting files outside git.
+disable-model-invocation: true
 ---
 
 # Shell safety

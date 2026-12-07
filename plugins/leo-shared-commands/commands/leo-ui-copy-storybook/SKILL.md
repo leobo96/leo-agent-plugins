@@ -1,6 +1,7 @@
 ---
 name: leo-ui-copy-storybook
 description: Use when writing or reviewing Storybook stories, user-facing copy, translation or glossary files, or wrappers around vendored shadcn primitives. The user's story, copy and primitive-wrapper conventions.
+disable-model-invocation: true
 ---
 
 # Storybook, copy / i18n, shadcn primitives
