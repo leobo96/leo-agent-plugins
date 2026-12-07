@@ -18,7 +18,12 @@ plugins = {
     },
     'leo-orchestrator-review': {
         'name': 'leo-orchestrator-review',
-        'description': 'Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.',
+        'description': 'Orchestrator review skills: preflight checks, pre-PR hygiene gate.',
+        'skills': ['./skills/']
+    },
+    'leo-qa': {
+        'name': 'leo-qa',
+        'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.',
         'skills': ['./skills/']
     },
     'leo-orchestrator-helpers': {
@@ -48,12 +53,12 @@ plugins = {
     },
     'leo-product-code': {
         'name': 'leo-product-code',
-        'description': 'Product build skills: spec-driven coding, debug/verify, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.',
+        'description': 'Product build skills: spec-driven coding, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.',
         'skills': ['./skills/']
     },
     'leo-product-operate': {
         'name': 'leo-product-operate',
-        'description': 'Product operate & support skills: analytics tracking audit, support articles, repo declutter cleanup, error tracker triage, Dependabot, hotfix, monorepo health check, test suite audit — codebase-wide audits and cleanups.',
+        'description': 'Product operate & support skills: analytics tracking audit, support articles, repo declutter cleanup, error tracker triage, Dependabot, hotfix, monorepo health check — codebase-wide audits and cleanups.',
         'skills': ['./skills/']
     },
     'leo-platform': {

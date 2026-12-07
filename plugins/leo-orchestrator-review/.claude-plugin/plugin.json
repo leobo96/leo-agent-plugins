@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-orchestrator-review",
   "version": "0.1.0",
-  "description": "Orchestrator review skills: preflight checks, pre-PR hygiene gate, test architecture rules.",
+  "description": "Orchestrator review skills: preflight checks, pre-PR hygiene gate.",
   "author": {
     "name": "Leo"
   },
