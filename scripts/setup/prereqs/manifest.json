@@ -5,8 +5,8 @@
       "kind": "lint-config",
       "mode": "AUTO",
       "skills": [
-        "leo-typescript-rules",
-        "leo-test-architecture-rules"
+        "leo-product-eng-typescript-rules",
+        "leo-product-qa-test-architecture-rules"
       ],
       "rule": "Mechanical TS rules (no casts, no undefined assignment, no single-letter names...) run as Biome plugins",
       "path": "biome-plugins/",
@@ -32,7 +32,7 @@
       "kind": "code-helper",
       "mode": "AUTO",
       "skills": [
-        "leo-zod-schema-rules"
+        "leo-product-eng-zod-schema-rules"
       ],
       "rule": "ADD commands use unwrapNullable(nullable half), never .partial()",
       "path": "src/shared/schemas/unwrap-nullable.ts",
@@ -63,7 +63,7 @@
       "kind": "code-helper",
       "mode": "AUTO",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "Static error messages, data in the context object",
       "path": "src/shared/errors/internal-error.ts",
@@ -96,8 +96,8 @@
       "kind": "wrapper",
       "mode": "AUTO",
       "skills": [
-        "leo-serverless-backend",
-        "leo-test-architecture-rules"
+        "leo-product-eng-serverless-backend",
+        "leo-product-qa-test-architecture-rules"
       ],
       "rule": "Log through an injected Logger port; tests assert on a RecordingLogger",
       "path": "src/shared/logging/logger.port.ts",
@@ -135,7 +135,7 @@
       "kind": "wrapper",
       "mode": "AUTO",
       "skills": [
-        "leo-frontend-api-layer"
+        "leo-product-eng-frontend-api-layer"
       ],
       "rule": "Report through an injected logger; tests wrap with a recording logger",
       "path": "src/shared/logging/logger-context.tsx",
@@ -178,7 +178,7 @@
       "kind": "test-double",
       "mode": "AUTO",
       "skills": [
-        "leo-test-architecture-rules"
+        "leo-product-qa-test-architecture-rules"
       ],
       "rule": "Repository tests use a fake client, never vi.mock of the cloud SDK",
       "path": "src/shared/testing/fake-document-client.ts",
@@ -208,7 +208,7 @@
       "kind": "code-helper",
       "mode": "AUTO",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "Partial updates use a generated update expression",
       "path": "src/shared/dynamodb/update-expression.ts",
@@ -238,7 +238,7 @@
       "kind": "test-double",
       "mode": "AUTO",
       "skills": [
-        "leo-test-architecture-rules"
+        "leo-product-qa-test-architecture-rules"
       ],
       "rule": "The UI suite mocks the network layer through one fixture",
       "path": "e2e/_fixtures/mock-api.ts",
@@ -268,7 +268,7 @@
       "kind": "lint-config",
       "mode": "AUTO",
       "skills": [
-        "leo-test-architecture-rules"
+        "leo-product-qa-test-architecture-rules"
       ],
       "rule": "Never spy on observability",
       "path": "biome-plugins/no-observability-assertions.grit",
@@ -294,7 +294,7 @@
       "kind": "guard-test",
       "mode": "ASK",
       "skills": [
-        "leo-ddd-cqrs-backend"
+        "leo-product-eng-ddd-cqrs-backend"
       ],
       "rule": "index.ts is the only door; a guard test asserts no outside deep imports",
       "path": "src/modules/__tests__/module-boundary.test.ts",
@@ -325,7 +325,7 @@
       "kind": "guard-test",
       "mode": "ASK",
       "skills": [
-        "leo-ddd-cqrs-backend"
+        "leo-product-eng-ddd-cqrs-backend"
       ],
       "rule": "Modules form a DAG",
       "path": "src/modules/__tests__/module-cycles.test.ts",
@@ -350,7 +350,7 @@
       "kind": "guard-test",
       "mode": "ASK",
       "skills": [
-        "leo-ddd-cqrs-backend"
+        "leo-product-eng-ddd-cqrs-backend"
       ],
       "rule": "Implementations name the store; a bare .repo.ts is the interface",
       "path": "src/modules/__tests__/repository-naming.test.ts",
@@ -382,7 +382,7 @@
       "kind": "guard-test",
       "mode": "ASK",
       "skills": [
-        "leo-ddd-cqrs-backend"
+        "leo-product-eng-ddd-cqrs-backend"
       ],
       "rule": "A query joining another module's data belongs in composed views",
       "path": "src/modules/__tests__/cross-module-queries.test.ts",
@@ -413,7 +413,7 @@
       "kind": "code-helper",
       "mode": "ASK",
       "skills": [
-        "leo-typescript-rules"
+        "leo-product-eng-typescript-rules"
       ],
       "rule": "A shared list lives in one package beside its isXType guard",
       "path": "packages/constants/src/<topic>.constants.ts",
@@ -432,7 +432,7 @@
       "kind": "code-helper",
       "mode": "ASK",
       "skills": [
-        "leo-typescript-rules"
+        "leo-product-eng-typescript-rules"
       ],
       "rule": "Money is integer minor units or Decimal.js, never float math",
       "path": "src/shared/money/money.ts",
@@ -458,7 +458,7 @@
       "kind": "wrapper",
       "mode": "ASK",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "Only the logger adapter imports the error-reporting SDK",
       "path": "src/shared/logging/vendor-logger.adapter.ts",
@@ -495,7 +495,7 @@
       "kind": "wrapper",
       "mode": "ASK",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "Wrap every handler in the shared observability wrapper",
       "path": "src/shared/lambda/wrap-handler.ts",
@@ -526,7 +526,7 @@
       "kind": "lint-config",
       "mode": "ASK",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "Restrict the vendor SDK import to the adapter",
       "path": "biome-plugins/no-vendor-sdk-import.grit",
@@ -552,7 +552,7 @@
       "kind": "lint-config",
       "mode": "ASK",
       "skills": [
-        "leo-test-architecture-rules"
+        "leo-product-qa-test-architecture-rules"
       ],
       "rule": "Don't vi.mock your own modules",
       "path": "biome-plugins/no-mock-own-modules.grit",
@@ -578,7 +578,7 @@
       "kind": "lint-config",
       "mode": "ASK",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "Composition-root construction stays in wiring files",
       "path": "biome-plugins/no-registry-outside-wiring.grit",
@@ -638,7 +638,7 @@
       "mode": "ASK",
       "skills": [
         "leo-ui-copy-storybook",
-        "leo-test-architecture-rules"
+        "leo-product-qa-test-architecture-rules"
       ],
       "rule": "Copy lives in typed glossaries; tests read assertions from them",
       "path": "<module>/glossary.ts",
@@ -662,7 +662,7 @@
       "kind": "config",
       "mode": "ASK",
       "skills": [
-        "leo-test-architecture-rules"
+        "leo-product-qa-test-architecture-rules"
       ],
       "rule": "Node and browser-mode vitest configs split by filename",
       "path": "vitest.config.ts + vitest.browser.config.ts",
@@ -695,7 +695,7 @@
       "kind": "config",
       "mode": "ASK",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "A new env var is declared once in a central name list",
       "path": "infra/config/env-names.ts",
@@ -719,7 +719,7 @@
       "kind": "code-helper",
       "mode": "ASK",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "Bind a secret only if every invocation reaches it; else lazy-load",
       "path": "src/shared/secrets/get-secret-lazy.ts",
@@ -751,7 +751,7 @@
       "kind": "wrapper",
       "mode": "ASK",
       "skills": [
-        "leo-frontend-api-layer"
+        "leo-product-eng-frontend-api-layer"
       ],
       "rule": "Use the app's shared toast helper for mutation feedback",
       "path": "src/shared/notifier/notifier.ts",
@@ -782,7 +782,7 @@
       "kind": "config",
       "mode": "ASK",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "A new endpoint ships with its API-client request",
       "path": "api-client/<app>/<endpoint>.http",
@@ -805,7 +805,7 @@
       "kind": "config",
       "mode": "ASK",
       "skills": [
-        "leo-serverless-backend"
+        "leo-product-eng-serverless-backend"
       ],
       "rule": "Run the repo-root type check before push, never per-package",
       "path": ".husky/pre-push",
@@ -826,7 +826,7 @@
       "kind": "generator",
       "mode": "ASK",
       "skills": [
-        "leo-ddd-cqrs-backend"
+        "leo-product-eng-ddd-cqrs-backend"
       ],
       "rule": "New backend modules come from the generator, never hand-written",
       "path": "scripts/",
@@ -854,7 +854,7 @@
       "kind": "generator",
       "mode": "ASK",
       "skills": [
-        "leo-ddd-cqrs-backend"
+        "leo-product-eng-ddd-cqrs-backend"
       ],
       "rule": "New event-sourced subdomains come from the generator, never hand-written",
       "requires": [

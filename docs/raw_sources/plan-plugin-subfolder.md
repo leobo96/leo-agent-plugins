@@ -10,9 +10,9 @@ Supersedes the earlier plugin/ subfolder plan.
 `claude plugin eval` looks for evals in a directory below the plugin (`--eval-dir`, default `evals/`) and writes results to `<plugin>/<dir>/results/`. First-party tooling assumes evals live inside the plugin. Evals are never loaded into context, so the cost is install size only (about 5MB of disk). Not worth fighting the tool. Revisit only if install size becomes a real problem.
 
 ## Remaining (all small, independent sub-PRs)
-1. Merge `leo-scaffold-backend-module` and `leo-new-es-module` into one generator skill with an argument (shared template, different generators). Update their evals.
-2. Fold `leo-ci-wait` into `leo-ci-failure-fixer` (1KB, same CI-watching domain). Update its evals and cross-references.
-3. `leo-design-critique-review`: consolidate `reference/` (6 files) and `references/` (9 files) into one folder; fix links.
+1. Merge `leo-product-eng-scaffold-backend-module` and `leo-new-es-module` into one generator skill with an argument (shared template, different generators). Update their evals.
+2. Fold `leo-ci-wait` into `leo-product-eng-ci-failure-fixer` (1KB, same CI-watching domain). Update its evals and cross-references.
+3. `leo-product-design-reviewer-critique-review`: consolidate `reference/` (6 files) and `references/` (9 files) into one folder; fix links.
 4. Generate `ENFORCEMENT.md` and keep `INVENTORY.md` from the scripts instead of by hand (the enforcement map script already exists).
 
 ## Not doing (verified by reading bodies)

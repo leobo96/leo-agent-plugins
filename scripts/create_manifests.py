@@ -11,15 +11,15 @@ plugins = {
         'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
         'skills': ['./commands/']
     },
-    'leo-orchestrator-plan': {
-        'name': 'leo-orchestrator-plan',
+    'leo-tech-lead': {
+        'name': 'leo-tech-lead',
         'description': 'Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.',
         'skills': ['./skills/']
     },
 
     'leo-product-qa': {
         'name': 'leo-product-qa',
-        'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping, convention audit, frontend load speed, design critique review.',
+        'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.',
         'skills': ['./skills/']
     },
     'leo-orchestrator-helpers': {
@@ -27,24 +27,14 @@ plugins = {
         'description': "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional.",
         'skills': ['./skills/']
     },
-    'leo-product-design-ui': {
-        'name': 'leo-product-design-ui',
-        'description': 'Designer UI/UX skills: canvas spec, UI motion, prototype design, user journey flow, UX rules.',
-        'skills': ['./skills/']
-    },
-    'leo-product-ideate': {
-        'name': 'leo-product-ideate',
-        'description': 'Product ideation skills: turn ideas into PRDs and tracker work.',
-        'skills': ['./skills/']
-    },
-    'leo-product-code': {
-        'name': 'leo-product-code',
-        'description': 'Product build skills: spec-driven coding, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off, and coder-run checks: CI failure fixing, preflight checks, pre-PR hygiene gate.',
+    'leo-product': {
+        'name': 'leo-product',
+        'description': 'Product team skills: pm (idea to PRD to tracker), design (canvas specs, UI motion, prototypes, user journeys, UX rules), design-reviewer (design critique), eng (backend and frontend code), eng-reviewer (convention audit, frontend load speed). PM and team-lead impersonate all roles.',
         'skills': ['./skills/']
     },
     'leo-product-operate': {
         'name': 'leo-product-operate',
-        'description': 'Product operate & support skills: analytics tracking audit, support articles, repo declutter cleanup, error tracker triage, Dependabot, hotfix, monorepo health check — codebase-wide audits and cleanups.',
+        'description': 'Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.',
         'skills': ['./skills/']
     },
     'leo-platform': {

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Plugin Dependency Map — Modular",
+    "subtitle": "Core → Orchestrator → {Product, Designer-UI, Designer-Review, Coder} (same layer) → Review → Maintain • Reviewer = sidecar of hands • Platform independent • FCIS in Core • Reviewer split: code vs codebase",
+    "animation": "none",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "output": "docs/raw_sources/dependency-map/dependency-map.html",
+    "feedback_links": false
+  },
+  "layout": { "mode": "grid", "cols": 5, "gapX": 14, "gapY": 34, "cellW": 160, "cellH": 70 },
+  "components": [
+    { "id": "core-plugin", "type": "backend", "label": "core-plugin", "sublabel": "Core + FCIS", "tag": "no deps", "row": 0, "col": 0 },
+    { "id": "orchestrator", "type": "backend", "label": "orchestrator", "sublabel": "routes product vs platform work", "row": 1, "col": 2 },
+    { "id": "product-engineer", "type": "frontend", "label": "product-engineer", "sublabel": "Fullstack product work", "row": 2, "col": 0 },
+    { "id": "platform-engineer", "type": "backend", "label": "platform-engineer", "sublabel": "AI infrastructure mgmt", "row": 2, "col": 4 },
+    { "id": "designer-ui", "type": "frontend", "label": "designer-ui", "sublabel": "canvas, UI motion, ux", "row": 3, "col": 0 },
+    { "id": "designer-review", "type": "frontend", "label": "designer-review", "sublabel": "design critique review", "row": 3, "col": 1 },
+    { "id": "coder-skills", "type": "backend", "label": "coder-skills", "sublabel": "Backend, frontend", "row": 3, "col": 2 },
+    { "id": "reviewer-code", "type": "security", "label": "reviewer-code", "sublabel": "code reviewer", "row": 3, "col": 3 },
+    { "id": "reviewer-codebase", "type": "security", "label": "reviewer-codebase", "sublabel": "general reviewer", "row": 3, "col": 4 },
+    { "id": "maintainer-skills", "type": "cloud", "label": "maintainer-skills", "sublabel": "triage, Dependabot, Sentry", "row": 5, "col": 0 },
+    { "id": "commands", "type": "messagebus", "label": "commands", "sublabel": "user-invoked", "row": 6, "col": 0 }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Layer 1 — Base (no deps)", "wraps": ["core-plugin"] },
+    { "kind": "region", "label": "Layer 2 — Orchestrator", "wraps": ["orchestrator"] },
+    { "kind": "region", "label": "Layer 3 — Product, Designer-UI, Designer-Review, Coder (same layer)", "wraps": ["product-engineer", "designer-ui", "designer-review", "coder-skills"] },
+    { "kind": "region", "label": "Layer 3 — Reviewer sidecar (watches hands)", "wraps": ["reviewer-code", "reviewer-codebase"] },
+    { "kind": "region", "label": "Layer 3 — Platform (independent)", "wraps": ["platform-engineer"] },
+    { "kind": "region", "label": "Layer 4 — Maintain", "wraps": ["maintainer-skills"] },
+    { "kind": "region", "label": "User-Only Commands", "wraps": ["commands"] }
+  ],
+  "connections": [
+    { "id": "l1-l2-core-to-orc", "from": "core-plugin", "to": "orchestrator", "label": "feeds", "variant": "default" },
+    { "id": "l2-l3-orc-to-product", "from": "orchestrator", "to": "product-engineer", "label": "feeds", "variant": "default" },
+    { "id": "l2-l3-orc-to-platform", "from": "orchestrator", "to": "platform-engineer", "label": "feeds", "variant": "default" },
+    { "id": "l3-product-to-designer-ui", "from": "product-engineer", "to": "designer-ui", "label": "feeds", "variant": "default" },
+    { "id": "l3-product-to-coder", "from": "product-engineer", "to": "coder-skills", "label": "feeds", "variant": "default" },
+    { "id": "l3-designer-ui-to-reviewer-code", "from": "designer-ui", "to": "reviewer-code", "label": "designer-review audited by", "variant": "default" },
+    { "id": "l3-designer-review-to-reviewer-code", "from": "designer-review", "to": "reviewer-code", "label": "audited by", "variant": "default" },
+    { "id": "l3-coder-to-reviewer-code", "from": "coder-skills", "to": "reviewer-code", "label": "coder-review audited by", "variant": "default" },
+    { "id": "l3-reviewer-code-to-codebase", "from": "reviewer-code", "to": "reviewer-codebase", "label": "codebase handoff", "variant": "default" },
+    { "id": "l4-reviewer-codebase-to-maint", "from": "reviewer-codebase", "to": "maintainer-skills", "label": "reports to", "variant": "default" },
+    { "id": "l1-l4-core-to-commands", "from": "core-plugin", "to": "commands", "label": "feeds", "variant": "default" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Product engineer", "items": [ "Builds features, fixes bugs through the platform", "Work enters from Slack, Linear/Jira, GitHub PR comments", "All work lands in one central place", "Same layer as designer-ui, designer-review, coder" ] },
+    { "dot": "violet", "title": "Platform engineer", "items": [ "Makes the platform itself better (AI infrastructure mgmt, unrelated to product)", "Improves skills, sets context, changes model mix", "Watches productivity: automation, DORA cycle time, spend, LLM-judged scores", "Self-improvement loop: agents propose PRs to change platform definition (stored in code)" ] },
+    { "dot": "emerald", "title": "Designer-UI & Designer-Review (hands)", "items": [ "Same layer as product-engineer — NOT frontend coder", "Designer-UI: canvas specs, UI motion, prototype, user journey, UX rules (canvas-first, no code)", "Designer-Review: design critique review", "Each audited by reviewer-code sidecar" ] },
+    { "dot": "slate", "title": "Coder (hand)", "items": [ "Same layer as product-engineer", "Coder-review + backend, frontend", "FCIS (ddd-cqrs-backend) in core layer — generic per coder" ] },
+    { "dot": "rose", "title": "Reviewer-code (sidecar of hands)", "items": [ "Code reviewer: convention audit, CI failure fixer, frontend load speed", "Watches designer-ui, designer-review, coder output", "Not downstream — sidecar oversight" ] },
+    { "dot": "orange", "title": "Reviewer-codebase (sidecar of hands)", "items": [ "General reviewer: test suite audit, monorepo health, session prompt audit, declutter", "Codebase health oversight", "Reports to maintainer" ] },
+    { "dot": "amber", "title": "Modularity guarantee", "items": [ "All edges point Layer N → Layer N+1 (or Layer 1 → Commands)", "No back edges, no skip layers", "FCIS generic per coder — lives in core", "Factory independent, reviewer sidecar of hands", "Reviewer split: code vs codebase" ] }
+  ]
+}

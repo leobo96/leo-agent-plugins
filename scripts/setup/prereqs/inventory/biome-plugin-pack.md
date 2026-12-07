@@ -1,5 +1,5 @@
 ## biome-plugin-pack
-- **required-by**: leo-typescript-rules, leo-test-architecture-rules: the mechanical TS rules (no casts, no undefined assignment, no single-letter names...).
+- **required-by**: leo-product-eng-typescript-rules, leo-product-qa-test-architecture-rules: the mechanical TS rules (no casts, no undefined assignment, no single-letter names...).
 - **why**: lint-time enforcement of rules the post-edit hook only greps.
 - **detection**: `grep -lE 'leo-no-as-cast|leo-no-undefined-assignment' biome.json biome.jsonc 2>/dev/null`
 - **kind** lint-config · **mode** AUTO

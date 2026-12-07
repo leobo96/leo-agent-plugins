@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-product",
+  "version": "0.1.0",
+  "description": "Product team skills: pm (idea to PRD to tracker), design (canvas specs, UI motion, prototypes, user journeys, UX rules), design-reviewer (design critique), eng (backend and frontend code), eng-reviewer (convention audit, frontend load speed). PM and team-lead impersonate all roles.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

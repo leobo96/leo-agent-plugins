@@ -37,12 +37,12 @@ different risk, and they should not share a diff:
 - Changing the CI tooling edits code. It cannot silently change what the agent is
   allowed to do, because the rule is not in the file.
 
-It also shrinks what the model reads. `leo-ci-failure-fixer/SKILL.md` went from 9.6 KB to 5.5 KB
+It also shrinks what the model reads. `leo-product-eng-ci-failure-fixer/SKILL.md` went from 9.6 KB to 5.5 KB
 when its commands moved to `references/`. The always-loaded part of a skill should carry
 the rules, not the shell.
 
 And it makes mechanics testable. A rule cannot be unit-tested; a script can. Moving the
-failing-job lookup out of the prompt and into `skills/leo-ci-failure-fixer/scripts/leo-ci-failures.py`
+failing-job lookup out of the prompt and into `skills/leo-product-eng-ci-failure-fixer/scripts/leo-ci-failures.py`
 turned an untestable instruction into something with an exit code, three input modes
 (`--sha`, `--run`, `--pr`) and verifiable output. The script exits 1 on error, so a
 failed query is never read as "green".
@@ -109,7 +109,7 @@ The full table is in [docs/raw_sources/layout.md](docs/raw_sources/layout.md); t
 
 | Layer | When | Where |
 |---|---|---|
-| Always loaded | every session | none (rules live in skills: `leo-agent-behavior-rules`, `leo-typescript-rules`) |
+| Always loaded | every session | none (rules live in skills: `leo-shared-core-agent-behavior-rules`, `leo-product-eng-typescript-rules`) |
 | On demand | a skill is invoked | `skills/<name>/SKILL.md` |
 | Mechanic | the skill needs it | `skills/<name>/references/`, `skills/<name>/scripts/` |
 | Event-driven | SessionStart, PreToolUse, PostToolUse, Stop, UserPromptSubmit | `hooks/` |
@@ -121,7 +121,7 @@ rule, one of them is wrong: it is a reference, not a second copy.
 ## What a skill looks like now
 
 ```
-skills/leo-ci-failure-fixer/
+skills/leo-product-eng-ci-failure-fixer/
   SKILL.md                              policy: rules, output contract, guardrails
   references/ci-diagnosis-execution.md  mechanism: the commands, in order
   references/triage-sweep.md            mechanism: the sweep variant

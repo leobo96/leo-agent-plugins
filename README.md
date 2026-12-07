@@ -2,7 +2,7 @@
 
 Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.
 
-Plugins in one marketplace (`leo-local`): `leo-shared-core` (generic, `plugins/leo-shared-core/`). Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-repo-concepts`. Slash names: `/leo-shared-core:<skill>`.
+Plugins in one marketplace (`leo-local`): `leo-shared-core` (generic, `plugins/leo-shared-core/`). Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-shared-core-repo-concepts`. Slash names: `/leo-shared-core:<skill>`.
 
 ## Install from the local checkout
 ```

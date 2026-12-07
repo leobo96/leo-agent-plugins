@@ -6,18 +6,14 @@ ROOT="$SRC/plugins/leo-shared-core"
 # All plugins that carry skills/commands (no duplication, no symlinks — each skill lives in exactly one)
 SKILL_PLUGINS=(
   "$SRC/plugins/leo-shared-core"
-  "$SRC/plugins/leo-orchestrator-plan"
-  "$SRC/plugins/leo-designer"
   "$SRC/plugins/leo-shared-commands"
-  "$SRC/plugins/leo-product-ideate"
-  "$SRC/plugins/leo-product-code"
+  "$SRC/plugins/leo-product"
   "$SRC/plugins/leo-product-operate"
-
   "$SRC/plugins/leo-product-qa"
   "$SRC/plugins/leo-dev-ex"
   "$SRC/plugins/leo-platform-self"
   "$SRC/plugins/leo-platform"
-  "$SRC/plugins/leo-product-design-ui"
+  "$SRC/plugins/leo-tech-lead"
 )
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"

@@ -20,9 +20,9 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 
 ## Prerequisites
 
-- Target plugin exists (e.g. `leo-product-code`, `leo-product-operate`, `leo-product-ideate`, `leo-dev-ex`, `leo-platform-self`, `leo-platform`)
+- Target plugin exists (e.g. `leo-product`, `leo-product-operate`, `leo-dev-ex`, `leo-platform-self`, `leo-platform`)
 - The command folder exists under `plugins/leo-shared-commands/commands/<name>/`
-- `archive/leo-renames.tsv` is writable
+- `scripts/leo-renames.tsv` is writable
 
 ## Steps
 
@@ -81,7 +81,7 @@ Update any docs, agent files, or other SKILL.md files that reference the command
 ### 6. Verify idempotency
 
 ```bash
-python3 archive/leo-apply-renames.py plugins tests README.md CHANGELOG.md docs/raw_sources/layout.md docs/raw_sources/skills.md docs/raw_sources/repo-values.md docs/raw_sources/settings.md docs/raw_sources/companions.md docs/raw_sources/contributing docs/raw_sources/enforcement.md --dry-run
+python3 scripts/leo-apply-renames.py plugins tests README.md CHANGELOG.md docs/raw_sources/layout.md docs/raw_sources/skills.md docs/raw_sources/repo-values.md docs/raw_sources/settings.md docs/raw_sources/companions.md docs/raw_sources/contributing docs/raw_sources/enforcement.md --dry-run
 ```
 
 Must print `0 change(s) (dry run)`.
@@ -106,19 +106,19 @@ Commit all changes together.
 
 | Command | Skill plugin | Alias command |
 |---|---|---|
-| `leo-ship` | `leo-product-code` | `leo-ship` |
-| `leo-hotfix` | `leo-product-operate` | `leo-hotfix` |
-| `leo-backport` | `leo-product-code` | `leo-backport` |
-| `leo-retarget-branch` | `leo-product-code` | `leo-retarget-branch` |
-| `leo-promote` | `leo-product-code` | `leo-promote` |
-| `leo-create-tracker-issue` | `leo-product-ideate` | `leo-create-tracker-issue` |
-| `leo-scaffold-backend-module` | `leo-product-code` | `leo-scaffold-backend-module` |
-| `leo-extract-components` | `leo-product-code` | `leo-extract-components` |
-| `leo-triage-dependabot` | `leo-product-operate` | `leo-triage-dependabot` |
+| `leo-platform-ship` | `leo-platform` | `leo-platform-ship` |
+| `leo-product-operate-hotfix` | `leo-product-operate` | `leo-product-operate-hotfix` |
+| `leo-platform-backport` | `leo-platform` | `leo-platform-backport` |
+| `leo-platform-retarget-branch` | `leo-platform` | `leo-platform-retarget-branch` |
+| `leo-platform-promote` | `leo-platform` | `leo-platform-promote` |
+| `leo-product-pm-create-tracker-issue` | `leo-product` | `leo-product-pm-create-tracker-issue` |
+| `leo-product-eng-scaffold-backend-module` | `leo-product` | `leo-product-eng-scaffold-backend-module` |
+| `leo-product-eng-extract-components` | `leo-product` | `leo-product-eng-extract-components` |
+| `leo-product-operate-triage-dependabot` | `leo-product-operate` | `leo-product-operate-triage-dependabot` |
 | `leo-triage-sentry-prod` | `leo-product-operate` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-product-operate` | `leo-triage-sentry-nonprod` |
 
-Skills that are agent-only (no command alias): `leo-preflight-checks`, `leo-pr-hygiene-gate`, `leo-test-architecture-rules`, `leo-command-to-skill-alias`.
+Skills that are agent-only (no command alias): `leo-product-eng-preflight-checks`, `leo-product-eng-pr-hygiene-gate`, `leo-product-qa-test-architecture-rules`, `leo-command-to-skill-alias`.
 
 ## Commands that stay as commands (no skill)
 

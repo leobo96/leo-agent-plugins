@@ -17,27 +17,15 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-orchestrator-plan",
-      "source": "./plugins/leo-orchestrator-plan",
+      "name": "leo-tech-lead",
+      "source": "./plugins/leo-tech-lead",
       "description": "Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-product-design-ui",
-      "source": "./plugins/leo-product-design-ui",
-      "description": "Designer UI/UX skills: canvas spec, UI motion, prototype design, user journey flow, UX rules.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-product-ideate",
-      "source": "./plugins/leo-product-ideate",
-      "description": "Product ideation skills: turn ideas into PRDs and tracker work.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-product-code",
-      "source": "./plugins/leo-product-code",
-      "description": "Product build skills: spec-driven coding, debug/verify, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off, and coder-run checks: CI failure fixing, preflight checks, pre-PR hygiene gate.",
+      "name": "leo-product",
+      "source": "./plugins/leo-product",
+      "description": "Product team skills: pm (idea to PRD to tracker), design (canvas specs, UI motion, prototypes, user journeys, UX rules), design-reviewer (design critique), eng (backend and frontend code), eng-reviewer (convention audit, frontend load speed). PM and team-lead impersonate all roles.",
       "version": "0.1.0"
     },
     {
@@ -47,15 +35,15 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-platform",
-      "source": "./plugins/leo-platform",
-      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration \u2014 platform/release manager for prod deployments.",
+      "name": "leo-product-qa",
+      "source": "./plugins/leo-product-qa",
+      "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-product-qa",
-      "source": "./plugins/leo-product-qa",
-      "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping, convention audit, frontend load speed, design critique review.",
+      "name": "leo-platform",
+      "source": "./plugins/leo-platform",
+      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
       "version": "0.1.0"
     },
     {

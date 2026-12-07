@@ -1,135 +1,123 @@
-# Plugin Reorganization Plan — Workflow-Based Structure
+# Plugin Reorganization Plan — Role-Based Structure
 
 ## Goal
 
-Reorganize `leo-agent-plugins` from role-based plugins (coder-skills, designer-skills, reviewer-skills, etc.) to **workflow-step-based plugins** that mirror the validated archify dependency map:
+Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Every skill carries the name of its plugin (`leo-[plugin]-[skill]`; product skills prefixed `leo-product-[role]-`), lives in exactly one plugin, and there are no symlinks or duplicates. Reviewer roles (eng-reviewer, design-reviewer) check that conventions are respected; PM and team-lead impersonate all roles.
 
-```
-Core → Orchestrator → {Product, Designer, Coder} (Layer 3, same layer) → Review (sidecar of hands) → Maintain
-Factory (independent): Improve Factory → Watch Productivity → Self-Improvement → AI Infrastructure
-```
+## Plugin directory structure
 
-## New Plugin Directory Structure
-
-| New Plugin | Plugin Folder | Workflow Lane | Role |
-|---|---|---|---|
-| leo-shared-core | `plugins/leo-shared-core/` | Layer 1 — Base | Infra, hooks, rules, settings |
-| leo-orchestrator-plan | `plugins/leo-orchestrator-plan/` | Layer 2 — Orchestrator | Tech Lead / EM: sizes (tier S/M/L), routes, briefs, coordinates code review |
-| leo-product-ideate | `plugins/leo-product-ideate/` | Layer 3 — Product: Ideate & Plan | entry → PRD → tracker |
-| leo-product-code | `plugins/leo-product-code/` | Layer 3 — Product: Build & Ship | build → test → hygiene → ship → promote |
-| leo-product-operate | `plugins/leo-product-operate/` | Layer 3 — Product: Operate & Support | analytics → support |
-| leo-designer | `plugins/leo-designer/` | Layer 3 — Designer (hand) | canvas, UI motion, ux, designer-review |
-| leo-product-code | `plugins/leo-product-code/` | Layer 3 — Coder (hand) | coder-review, FCIS per coder + backend, frontend |
-| leo-reviewer | `plugins/leo-reviewer/` | Layer 3 — Reviewer sidecar | audits designer/coder, reports to maintainer |
-| leo-product-operate | `plugins/leo-product-operate/` | Layer 4 — Product · Operate & Maintain | triage, Dependabot, Sentry, error tracking, hotfix |
-| leo-shared-commands | `plugins/leo-shared-commands/` | User-only commands | disable-model-invocation: true |
-| leo-personal-life | `plugins/leo-personal-life/` | Personal life tooling | unchanged |
-
-## Skill-to-Plugin Mapping
-
-| Skill | New Plugin | Workflow Lane |
+| Plugin | Real-world role | Folder |
 |---|---|---|
-| leo-product-idea-to-prd | leo-product-ideate | Product · Ideate & Plan |
-| leo-prd-to-tracker-work | leo-product-ideate | Product · Ideate & Plan |
-| leo-coder-spec-driven | leo-product-code | Product · Build & Ship |
-| leo-debug-bug-fix-verification | leo-product-qa | QA · Verification |
-| leo-test-architecture-rules | leo-product-qa | QA · Test architecture |
-| leo-pr-hygiene-gate | leo-product-code | Product · Build & Ship — coder-run pre-PR gate |
-| leo-ship | leo-platform | Platform · Release · Ship PR |
-| leo-promote | leo-platform | Platform · Release · Promote |
-| leo-analytics-tracking-audit | leo-product-operate | Product · Operate · Analytics |
-| leo-write-support-articles | leo-product-operate | Product · Operate · Support |
-| leo-design-canvas-spec | leo-designer | Designer · Canvas spec |
-| leo-design-critique-review | leo-product-qa | QA · Design critique |
-| leo-ui-motion-rules | leo-designer | Designer · UI motion |
-| leo-ui-prototype-design | leo-designer | Designer · Prototype |
-| leo-user-journey-flow-design | leo-designer | Designer · User journey |
-| leo-ux-rules | leo-designer | Designer · UX rules |
-| leo-coder-skills (merge target) | leo-product-code | Coder · Coder hand |
-| leo-ddd-cqrs-backend | leo-product-code | Coder · FCIS |
-| leo-app-routing-rules | leo-product-code | Coder · Routing |
-| leo-react-component-rules | leo-product-code | Coder · Components |
-| leo-frontend-api-layer | leo-product-code | Coder · Frontend API |
-| leo-serverless-backend | leo-product-code | Coder · Backend |
-| leo-preflight-checks | leo-product-code | Product · Build & Ship — coder-run preflight |
-| leo-repo-concepts | leo-shared-core | Core · Vocabulary |
-| leo-typescript-rules | leo-shared-core | Core · Type rules |
-| leo-agent-behavior-rules | leo-shared-core | Core · Agent behavior |
-| leo-engineer-roles | leo-shared-core | Core · Role definitions |
-| leo-skill-discovery-installer | leo-shared-core | Core · Skill discovery |
-| leo-convention-audit | leo-product-qa | QA · Convention audit |
-| leo-ci-failure-fixer | leo-product-code | Product · Build & Ship — coder fixes CI, second pass |
-| leo-frontend-load-speed | leo-product-qa | QA · Load speed |
-| leo-monorepo-health-check | leo-dev-ex | DevEx · Monorepo health |
-| leo-test-suite-audit | leo-product-qa | QA · Test audit |
-| leo-qa-sign-off | leo-product-qa | QA · Sign-off gate |
-| leo-session-prompt-audit | leo-dev-ex | DevEx · Session audit |
-| leo-repo-declutter-cleanup | leo-dev-ex | DevEx · Declutter |
-| leo-triage-dependabot | leo-product-operate | Product · Dependabot |
-| leo-prod-error-triage | leo-product-operate | Maintain · Prod triage |
-| leo-nonprod-error-triage | leo-product-operate | Maintain · Non-prod triage |
-| leo-orchestrator-playbook-steps | leo-orchestrator-plan | Orchestrator · Playbook |
-| leo-orchestrator-sync-personal | leo-orchestrator-plan | Orchestrator · Sync personal |
-| leo-skill-policy-exec-refactor | leo-orchestrator-plan | Orchestrator · Policy/exec refactor |
-| leo-add-rule | leo-dev-ex | DevEx · Add rule |
-| leo-backport | leo-platform | Platform · Release · Merge base |
-| leo-curate-wiki | leo-shared-commands | Commands · Curate wiki |
-| leo-find-enforcement-opportunities | leo-dev-ex | DevEx · Find enforcement |
-| leo-fold-corpus-rules | leo-dev-ex | DevEx · Fold corpus |
-| leo-handoff | leo-shared-commands | Commands · Handoff note |
-| leo-hotfix | leo-shared-commands | Commands · Production hotfix |
-| leo-scaffold-backend-module | leo-shared-commands | Commands · Scaffold backend |
-| leo-retarget-branch | leo-platform | Platform · Release · Rebase PR stack |
-| leo-sst-stage-ops | leo-platform | Platform · Infra ops |
-| leo-check-learnings | leo-shared-commands | Commands · Capture learnings |
-| leo-whats-next | leo-shared-commands | Commands · Rank next actions |
-| leo-write-team-messages | leo-shared-commands | Commands · Team messages |
-| leo-shell-command-safety | leo-shared-commands | Commands · Shell safety |
-| leo-start-dev-servers | leo-shared-commands | Commands · Start dev servers |
-| leo-superpowers-stand-ins | leo-platform-self | Platform self · Superpowers stand-ins |
-| leo-ui-copy-storybook | leo-shared-commands | Commands · UI copy/storybook |
-| leo-zod-schema-rules | leo-shared-commands | Commands · Zod schemas |
-| leo-create-tracker-issue | leo-shared-commands | Commands · Create tracker issue |
-| leo-extract-components | leo-shared-commands | Commands · Extract shared UI |
-| leo-git-flow-release | leo-platform | Platform · Release · Git flow |
-| leo-install-prerequisites | leo-shared-commands | Commands · Install prerequisites |
-| leo-persisted-schema-migration | leo-platform | Platform · Release · Schema migration |
-| leo-terminal-notion | leo-personal-life | Personal · Terminal notion |
-| leo-terminal-todoist | leo-personal-life | Personal · Terminal todoist |
-| leo-tech-resume-writer | leo-personal-life | Personal · Tech resume writer |
-| leo-resume-ats-optimizer | leo-personal-life | Personal · Resume ATS optimizer |
-| leo-cover-letter-writer | leo-personal-life | Personal · Cover letter writer |
-| leo-archify | leo-personal-life | Personal · Archify diagrams |
+| leo-product | Product team (separate agents; PM impersonates all) | `plugins/leo-product/` |
+| leo-product-qa | Independent QA | `plugins/leo-product-qa/` |
+| leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-platform/` |
+| leo-dev-ex | DevEx | `plugins/leo-dev-ex/` |
+| leo-product-operate | Product Ops / SRE | `plugins/leo-product-operate/` |
+| leo-tech-lead | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-tech-lead/` |
+| leo-shared-core | Cross-cutting | `plugins/leo-shared-core/` |
+| leo-platform-self | Personal | `plugins/leo-platform-self/` |
+| leo-shared-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-shared-commands/` |
 
-**Total: 72 skills**
+Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-tech-lead`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.
 
-## Skills Not Fitting Current Workflow (Extracted to References)
+## Roles inside leo-product
 
-| Skill | Reason | Extraction Target |
-|---|---|---|
-| `leo-shell-command-safety` | Destructive/background shell commands — workflow-adjacent, not product/platform core | `references/shell-safety.md` in leo-shared-commands |
-| `leo-superpowers-stand-ins` | Stand-ins for missing superpowers — utility, not workflow step | `references/superpowers-stand-ins.md` in leo-platform-self |
-| `leo-extract-components` | Extraction utility — not a workflow step | `references/extract-shared-ui.md` in leo-product-code |
+| Role | Agent file |
+|---|---|
+| pm | `plugins/leo-product/agents/pm.md` |
+| design | `plugins/leo-product/agents/design.md` |
+| design-reviewer | `plugins/leo-product/agents/design-reviewer.md` |
+| eng | `plugins/leo-product/agents/eng.md` |
+| eng-reviewer | `plugins/leo-product/agents/eng-reviewer.md` |
+| team-lead | `plugins/leo-product/agents/team-lead.md` (impersonates pm, design, design-reviewer, eng, eng-reviewer) |
 
-## Implementation Steps
+## Skill rename mapping
 
-1. Create `docs/raw_sources/plugin-reorganization-plan.md` (this file)
-2. Create new plugin directories with `.claude-plugin/` manifests
-3. `git mv` skills from old plugins to new plugins
-4. Patch each `SKILL.md` frontmatter `name:` field if renamed
-5. Patch all cross-references between skills
-6. Update `.claude-plugin/marketplace.json`
-7. Update `tests/lib.sh` paths
-8. Run `bash tests/run.sh` — all green
-10. Delete `plugins/leo-orchestrator-review` (empty — its two skills moved to leo-product-code), then commit.
+| From | To |
+|---|---|
+| leo-product-idea-to-prd | leo-product-pm-idea-to-prd |
+| leo-prd-to-tracker-work | leo-product-pm-prd-to-tracker-work |
+| leo-create-tracker-issue | leo-product-pm-create-tracker-issue |
+| leo-design-canvas-spec | leo-product-design-canvas-spec |
+| leo-ui-motion-rules | leo-product-design-ui-motion-rules |
+| leo-ui-prototype-design | leo-product-design-ui-prototype-design |
+| leo-user-journey-flow-design | leo-product-design-user-journey-flow-design |
+| leo-ux-rules | leo-product-design-ux-rules |
+| leo-design-critique-review | leo-product-design-reviewer-critique-review |
+| leo-coder-spec-driven | leo-product-eng-coder-spec-driven |
+| leo-ddd-cqrs-backend | leo-product-eng-ddd-cqrs-backend |
+| leo-serverless-backend | leo-product-eng-serverless-backend |
+| leo-frontend-api-layer | leo-product-eng-frontend-api-layer |
+| leo-react-component-rules | leo-product-eng-react-component-rules |
+| leo-app-routing-rules | leo-product-eng-app-routing-rules |
+| leo-typescript-rules | leo-product-eng-typescript-rules |
+| leo-zod-schema-rules | leo-product-eng-zod-schema-rules |
+| leo-coding-principles | leo-product-eng-coding-principles |
+| leo-scaffold-backend-module | leo-product-eng-scaffold-backend-module |
+| leo-extract-components | leo-product-eng-extract-components |
+| leo-satellite-app-handoff | leo-product-eng-satellite-app-handoff |
+| leo-ci-failure-fixer | leo-product-eng-ci-failure-fixer |
+| leo-preflight-checks | leo-product-eng-preflight-checks |
+| leo-pr-hygiene-gate | leo-product-eng-pr-hygiene-gate |
+| leo-convention-audit | leo-product-eng-reviewer-convention-audit |
+| leo-frontend-load-speed | leo-product-eng-reviewer-frontend-load-speed |
+| leo-debug-bug-fix-verification | leo-product-qa-debug-bug-fix-verification |
+| leo-test-architecture-rules | leo-product-qa-test-architecture-rules |
+| leo-test-suite-audit | leo-product-qa-test-suite-audit |
+| leo-qa-sign-off | leo-product-qa-qa-sign-off |
+| leo-ship | leo-platform-ship |
+| leo-promote | leo-platform-promote |
+| leo-git-flow-release | leo-platform-git-flow-release |
+| leo-backport | leo-platform-backport |
+| leo-retarget-branch | leo-platform-retarget-branch |
+| leo-persisted-schema-migration | leo-platform-persisted-schema-migration |
+| leo-sst-stage-ops | leo-platform-sst-stage-ops |
+| leo-add-rule | leo-dev-ex-add-rule |
+| leo-find-enforcement-opportunities | leo-dev-ex-find-enforcement-opportunities |
+| leo-fold-corpus-rules | leo-dev-ex-fold-corpus-rules |
+| leo-session-prompt-audit | leo-dev-ex-session-prompt-audit |
+| leo-monorepo-health-check | leo-dev-ex-monorepo-health-check |
+| leo-repo-declutter-cleanup | leo-dev-ex-repo-declutter-cleanup |
+| leo-analytics-tracking-audit | leo-product-operate-analytics-tracking-audit |
+| leo-hotfix | leo-product-operate-hotfix |
+| leo-prod-error-triage | leo-product-operate-prod-error-triage |
+| leo-nonprod-error-triage | leo-product-operate-nonprod-error-triage |
+| leo-triage-dependabot | leo-product-operate-triage-dependabot |
+| leo-write-support-articles | leo-product-operate-write-support-articles |
+| leo-orchestrator-playbook-steps | leo-tech-lead-orchestrator-playbook-steps |
+| leo-orchestrator-sync-personal | leo-tech-lead-orchestrator-sync-personal |
+| leo-skill-policy-exec-refactor | leo-tech-lead-skill-policy-exec-refactor |
+| leo-repo-concepts | leo-shared-core-repo-concepts |
+| leo-agent-behavior-rules | leo-shared-core-agent-behavior-rules |
+| leo-engineer-roles | leo-shared-core-engineer-roles |
+| leo-superpowers-stand-ins | leo-platform-self-superpowers-stand-ins |
 
-## Constraint Verification
+`leo-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
 
-- [ ] No symlinks
-- [ ] No duplication — each skill in exactly one plugin
-- [ ] Product lane: 0 gaps (all steps covered)
-- [ ] Reviewer is sidecar of hands (designer/coder), not downstream
-- [ ] Designer and coder in same layer as product
-- [ ] FCIS (ddd-cqrs-backend) in coder layer
-- [ ] Factory independent (no edges to/from product)
-- [ ] All skill-related tests pass
+## What to touch per skill rename
+
+1. `git mv` the skill directory to its new name.
+2. Patch `SKILL.md` frontmatter `name:` field to the new name.
+3. Patch `description:` line to reflect the new plugin/role.
+4. Update all internal references to the old skill name (`references/`, alias files under `plugins/leo-shared-commands/commands/`, agent files that reference the skill).
+
+## Global files updated
+
+- `.claude-plugin/marketplace.json` — plugin list and descriptions
+- `scripts/create_manifests.py` — plugin entries (regenerates `plugins/*/.claude-plugin/plugin.json`)
+- `tests/lib.sh` — `SKILL_PLUGINS` array
+- `docs/raw_sources/plugin-reorganization-plan.md` — this file (skill → plugin mapping table)
+- `docs/raw_sources/skills.md` — skill phase groups and role annotations; every skill name listed
+- Agent files — `plugins/leo-tech-lead/agents/leo-tech-lead.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-product/agents/{pm,design,design-reviewer,eng,eng-reviewer,team-lead}.md`
+- Shared-command alias files under `plugins/leo-shared-commands/commands/`
+
+## Verification
+
+Run `bash tests/run.sh` — only pre-existing failures allowed (`leo-coder-build`, `leo-product-maintain` name mismatches, `BIOME` unbound). No new failures.
+
+## Constraint verification
+
+- [x] No symlinks
+- [x] No duplication — each skill in exactly one plugin
+- [x] Reviewer checks conventions are respected (eng-reviewer: convention audit + frontend load speed; design-reviewer: design critique)
+- [x] PM and team-lead impersonate all product roles

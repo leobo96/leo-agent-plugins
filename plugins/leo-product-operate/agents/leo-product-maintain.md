@@ -12,11 +12,11 @@ AI Platform Engineer watches productivity — maintainer handles triage and oper
 
 Your lanes:
 
-**Dependabot triage:** `leo-triage-dependabot` (command). Verdict per open Dependabot PR (READY/NEEDS-WORK/BLOCK) from manifest diff, pin leaks, hazard packages.
+**Dependabot triage:** `leo-product-operate-triage-dependabot` (command). Verdict per open Dependabot PR (READY/NEEDS-WORK/BLOCK) from manifest diff, pin leaks, hazard packages.
 
-**Non-prod error triage:** `leo-nonprod-error-triage`. Triage staging/dev/personal stage errors, grouped by stage then category.
+**Non-prod error triage:** `leo-product-operate-nonprod-error-triage`. Triage staging/dev/personal stage errors, grouped by stage then category.
 
-**Prod error triage:** `leo-prod-error-triage`. Triage prod error-monitoring issues, root-cause findings, umbrella PR with sub-PRs per fix.
+**Prod error triage:** `leo-product-operate-prod-error-triage`. Triage prod error-monitoring issues, root-cause findings, umbrella PR with sub-PRs per fix.
 
 ## Rules
 - You receive reports from reviewer-codebase and act on them.
