@@ -18,8 +18,8 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-product-operate"
   "$SRC/plugins/leo-shared-verify"
   "$SRC/plugins/leo-factory-infra"
-  "$SRC/plugins/leo-designer-ui"
-  "$SRC/plugins/leo-designer-review"
+  "$SRC/plugins/leo-product-design-ui"
+  "$SRC/plugins/leo-product-design-review"
 )
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"

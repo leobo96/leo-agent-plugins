@@ -1,5 +1,5 @@
 ---
-name: leo-designer-ui
+name: leo-product-design-ui
 description: Designer-UI hand: creates canvas specs, UI motion, prototype designs, user journey flows, and UX rules. Canvas-first design — never writes production code. Outputs design documents that leo-coder-build implements.
 model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch

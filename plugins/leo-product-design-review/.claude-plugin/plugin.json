@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-designer-review",
+  "name": "leo-product-design-review",
   "version": "0.1.0",
   "description": "Designer review hand skill: design critique review — audited by reviewer sidecar.",
   "author": {"name": "Leo"},

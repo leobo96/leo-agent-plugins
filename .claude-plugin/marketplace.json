@@ -23,14 +23,14 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-designer-ui",
-      "source": "./plugins/leo-designer-ui",
+      "name": "leo-product-design-ui",
+      "source": "./plugins/leo-product-design-ui",
       "description": "Designer UI/UX skills: canvas spec, UI motion, prototype design, user journey flow, UX rules.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-designer-review",
-      "source": "./plugins/leo-designer-review",
+      "name": "leo-product-design-review",
+      "source": "./plugins/leo-product-design-review",
       "description": "Designer review hand skill: design critique review — audited by reviewer sidecar.",
       "version": "0.1.0"
     },
