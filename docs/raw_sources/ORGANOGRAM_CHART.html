@@ -171,30 +171,6 @@
   .legend-item { display: flex; align-items: center; gap: 6px; }
   .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
 
-  .mismatches {
-    max-width: 1200px;
-    margin: 32px auto 0;
-    padding: 20px 24px;
-    border-radius: 10px;
-    border: 1px solid #334155;
-    background: #111827;
-  }
-  .mismatches h2 {
-    font-size: 14px;
-    font-weight: 700;
-    color: #f472b6;
-    margin-bottom: 12px;
-  }
-  .mismatch {
-    margin-bottom: 10px;
-    padding: 8px 12px;
-    border-radius: 6px;
-    background: rgba(244,114,182,0.06);
-    border-left: 3px solid #f472b6;
-  }
-  .mismatch .id { font-size: 11px; font-weight: 700; color: #f472b6; margin-bottom: 2px; }
-  .mismatch p { font-size: 12.5px; color: #cbd5e1; margin: 0; }
-  .mismatch small { font-size: 11px; color: #94a3b8; display: block; margin-top: 3px; }
 </style>
 </head>
 <body>
@@ -365,38 +341,6 @@
     <div class="edge feeds"><span class="arrow">▼</span><span class="label">feeds</span></div>
   </div>
 
-</div>
-
-<div class="mismatches">
-  <h2>Dependency Mismatches — to break / fix</h2>
-  <div class="mismatch">
-    <div class="id">M1 — missing leo-head-of-product → product-leo-pm-reviewer (directs)</div>
-    <p>PM reviewer must be directed by the leo-head-of-product like every other sub-tier 2 member. Add edge <code>leo-head-of-product → product-leo-pm-reviewer</code> labeled "directs".</p>
-  </div>
-  <div class="mismatch">
-    <div class="id">M2 — missing product-leo-pm-reviewer → leo-head-of-product (reports when done)</div>
-    <p>PM reviewer reports to leo-head-of-product, not to PM. Add edge <code>product-leo-pm-reviewer → leo-head-of-product</code> labeled "reports when done".</p>
-  </div>
-  <div class="mismatch">
-    <div class="id">M3 — leo-ctpo mislabeled as Layer 3</div>
-    <p>leo-ctpo is Tier 2, not Layer 3. Change all labels from "Layer 3 — Tech Lead" to "Tier 2 — Tech Lead".</p>
-  </div>
-  <div class="mismatch">
-    <div class="id">M4 — direct peer-to-peer edges among sub-tier 2</div>
-    <p>Zero <code>product-* → product-*</code> edges allowed. Every sub-tier 2 member reports to leo-head-of-product only. Break any direct edges (e.g. leo-design→leo-design-reviewer, leo-eng→leo-eng-reviewer).</p>
-  </div>
-  <div class="mismatch">
-    <div class="id">M5 — leo-pm-reviewer skill missing</div>
-    <p>Create <code>leo-product-pm-reviewer</code> skill with lane <code>leo-product-pm-reviewer-prd-review</code>. PM reviewer shares no skills with PM; output is audit reports consumed by PM.</p>
-  </div>
-  <div class="mismatch">
-    <div class="id">M6 — use-case-flowchart.html not updated</div>
-    <p>Workflow edges must route through leo-head-of-product as the communication hub.</p>
-  </div>
-  <div class="mismatch">
-    <div class="id">M7 — ARCHITECTURE.md not updated</div>
-    <p>Still reflects old Layer 2/3/4 structure. Update to the tiered model with leo-head-of-product as sole Layer 3 hub.</p>
-  </div>
 </div>
 
 </body>
