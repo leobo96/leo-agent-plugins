@@ -42,6 +42,7 @@ This skill documents how to refactor any `SKILL.md` so that **policy** (what mus
 - `allowed-tools` is a comma-separated string, never a YAML list.
 - `argument-hint` is quoted when YAML would read it as a flow sequence (`[watch]`).
 - Script path is always relative to the skill folder: `scripts/<name>.py`.
+- Bin scripts live near the consumer: if a script in `bin/` (or another plugin's `bin/`) is used by a skill in a different plugin, move it into the using skill's `scripts/` folder so its path resolves identically in every harness. Never reference `${CLAUDE_PLUGIN_ROOT}/bin/<name>.py` or another plugin's `bin/` from a skill's `SKILL.md` or `references/`.
 - No `${CLAUDE_PLUGIN_ROOT}` — Hermes does not substitute it. Use `<skill dir>/scripts/<name>.py` or a variable both harnesses expand.
 
 ## Result
