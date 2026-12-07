@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-fold-corpus-rules` skill. All rules, guard rails, steps and output are defined there:
 
-- `plugins/leo-factory-improve/skills/leo-fold-corpus-rules/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-factory-improve/skills/leo-fold-corpus-rules/references/` — execution mechanics
+- `plugins/leo-platform-improve/skills/leo-fold-corpus-rules/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-platform-improve/skills/leo-fold-corpus-rules/references/` — execution mechanics
 
 Invoke the `leo-fold-corpus-rules` skill directly rather than this alias when possible.

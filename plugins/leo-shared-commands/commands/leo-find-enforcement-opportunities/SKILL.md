@@ -10,6 +10,6 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-find-enforcement-opportunities` skill. All rules, guard rails, steps and output are defined there:
 
-- `plugins/leo-factory-improve/skills/leo-find-enforcement-opportunities/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-platform-improve/skills/leo-find-enforcement-opportunities/SKILL.md` — policy, guard rails, steps, output
 
 Invoke the `leo-find-enforcement-opportunities` skill directly rather than this alias when possible.

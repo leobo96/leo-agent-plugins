@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-factory-improve",
+  "name": "leo-platform-self",
   "version": "0.1.0",
-  "description": "AI factory improve skills: improve agent capabilities, set context for agents, change model mix.",
+  "description": "Platform self-improvement skills: agent PRs, platform definition stored in code.",
   "author": {
     "name": "Leo"
   },

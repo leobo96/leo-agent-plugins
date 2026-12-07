@@ -150,7 +150,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | `leo-model-mix-adjust` | Change model mix | Adjust which models agents use for different tasks |
 | `leo-infrastructure-spend` | Spend | Track infrastructure cost per stage/per agent run |
 | `leo-agent-run-scoring` | LLM-judged scores | Score agent runs using LLM judges, track quality over time |
-| `leo-factory-definition` | Factory definition | Manage the factory definition stored in code (self-improvement loop target) |
+| `leo-platform-definition` | Platform definition | Manage the platform definition stored in code (self-improvement loop target) |
 
 ### For Partials (consider extending or new skills)
 

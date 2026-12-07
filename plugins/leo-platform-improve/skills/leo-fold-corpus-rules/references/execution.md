@@ -88,6 +88,6 @@ If a GRIT rule or hook maps to `"core"` in `scripts/leo-enforcement-map.py`, rem
 
 Run `bash tests/run.sh` — all groups must pass. Run `python3 scripts/leo-enforcement-map.py` — 0 problems.
 
-## Factory skill invocation
+## Platform skill invocation
 
-The factory engineer (`leo-factory-engineer`) can impersonate this command or spawn it as a subagent to regenerate all rule docs from any corpus at any time.
+The platform engineer (`leo-platform-engineer`) can impersonate this command or spawn it as a subagent to regenerate all rule docs from any corpus at any time.

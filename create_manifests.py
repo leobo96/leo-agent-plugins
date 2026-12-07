@@ -3,12 +3,42 @@ import json, os
 plugins = {
     'leo-shared-core': {
         'name': 'leo-shared-core',
-        'description': 'Leos infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.',
+        'description': "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
         'skills': ['./skills/']
+    },
+    'leo-shared-commands': {
+        'name': 'leo-shared-commands',
+        'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
+        'skills': ['./commands/']
     },
     'leo-orchestrator-plan': {
         'name': 'leo-orchestrator-plan',
         'description': 'Orchestrator skills: plan, size, route and brief changes; spec-driven development lifecycle; policy/exec refactoring.',
+        'skills': ['./skills/']
+    },
+    'leo-orchestrator-review': {
+        'name': 'leo-orchestrator-review',
+        'description': 'Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.',
+        'skills': ['./skills/']
+    },
+    'leo-orchestrator-helpers': {
+        'name': 'leo-orchestrator-helpers',
+        'description': "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional.",
+        'skills': ['./skills/']
+    },
+    'leo-product-design-ui': {
+        'name': 'leo-product-design-ui',
+        'description': 'Designer UI/UX skills: canvas spec, UI motion, prototype design, user journey flow, UX rules.',
+        'skills': ['./skills/']
+    },
+    'leo-product-design-review': {
+        'name': 'leo-product-design-review',
+        'description': 'Designer review hand skill: design critique review — audited by reviewer sidecar.',
+        'skills': ['./skills/']
+    },
+    'leo-product-review': {
+        'name': 'leo-product-review',
+        'description': 'Product code review skills: convention audit, frontend load speed — reviews what the coder hand produces.',
         'skills': ['./skills/']
     },
     'leo-product-ideate': {
@@ -18,60 +48,27 @@ plugins = {
     },
     'leo-product-code': {
         'name': 'leo-product-code',
-        'description': 'Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, ship PRs, promotion PRs.',
+        'description': 'Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, plus DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.',
         'skills': ['./skills/']
     },
     'leo-product-operate': {
         'name': 'leo-product-operate',
-        'description': 'Product operate & support skills: analytics tracking audit, support articles.',
+        'description': 'Product operate & support skills: analytics tracking audit, support articles, repo declutter cleanup, error tracker triage, Dependabot, hotfix, monorepo health check, test suite audit — codebase-wide audits and cleanups.',
         'skills': ['./skills/']
     },
-    'leo-orchestrator-review': {
-        'name': 'leo-orchestrator-review',
-        'description': 'Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.',
+    'leo-platform': {
+        'name': 'leo-platform',
+        'description': 'Platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs — platform/release manager for prod deployments.',
         'skills': ['./skills/']
     },
-    'leo-designer': {
-        'name': 'leo-designer',
-        'description': 'Designer hand skills: canvas spec, design critique review, UI motion, prototype design, user journey flow, UX rules.',
+    'leo-platform-improve': {
+        'name': 'leo-platform-improve',
+        'description': 'Platform improve skills: improve agent capabilities, set context for agents, change model mix.',
         'skills': ['./skills/']
     },
-    'leo-factory-infra': {
-        'name': 'leo-factory-infra',
-        'description': 'AI factory infrastructure skills: improve skills, change model mix, infrastructure management.',
-        'skills': ['./skills/']
-    },
-
-    'leo-product-review': {
-        'name': 'leo-product-review',
-        'description': 'Product code review skills: convention audit, frontend load speed — reviews what the coder hand produces.',
-        'skills': ['./skills/']
-    },
-    'leo-factory-review': {
-        'name': 'leo-factory-review',
-        'description': 'Factory codebase review skills: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup — codebase health oversight.',
-        'skills': ['./skills/']
-    },
-    'leo-shared-commands': {
-        'name': 'leo-shared-commands',
-        'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
-        'skills': ['./commands/']
-    }
-}
-
-    'leo-factory-improve': {
-        'name': 'leo-factory-improve',
-        'description': 'AI factory improve skills: improve agent capabilities, set context for agents, change model mix.',
-        'skills': ['./skills/']
-    },
-    'leo-factory-watch': {
-        'name': 'leo-factory-watch',
-        'description': 'AI factory watch skills: track DORA cycle time, infrastructure spend, LLM-judged agent run quality.',
-        'skills': ['./skills/']
-    },
-    'leo-factory-self': {
-        'name': 'leo-factory-self',
-        'description': 'AI factory self-improvement skills: agent PRs, factory definition stored in code.',
+    'leo-platform-self': {
+        'name': 'leo-platform-self',
+        'description': 'Platform self-improvement skills: agent PRs, platform definition stored in code.',
         'skills': ['./skills/']
     }
 }

@@ -59,9 +59,9 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-devops",
-      "source": "./plugins/leo-devops",
-      "description": "Devops/platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs — release manager for prod deployments.",
+      "name": "leo-platform",
+      "source": "./plugins/leo-platform",
+      "description": "Platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs \u2014 platform/release manager for prod deployments.",
       "version": "0.1.0"
     },
     {
@@ -71,15 +71,21 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-factory-improve",
-      "source": "./plugins/leo-factory-improve",
-      "description": "AI factory improve skills: improve agent capabilities, set context for agents, change model mix.",
+      "name": "leo-orchestrator-helpers",
+      "source": "./plugins/leo-orchestrator-helpers",
+      "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-factory-self",
-      "source": "./plugins/leo-factory-self",
-      "description": "AI factory self-improvement skills: agent PRs, factory definition stored in code.",
+      "name": "leo-platform-improve",
+      "source": "./plugins/leo-platform-improve",
+      "description": "Platform improve skills: improve agent capabilities, set context for agents, change model mix.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-platform-self",
+      "source": "./plugins/leo-platform-self",
+      "description": "Platform self-improvement skills: agent PRs, platform definition stored in code.",
       "version": "0.1.0"
     }
   ]

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-platform",
+  "version": "0.1.0",
+  "description": "Platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs — platform/release manager for prod deployments.",
+  "author": {"name": "Leo"},
+  "license": "MIT",
+  "skills": ["./skills/"]
+}

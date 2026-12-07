@@ -25,8 +25,8 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - Code implementation → `leo-product-code`
 - Code review → `leo-product-review`
 - Codebase health → `leo-product-operate`
-- Devops/infrastructure → `leo-devops`
-- Release to prod (ship, promote) → `leo-devops`
+- **Devops/infrastructure → `leo-platform`**
+- **Release to prod (ship, promote) → `leo-platform`**
 - Triage/operations → `leo-product-operate`
 
 **Full rules:** `leo-orchestrator-playbook-steps`, one file per topic under `references/`. Read the matching one before: sizing a change (`tiers`), planning, routing, briefing or reporting (`plan-route-brief`), using repo values, the base branch or heavy checks (`repo-values`), a repo orchestrator or conflict (`repo-orchestrator`), tier L (`tier-l`), the agent budget (`agent-budget`), review, e2e, CI or git (`review`, `e2e`, `ci`, `git`).

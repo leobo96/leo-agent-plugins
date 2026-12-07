@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "AI Engineer Use-Case Flowchart",
-    "subtitle": "Separate lanes per job type • product (blue) · factory (purple) · shared (amber)",
+    "subtitle": "Separate lanes per job type • product (blue) · platform (purple) · shared (amber)",
     "animation": "none",
     "visual_preset": "signal-flow",
     "quality_profile": "showcase",
@@ -14,10 +14,10 @@
     { "id": "product-ideate", "label": "Product · Ideate & Plan", "variant": "normal" },
     { "id": "product-build", "label": "Product · Build & Ship", "variant": "normal" },
     { "id": "product-operate", "label": "Product · Operate & Support", "variant": "normal" },
-    { "id": "factory-improve", "label": "Factory · Improve Factory", "variant": "normal" },
-    { "id": "factory-watch", "label": "Factory · Watch Productivity", "variant": "normal" },
-    { "id": "factory-self", "label": "Factory · Self-Improvement", "variant": "normal" },
-    { "id": "factory-infra", "label": "Factory · AI Infrastructure", "variant": "normal" },
+    { "id": "platform-improve", "label": "Platform · Improve Platform", "variant": "normal" },
+    { "id": "platform-watch", "label": "Platform · Watch Productivity", "variant": "normal" },
+    { "id": "platform-self", "label": "Platform · Self-Improvement", "variant": "normal" },
+    { "id": "platform-infra", "label": "Platform · AI Infrastructure", "variant": "normal" },
     { "id": "shared", "label": "Shared — Both Roles", "variant": "normal" }
   ],
   "nodes": [
@@ -33,18 +33,18 @@
     { "id": "analytics", "lane": "product-operate", "col": 0, "type": "backend", "label": "leo-analytics-tracking-audit", "sublabel": "Scorecard 0-10, gaps", "width": 185 },
     { "id": "support", "lane": "product-operate", "col": 1, "type": "backend", "label": "leo-write-support-articles", "sublabel": "AI inbox deflection", "width": 171 },
 
-    { "id": "improve-skills", "lane": "factory-improve", "col": 0, "type": "backend", "label": "Improve skills", "sublabel": "Upgrade agent capabilities", "width": 120 },
-    { "id": "set-context", "lane": "factory-improve", "col": 1, "type": "backend", "label": "Set context", "sublabel": "Shape what agents know", "width": 120 },
-    { "id": "change-model-mix", "lane": "factory-improve", "col": 2, "type": "backend", "label": "Change model mix", "sublabel": "Adjust model selection", "width": 120 },
+    { "id": "improve-skills", "lane": "platform-improve", "col": 0, "type": "backend", "label": "Improve skills", "sublabel": "Upgrade agent capabilities", "width": 120 },
+    { "id": "set-context", "lane": "platform-improve", "col": 1, "type": "backend", "label": "Set context", "sublabel": "Shape what agents know", "width": 120 },
+    { "id": "change-model-mix", "lane": "platform-improve", "col": 2, "type": "backend", "label": "Change model mix", "sublabel": "Adjust model selection", "width": 120 },
 
-    { "id": "dora", "lane": "factory-watch", "col": 0, "type": "security", "label": "DORA cycle time", "sublabel": "Delivery speed", "width": 120 },
-    { "id": "spend", "lane": "factory-watch", "col": 1, "type": "security", "label": "Spend", "sublabel": "Infrastructure cost", "width": 120 },
-    { "id": "llm-scores", "lane": "factory-watch", "col": 2, "type": "security", "label": "LLM-judged scores", "sublabel": "Agent run quality", "width": 120 },
+    { "id": "dora", "lane": "platform-watch", "col": 0, "type": "security", "label": "DORA cycle time", "sublabel": "Delivery speed", "width": 120 },
+    { "id": "spend", "lane": "platform-watch", "col": 1, "type": "security", "label": "Spend", "sublabel": "Infrastructure cost", "width": 120 },
+    { "id": "llm-scores", "lane": "platform-watch", "col": 2, "type": "security", "label": "LLM-judged scores", "sublabel": "Agent run quality", "width": 120 },
 
-    { "id": "factory-prs", "lane": "factory-self", "col": 0, "type": "backend", "label": "Agent PRs", "sublabel": "Propose changes", "width": 120 },
-    { "id": "factory-definition", "lane": "factory-self", "col": 1, "type": "backend", "label": "Factory definition", "sublabel": "Stored in code", "width": 120 },
+    { "id": "platform-prs", "lane": "platform-self", "col": 0, "type": "backend", "label": "Agent PRs", "sublabel": "Propose changes", "width": 120 },
+    { "id": "platform-definition", "lane": "platform-self", "col": 1, "type": "backend", "label": "Platform definition", "sublabel": "Stored in code", "width": 120 },
 
-    { "id": "infra-mgmt", "lane": "factory-infra", "col": 0, "type": "cloud", "label": "AI infrastructure mgmt", "sublabel": "Unrelated to product", "width": 144 },
+    { "id": "infra-mgmt", "lane": "platform-infra", "col": 0, "type": "cloud", "label": "AI infrastructure mgmt", "sublabel": "Unrelated to product", "width": 144 },
 
     { "id": "preflight", "lane": "shared", "col": 0, "type": "security", "label": "Preflight checks", "sublabel": "Report-only", "width": 120 },
     { "id": "spec-driven", "lane": "shared", "col": 1, "type": "backend", "label": "Spec-driven build", "sublabel": "Brief → research → red", "width": 120 },
@@ -69,7 +69,7 @@
     { "id": "w1", "from": "dora", "to": "spend", "variant": "default" },
     { "id": "w2", "from": "spend", "to": "llm-scores", "variant": "default" },
 
-    { "id": "s1", "from": "factory-prs", "to": "factory-definition", "variant": "default" },
+    { "id": "s1", "from": "platform-prs", "to": "platform-definition", "variant": "default" },
 
     { "id": "sh1", "from": "preflight", "to": "spec-driven", "variant": "default" },
     { "id": "sh2", "from": "spec-driven", "to": "write-tests", "variant": "default" },
@@ -79,7 +79,7 @@
   ],
   "cards": [
     { "dot": "cyan", "title": "AI Product Engineer", "items": [ "Ideate & Plan: entry → PRD → tracker", "Build & Ship: build → test → hygiene → ship → promote", "Operate & Support: analytics → support", "Back edge: ship → hygiene gate (hotfix loop)" ] },
-    { "dot": "violet", "title": "AI Factory Engineer", "items": [ "Improve Factory: skills → context → model mix", "Watch Productivity: DORA → spend → LLM scores", "Self-Improvement: agent PRs → factory definition (code)", "AI Infrastructure: infra mgmt (unrelated to product)" ] },
+    { "dot": "violet", "title": "AI Platform Engineer", "items": [ "Improve Platform: skills → context → model mix", "Watch Productivity: DORA → spend → LLM scores", "Self-Improvement: agent PRs → platform definition (code)", "AI Infrastructure: infra mgmt (unrelated to product)" ] },
     { "dot": "amber", "title": "Shared — Both Roles", "items": [ "Preflight → spec → tests → pre-PR gate → ship → promote", "disable-model-invocation: true" ] }
   ]
 }

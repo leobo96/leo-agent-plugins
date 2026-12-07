@@ -3,7 +3,7 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "Plugin Dependency Map — Modular",
-    "subtitle": "Core → Orchestrator → {Product, Designer-UI, Designer-Review, Coder} (same layer) → Review → Maintain • Reviewer = sidecar of hands • Factory independent • FCIS in Core • Reviewer split: code vs codebase",
+    "subtitle": "Core → Orchestrator → {Product, Designer-UI, Designer-Review, Coder} (same layer) → Review → Maintain • Reviewer = sidecar of hands • Platform independent • FCIS in Core • Reviewer split: code vs codebase",
     "animation": "none",
     "visual_preset": "blueprint",
     "quality_profile": "showcase",
@@ -13,9 +13,9 @@
   "layout": { "mode": "grid", "cols": 5, "gapX": 14, "gapY": 34, "cellW": 160, "cellH": 70 },
   "components": [
     { "id": "core-plugin", "type": "backend", "label": "core-plugin", "sublabel": "Core + FCIS", "tag": "no deps", "row": 0, "col": 0 },
-    { "id": "orchestrator", "type": "backend", "label": "orchestrator", "sublabel": "routes product vs factory work", "row": 1, "col": 2 },
+    { "id": "orchestrator", "type": "backend", "label": "orchestrator", "sublabel": "routes product vs platform work", "row": 1, "col": 2 },
     { "id": "product-engineer", "type": "frontend", "label": "product-engineer", "sublabel": "Fullstack product work", "row": 2, "col": 0 },
-    { "id": "factory-engineer", "type": "backend", "label": "factory-engineer", "sublabel": "AI infrastructure mgmt", "row": 2, "col": 4 },
+    { "id": "platform-engineer", "type": "backend", "label": "platform-engineer", "sublabel": "AI infrastructure mgmt", "row": 2, "col": 4 },
     { "id": "designer-ui", "type": "frontend", "label": "designer-ui", "sublabel": "canvas, UI motion, ux", "row": 3, "col": 0 },
     { "id": "designer-review", "type": "frontend", "label": "designer-review", "sublabel": "design critique review", "row": 3, "col": 1 },
     { "id": "coder-skills", "type": "backend", "label": "coder-skills", "sublabel": "Backend, frontend", "row": 3, "col": 2 },
@@ -29,14 +29,14 @@
     { "kind": "region", "label": "Layer 2 — Orchestrator", "wraps": ["orchestrator"] },
     { "kind": "region", "label": "Layer 3 — Product, Designer-UI, Designer-Review, Coder (same layer)", "wraps": ["product-engineer", "designer-ui", "designer-review", "coder-skills"] },
     { "kind": "region", "label": "Layer 3 — Reviewer sidecar (watches hands)", "wraps": ["reviewer-code", "reviewer-codebase"] },
-    { "kind": "region", "label": "Layer 3 — Factory (independent)", "wraps": ["factory-engineer"] },
+    { "kind": "region", "label": "Layer 3 — Platform (independent)", "wraps": ["platform-engineer"] },
     { "kind": "region", "label": "Layer 4 — Maintain", "wraps": ["maintainer-skills"] },
     { "kind": "region", "label": "User-Only Commands", "wraps": ["commands"] }
   ],
   "connections": [
     { "id": "l1-l2-core-to-orc", "from": "core-plugin", "to": "orchestrator", "label": "feeds", "variant": "default" },
     { "id": "l2-l3-orc-to-product", "from": "orchestrator", "to": "product-engineer", "label": "feeds", "variant": "default" },
-    { "id": "l2-l3-orc-to-factory", "from": "orchestrator", "to": "factory-engineer", "label": "feeds", "variant": "default" },
+    { "id": "l2-l3-orc-to-platform", "from": "orchestrator", "to": "platform-engineer", "label": "feeds", "variant": "default" },
     { "id": "l3-product-to-designer-ui", "from": "product-engineer", "to": "designer-ui", "label": "feeds", "variant": "default" },
     { "id": "l3-product-to-coder", "from": "product-engineer", "to": "coder-skills", "label": "feeds", "variant": "default" },
     { "id": "l3-designer-ui-to-reviewer-code", "from": "designer-ui", "to": "reviewer-code", "label": "designer-review audited by", "variant": "default" },
@@ -47,8 +47,8 @@
     { "id": "l1-l4-core-to-commands", "from": "core-plugin", "to": "commands", "label": "feeds", "variant": "default" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "Product engineer", "items": [ "Builds features, fixes bugs through the factory", "Work enters from Slack, Linear/Jira, GitHub PR comments", "All work lands in one central place", "Same layer as designer-ui, designer-review, coder" ] },
-    { "dot": "violet", "title": "Factory engineer", "items": [ "Makes the factory itself better (AI infrastructure mgmt, unrelated to product)", "Improves skills, sets context, changes model mix", "Watches productivity: automation, DORA cycle time, spend, LLM-judged scores", "Self-improvement loop: agents propose PRs to change factory definition (stored in code)" ] },
+    { "dot": "cyan", "title": "Product engineer", "items": [ "Builds features, fixes bugs through the platform", "Work enters from Slack, Linear/Jira, GitHub PR comments", "All work lands in one central place", "Same layer as designer-ui, designer-review, coder" ] },
+    { "dot": "violet", "title": "Platform engineer", "items": [ "Makes the platform itself better (AI infrastructure mgmt, unrelated to product)", "Improves skills, sets context, changes model mix", "Watches productivity: automation, DORA cycle time, spend, LLM-judged scores", "Self-improvement loop: agents propose PRs to change platform definition (stored in code)" ] },
     { "dot": "emerald", "title": "Designer-UI & Designer-Review (hands)", "items": [ "Same layer as product-engineer — NOT frontend coder", "Designer-UI: canvas specs, UI motion, prototype, user journey, UX rules (canvas-first, no code)", "Designer-Review: design critique review", "Each audited by reviewer-code sidecar" ] },
     { "dot": "slate", "title": "Coder (hand)", "items": [ "Same layer as product-engineer", "Coder-review + backend, frontend", "FCIS (ddd-cqrs-backend) in core layer — generic per coder" ] },
     { "dot": "rose", "title": "Reviewer-code (sidecar of hands)", "items": [ "Code reviewer: convention audit, CI failure fixer, frontend load speed", "Watches designer-ui, designer-review, coder output", "Not downstream — sidecar oversight" ] },
