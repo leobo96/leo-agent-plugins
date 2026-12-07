@@ -68,6 +68,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
 | SessionStart | `-` | `leo-load-core.sh` | No always-loaded rules file — rules live in skills (leo-agent-behavior-rules, leo-typescript-rules). | hook-only |
+| SessionStart | `-` | `leo-prereqs.py` |  | hook-only |
 | SessionStart | `-` | `leo-check-worktree-clean.sh` | SessionStart hook: report worktrees with uncommitted changes. | hook-only |
 | SessionStart | `-` | `leo-check-worktree-deps.sh` | SessionStart hook: nudge to install deps in a fresh worktree missing node_modules. | hook-only |
 | SessionStart | `-` | `leo-check-base-behind.sh` | SessionStart: warn when the repo's base branch (Orchestrator key `Base branch`) is behind its remote (already-fetched refs, no network). | hook-only |
@@ -88,6 +89,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | PreToolUse | `mcp__.*__save_issue` | `leo-guard-linear-issue-body.sh` | PreToolUse on a tracker save_issue: a NEW issue (no id) is denied until its description has the TL;DR, the --- separator, the collapsible ag | hook-only |
 | PreToolUse | `Edit\|Write` | `leo-remind-pattern-b.sh` | PreToolUse on Edit/Write of a repo, serializer, aggregate or collection file: reminds the DDD Pattern B rules. Inert unless the repo has .cl | hook-only |
 | PostToolUse | `Write\|Edit\|MultiEdit` | `leo-check-ts-core.sh` | PostToolUse hook: grep-level checks for TS-core preferences on the edited file. | `../leo-coder/skills/leo-typescript-rules/SKILL.md` |
+| PostToolUse | `Write\|Edit\|MultiEdit` | `leo-prereqs.py` |  | hook-only |
 | PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |
 | PostToolUse | `Edit\|Write` | `leo-check-italian-apostrophe.sh` | PostToolUse advisory: straight apostrophe between letters in newly written glossary/locale copy (Italian uses ’). | hook-only |
 | PostToolUse | `ExitPlanMode` | `leo-plan-compact-reminder.sh` | PostToolUse(ExitPlanMode): after a plan is approved, tell Claude to have the session compacted before executing. | hook-only |

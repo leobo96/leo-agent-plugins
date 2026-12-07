@@ -57,7 +57,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-typescript-rules | leo-core | Core · Type rules |
 | leo-agent-behavior-rules | leo-core | Core · Agent behavior |
 | leo-engineer-roles | leo-core | Core · Role definitions |
-| leo-skill-discovery-installer | leo-personal-life-plugin | Personal-life · Skill discovery |
+| leo-skill-discovery-installer | leo-core | Core · Skill discovery |
 | leo-convention-audit | leo-reviewer | Reviewer sidecar · Convention audit |
 | leo-ci-failure-fixer | leo-reviewer | Reviewer sidecar · CI fix |
 | leo-frontend-load-speed | leo-reviewer | Reviewer sidecar · Load speed |
