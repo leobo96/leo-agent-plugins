@@ -23,7 +23,7 @@ plugins = {
     },
     'leo-product-qa': {
         'name': 'leo-product-qa',
-        'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.',
+        'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping, convention audit, frontend load speed, design critique review.',
         'skills': ['./skills/']
     },
     'leo-orchestrator-helpers': {
@@ -34,16 +34,6 @@ plugins = {
     'leo-product-design-ui': {
         'name': 'leo-product-design-ui',
         'description': 'Designer UI/UX skills: canvas spec, UI motion, prototype design, user journey flow, UX rules.',
-        'skills': ['./skills/']
-    },
-    'leo-product-design-review': {
-        'name': 'leo-product-design-review',
-        'description': 'Designer review hand skill: design critique review — audited by reviewer sidecar.',
-        'skills': ['./skills/']
-    },
-    'leo-product-review': {
-        'name': 'leo-product-review',
-        'description': 'Product code review skills: convention audit, frontend load speed — reviews what the coder hand produces.',
         'skills': ['./skills/']
     },
     'leo-product-ideate': {

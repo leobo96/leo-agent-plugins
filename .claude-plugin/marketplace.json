@@ -29,18 +29,6 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-product-design-review",
-      "source": "./plugins/leo-product-design-review",
-      "description": "Designer review hand skill: design critique review \u2014 audited by reviewer sidecar.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-product-review",
-      "source": "./plugins/leo-product-review",
-      "description": "Code reviewer skills: convention audit, frontend load speed \u2014 reviews what the coder hand produces.",
-      "version": "0.1.0"
-    },
-    {
       "name": "leo-product-ideate",
       "source": "./plugins/leo-product-ideate",
       "description": "Product ideation skills: turn ideas into PRDs and tracker work.",
@@ -73,7 +61,7 @@
     {
       "name": "leo-product-qa",
       "source": "./plugins/leo-product-qa",
-      "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
+      "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping, convention audit, frontend load speed, design critique review.",
       "version": "0.1.0"
     },
     {

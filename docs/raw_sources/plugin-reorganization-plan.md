@@ -40,7 +40,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-analytics-tracking-audit | leo-product-operate | Product · Operate · Analytics |
 | leo-write-support-articles | leo-product-operate | Product · Operate · Support |
 | leo-design-canvas-spec | leo-designer | Designer · Canvas spec |
-| leo-design-critique-review | leo-designer | Designer · Designer-review |
+| leo-design-critique-review | leo-product-qa | QA · Design critique |
 | leo-ui-motion-rules | leo-designer | Designer · UI motion |
 | leo-ui-prototype-design | leo-designer | Designer · Prototype |
 | leo-user-journey-flow-design | leo-designer | Designer · User journey |
@@ -57,9 +57,9 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-agent-behavior-rules | leo-shared-core | Core · Agent behavior |
 | leo-engineer-roles | leo-shared-core | Core · Role definitions |
 | leo-skill-discovery-installer | leo-shared-core | Core · Skill discovery |
-| leo-convention-audit | leo-reviewer | Reviewer sidecar · Convention audit |
+| leo-convention-audit | leo-product-qa | QA · Convention audit |
 | leo-ci-failure-fixer | leo-platform | Platform · CI fix |
-| leo-frontend-load-speed | leo-reviewer | Reviewer sidecar · Load speed |
+| leo-frontend-load-speed | leo-product-qa | QA · Load speed |
 | leo-monorepo-health-check | leo-product-operate | Product · Operate · Monorepo health |
 | leo-test-suite-audit | leo-product-qa | QA · Test audit |
 | leo-qa-sign-off | leo-product-qa | QA · Sign-off gate |

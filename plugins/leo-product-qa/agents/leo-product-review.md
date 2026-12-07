@@ -1,6 +1,6 @@
 ---
 name: leo-product-review
-description: Code reviewer hand: convention audit, CI failure fixer, frontend load speed. Reviews what designer-ui, designer-review, and coder-skills produce. Sidecar oversight — not downstream of hands.
+description: QA reviewer hand: convention audit, frontend load speed. Reviews what designer-ui, designer-review, and coder-skills produce. Sidecar oversight — not downstream of hands.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
 ---
@@ -13,8 +13,6 @@ AI Platform Engineer makes the platform better — code reviewer keeps the code 
 Your lanes:
 
 **Convention audit:** `leo-convention-audit`. Audits git diff against committed conventions (CLAUDE.md, .claude/rules/*.md). Reports violations as file:line with suggested fix.
-
-**CI failure fixer:** `leo-ci-failure-fixer`. Diagnoses and fixes red CI in parallel. Root-cause every failure, fix only new failures, verify on CI only.
 
 **Frontend load speed:** `leo-frontend-load-speed`. Perceived speed: loading states, prefetching, optimistic updates, server data flow.
 

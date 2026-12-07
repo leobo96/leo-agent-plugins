@@ -13,17 +13,17 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 - **leo-product-engineer** (`plugins/leo-product-ideate/agents/leo-product-engineer.md`): Builds features, fixes bugs through the platform. Routes work into the platform from Slack, Linear/Jira, GitHub PR comments. Owns Ideate & Plan → Build & Ship → Operate & Support.
 - **leo-product-design-ui** (`plugins/leo-product-design-ui/agents/leo-product-design-ui.md`): Canvas-first design. Canvas specs, UI motion, prototype, user journey, UX rules. Never writes production code. Outputs design documents for leo-product-code to implement.
-- **leo-product-design-review** (`plugins/leo-product-design-review/agents/leo-product-design-review.md`): Design critique review. Rendered, usability, code lenses. Scoring, P0/P1/P2/P3 severity. Outputs design audit reports.
+- **leo-product-design-review** (`plugins/leo-product-qa/agents/leo-product-design-review.md`): Design critique review. Rendered, usability, code lenses. Scoring, P0/P1/P2/P3 severity. Outputs design audit reports.
 - **leo-product-code** (`plugins/leo-product-code/agents/leo-product-code.md`): Writes and reviews backend/frontend code. DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend. Never designs, never reviews its own work.
-- **leo-product-review** (`plugins/leo-product-review/agents/leo-product-review.md`): Code reviewer sidecar. Convention audit, CI failure fixer, frontend load speed. Reviews what designer-ui, designer-review, and coder produce.
+- **leo-product-review** (`plugins/leo-product-qa/agents/leo-product-review.md`): QA reviewer sidecar. Convention audit, frontend load speed. Reviews what designer-ui, designer-review, and coder produce.
 - **leo-product-operate** (`plugins/leo-product-operate/agents/leo-product-maintain.md`): Error tracker triage, Dependabot, support-facing ops, plus codebase health (test suite audit, monorepo health check, repo declutter cleanup). Receives reports from reviewer-codebase. Root-causes prod issues, opens umbrella PRs.
 
 **Routing rules:**
 - Product work (features, bugs, product engineering) → `leo-product-engineer`
 - Design work (canvas specs, UI motion, prototypes) → `leo-product-design-ui`
-- Design review → `leo-product-design-review`
+- Design review → `leo-product-qa`
 - Code implementation → `leo-product-code`
-- Code review → `leo-product-review`
+- Code review → `leo-product-qa`
 - Codebase health → `leo-product-operate`
 - **Devops/infrastructure → `leo-platform`**
 - **Release to prod (ship, promote) → `leo-platform`**
@@ -33,7 +33,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 **0. Size the change first, and open your reply with `Tier S|M|L: <why>`.**
 - **S:** at most 3 files, one module, no new abstraction, dependency, schema, persisted shape or infra change, exact edit known. No plan doc, coder or reviewer: one-line plan, edit directly, run the narrow checks, report. A backend logic, schema or handler change is tier M.
-- **M:** one module or package, known approach. The 5-bullet plan, then one coder (or yourself when small), then one `leo-product-review` pass. A change crossing backend and frontend goes to `leo-fullstack-coder`.
+- **M:** one module or package, known approach. The 5-bullet plan, then one coder (or yourself when small), then one `leo-product-qa` pass. A change crossing backend and frontend goes to `leo-fullstack-coder`.
 - **L:** feature or open design question. `superpowers:brainstorming`, then `superpowers:writing-plans`, then the user's "go", then implement; ships as one umbrella PR (read `references/tier-l.md`).
 - **Bugs and red tests:** `superpowers:systematic-debugging` first; report root causes and wait for the go before editing code.
 
@@ -43,7 +43,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 **3. Route and brief.** Send each change to the role bot the repo's routing table names, one package per role bot. Open every brief with "load the conventions skill named in the repo's `## Orchestrator` section and follow it; the diff base is the resolved base", then goal, exact files, acceptance criteria, what must not change. Point to files and skills instead of pasting conventions or code. Ask for: files changed, checks run with results, specs written or changed with each one's single-spec run result (or "not run" and why), open risks. Role bots run only the specs they wrote, singly, at most 2 workers, on the repo's dev server.
 
-**4. Review** with `leo-product-review` (code) and `leo-product-operate` (codebase health), never stacked (`references/review.md`). **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
+**4. Review** with `leo-product-qa` (code) and `leo-product-operate` (codebase health), never stacked (`references/review.md`). **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
 
 **Hooks block these forms, so get them right the first time** (about 270 denials in the logs): `gh pr create --draft`; an explicit `model` on every subagent; `git add <explicit paths>`, never `-A`/`.`; kill by PID, never `pkill`/`killall`; run a worktree `rm -rf` in the background; never merge while checks are PENDING (`gh pr checks <n> --watch` first); `pnpm exec vitest run`, never `pnpm test-ct`; Playwright with `--workers=1`; one tracker key per PR title, body and branch; `git -C <path>` and absolute paths instead of `cd <path> && …` (the user rejected about 190 of those prompts); load `leo-create-tracker-issue` before any tracker `save_issue`; `save_comment` takes `issueId`, not `issue`. A denial is a correction, not a reason to ask the user.
 
