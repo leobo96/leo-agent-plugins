@@ -20,7 +20,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 
 ## Prerequisites
 
-- Target plugin exists (e.g. `leo-product-code`, `leo-product-operate`, `leo-product-ideate`, `leo-platform-improve`, `leo-platform-self`, `leo-platform`)
+- Target plugin exists (e.g. `leo-product-code`, `leo-product-operate`, `leo-product-ideate`, `leo-dev-ex`, `leo-platform-self`, `leo-platform`)
 - The command folder exists under `plugins/leo-shared-commands/commands/<name>/`
 - `archive/leo-renames.tsv` is writable
 

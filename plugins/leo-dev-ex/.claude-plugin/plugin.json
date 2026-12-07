@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-platform-improve",
+  "name": "leo-dev-ex",
   "version": "0.1.0",
-  "description": "Platform improve skills: improve agent capabilities, set context for agents, change model mix.",
+  "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
   "author": {
     "name": "Leo"
   },

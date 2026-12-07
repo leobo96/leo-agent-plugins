@@ -56,9 +56,9 @@ plugins = {
         'description': 'Platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.',
         'skills': ['./skills/']
     },
-    'leo-platform-improve': {
-        'name': 'leo-platform-improve',
-        'description': 'Platform improve skills: improve agent capabilities, set context for agents, change model mix.',
+    'leo-dev-ex': {
+        'name': 'leo-dev-ex',
+        'description': 'DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.',
         'skills': ['./skills/']
     },
     'leo-platform-self': {

@@ -14,7 +14,7 @@
     { "id": "product-ideate", "label": "Product · Ideate & Plan", "variant": "normal" },
     { "id": "product-build", "label": "Product · Build & Ship", "variant": "normal" },
     { "id": "product-operate", "label": "Product · Operate & Support", "variant": "normal" },
-    { "id": "platform-improve", "label": "Platform · Improve Platform", "variant": "normal" },
+    { "id": "dev-ex", "label": "DevEx · Improve Developer Experience", "variant": "normal" },
     { "id": "platform-watch", "label": "Platform · Watch Productivity", "variant": "normal" },
     { "id": "platform-self", "label": "Platform · Self-Improvement", "variant": "normal" },
     { "id": "platform-infra", "label": "Platform · AI Infrastructure", "variant": "normal" },
@@ -33,9 +33,9 @@
     { "id": "analytics", "lane": "product-operate", "col": 0, "type": "backend", "label": "leo-analytics-tracking-audit", "sublabel": "Scorecard 0-10, gaps", "width": 185 },
     { "id": "support", "lane": "product-operate", "col": 1, "type": "backend", "label": "leo-write-support-articles", "sublabel": "AI inbox deflection", "width": 171 },
 
-    { "id": "improve-skills", "lane": "platform-improve", "col": 0, "type": "backend", "label": "Improve skills", "sublabel": "Upgrade agent capabilities", "width": 120 },
-    { "id": "set-context", "lane": "platform-improve", "col": 1, "type": "backend", "label": "Set context", "sublabel": "Shape what agents know", "width": 120 },
-    { "id": "change-model-mix", "lane": "platform-improve", "col": 2, "type": "backend", "label": "Change model mix", "sublabel": "Adjust model selection", "width": 120 },
+    { "id": "improve-skills", "lane": "dev-ex", "col": 0, "type": "backend", "label": "Improve skills", "sublabel": "Upgrade agent capabilities", "width": 120 },
+    { "id": "set-context", "lane": "dev-ex", "col": 1, "type": "backend", "label": "Set context", "sublabel": "Shape what agents know", "width": 120 },
+    { "id": "change-model-mix", "lane": "dev-ex", "col": 2, "type": "backend", "label": "Change model mix", "sublabel": "Adjust model selection", "width": 120 },
 
     { "id": "dora", "lane": "platform-watch", "col": 0, "type": "security", "label": "DORA cycle time", "sublabel": "Delivery speed", "width": 120 },
     { "id": "spend", "lane": "platform-watch", "col": 1, "type": "security", "label": "Spend", "sublabel": "Infrastructure cost", "width": 120 },

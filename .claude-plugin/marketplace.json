@@ -43,7 +43,7 @@
     {
       "name": "leo-product-operate",
       "source": "./plugins/leo-product-operate",
-      "description": "Product operate & support skills: analytics tracking audit, support articles, repo declutter cleanup, error tracker triage, Dependabot, hotfix, monorepo health check, test suite audit \u2014 codebase-wide audits and cleanups.",
+      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
       "version": "0.1.0"
     },
     {
@@ -71,9 +71,9 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-platform-improve",
-      "source": "./plugins/leo-platform-improve",
-      "description": "Platform improve skills: improve agent capabilities, set context for agents, change model mix.",
+      "name": "leo-dev-ex",
+      "source": "./plugins/leo-dev-ex",
+      "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
       "version": "0.1.0"
     },
     {

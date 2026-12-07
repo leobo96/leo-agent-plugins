@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-command-to-skill-alias` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-platform-improve/skills/leo-command-to-skill-alias/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-platform-improve/skills/leo-command-to-skill-alias/references/` — execution mechanics
+- `plugins/leo-dev-ex/skills/leo-command-to-skill-alias/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-dev-ex/skills/leo-command-to-skill-alias/references/` — execution mechanics
 
 Invoke the `leo-command-to-skill-alias` skill directly rather than this alias when possible.

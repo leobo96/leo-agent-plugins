@@ -60,22 +60,22 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-convention-audit | leo-product-qa | QA · Convention audit |
 | leo-ci-failure-fixer | leo-platform | Platform · CI fix |
 | leo-frontend-load-speed | leo-product-qa | QA · Load speed |
-| leo-monorepo-health-check | leo-product-operate | Product · Operate · Monorepo health |
+| leo-monorepo-health-check | leo-dev-ex | DevEx · Monorepo health |
 | leo-test-suite-audit | leo-product-qa | QA · Test audit |
 | leo-qa-sign-off | leo-product-qa | QA · Sign-off gate |
-| leo-session-prompt-audit | leo-platform-improve | Platform improve · Session audit |
-| leo-repo-declutter-cleanup | leo-product-operate | Product · Operate · Declutter |
+| leo-session-prompt-audit | leo-dev-ex | DevEx · Session audit |
+| leo-repo-declutter-cleanup | leo-dev-ex | DevEx · Declutter |
 | leo-triage-dependabot | leo-product-operate | Product · Dependabot |
 | leo-prod-error-triage | leo-product-operate | Maintain · Prod triage |
 | leo-nonprod-error-triage | leo-product-operate | Maintain · Non-prod triage |
 | leo-orchestrator-playbook-steps | leo-orchestrator-plan | Orchestrator · Playbook |
 | leo-orchestrator-sync-personal | leo-orchestrator-plan | Orchestrator · Sync personal |
 | leo-skill-policy-exec-refactor | leo-orchestrator-plan | Orchestrator · Policy/exec refactor |
-| leo-add-rule | leo-platform-improve | Platform improve · Add rule |
+| leo-add-rule | leo-dev-ex | DevEx · Add rule |
 | leo-backport | leo-platform | Platform · Release · Merge base |
 | leo-curate-wiki | leo-shared-commands | Commands · Curate wiki |
-| leo-find-enforcement-opportunities | leo-platform-improve | Platform improve · Find enforcement |
-| leo-fold-corpus-rules | leo-platform-improve | Platform improve · Fold corpus |
+| leo-find-enforcement-opportunities | leo-dev-ex | DevEx · Find enforcement |
+| leo-fold-corpus-rules | leo-dev-ex | DevEx · Fold corpus |
 | leo-handoff | leo-shared-commands | Commands · Handoff note |
 | leo-hotfix | leo-shared-commands | Commands · Production hotfix |
 | leo-scaffold-backend-module | leo-shared-commands | Commands · Scaffold backend |
