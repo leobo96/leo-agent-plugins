@@ -36,7 +36,7 @@
   <rect class="bg" width="1300" height="1100"/>
 
   <text x="20" y="30" class="title">AI Engineer Use-Case Flowchart</text>
-  <text x="20" y="50" class="subtitle">Product engineer (blue) · Platform engineer (purple) · Shared (amber)</text>
+  <text x="20" y="50" class="subtitle">Product engineer (blue) · Factory engineer (purple) · Shared (amber)</text>
 
   <!-- Swimlane backgrounds -->
   <rect x="20" y="70" width="630" height="100" class="lane-bg"/>
@@ -44,7 +44,7 @@
   <rect x="20" y="190" width="1260" height="900" class="lane-bg"/>
 
   <text x="35" y="92" class="lane-label">AI PRODUCT ENGINEER</text>
-  <text x="685" y="92" class="lane-label">AI PLATFORM ENGINEER</text>
+  <text x="685" y="92" class="lane-label">AI FACTORY ENGINEER</text>
   <text x="35" y="212" class="lane-label">SHARED — both roles</text>
 
   <!-- Product engineer flow -->
@@ -96,7 +96,7 @@
     <text x="265" y="622" class="node-desc">AI inbox deflection</text>
   </g>
 
-  <!-- Platform engineer flow -->
+  <!-- Factory engineer flow -->
   <g id="platform-flow">
     <!-- Backend -->
     <rect x="685" y="240" width="140" height="55" class="node node-platform"/>
