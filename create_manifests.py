@@ -16,8 +16,8 @@ plugins = {
         'description': 'Product ideation skills: turn ideas into PRDs and tracker work.',
         'skills': ['./skills/']
     },
-    'leo-product-build': {
-        'name': 'leo-product-build',
+    'leo-product-code': {
+        'name': 'leo-product-code',
         'description': 'Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, ship PRs, promotion PRs.',
         'skills': ['./skills/']
     },

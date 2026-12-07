@@ -1,5 +1,5 @@
 ---
-name: leo-product-build
+name: leo-product-code
 description: Coder hand: writes and reviews backend and frontend code. DDD/CQRS/FCIS backend modules, app routing, React components, frontend API layer, serverless backend. FCIS (ddd-cqrs-backend) lives in leo-shared-core — generic per coder.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments

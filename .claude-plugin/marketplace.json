@@ -59,8 +59,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-product-build",
-      "source": "./plugins/leo-product-build",
+      "name": "leo-product-code",
+      "source": "./plugins/leo-product-code",
       "description": "Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, ship PRs, promotion PRs.",
       "version": "0.1.0"
     },

@@ -18,7 +18,7 @@ A command related to product or factory workflow should live as a skill in its r
 
 ## Prerequisites
 
-- Target plugin exists (e.g. `leo-product-build`, `leo-product-maintain`, `leo-product-ideate`, `leo-factory-improve`, `leo-factory-watch`, `leo-factory-self`, `leo-factory-infra`)
+- Target plugin exists (e.g. `leo-product-code`, `leo-product-maintain`, `leo-product-ideate`, `leo-factory-improve`, `leo-factory-watch`, `leo-factory-self`, `leo-factory-infra`)
 - The command folder exists under `plugins/leo-shared-commands/commands/<name>/`
 - `archive/leo-renames.tsv` is writable
 
@@ -102,14 +102,14 @@ Commit all changes together.
 
 | Command | Skill plugin | Alias command |
 |---|---|---|
-| `leo-ship` | `leo-product-build` | `leo-ship` |
+| `leo-ship` | `leo-product-code` | `leo-ship` |
 | `leo-hotfix` | `leo-product-maintain` | `leo-hotfix` |
-| `leo-backport` | `leo-product-build` | `leo-backport` |
-| `leo-retarget-branch` | `leo-product-build` | `leo-retarget-branch` |
-| `leo-promote` | `leo-product-build` | `leo-promote` |
+| `leo-backport` | `leo-product-code` | `leo-backport` |
+| `leo-retarget-branch` | `leo-product-code` | `leo-retarget-branch` |
+| `leo-promote` | `leo-product-code` | `leo-promote` |
 | `leo-create-tracker-issue` | `leo-product-ideate` | `leo-create-tracker-issue` |
-| `leo-scaffold-backend-module` | `leo-product-build` | `leo-scaffold-backend-module` |
-| `leo-extract-components` | `leo-product-build` | `leo-extract-components` |
+| `leo-scaffold-backend-module` | `leo-product-code` | `leo-scaffold-backend-module` |
+| `leo-extract-components` | `leo-product-code` | `leo-extract-components` |
 | `leo-triage-dependabot` | `leo-product-maintain` | `leo-triage-dependabot` |
 | `leo-triage-sentry-prod` | `leo-product-maintain` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-product-maintain` | `leo-triage-sentry-nonprod` |

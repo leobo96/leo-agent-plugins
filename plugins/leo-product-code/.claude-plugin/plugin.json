@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-product-build",
+  "name": "leo-product-code",
   "version": "0.1.0",
   "description": "Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, ship PRs, promotion PRs, plus DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.",
   "author": {

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-retarget-branch` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-product-build/skills/leo-retarget-branch/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-product-build/skills/leo-retarget-branch/references/` — execution mechanics
+- `plugins/leo-product-code/skills/leo-retarget-branch/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-code/skills/leo-retarget-branch/references/` — execution mechanics
 
 Invoke the `leo-retarget-branch` skill directly rather than this alias when possible.

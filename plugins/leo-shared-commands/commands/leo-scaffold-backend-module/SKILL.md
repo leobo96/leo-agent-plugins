@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-scaffold-backend-module` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-product-build/skills/leo-scaffold-backend-module/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-product-build/skills/leo-scaffold-backend-module/references/` — execution mechanics
+- `plugins/leo-product-code/skills/leo-scaffold-backend-module/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-code/skills/leo-scaffold-backend-module/references/` — execution mechanics
 
 Invoke the `leo-scaffold-backend-module` skill directly rather than this alias when possible.

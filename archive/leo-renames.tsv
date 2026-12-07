@@ -112,6 +112,7 @@ plugin	leo-coder	leo-coder-build	word
 plugin	leo-maintainer	leo-maintainer-operate	word
 plugin	leo-ideation	leo-product-ideate	word
 plugin	leo-implementation	leo-product-build	word
+plugin	leo-product-build	leo-product-code	word
 plugin	leo-deployment	leo-product-operate	word
 plugin	leo-verification	leo-shared-verify	word
 plugin	leo-factory	leo-factory-infra	word

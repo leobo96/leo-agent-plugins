@@ -12,7 +12,7 @@ git mv plugins/leo-core-plugin/skills/leo-engineer-roles plugins/leo-shared-core
 echo "=== Moving skills from leo-orchestrator-skills/skills/ ==="
 git mv plugins/leo-orchestrator-skills/skills/leo-product-idea-to-prd plugins/leo-product-ideate/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-prd-to-tracker-work plugins/leo-product-ideate/skills/
-git mv plugins/leo-orchestrator-skills/skills/leo-coder-spec-driven plugins/leo-product-build/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-coder-spec-driven plugins/leo-product-code/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-orchestrator-playbook-steps plugins/leo-orchestrator-plan/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-orchestrator-sync-personal plugins/leo-orchestrator-plan/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-skill-policy-exec-refactor plugins/leo-orchestrator-plan/skills/
@@ -26,14 +26,14 @@ git mv plugins/leo-designer-skills/skills/leo-user-journey-flow-design plugins/l
 git mv plugins/leo-designer-skills/skills/leo-ux-rules plugins/leo-designer/skills/
 
 echo "=== Moving skills from leo-coder-skills/skills/ ==="
-# → leo-product-build/skills/
-git mv plugins/leo-coder-skills/skills/leo-serverless-backend plugins/leo-product-build/skills/
-git mv plugins/leo-coder-skills/skills/leo-ddd-cqrs-backend plugins/leo-product-build/skills/
-git mv plugins/leo-coder-skills/skills/leo-frontend-api-layer plugins/leo-product-build/skills/
-git mv plugins/leo-coder-skills/skills/leo-react-component-rules plugins/leo-product-build/skills/
-git mv plugins/leo-coder-skills/skills/leo-app-routing-rules plugins/leo-product-build/skills/
-# → leo-product-build/skills/
-git mv plugins/leo-coder-skills/skills/leo-debug-bug-fix-verification plugins/leo-product-build/skills/
+# → leo-product-code/skills/
+git mv plugins/leo-coder-skills/skills/leo-serverless-backend plugins/leo-product-code/skills/
+git mv plugins/leo-coder-skills/skills/leo-ddd-cqrs-backend plugins/leo-product-code/skills/
+git mv plugins/leo-coder-skills/skills/leo-frontend-api-layer plugins/leo-product-code/skills/
+git mv plugins/leo-coder-skills/skills/leo-react-component-rules plugins/leo-product-code/skills/
+git mv plugins/leo-coder-skills/skills/leo-app-routing-rules plugins/leo-product-code/skills/
+# → leo-product-code/skills/
+git mv plugins/leo-coder-skills/skills/leo-debug-bug-fix-verification plugins/leo-product-code/skills/
 # → leo-shared-verify/skills/
 git mv plugins/leo-coder-skills/skills/leo-preflight-checks plugins/leo-shared-verify/skills/
 # → leo-product-operate/skills/

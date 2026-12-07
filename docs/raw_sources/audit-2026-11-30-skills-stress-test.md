@@ -124,4 +124,4 @@ Six reviewers fire on "review this diff or UI": `leo-reviewer` (agent), `leo-con
 2. F2 + F3 for the coders: one change that moves shared text into `leo-coder-spec-driven`, trims each agent to its few unique lines, and makes stack skills on-demand (the `leo-fullstack-coder` pattern). Biggest saving: about 20-35 KB less preload per coder.
 3. F4: trim `leo-reviewer` and drop its `leo-coding-principles` preload.
 4. F6: dedupe the two design skills.
-5. F5 and F7 only after an eval shows the merged skills still trigger. An option for F3: merge `leo-backend-coder` and `leo-frontend-coder` into one `leo-product-build`; skipped here because repos name those agents in their `## Orchestrator` Routing key, so a rename breaks them.
+5. F5 and F7 only after an eval shows the merged skills still trigger. An option for F3: merge `leo-backend-coder` and `leo-frontend-coder` into one `leo-product-code`; skipped here because repos name those agents in their `## Orchestrator` Routing key, so a rename breaks them.
