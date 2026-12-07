@@ -86,7 +86,6 @@ HOOKS = {
 NO_SOURCE = {
     'leo-no-fields-update',
     'leo-no-static-async-method',
-    'leo-pre-push-typecheck.sh',
     'leo-guard-lockfiles.sh',
     'leo-guard-subagent-model.py',
     'leo-guard-linear-issue-body.sh',

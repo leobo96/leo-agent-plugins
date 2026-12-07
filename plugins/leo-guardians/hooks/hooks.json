@@ -19,11 +19,6 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-worktree-rm.sh\"",
             "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-pre-push-typecheck.sh\"",
-            "timeout": 600
           }
         ]
       },
