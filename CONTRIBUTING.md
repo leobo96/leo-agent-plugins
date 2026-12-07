@@ -95,6 +95,20 @@ One file per section under `tests/cases/`, helpers in `tests/lib.sh`. The suite 
 and must be green before a push. Pass a biome binary as the first argument to also run
 the Grit checks.
 
+## Evals
+
+Every skill carries `eval/<skill>-eval.sh`: a standalone shell script (run it from any
+cwd) that checks SKILL.md frontmatter, that every `references/` link resolves, and that
+every file in `scripts/` passes a syntax check (`py_compile` for Python, `bash -n` for
+shell, `node --check` for mjs). Skills with executable mechanics add a behavioral smoke
+test — e.g. `leo-dev-ex-add-rule` asserts dry-run writes nothing, the real run applies,
+and a re-run is idempotent; `conventions-review` asserts it surfaces an added line from a
+diff.
+
+Case `tests/cases/27-skill-evals.sh` runs every `eval/*-eval.sh` and fails the suite on
+any non-zero exit, so add an eval for every new skill and keep it in step with the skill's
+mechanics.
+
 ## Releasing
 
 1. Bump the version in both manifests (`plugins/<plugin>/.claude-plugin/plugin.json` and
