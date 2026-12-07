@@ -47,8 +47,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-maintainer-operate",
-      "source": "./plugins/leo-maintainer-operate",
+      "name": "leo-product-maintain",
+      "source": "./plugins/leo-product-maintain",
       "description": "Maintainer skills: error tracker triage, Dependabot, customer-support-facing ops.",
       "version": "0.1.0"
     },

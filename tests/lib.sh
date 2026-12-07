@@ -10,7 +10,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-designer"
   "$SRC/plugins/leo-product-review"
   "$SRC/plugins/leo-factory-review"
-  "$SRC/plugins/leo-maintainer-operate"
+  "$SRC/plugins/leo-product-maintain"
   "$SRC/plugins/leo-shared-commands"
   "$SRC/plugins/leo-product-ideate"
   "$SRC/plugins/leo-product-build"

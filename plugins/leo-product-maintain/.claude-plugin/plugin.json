@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-maintainer-operate",
+  "name": "leo-product-maintain",
   "version": "0.1.0",
-  "description": "Maintainer skills: error tracker triage, Dependabot, customer-support-facing ops.",
+  "description": "Product maintenance skills: error tracker triage, Dependabot, customer-support-facing ops.",
   "author": {
     "name": "Leo"
   },

@@ -52,8 +52,8 @@ plugins = {
         'description': 'Factory codebase review skills: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup — codebase health oversight.',
         'skills': ['./skills/']
     },
-    'leo-maintainer-operate': {
-        'name': 'leo-maintainer-operate',
+    'leo-product-maintain': {
+        'name': 'leo-product-maintain',
         'description': 'Maintainer skills: error tracker triage, Dependabot, customer-support-facing ops.',
         'skills': ['./skills/']
     },

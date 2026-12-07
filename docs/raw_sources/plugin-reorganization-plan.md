@@ -22,7 +22,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-product-build | `plugins/leo-product-build/` | Layer 3 — Coder (hand) | coder-review, FCIS per coder + backend, frontend |
 | leo-reviewer | `plugins/leo-reviewer/` | Layer 3 — Reviewer sidecar | audits designer/coder, reports to maintainer |
 | leo-factory-infra | `plugins/leo-factory-infra/` | Layer 3 — Factory (independent) | infra mgmt, improve, watch, self-improve |
-| leo-maintainer-operate | `plugins/leo-maintainer-operate/` | Layer 4 — Maintain | triage, Dependabot, Sentry |
+| leo-product-maintain | `plugins/leo-product-maintain/` | Layer 4 — Maintain | triage, Dependabot, Sentry |
 | leo-shared-commands | `plugins/leo-shared-commands/` | User-only commands | disable-model-invocation: true |
 | leo-personal-life | `plugins/leo-personal-life/` | Personal life tooling | unchanged |
 
@@ -65,9 +65,9 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-test-suite-audit | leo-reviewer | Reviewer sidecar · Test suite audit |
 | leo-session-prompt-audit | leo-reviewer | Reviewer sidecar · Session audit |
 | leo-repo-declutter-cleanup | leo-reviewer | Reviewer sidecar · Declutter |
-| leo-dependabot-pr-triage | leo-maintainer-operate | Maintain · Dependabot |
-| leo-nonprod-error-triage | leo-maintainer-operate | Maintain · Non-prod triage |
-| leo-prod-error-triage | leo-maintainer-operate | Maintain · Prod triage |
+| leo-dependabot-pr-triage | leo-product-maintain | Maintain · Dependabot |
+| leo-nonprod-error-triage | leo-product-maintain | Maintain · Non-prod triage |
+| leo-prod-error-triage | leo-product-maintain | Maintain · Prod triage |
 | leo-orchestrator-playbook-steps | leo-orchestrator-plan | Orchestrator · Playbook |
 | leo-orchestrator-sync-personal | leo-orchestrator-plan | Orchestrator · Sync personal |
 | leo-skill-policy-exec-refactor | leo-orchestrator-plan | Orchestrator · Policy/exec refactor |

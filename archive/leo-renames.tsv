@@ -121,3 +121,5 @@ plugin	leo-product-ui	leo-product-design-ui	word
 
 plugin	leo-reviewer-code	leo-product-review	word
 plugin	leo-reviewer-codebase	leo-factory-review	word
+
+plugin	leo-maintainer-operate	leo-product-maintain	word
