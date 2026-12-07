@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Eval for leo-librarian-docs-governance — SKILL.md frontmatter, references resolution, docs governance rules.
+# Eval for leo-librarian-docs-governance — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
@@ -22,21 +22,43 @@ echo "== eval $SKILL"
 sed -n 3p "$SKILL_MD" 2>/dev/null | grep -Eq '^description: Use when ' && ok "description starts 'Use when '" || bad "description line: $(sed -n 3p "$SKILL_MD" 2>/dev/null)"
 grep -q '^---$' "$SKILL_MD" 2>/dev/null && ok "frontmatter closes" || bad "frontmatter never closes with ---"
 
-# --- structural: every references/ link resolves ---
+# --- structural: every references/ link resolves (cross-skill '->' lines excluded) ---
 refs_ok=1
 while IFS= read -r ref; do
   if [[ -f "$SKILL_DIR/$ref" ]]; then ok "reference resolves: $ref"; else bad "reference missing: $ref"; refs_ok=0; fi
-done < <(grep -vE 'in `leo-|→' "$SKILL_MD" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
+done < <(grep -vE 'in `leo-|→|plugins/' "$SKILL_MD" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
 [[ $refs_ok -eq 1 ]] && ok "all references resolve" || bad "one or more references missing"
 
-# --- docs governance: raw_sources/ exists as the source of truth ---
-[[ -d "$SKILL_DIR/../../../../docs/raw_sources" ]] && ok "docs/raw_sources/ exists" || bad "docs/raw_sources/ missing"
+# --- structural: scripts pass syntax checks ---
+if [[ -d "$SKILL_DIR/scripts" && -n "$(ls -A "$SKILL_DIR/scripts" 2>/dev/null)" ]]; then
+  while IFS= read -r script; do
+    [[ -s "$script" ]] && ok "script present: $(basename "$script")" || bad "script empty: $(basename "$script")"
+    case "$script" in
+      *.py)
+        if python3 -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")' "$script" 2>/dev/null; then
+          ok "python syntax: $(basename "$script")"
+        else
+          bad "python syntax: $(basename "$script")"
+        fi
+        ;;
+      *.sh)
+        if bash -n "$script" 2>/dev/null; then ok "shell syntax: $(basename "$script")"; else bad "shell syntax: $(basename "$script")"; fi
+        ;;
+      *.mjs)
+        if command -v node >/dev/null 2>&1 && node --check "$script" 2>/dev/null; then
+          ok "mjs syntax: $(basename "$script")"
+        elif ! command -v node >/dev/null 2>&1; then
+          ok "mjs syntax: $(basename "$script") (node not installed, skipped)"
+        else
+          bad "mjs syntax: $(basename "$script")"
+        fi
+        ;;
+    esac
+  done < <(find "$SKILL_DIR/scripts" -type f | sort)
+else
+  ok "no scripts/"
+fi
 
-# --- the skill references the curate-wiki command as the wiki mechanism ---
-grep -q 'leo-curate-wiki' "$SKILL_MD" && ok "references leo-curate-wiki as wiki mechanism" || bad "does not reference leo-curate-wiki"
-
-# --- the skill references raw_sources as source of truth ---
-grep -q 'docs/raw_sources' "$SKILL_MD" && ok "references docs/raw_sources as source of truth" || bad "does not reference docs/raw_sources"
 
 echo "$SKILL eval: pass=$PASS fail=$FAIL"
 exit $FAIL

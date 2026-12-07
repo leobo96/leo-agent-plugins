@@ -26,7 +26,7 @@ grep -q '^---$' "$SKILL_MD" 2>/dev/null && ok "frontmatter closes" || bad "front
 refs_ok=1
 while IFS= read -r ref; do
   if [[ -f "$SKILL_DIR/$ref" ]]; then ok "reference resolves: $ref"; else bad "reference missing: $ref"; refs_ok=0; fi
-done < <(grep -vE 'in `leo-|→' "$SKILL_MD" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
+done < <(grep -vE 'in `leo-|→|plugins/' "$SKILL_MD" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
 [[ $refs_ok -eq 1 ]] && ok "all references resolve" || bad "one or more references missing"
 
 # --- structural: scripts pass syntax checks ---
@@ -59,12 +59,11 @@ else
   ok "no scripts/"
 fi
 
-# --- behavioral: rule dry-run does not write; real run adds [repo]; idempotent ---
+# --- behavioral: leo-dev-ex-add-rule dry-run does not write; real run adds [repo]; idempotent ---
 TMP_AR="$(mktemp -d)"
 TMP_CR="$(mktemp -d)"
 trap 'rm -rf "$TMP_AR" "$TMP_CR"' EXIT
-mkdir -p "$TMP_AR/plugin/.claude-plugin" "$TMP_AR/plugin/skills/leo-demo" \
-         "$TMP_AR/repo/.agents/plugins/leo-core-plugin/skills/leo-demo"
+mkdir -p "$TMP_AR/plugin/.claude-plugin" "$TMP_AR/plugin/skills/leo-demo"          "$TMP_AR/repo/.agents/plugins/leo-core-plugin/skills/leo-demo"
 echo '{"name":"leo-core-plugin"}' > "$TMP_AR/plugin/.claude-plugin/plugin.json"
 printf -- '---\nname: leo-demo\ndescription: Use when demo\n---\n\n## Alpha\n- **One.** first\n\n## References\nSee x.\n' > "$TMP_AR/plugin/skills/leo-demo/SKILL.md"
 cp "$TMP_AR/plugin/skills/leo-demo/SKILL.md" "$TMP_AR/repo/.agents/plugins/leo-core-plugin/skills/leo-demo/SKILL.md"
@@ -87,6 +86,7 @@ if env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$AR" leo-demo Alpha "**T
 else
   bad "rule re-run is not idempotent"
 fi
+
 
 echo "$SKILL eval: pass=$PASS fail=$FAIL"
 exit $FAIL

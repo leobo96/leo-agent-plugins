@@ -61,14 +61,15 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-soft-skills-agent-behavior-rules` | leo-soft-skills | Soft skills |
 | `leo-soft-skills-engineer-roles` | leo-soft-skills | Soft skills |
 | `leo-soft-skills-repo-concepts` | leo-soft-skills | Soft skills |
-| `leo-soft-skills-superpowers-stand-ins` | leo-soft-skills | Soft skills |
-|| `leo-dev-ex-skill-policy-exec-refactor` | leo-dev-ex | DevEx (meta) |
+|| `leo-soft-skills-superpowers-stand-ins` | leo-soft-skills | Soft skills |
+||| `leo-soft-skills-dev-servers` | leo-soft-skills | Soft skills |
+||| `leo-dev-ex-skill-policy-exec-refactor` | leo-dev-ex | DevEx (meta) |
 || `leo-dev-ex-command-to-skill-alias` | leo-dev-ex | DevEx (meta) |
 ||| `leo-librarian-curate-wiki` | leo-librarian | Librarian (wiki curation) |
 ||| `leo-ctpo-assign-issue` | leo-ctpo | Tech Lead / EM |
 || `leo-librarian-docs-governance` | leo-librarian | Librarian (docs governance) |
 
-Commands that stay as commands (user-invoked, no skill counterpart): `leo-dev-servers`, `leo-install-prerequisites`, `leo-triage-sentry-nonprod`, `leo-triage-sentry-prod`. Alias commands (same name as their skill, thin wrappers in `plugins/leo-admin-commands/commands/`): `leo-curate-wiki`, `leo-handoff`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`, `leo-whats-next`, `leo-write-team-messages`.
+Commands that stay as commands (user-invoked, no skill counterpart): `leo-install-prerequisites`, `leo-triage-sentry-nonprod`, `leo-triage-sentry-prod`. Alias commands (same name as their skill, thin wrappers in `plugins/leo-admin-commands/commands/`): `leo-curate-wiki`, `leo-dev-servers`, `leo-handoff`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`, `leo-whats-next`, `leo-write-team-messages`.
 
 ## Skill notes
 

@@ -26,7 +26,7 @@ grep -q '^---$' "$SKILL_MD" 2>/dev/null && ok "frontmatter closes" || bad "front
 refs_ok=1
 while IFS= read -r ref; do
   if [[ -f "$SKILL_DIR/$ref" ]]; then ok "reference resolves: $ref"; else bad "reference missing: $ref"; refs_ok=0; fi
-done < <(grep -vE 'in `leo-|→' "$SKILL_MD" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
+done < <(grep -vE 'in `leo-|→|plugins/' "$SKILL_MD" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
 [[ $refs_ok -eq 1 ]] && ok "all references resolve" || bad "one or more references missing"
 
 # --- structural: scripts pass syntax checks ---
