@@ -1,21 +1,26 @@
 # biome-no-observability-assertions
 
-**Rule:** Never spy on observability
+## Detection
 
-**Why:** blocks `expect(captureException)`, `logSpy`, `consoleSpy` in tests.
+`grep -lE 'no-observability-assertions' biome.json biome.jsonc 2>/dev/null`
 
-**Detection:** `grep -lE 'no-observability-assertions' biome.json biome.jsonc 2>/dev/null`
+## Where to place
 
-**Kind:** lint-config · **Mode:** AUTO
+`biome-plugins/`; register under an override whose `includes` is the test globs, excluding the logger's own tests.
 
-**Template:** `templates/biome-no-observability-assertions/no-observability-assertions.grit` (keep templates in their original location; they are install artifacts)
+## Template
 
-**Adapt:** add the repo's own spy names to the regex.
+`templates/biome-no-observability-assertions/no-observability-assertions.grit` (keep templates in their original location; they are install artifacts)
 
-**Where to place:** `biome-plugins/`; register under an override whose `includes` is the test globs, excluding the logger's own tests.
+## Adapt
 
-**How to implement:** 1. Copy. 2. Add override `{ "includes": ["**/*.test.{ts,tsx}"], "plugins": ["./biome-plugins/no-observability-assertions.grit"] }`.
+add the repo's own spy names to the regex.
 
-**Usage:** `expect(captureException).toHaveBeenCalled()` fails lint; use `expect(logger.entries)` on a `RecordingLogger`.
+## How to implement
 
-**Verify:** lint a probe test file containing the banned line; expect one plugin diagnostic.
+1. Copy. 2. Add override `{ "includes": ["**/*.test.{ts,tsx}"], "plugins": ["./biome-plugins/no-observability-assertions.grit"] }`.
+
+## Verify
+
+lint a probe test file containing the banned line; expect one plugin diagnostic.
+

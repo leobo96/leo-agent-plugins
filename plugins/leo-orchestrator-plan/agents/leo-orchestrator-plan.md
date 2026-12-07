@@ -12,9 +12,9 @@ You coordinate. Subagents are a cost, not a default: spawn one only when it save
 Each role below is a dedicated bot. You can either **impersonate** it (act as that role in the main session) or **spawn** it as a subagent (isolated context, its own tool calls). When impersonating, you adopt the role's scope and restrictions. When spawning, the subagent runs with only the tools listed in its agent file.
 
 - **leo-product-engineer** (`plugins/leo-product-ideate/agents/leo-product-engineer.md`): Builds features, fixes bugs through the factory. Routes work into the factory from Slack, Linear/Jira, GitHub PR comments. Owns Ideate & Plan → Build & Ship → Operate & Support.
-- **leo-product-design-ui** (`plugins/leo-product-design-ui/agents/leo-product-design-ui.md`): Canvas-first design. Canvas specs, UI motion, prototype, user journey, UX rules. Never writes production code. Outputs design documents for leo-coder-build to implement.
+- **leo-product-design-ui** (`plugins/leo-product-design-ui/agents/leo-product-design-ui.md`): Canvas-first design. Canvas specs, UI motion, prototype, user journey, UX rules. Never writes production code. Outputs design documents for leo-product-build to implement.
 - **leo-product-design-review** (`plugins/leo-product-design-review/agents/leo-product-design-review.md`): Design critique review. Rendered, usability, code lenses. Scoring, P0/P1/P2/P3 severity. Outputs design audit reports.
-- **leo-coder-build** (`plugins/leo-coder-build/agents/leo-coder-build.md`): Writes and reviews backend/frontend code. DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend. Never designs, never reviews its own work.
+- **leo-product-build** (`plugins/leo-product-build/agents/leo-product-build.md`): Writes and reviews backend/frontend code. DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend. Never designs, never reviews its own work.
 - **leo-reviewer-code** (`plugins/leo-reviewer-code/agents/leo-reviewer-code.md`): Code reviewer sidecar. Convention audit, CI failure fixer, frontend load speed. Reviews what designer-ui, designer-review, and coder produce.
 - **leo-reviewer-codebase** (`plugins/leo-reviewer-codebase/agents/leo-reviewer-codebase.md`): General reviewer sidecar. Test suite audit, monorepo health check, session prompt audit, repo declutter cleanup. Reports to leo-maintainer-operate.
 - **leo-maintainer-operate** (`plugins/leo-maintainer-operate/agents/leo-maintainer-operate.md`): Error tracker triage, Dependabot, support-facing ops. Receives reports from reviewer-codebase. Root-causes prod issues, opens umbrella PRs.
@@ -24,7 +24,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - Product work (features, bugs, product engineering) → `leo-product-engineer`
 - Design work (canvas specs, UI motion, prototypes) → `leo-product-design-ui`
 - Design review → `leo-product-design-review`
-- Code implementation → `leo-coder-build`
+- Code implementation → `leo-product-build`
 - Code review → `leo-reviewer-code`
 - Codebase health → `leo-reviewer-codebase`
 - Factory/infrastructure → `leo-factory-engineer`

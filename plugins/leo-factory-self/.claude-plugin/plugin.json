@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-factory-self",
+  "version": "0.1.0",
+  "description": "AI factory self-improvement skills: agent PRs, factory definition stored in code.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

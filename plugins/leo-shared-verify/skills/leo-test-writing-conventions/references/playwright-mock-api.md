@@ -1,26 +1,26 @@
 # playwright-mock-api
 
-**Rule:** The UI suite mocks the network layer through one fixture
+## Detection
 
-**Why:** host-agnostic route mocks plus wire-payload capture, so specs never need a real backend or an in-hook mock toggle.
+`$G 'export async function mockApi' --include='*.ts' .` (skip when no E2E test runner: `grep -l '@playwright/test' package.json`).
 
-**Detection:** `$G 'export async function mockApi' --include='*.ts' .` (skip when no E2E test runner: `grep -l '@playwright/test' package.json`).
+## Where to place
 
-**Kind:** test-double · **Mode:** AUTO
+default `e2e/_fixtures/` beside the shared page objects; same folder for every suite (no cross-folder reach-in).
 
-**Template:** `templates/playwright-mock-api/mock-api.ts` (+ `mock-api.test.ts`) (keep templates in their original location; they are install artifacts)
+## Template
 
-**Adapt:** `interceptCommand` assumes a `{ command, data }` POST body; change the discriminator key if the repo's bus differs.
+`templates/playwright-mock-api/mock-api.ts` (+ `mock-api.test.ts`) (keep templates in their original location; they are install artifacts)
 
-**Where to place:** default `e2e/_fixtures/` beside the shared page objects; same folder for every suite (no cross-folder reach-in).
+## Adapt
 
-**How to implement:** 1. Copy. 2. Import from specs. 3. Add per-endpoint typed body fixtures beside the hooks.
+`interceptCommand` assumes a `{ command, data }` POST body; change the discriminator key if the repo's bus differs.
 
-**Usage:** ```ts
-await mockApi(page, [{ url: endpoints.getOrders, body: ordersMock }]);
-const captured = await interceptCommand(page, /\/orders\/commands/, "create-order");
-await page.getByRole("button", { name: "Save" }).click();
-await expect.poll(() => captured.payload?.command).toBe("create-order");
-```
+## How to implement
 
-**Verify:** `tsc --noEmit` over the e2e folder, `Test runner run mock-api` (pure parts), then one E2E test runner spec using `mockApi` for the real browser path.
+1. Copy. 2. Import from specs. 3. Add per-endpoint typed body fixtures beside the hooks.
+
+## Verify
+
+`tsc --noEmit` over the e2e folder, `Test runner run mock-api` (pure parts), then one E2E test runner spec using `mockApi` for the real browser path.
+

@@ -50,4 +50,4 @@ Install order: `internal-error`, `logger-port`, then the rest (templates import 
 
 ---
 
-Per-prerequisite details (detect, install, verify, questions) live in `prereqs/inventory/<id>.md`; read only the id you are installing.
+Per-prerequisite details (detect, install, verify, questions) were folded into the owning skill's `references/<id>.md`; read the one matching the id you are installing.

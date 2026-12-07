@@ -36,11 +36,6 @@ plugins = {
         'description': 'Designer hand skills: canvas spec, design critique review, UI motion, prototype design, user journey flow, UX rules.',
         'skills': ['./skills/']
     },
-    'leo-coder-build': {
-        'name': 'leo-coder-build',
-        'description': 'Coder hand skills: DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend.',
-        'skills': ['./skills/']
-    },
     'leo-reviewer': {
         'name': 'leo-reviewer',
         'description': 'Reviewer sidecar skills: convention audit, CI failure fixer, frontend load speed, monorepo health check, test suite audit, session prompt audit, repo declutter cleanup.',
@@ -60,6 +55,23 @@ plugins = {
         'name': 'leo-shared-commands',
         'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
         'skills': ['./commands/']
+    }
+}
+
+    'leo-factory-improve': {
+        'name': 'leo-factory-improve',
+        'description': 'AI factory improve skills: improve agent capabilities, set context for agents, change model mix.',
+        'skills': ['./skills/']
+    },
+    'leo-factory-watch': {
+        'name': 'leo-factory-watch',
+        'description': 'AI factory watch skills: track DORA cycle time, infrastructure spend, LLM-judged agent run quality.',
+        'skills': ['./skills/']
+    },
+    'leo-factory-self': {
+        'name': 'leo-factory-self',
+        'description': 'AI factory self-improvement skills: agent PRs, factory definition stored in code.',
+        'skills': ['./skills/']
     }
 }
 

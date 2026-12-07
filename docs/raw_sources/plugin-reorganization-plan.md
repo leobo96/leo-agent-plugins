@@ -19,7 +19,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-product-build | `plugins/leo-product-build/` | Layer 3 — Product: Build & Ship | build → test → hygiene → ship → promote |
 | leo-product-operate | `plugins/leo-product-operate/` | Layer 3 — Product: Operate & Support | analytics → support |
 | leo-designer | `plugins/leo-designer/` | Layer 3 — Designer (hand) | canvas, UI motion, ux, designer-review |
-| leo-coder-build | `plugins/leo-coder-build/` | Layer 3 — Coder (hand) | coder-review, FCIS per coder + backend, frontend |
+| leo-product-build | `plugins/leo-product-build/` | Layer 3 — Coder (hand) | coder-review, FCIS per coder + backend, frontend |
 | leo-reviewer | `plugins/leo-reviewer/` | Layer 3 — Reviewer sidecar | audits designer/coder, reports to maintainer |
 | leo-factory-infra | `plugins/leo-factory-infra/` | Layer 3 — Factory (independent) | infra mgmt, improve, watch, self-improve |
 | leo-maintainer-operate | `plugins/leo-maintainer-operate/` | Layer 4 — Maintain | triage, Dependabot, Sentry |
@@ -46,12 +46,12 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-ui-prototype-design | leo-designer | Designer · Prototype |
 | leo-user-journey-flow-design | leo-designer | Designer · User journey |
 | leo-ux-rules | leo-designer | Designer · UX rules |
-| leo-coder-skills (merge target) | leo-coder-build | Coder · Coder hand |
-| leo-ddd-cqrs-backend | leo-coder-build | Coder · FCIS |
-| leo-app-routing-rules | leo-coder-build | Coder · Routing |
-| leo-react-component-rules | leo-coder-build | Coder · Components |
-| leo-frontend-api-layer | leo-coder-build | Coder · Frontend API |
-| leo-serverless-backend | leo-coder-build | Coder · Backend |
+| leo-coder-skills (merge target) | leo-product-build | Coder · Coder hand |
+| leo-ddd-cqrs-backend | leo-product-build | Coder · FCIS |
+| leo-app-routing-rules | leo-product-build | Coder · Routing |
+| leo-react-component-rules | leo-product-build | Coder · Components |
+| leo-frontend-api-layer | leo-product-build | Coder · Frontend API |
+| leo-serverless-backend | leo-product-build | Coder · Backend |
 | leo-preflight-checks | leo-shared-verify | Shared · Preflight |
 | leo-repo-concepts | leo-shared-core | Core · Vocabulary |
 | leo-typescript-rules | leo-shared-core | Core · Type rules |
@@ -59,7 +59,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-engineer-roles | leo-shared-core | Core · Role definitions |
 | leo-skill-discovery-installer | leo-shared-core | Core · Skill discovery |
 | leo-convention-audit | leo-reviewer | Reviewer sidecar · Convention audit |
-| leo-ci-failure-fixer | leo-reviewer | Reviewer sidecar · CI fix |
+| leo-ci-failure-fixer | leo-factory-watch | Factory watch · CI fix |
 | leo-frontend-load-speed | leo-reviewer | Reviewer sidecar · Load speed |
 | leo-monorepo-health-check | leo-reviewer | Reviewer sidecar · Monorepo health |
 | leo-test-suite-audit | leo-reviewer | Reviewer sidecar · Test suite audit |
@@ -71,7 +71,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-orchestrator-playbook-steps | leo-orchestrator-plan | Orchestrator · Playbook |
 | leo-orchestrator-sync-personal | leo-orchestrator-plan | Orchestrator · Sync personal |
 | leo-skill-policy-exec-refactor | leo-orchestrator-plan | Orchestrator · Policy/exec refactor |
-| leo-add-rule | leo-shared-commands | Commands · Add rule |
+| leo-add-rule | leo-factory-improve | Factory improve · Add rule |
 | leo-backport | leo-shared-commands | Commands · Merge base |
 | leo-curate-wiki | leo-shared-commands | Commands · Curate wiki |
 | leo-find-enforcement-opportunities | leo-shared-commands | Commands · Find enforcement |
@@ -79,13 +79,13 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-hotfix | leo-shared-commands | Commands · Production hotfix |
 | leo-scaffold-backend-module | leo-shared-commands | Commands · Scaffold backend |
 | leo-retarget-branch | leo-shared-commands | Commands · Rebase PR stack |
-| leo-sst-stage-ops | leo-shared-commands | Commands · SST stage ops |
+| leo-sst-stage-ops | leo-factory-infra | Factory infra · SST stage ops |
 | leo-check-learnings | leo-shared-commands | Commands · Capture learnings |
 | leo-whats-next | leo-shared-commands | Commands · Rank next actions |
 | leo-write-team-messages | leo-shared-commands | Commands · Team messages |
 | leo-shell-command-safety | leo-shared-commands | Commands · Shell safety |
 | leo-start-dev-servers | leo-shared-commands | Commands · Start dev servers |
-| leo-superpowers-stand-ins | leo-shared-commands | Commands · Superpowers stand-ins |
+| leo-superpowers-stand-ins | leo-factory-self | Factory self · Superpowers stand-ins |
 | leo-ui-copy-storybook | leo-shared-commands | Commands · UI copy/storybook |
 | leo-zod-schema-rules | leo-shared-commands | Commands · Zod schemas |
 | leo-create-tracker-issue | leo-shared-commands | Commands · Create tracker issue |
@@ -107,7 +107,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | Skill | Reason | Extraction Target |
 |---|---|---|
 | `leo-shell-command-safety` | Destructive/background shell commands — workflow-adjacent, not product/factory core | `references/shell-safety.md` in leo-shared-commands |
-| `leo-superpowers-stand-ins` | Stand-ins for missing superpowers — utility, not workflow step | `references/superpowers-stand-ins.md` in leo-shared-commands |
+| `leo-superpowers-stand-ins` | Stand-ins for missing superpowers — utility, not workflow step | `references/superpowers-stand-ins.md` in leo-factory-self |
 | `leo-extract-components` | Extraction utility — not a workflow step | `references/extract-shared-ui.md` in leo-shared-commands |
 
 ## Implementation Steps

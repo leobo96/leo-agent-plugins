@@ -1,21 +1,26 @@
 # biome-no-mock-own-modules
 
-**Rule:** Don't vi.mock your own modules
+## Detection
 
-**Why:** under `isolate: false` the first registered mock leaks into every later file.
+`grep -lE 'no-mock-own-modules' biome.json biome.jsonc 2>/dev/null`
 
-**Detection:** `grep -lE 'no-mock-own-modules' biome.json biome.jsonc 2>/dev/null`
+## Where to place
 
-**Kind:** lint-config · **Mode:** ASK
+`biome-plugins/`, registered for `**/*.test.{ts,tsx}`.
 
-**Template:** `templates/biome-no-mock-own-modules/no-mock-own-modules.grit` (keep templates in their original location; they are install artifacts)
+## Template
 
-**Adapt:** extend the regex with the repo's package names.
+`templates/biome-no-mock-own-modules/no-mock-own-modules.grit` (keep templates in their original location; they are install artifacts)
 
-**Where to place:** `biome-plugins/`, registered for `**/*.test.{ts,tsx}`.
+## Adapt
 
-**How to implement:** answer, copy, register.
+extend the regex with the repo's package names.
 
-**Usage:** `vi.mock("../orders/repo")` fails; pass a fake through the constructor.
+## How to implement
 
-**Verify:** lint a probe test with `vi.mock("./x")`; expect one plugin diagnostic.
+answer, copy, register.
+
+## Verify
+
+lint a probe test with `vi.mock("./x")`; expect one plugin diagnostic.
+

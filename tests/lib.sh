@@ -8,7 +8,6 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-shared-core"
   "$SRC/plugins/leo-orchestrator-plan"
   "$SRC/plugins/leo-designer"
-  "$SRC/plugins/leo-coder-build"
   "$SRC/plugins/leo-reviewer-code"
   "$SRC/plugins/leo-reviewer-codebase"
   "$SRC/plugins/leo-maintainer-operate"
@@ -18,6 +17,9 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-product-operate"
   "$SRC/plugins/leo-shared-verify"
   "$SRC/plugins/leo-factory-infra"
+  "$SRC/plugins/leo-factory-improve"
+  "$SRC/plugins/leo-factory-watch"
+  "$SRC/plugins/leo-factory-self"
   "$SRC/plugins/leo-product-design-ui"
   "$SRC/plugins/leo-product-design-review"
 )
