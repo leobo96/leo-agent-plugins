@@ -1,10 +1,10 @@
 # Add rule execution
 
-Command mechanics behind the `leo-add-coding-rule` policy. `SKILL.md` carries the rule format and selection rules; this file carries the exact shell invocations.
+Command mechanics behind the `add-rule` policy. `SKILL.md` carries the rule format and selection rules; this file carries the exact shell invocations.
 
 ## SCRIPT
 
-`SCRIPT` = `scripts/leo-add-coding-rule.py` when the plugin is installed, else `.agents/plugins/leo-core-plugin/commands/leo-add-coding-rule/scripts/leo-add-coding-rule.py` (the vendored copy in this repo).
+`SCRIPT` = `scripts/add-rule.py` when the plugin is installed, else `.agents/plugins/leo-core-plugin/commands/add-rule/scripts/add-rule.py` (the vendored copy in this repo).
 
 ## Step 1 — List the skills
 

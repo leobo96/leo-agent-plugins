@@ -1,5 +1,5 @@
 ---
-name: leo-hotfix-to-staging
+name: leo-production-hotfix
 description: Use when a fix must reach production without waiting for the next integration-to-base promotion, branching from the base branch, opening a draft PR into it and back-porting. Needs an `Integration branch` key.
 disable-model-invocation: true
 ---

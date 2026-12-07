@@ -15,13 +15,13 @@ Agents (preloaded skills per agent are in `plugins/leo-core/agents/`): `leo-revi
 - **Session:** `leo-capture-session-learnings` (capture learnings; also triages the /insights report)
 - **Skill discovery:** `leo-skill-discovery-installer` (vendored from vercel-labs/skills, MIT: search and install skills from the open ecosystem with `npx skills`)
 - **Feature work:** `leo-ui-prototype-design` (after `leo-product-idea-to-prd`, before `leo-prd-to-tracker-work`)
-- **Orchestration and review:** `leo-orchestrator-playbook-steps` (long-form steps of the orchestrator agent), `leo-add-coding-rule` (add a rule to a skill; also turns PR review comments into rules and applies them)
+- **Orchestration and review:** `leo-orchestrator-playbook-steps` (long-form steps of the orchestrator agent), `add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them)
 - **Test corpus and strategy:** `leo-test-suite-audit` (strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges)
 - **Setup:** `leo-install-prerequisites` (installs missing prerequisites)
 - **Superpowers fallback:** `leo-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent)
 - **Generalized from Plannix workflows (values in `leo-working-with-plannix`):** `leo-convention-audit` (also the frontend diff audit), `leo-repo-declutter-cleanup` (also prunes landed branches and worktrees), `leo-write-team-messages`, `leo-ui-prototype-design`, `leo-ddd-cqrs-backend`, `leo-agent-behavior-rules`, `retarget-branch`
 - **Coders:** `leo-coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent)
-- **Ported from personal commands:** `leo-pb` (report-only: open PRs, runs, worktrees, ranked next actions; also the progress bar) in `leo-core-plugin`; `leo-start-dev-servers` (dev servers and Storybook: free port, narrowed globs, story links) and the corpus refresh in `leo-test-suite-audit` (re-list, classify and republish the E2E audit artifact), all in `leo-core-plugin`.
+- **Ported from personal commands:** `leo-rank-next-actions` (report-only: open PRs, runs, worktrees, ranked next actions; also the progress bar) in `leo-core-plugin`; `leo-start-dev-servers` (dev servers and Storybook: free port, narrowed globs, story links) and the corpus refresh in `leo-test-suite-audit` (re-list, classify and republish the E2E audit artifact), all in `leo-core-plugin`.
 - **Design references:** `leo-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references. The Cinema Milano rules were folded into the generic skills (`leo-react-component-rules`, `leo-app-routing-rules` `start-server-functions`, `leo-ddd-cqrs-backend`, `leo-typescript-rules`, `leo-ux-rules`); its repo values are the block in `docs/repo-values.md`.
 - **Wiki curation:** `plannix-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys; Plannix's values and Italian layout are in `leo-working-with-plannix` → `references/wiki-plannix.md`.
 - **Ported from `~/.claude`:** `leo-extract-shared-ui-components` (extract, set up and audit a component library; long detail in references) in `leo-core-plugin`; the optional `leo-orchestration-helpers` plugin (skill `leo-orchestrator-sync-personal` plus a SessionStart stale-check hook) layers a personal orchestrator on a repo's own one.
@@ -34,7 +34,7 @@ Agents (preloaded skills per agent are in `plugins/leo-core/agents/`): `leo-revi
 ## Skills by phase
 The skill folders are flat (`skills/<name>/`); the spec-driven development phase of each is listed here.
 
-- **0-core:** `leo-write-handoff-note`, `leo-orchestrator-playbook-steps`, `leo-shell-command-safety`, `leo-superpowers-stand-ins`, `leo-write-team-messages`, `leo-repo-concepts`, `leo-pb`
+- **0-core:** `leo-write-handoff-note`, `leo-orchestrator-playbook-steps`, `leo-shell-command-safety`, `leo-superpowers-stand-ins`, `leo-write-team-messages`, `leo-repo-concepts`, `leo-rank-next-actions`
 - **1-specify:** `leo-product-idea-to-prd`, `leo-ui-prototype-design`, `leo-write-support-articles`, `leo-ux-rules`
 - **2-plan:** `leo-create-tracker-issue`, `leo-coding-principles`, `leo-prd-to-tracker-work`, `leo-prod-error-triage`, `leo-nonprod-error-triage`, `leo-dependabot-pr-triage`, `leo-preflight-checks`, `leo-persisted-schema-migration`
 - **3-implement:** `leo-serverless-backend`, `leo-coder-spec-driven`, `leo-ddd-cqrs-backend`, `leo-ui-motion-rules`, `leo-frontend-load-speed`, `leo-scaffold-backend-module`, `leo-react-component-rules`, `leo-frontend-api-layer`, `leo-app-routing-rules`, `leo-ui-copy-storybook`, `leo-typescript-rules`, `leo-zod-schema-rules`
@@ -42,4 +42,4 @@ The skill folders are flat (`skills/<name>/`); the spec-driven development phase
 - **5-ship:** `leo-git-flow-release`, `leo-branch-promotion-pr`, `leo-merge-base-to-integration`, `retarget-branch`, `leo-ship-feature-pr`
 - **6-maintain:** `leo-install-prerequisites`, `plannix-curate-wiki`, `leo-ci-failure-fixer`, `leo-production-hotfix`, `leo-sst-stage-ops`
 - **7-analysis:** `leo-extract-shared-ui-components`, `leo-repo-declutter-cleanup`, `leo-start-dev-servers`, `leo-monorepo-health-check`, `leo-test-suite-audit`, `leo-analytics-tracking-audit`
-- **8-agent-improvement:** `leo-add-coding-rule`, `leo-agent-behavior-rules`, `leo-session-prompt-audit`, `leo-capture-session-learnings`, `leo-find-enforcement-opportunities`
+- **8-agent-improvement:** `add-rule`, `leo-agent-behavior-rules`, `leo-session-prompt-audit`, `leo-capture-session-learnings`, `leo-find-enforcement-opportunities`

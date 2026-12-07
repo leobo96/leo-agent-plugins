@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Add this rule: $ARGUMENTS
 
-`SCRIPT` = `scripts/leo-add-coding-rule.py` when the plugin is installed, else `.agents/plugins/leo-core-plugin/commands/leo-add-coding-rule/scripts/leo-add-coding-rule.py` (the vendored copy in this repo).
+`SCRIPT` = `scripts/add-rule.py` when the plugin is installed, else `.agents/plugins/leo-core-plugin/commands/add-rule/scripts/add-rule.py` (the vendored copy in this repo).
 
 ## Steps
 

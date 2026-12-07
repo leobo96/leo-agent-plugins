@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add one rule bullet to a plugin skill and mirror it into a repo's .agents/skills copy.
 
-  leo-add-coding-rule.py <skill> <section> "<rule text>" [--file references/x.md] [--plannix DIR]
+  add-rule.py <skill> <section> "<rule text>" [--file references/x.md] [--plannix DIR]
               [--plannix-only | --plugin-only] [--dry-run]
 
 The plugin skill is the source. The repo copy (<DIR>/.agents/skills/<skill>) gets the same bullet

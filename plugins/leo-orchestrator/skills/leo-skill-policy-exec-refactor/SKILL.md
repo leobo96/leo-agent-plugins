@@ -24,7 +24,7 @@ This skill documents how to refactor any `SKILL.md` so that **policy** (what mus
 
 3. **Strip `SKILL.md`** — replace command invocations with "see `references/<skill>-execution.md`". Keep: purpose, when to invoke, guard rails, output format, consent boundary.
 
-4. **Create `scripts/<name>.py`** — if the skill calls an existing script (`bin/leo-add-coding-rule.py`, `bin/leo-session-prompt-audit.py`, `bin/leo-ci-failures.py`), move it into the skill's `scripts/` folder so its path is relative to the skill folder and resolves identically in every harness.
+4. **Create `scripts/<name>.py`** — if the skill calls an existing script (`bin/add-rule.py`, `bin/leo-session-prompt-audit.py`, `bin/leo-ci-failures.py`), move it into the skill's `scripts/` folder so its path is relative to the skill folder and resolves identically in every harness.
 
 5. **Update references** — the `references/` files that were cross-linked by inline paths now point at the new `references/*.md` files.
 
