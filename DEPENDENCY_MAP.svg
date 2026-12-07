@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      .cluster-bg { fill: #111827; stroke: #374151; stroke-width: 2; rx: 8; }
+      .cluster-label { fill: #9ca3af; font-size: 13px; font-weight: 600; }
+      .skill-node { fill: #1f2937; stroke: #4b5563; stroke-width: 1.5; rx: 6; cursor: default; }
+      .skill-name { fill: #f3f4f6; font-size: 11px; font-weight: 600; text-anchor: middle; }
+      .skill-desc { fill: #9ca3af; font-size: 9px; text-anchor: middle; }
+      .edge { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .edge-dashed { stroke: #6b7280; stroke-width: 1.5; stroke-dasharray: 5,5; fill: none; marker-end: url(#arrowhead); }
+      .edge-label { fill: #6b7280; font-size: 9px; pointer-events: none; }
+      .title { fill: #f3f4f6; font-size: 18px; font-weight: 700; }
+      .subtitle { fill: #9ca3af; font-size: 12px; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="20" y="30" class="title">Leo Agent Plugins — Dependency Map</text>
+  <text x="20" y="50" class="subtitle">8 clusters • skill → skill references • plugin → plugin dependencies</text>
+
+  <!-- Cluster backgrounds -->
+  <g id="clusters">
+    <!-- CORE -->
+    <rect x="20" y="70" width="230" height="470" class="cluster-bg"/>
+    <text x="35" y="95" class="cluster-label">leo-core-plugin — infrastructure</text>
+    <text x="35" y="115" class="skill-desc">hooks • rules • agents • bin • settings • prerequisites</text>
+
+    <!-- CMDS -->
+    <rect x="270" y="70" width="230" height="470" class="cluster-bg"/>
+    <text x="285" y="95" class="cluster-label">leo-commands — user-only commands</text>
+    <text x="285" y="115" class="skill-desc">disable-model-invocation: true</text>
+
+    <!-- CODER -->
+    <rect x="520" y="70" width="320" height="780" class="cluster-bg"/>
+    <text x="535" y="95" class="cluster-label">leo-coder-skills — all coding</text>
+
+    <!-- DESIGN -->
+    <rect x="860" y="70" width="320" height="420" class="cluster-bg"/>
+    <text x="875" y="95" class="cluster-label">leo-designer-skills — all design</text>
+
+    <!-- REVIEW -->
+    <rect x="20" y="560" width="230" height="300" class="cluster-bg"/>
+    <text x="35" y="585" class="cluster-label">leo-reviewer-skills — all reviewer/audit</text>
+
+    <!-- ORCH -->
+    <rect x="270" y="560" width="230" height="300" class="cluster-bg"/>
+    <text x="285" y="585" class="cluster-label">leo-orchestrator-skills — orchestration</text>
+
+    <!-- MAINT -->
+    <rect x="520" y="870" width="320" height="30" class="cluster-bg"/>
+    <text x="535" y="890" class="cluster-label">leo-maintainer-skills — triage</text>
+
+    <!-- PLIFE -->
+    <rect x="860" y="510" width="320" height="360" class="cluster-bg"/>
+    <text x="875" y="535" class="cluster-label">leo-personal-life-plugin — personal life</text>
+  </g>
+
+  <!-- CORE skills -->
+  <g id="core-skills">
+    <rect x="35" y="135" width="200" height="70" class="skill-node"/>
+    <text x="135" y="155" class="skill-name">leo-repo-concepts</text>
+    <text x="135" y="170" class="skill-desc">repo concepts vocabulary</text>
+    <rect x="35" y="215" width="200" height="70" class="skill-node"/>
+    <text x="135" y="235" class="skill-name">leo-typescript-rules</text>
+    <text x="135" y="250" class="skill-desc">TypeScript naming/typing</text>
+    <rect x="35" y="295" width="200" height="70" class="skill-node"/>
+    <text x="135" y="315" class="skill-name">leo-agent-behavior-rules</text>
+    <text x="135" y="330" class="skill-desc">agent working style</text>
+    <rect x="35" y="375" width="200" height="70" class="skill-node"/>
+    <text x="135" y="395" class="skill-name">leo-skill-discovery-installer</text>
+    <text x="135" y="410" class="skill-desc">skill discovery &amp; install</text>
+  </g>
+
+  <!-- CMDS skills -->
+  <g id="cmds-skills">
+    <rect x="285" y="135" width="200" height="45" class="skill-node"/>
+    <text x="385" y="153" class="skill-name">leo-add-coding-rule</text>
+    <rect x="285" y="185" width="200" height="45" class="skill-node"/>
+    <text x="385" y="203" class="skill-name">leo-merge-base-to-integ</text>
+    <rect x="285" y="235" width="200" height="45" class="skill-node"/>
+    <text x="385" y="253" class="skill-name">leo-curate-knowledge-wiki</text>
+    <rect x="285" y="285" width="200" height="45" class="skill-node"/>
+    <text x="385" y="303" class="skill-name">leo-find-enforcement-opp</text>
+    <rect x="285" y="335" width="200" height="45" class="skill-node"/>
+    <text x="385" y="353" class="skill-name">leo-write-handoff-note</text>
+    <rect x="285" y="385" width="200" height="45" class="skill-node"/>
+    <text x="385" y="403" class="skill-name">leo-production-hotfix</text>
+    <rect x="285" y="435" width="200" height="45" class="skill-node"/>
+    <text x="385" y="453" class="skill-name">leo-scaffold-backend-module</text>
+    <rect x="285" y="485" width="200" height="45" class="skill-node"/>
+    <text x="385" y="503" class="skill-name">leo-pr-hygiene-gate</text>
+  </g>
+
+  <!-- CODER skills -->
+  <g id="coder-skills">
+    <rect x="535" y="135" width="290" height="60" class="skill-node"/>
+    <text x="680" y="155" class="skill-name">leo-serverless-backend</text>
+    <text x="680" y="172" class="skill-desc">Lambda/Hono/SST/DynamoDB</text>
+    <rect x="535" y="205" width="290" height="60" class="skill-node"/>
+    <text x="680" y="225" class="skill-name">leo-ddd-cqrs-backend</text>
+    <text x="680" y="242" class="skill-desc">DDD/CQRS/FCIS</text>
+    <rect x="535" y="275" width="290" height="60" class="skill-node"/>
+    <text x="680" y="295" class="skill-name">leo-debug-bug-fix-verification</text>
+    <text x="680" y="312" class="skill-desc">root cause + verification</text>
+    <rect x="535" y="345" width="290" height="60" class="skill-node"/>
+    <text x="680" y="365" class="skill-name">leo-persisted-schema-migration</text>
+    <text x="680" y="382" class="skill-desc">multi-PR schema migration</text>
+    <rect x="535" y="415" width="290" height="60" class="skill-node"/>
+    <text x="680" y="435" class="skill-name">leo-frontend-api-layer</text>
+    <text x="680" y="452" class="skill-desc">TanStack Query/mutations/forms</text>
+    <rect x="535" y="485" width="290" height="60" class="skill-node"/>
+    <text x="680" y="505" class="skill-name">leo-satellite-app-handoff</text>
+    <text x="680" y="522" class="skill-desc">satellite app hand-off</text>
+    <rect x="535" y="555" width="290" height="60" class="skill-node"/>
+    <text x="680" y="575" class="skill-name">leo-react-component-rules</text>
+    <text x="680" y="592" class="skill-desc">React 19 components</text>
+    <rect x="535" y="625" width="290" height="60" class="skill-node"/>
+    <text x="680" y="645" class="skill-name">leo-app-routing-rules</text>
+    <text x="680" y="662" class="skill-desc">routing &amp; navigation</text>
+    <rect x="535" y="695" width="290" height="60" class="skill-node"/>
+    <text x="680" y="715" class="skill-name">leo-ui-copy-storybook</text>
+    <text x="680" y="732" class="skill-desc">Storybook/copy/i18n</text>
+  </g>
+
+  <!-- DESIGN skills -->
+  <g id="design-skills">
+    <rect x="875" y="135" width="290" height="55" class="skill-node"/>
+    <text x="1020" y="154" class="skill-name">leo-design-canvas-spec</text>
+    <rect x="875" y="195" width="290" height="55" class="skill-node"/>
+    <text x="1020" y="214" class="skill-name">leo-ui-motion-rules</text>
+    <rect x="875" y="255" width="290" height="55" class="skill-node"/>
+    <text x="1020" y="274" class="skill-name">leo-design-critique-review</text>
+    <rect x="875" y="315" width="290" height="55" class="skill-node"/>
+    <text x="1020" y="334" class="skill-name">leo-user-journey-flow-design</text>
+    <rect x="875" y="375" width="290" height="55" class="skill-node"/>
+    <text x="1020" y="394" class="skill-name">leo-ui-prototype-design</text>
+    <rect x="875" y="435" width="290" height="55" class="skill-node"/>
+    <text x="1020" y="454" class="skill-name">leo-ux-rules</text>
+  </g>
+
+  <!-- REVIEW skills -->
+  <g id="review-skills">
+    <rect x="35" y="600" width="200" height="35" class="skill-node"/>
+    <text x="135" y="618" class="skill-name">leo-session-prompt-audit</text>
+    <rect x="35" y="640" width="200" height="35" class="skill-node"/>
+    <text x="135" y="658" class="skill-name">leo-convention-audit</text>
+    <rect x="35" y="680" width="200" height="35" class="skill-node"/>
+    <text x="135" y="698" class="skill-name">leo-repo-declutter-cleanup</text>
+    <rect x="35" y="720" width="200" height="35" class="skill-node"/>
+    <text x="135" y="738" class="skill-name">leo-ci-failure-fixer</text>
+    <rect x="35" y="760" width="200" height="35" class="skill-node"/>
+    <text x="135" y="778" class="skill-name">leo-frontend-load-speed</text>
+    <rect x="35" y="800" width="200" height="35" class="skill-node"/>
+    <text x="135" y="818" class="skill-name">leo-monorepo-health-check</text>
+    <rect x="35" y="840" width="200" height="35" class="skill-node"/>
+    <text x="135" y="858" class="skill-name">leo-test-suite-audit</text>
+  </g>
+
+  <!-- ORCH skills -->
+  <g id="orch-skills">
+    <rect x="285" y="600" width="200" height="35" class="skill-node"/>
+    <text x="385" y="618" class="skill-name">leo-prd-to-tracker-work</text>
+    <rect x="285" y="640" width="200" height="35" class="skill-node"/>
+    <text x="385" y="658" class="skill-name">leo-product-idea-to-prd</text>
+    <rect x="285" y="680" width="200" height="35" class="skill-node"/>
+    <text x="385" y="698" class="skill-name">leo-orchestrator-playbook</text>
+    <rect x="285" y="720" width="200" height="35" class="skill-node"/>
+    <text x="385" y="738" class="skill-name">leo-orchestrator-sync</text>
+    <rect x="285" y="760" width="200" height="35" class="skill-node"/>
+    <text x="385" y="778" class="skill-name">leo-skill-policy-exec-refactor</text>
+    <rect x="285" y="800" width="200" height="35" class="skill-node"/>
+    <text x="385" y="818" class="skill-name">leo-coder-spec-driven</text>
+  </g>
+
+  <!-- MAINT skills -->
+  <g id="maint-skills">
+    <rect x="535" y="890" width="290" height="25" class="skill-node"/>
+    <text x="680" y="907" class="skill-name">leo-dependabot-pr-triage</text>
+    <rect x="535" y="915" width="290" height="25" class="skill-node"/>
+    <text x="680" y="932" class="skill-name">leo-nonprod-error-triage</text>
+    <rect x="535" y="940" width="290" height="25" class="skill-node"/>
+    <text x="680" y="957" class="skill-name">leo-prod-error-triage</text>
+  </g>
+
+  <!-- PLIFE skills -->
+  <g id="plife-skills">
+    <rect x="875" y="555" width="290" height="40" class="skill-node"/>
+    <text x="1020" y="574" class="skill-name">leo-cover-letter-writer</text>
+    <rect x="875" y="600" width="290" height="40" class="skill-node"/>
+    <text x="1020" y="619" class="skill-name">leo-resume-ats-optimizer</text>
+    <rect x="875" y="645" width="290" height="40" class="skill-node"/>
+    <text x="1020" y="664" class="skill-name">leo-tech-resume-writer</text>
+    <rect x="875" y="690" width="290" height="40" class="skill-node"/>
+    <text x="1020" y="709" class="skill-name">leo-terminal-notion</text>
+    <rect x="875" y="735" width="290" height="40" class="skill-node"/>
+    <text x="1020" y="754" class="skill-name">leo-terminal-todoist</text>
+  </g>
+
+  <!-- Cross-cluster edges -->
+  <g id="edges">
+    <!-- CORE -> all -->
+    <line x1="250" y1="170" x2="270" y2="153" class="edge"/>
+    <line x1="250" y1="300" x2="270" y2="253" class="edge"/>
+    <line x1="250" y1="430" x2="520" y2="172" class="edge"/>
+    <line x1="250" y1="350" x2="860" y2="160" class="edge"/>
+    <line x1="250" y1="700" x2="270" y2="618" class="edge"/>
+    <line x1="250" y1="620" x2="270" y2="778" class="edge"/>
+    <line x1="250" y1="710" x2="860" y2="710" class="edge"/>
+    
+    <!-- CODER -> DESIGN, REVIEW, ORCH -->
+    <line x1="825" y1="530" x2="860" y2="240" class="edge"/>
+    <line x1="825" y1="650" x2="135" y2="618" class="edge"/>
+    <line x1="535" y1="830" x2="270" y2="658" class="edge"/>
+    
+    <!-- DESIGN -> CODER, REVIEW -->
+    <line x1="860" y1="240" x2="825" y2="530" class="edge"/>
+    <line x1="860" y1="350" x2="135" y2="778" class="edge"/>
+    
+    <!-- REVIEW -> CODER, DESIGN -->
+    <line x1="135" y1="680" x2="535" y2="400" class="edge"/>
+    <line x1="135" y1="700" x2="860" y2="300" class="edge"/>
+    
+    <!-- ORCH -> CODER, REVIEW, DESIGN -->
+    <line x1="270" y1="778" x2="535" y2="450" class="edge"/>
+    <line x1="270" y1="618" x2="135" y2="700" class="edge"/>
+    <line x1="270" y1="778" x2="860" y2="400" class="edge"/>
+    
+    <!-- MAINT -> REVIEW -->
+    <line x1="680" y1="890" x2="135" y2="750" class="edge"/>
+    
+    <!-- PLIFE -.-> CORE -->
+    <line x1="860" y1="530" x2="20" y2="300" class="edge-dashed"/>
+  </g>
+
+  <!-- Edge labels -->
+  <g id="edge-labels">
+    <text x="255" y="160" class="edge-label">feeds</text>
+    <text x="255" y="310" class="edge-label">feeds</text>
+    <text x="530" y="150" class="edge-label">uses</text>
+    <text x="520" y="480" class="edge-label">reviews</text>
+    <text x="275" y="610" class="edge-label">produces</text>
+    <text x="100" y="690" class="edge-label">audits</text>
+    <text x="685" y="880" class="edge-label">triages</text>
+    <text x="420" y="720" class="edge-label">plans</text>
+  </g>
+</svg>
