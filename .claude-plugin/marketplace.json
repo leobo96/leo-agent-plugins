@@ -19,7 +19,7 @@
     {
       "name": "leo-orchestrator-plan",
       "source": "./plugins/leo-orchestrator-plan",
-      "description": "Orchestrator skills: plan, size, route and brief changes; spec-driven development lifecycle; policy/exec refactoring.",
+      "description": "Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.",
       "version": "0.1.0"
     },
     {
@@ -37,7 +37,7 @@
     {
       "name": "leo-product-code",
       "source": "./plugins/leo-product-code",
-      "description": "Product build skills: spec-driven coding, debug/verify, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.",
+      "description": "Product build skills: spec-driven coding, debug/verify, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off, and coder-run checks: CI failure fixing, preflight checks, pre-PR hygiene gate.",
       "version": "0.1.0"
     },
     {
@@ -49,13 +49,7 @@
     {
       "name": "leo-platform",
       "source": "./plugins/leo-platform",
-      "description": "Platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration \u2014 platform/release manager for prod deployments.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-orchestrator-review",
-      "source": "./plugins/leo-orchestrator-review",
-      "description": "Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.",
+      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration \u2014 platform/release manager for prod deployments.",
       "version": "0.1.0"
     },
     {

@@ -13,14 +13,10 @@ plugins = {
     },
     'leo-orchestrator-plan': {
         'name': 'leo-orchestrator-plan',
-        'description': 'Orchestrator skills: plan, size, route and brief changes; spec-driven development lifecycle; policy/exec refactoring.',
+        'description': 'Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.',
         'skills': ['./skills/']
     },
-    'leo-orchestrator-review': {
-        'name': 'leo-orchestrator-review',
-        'description': 'Orchestrator review skills: preflight checks, pre-PR hygiene gate.',
-        'skills': ['./skills/']
-    },
+
     'leo-product-qa': {
         'name': 'leo-product-qa',
         'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping, convention audit, frontend load speed, design critique review.',
@@ -43,7 +39,7 @@ plugins = {
     },
     'leo-product-code': {
         'name': 'leo-product-code',
-        'description': 'Product build skills: spec-driven coding, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.',
+        'description': 'Product build skills: spec-driven coding, DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off, and coder-run checks: CI failure fixing, preflight checks, pre-PR hygiene gate.',
         'skills': ['./skills/']
     },
     'leo-product-operate': {
@@ -53,7 +49,7 @@ plugins = {
     },
     'leo-platform': {
         'name': 'leo-platform',
-        'description': 'Platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.',
+        'description': 'Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.',
         'skills': ['./skills/']
     },
     'leo-dev-ex': {

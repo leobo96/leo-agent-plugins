@@ -14,7 +14,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | New Plugin | Plugin Folder | Workflow Lane | Role |
 |---|---|---|---|
 | leo-shared-core | `plugins/leo-shared-core/` | Layer 1 — Base | Infra, hooks, rules, settings |
-| leo-orchestrator-plan | `plugins/leo-orchestrator-plan/` | Layer 2 — Orchestrator | Routes product vs platform work |
+| leo-orchestrator-plan | `plugins/leo-orchestrator-plan/` | Layer 2 — Orchestrator | Tech Lead / EM: sizes (tier S/M/L), routes, briefs, coordinates code review |
 | leo-product-ideate | `plugins/leo-product-ideate/` | Layer 3 — Product: Ideate & Plan | entry → PRD → tracker |
 | leo-product-code | `plugins/leo-product-code/` | Layer 3 — Product: Build & Ship | build → test → hygiene → ship → promote |
 | leo-product-operate | `plugins/leo-product-operate/` | Layer 3 — Product: Operate & Support | analytics → support |
@@ -34,7 +34,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-coder-spec-driven | leo-product-code | Product · Build & Ship |
 | leo-debug-bug-fix-verification | leo-product-qa | QA · Verification |
 | leo-test-architecture-rules | leo-product-qa | QA · Test architecture |
-| leo-pr-hygiene-gate | leo-orchestrator-review | Shared · Pre-PR gate |
+| leo-pr-hygiene-gate | leo-product-code | Product · Build & Ship — coder-run pre-PR gate |
 | leo-ship | leo-platform | Platform · Release · Ship PR |
 | leo-promote | leo-platform | Platform · Release · Promote |
 | leo-analytics-tracking-audit | leo-product-operate | Product · Operate · Analytics |
@@ -51,14 +51,14 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-react-component-rules | leo-product-code | Coder · Components |
 | leo-frontend-api-layer | leo-product-code | Coder · Frontend API |
 | leo-serverless-backend | leo-product-code | Coder · Backend |
-| leo-preflight-checks | leo-orchestrator-review | Shared · Preflight |
+| leo-preflight-checks | leo-product-code | Product · Build & Ship — coder-run preflight |
 | leo-repo-concepts | leo-shared-core | Core · Vocabulary |
 | leo-typescript-rules | leo-shared-core | Core · Type rules |
 | leo-agent-behavior-rules | leo-shared-core | Core · Agent behavior |
 | leo-engineer-roles | leo-shared-core | Core · Role definitions |
 | leo-skill-discovery-installer | leo-shared-core | Core · Skill discovery |
 | leo-convention-audit | leo-product-qa | QA · Convention audit |
-| leo-ci-failure-fixer | leo-platform | Platform · CI fix |
+| leo-ci-failure-fixer | leo-product-code | Product · Build & Ship — coder fixes CI, second pass |
 | leo-frontend-load-speed | leo-product-qa | QA · Load speed |
 | leo-monorepo-health-check | leo-dev-ex | DevEx · Monorepo health |
 | leo-test-suite-audit | leo-product-qa | QA · Test audit |
@@ -121,7 +121,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 6. Update `.claude-plugin/marketplace.json`
 7. Update `tests/lib.sh` paths
 8. Run `bash tests/run.sh` — all green
-9. Commit
+10. Delete `plugins/leo-orchestrator-review` (empty — its two skills moved to leo-product-code), then commit.
 
 ## Constraint Verification
 

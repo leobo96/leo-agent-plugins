@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-pr-hygiene-gate` skill. All rules, guard rails, steps and output are defined there:
 
-- `plugins/leo-orchestrator-review/skills/leo-pr-hygiene-gate/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-orchestrator-review/skills/leo-pr-hygiene-gate/references/` — execution mechanics
+- `plugins/leo-product-code/skills/leo-pr-hygiene-gate/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-code/skills/leo-pr-hygiene-gate/references/` — execution mechanics
 
 Invoke the `leo-pr-hygiene-gate` skill directly rather than this alias when possible.

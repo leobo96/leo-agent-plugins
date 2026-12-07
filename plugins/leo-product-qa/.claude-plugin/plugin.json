@@ -3,7 +3,11 @@
   "name": "leo-product-qa",
   "version": "0.1.0",
   "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping, convention audit, frontend load speed, design critique review.",
-  "author": {"name": "Leo"},
+  "author": {
+    "name": "Leo"
+  },
   "license": "MIT",
-  "skills": ["./skills/"]
+  "skills": [
+    "./skills/"
+  ]
 }

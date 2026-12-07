@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-preflight-checks` skill. All rules, guard rails, steps and output are defined there:
 
-- `plugins/leo-orchestrator-review/skills/leo-preflight-checks/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-orchestrator-review/skills/leo-preflight-checks/references/` — execution mechanics
+- `plugins/leo-product-code/skills/leo-preflight-checks/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-code/skills/leo-preflight-checks/references/` — execution mechanics
 
 Invoke the `leo-preflight-checks` skill directly rather than this alias when possible.
