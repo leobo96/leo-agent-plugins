@@ -70,7 +70,7 @@ git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-analytics-tracking-audit pl
 echo "=== Moving commands from leo-admin-commands/commands/ → stays in leo-admin-commands/commands/ ==="
 # These already in the right place, no move needed
 # leo-dev-ex-add-rule, leo-branch-promotion-pr,
-# leo-curate-wiki, leo-dev-ex-find-enforcement-opportunities,
+# leo-dev-ex-find-enforcement-opportunities,
 # leo-platform-backport, leo-prodops-hotfix, leo-soft-skills-whats-next,
 # leo-product-eng-scaffold-backend-module, leo-platform-ship, leo-platform-sst-stage-ops,
 # leo-soft-skills-handoff, leo-soft-skills-write-team-messages

@@ -122,4 +122,4 @@ Skills that are agent-only (no command alias): `leo-product-eng-preflight-checks
 
 ## Commands that stay as commands (no skill)
 
-`leo-curate-wiki`, `leo-dev-servers`, `leo-install-prerequisites` — these are user-invoked-only and have no corresponding skill, so they remain commands without aliases.
+`leo-dev-servers`, `leo-install-prerequisites` — these are user-invoked-only and have no corresponding skill, so they remain commands without aliases.

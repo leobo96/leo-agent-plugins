@@ -1,6 +1,6 @@
 ---
 name: leo-write-team-messages
-description: Use when drafting a message the user will post in a team channel, sending anything to the team chat, or writing or reviewing transactional email copy that contains a sequence introduced by a colon — alias for the `leo-soft-skills-write-team-messages` skill; see that skill for full rules, steps and output.
+description: Use when drafting a team message or transactional email that introduces a sequence with a colon; writes drafts for consent before sending — alias for leo-soft-skills-write-team-messages.
 ---
 
 # Team messages and email copy (alias)

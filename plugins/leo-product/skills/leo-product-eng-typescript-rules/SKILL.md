@@ -18,10 +18,9 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
   - identifier restatement (`// fetch the user` over `fetchUser()`)
   - work-marking (`// new`, `// updated to handle X`)
   - fake section scaffolding (`// --- validation ---`)
-  - defensive hedging (`// in case this fires twice`)
-- **No history**: no "previously/formerly/used to", phase tags, "scheduled for deletion". One exception: a one-line reference when the historical fact is the reason a live constraint exists and it names that constraint (`// Old clients still send camelCase; accept both until v3 sunsets.`). Delete history comments you meet.
-- **Design rationale states the constraint, never the alternatives.** Keep a spacing/token/markup rule a reviewer would otherwise break (`// 8px under the checkbox that reveals it, so the amount reads as belonging to it`). Never: comparisons to rejected options, the mock or artifact it was ported from, or a walkthrough of the JSX anatomy below.
-- **Before writing a comment ask "does it have a reason to change?"; if yes, skip it.** Rationale, current state and numbers go stale (a workaround or invariant that must travel with the code is the justified case above). A documentation need goes into a skill or skill-reference, never a comment.
+- **No history**: no "previously/formerly/used to", phase tags, "scheduled for deletion". One exception: a one-line reference when the historical fact is the reason a live constraint exists and it names that constraint (`// Old clients still send camelCase; accept both until v3 sunsets.`).
+- **Design rationale states the constraint, never the alternatives.** Keep a spacing/token/markup rule a reviewer would otherwise break (`// 8px under the checkbox that reveals it, so the amount reads as belonging to it`).
+- **Before writing a comment ask "does it have a reason to change?"; if yes, skip it.** Rationale, current state and numbers go stale. A documentation need goes into a skill or skill-reference, never a comment.
 
 ## Naming data
 - **Name a constant, API/wire field, glossary entry or locale key for what the data IS, never for the UI that renders it.** `coverage_explainers`, not `coverage_cards`; `disclaimer_text`, not `tooltip_copy`; `is_recommended`, not `show_badge`.
@@ -51,9 +50,9 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **A function returns `null`, never `undefined`, for "nothing" (not found, not seeded, nothing decided).** `undefined` is the absence of a value, not a result: a `T | null` return makes the empty case explicit and keeps `return undefined` out of the code.
 
 ## Collections
-- **Map over object accumulators:** group, tally or index with `reduce` into a `Map` (`items.reduce((acc, item) => acc.set(key, (acc.get(key) ?? 0) + value), new Map())`, or `new Map(items.map(...))` over `Object.fromEntries`); an object only for a record with fixed known keys or an external API shape.
-- **Declarative loops:** `reduce`, `filter`, `map`, `flatMap` (and `Object.entries(...)`, `new Map(...)`) over `for...of`, `for...in`, index loops and `forEach`; `for...of` only for `await`, an early exit, or pure side effects (call statements that build no value); a classic `for` when declarative code is impossible (retry, stepping, lookahead); never `for...of` over `Array.from({ length })`. No single-letter counters.
-- **No `forEach`; keep side effects out of loops:** build values with `reduce`/`map`/`flatMap`/`Object.fromEntries`/`new Map(...)`; collect effects as data (a list of writes, calls or `expect`ed values) and run them together once (`await Promise.all(items.map(...))`, one batch call, one assertion on the whole array); an irreducible per-item effect (aggregate mutator, DOM, observer) is a `for...of` of call statements.
+- **Map over object accumulators:** group, tally or index with `reduce` into a `Map`; an object only for a record with fixed known keys or an external API shape.
+- **Declarative loops:** `reduce`, `filter`, `map`, `flatMap` (and `Object.entries(...)`, `new Map(...)`) over `for...of`, `for...in`, index loops and `forEach`; `for...of` only for `await`, an early exit, or pure side effects; a classic `for` when declarative code is impossible (retry, stepping, lookahead); never `for...of` over `Array.from({ length })`. No single-letter counters.
+- **No `forEach`; keep side effects out of loops:** build values with `reduce`/`map`/`flatMap`/`Object.fromEntries`/`new Map(...)`; collect effects as data and run them together once (`await Promise.all(items.map(...))`, one batch call, one assertion on the whole array); an irreducible per-item effect is a `for...of` of call statements.
 
 ## Refactoring
 - Abstraction and forwarder rules (3+ production consumers, a helper hides a decision, inline pure forwarders) are owned by `leo-product-eng-coding-principles`.

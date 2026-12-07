@@ -1,8 +1,20 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== skill folders"
-check "plugin.json lists the flat skills folder" "$(jq -r '.skills | join(",")' "$ROOT/.claude-plugin/plugin.json")" "./skills/"
-for file in "${LEO_SKILL_FILES[@]}"; do
-  [[ "$(dirname "$(dirname "$file")")" == "$ROOT/skills" ]] || bad "$(basename "$(dirname "$file")"): skill is not a direct child of skills/"
+# Every plugin that ships a skills/ folder lists ./skills/ in plugin.json .skills
+for pj in "$SRC"/plugins/*/.claude-plugin/plugin.json; do
+  plugin_dir="$(cd "$(dirname "$pj")/.." && pwd)"
+  if [[ -d "$plugin_dir/skills" && -n "$(ls -A "$plugin_dir/skills" 2>/dev/null)" ]]; then
+    [[ "$(jq -r '.skills | join(",")' "$pj")" == "./skills/" ]] || bad "$(basename "$plugin_dir"): plugin.json .skills must list ./skills/ when it ships a skills/ folder"
+  fi
 done
-check "no skill is nested inside another skill" "$(find "$ROOT/skills" -mindepth 3 -name SKILL.md | wc -l | tr -d ' ')" "0"
+# Each skill lives directly under its own plugin's skills/ or commands/
+for file in "${LEO_SKILL_FILES[@]}"; do
+  skill_dir="$(dirname "$file")"
+  skill="$(basename "$skill_dir")"
+  plugin_dir="$(cd "$skill_dir/../.." && pwd)"
+  [[ -f "$plugin_dir/.claude-plugin/plugin.json" ]] || bad "$skill: no plugin manifest in $plugin_dir"
+  parent="$(basename "$(dirname "$skill_dir")")"
+  [[ "$parent" == "skills" || "$parent" == "commands" ]] || bad "$skill: not a direct child of skills/ or commands/ in its plugin"
+done
+check "no skill is nested inside another skill" "$(find "$SRC/plugins" -path '*/skills/*/*/SKILL.md' -o -path '*/commands/*/*/SKILL.md' | wc -l | tr -d ' ')" "0"
 ok

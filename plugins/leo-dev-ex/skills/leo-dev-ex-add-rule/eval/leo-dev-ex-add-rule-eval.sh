@@ -59,34 +59,34 @@ else
   ok "no scripts/"
 fi
 
-# --- behavioral: leo-dev-ex-add-rule dry-run does not write; real run adds [repo]; idempotent ---
+# --- behavioral: rule dry-run does not write; real run adds [repo]; idempotent ---
 TMP_AR="$(mktemp -d)"
 TMP_CR="$(mktemp -d)"
 trap 'rm -rf "$TMP_AR" "$TMP_CR"' EXIT
-mkdir -p "$TMP_AR/plugin/.claude-plugin" "$TMP_AR/plugin/skills/leo-demo"          "$TMP_AR/repo/.agents/plugins/leo-core-plugin/skills/leo-demo"
+mkdir -p "$TMP_AR/plugin/.claude-plugin" "$TMP_AR/plugin/skills/leo-demo" \
+         "$TMP_AR/repo/.agents/plugins/leo-core-plugin/skills/leo-demo"
 echo '{"name":"leo-core-plugin"}' > "$TMP_AR/plugin/.claude-plugin/plugin.json"
 printf -- '---\nname: leo-demo\ndescription: Use when demo\n---\n\n## Alpha\n- **One.** first\n\n## References\nSee x.\n' > "$TMP_AR/plugin/skills/leo-demo/SKILL.md"
 cp "$TMP_AR/plugin/skills/leo-demo/SKILL.md" "$TMP_AR/repo/.agents/plugins/leo-core-plugin/skills/leo-demo/SKILL.md"
 git -C "$TMP_AR/repo" init -q -b main
 AR="$SKILL_DIR/scripts/leo-add-rule.py"
 if env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$AR" leo-demo Alpha "**Two.** second" --plugin "$TMP_AR/plugin" --repo "$TMP_AR/repo" --dry-run 2>&1 | grep -q "WOULD ADD"; then
-  ok "add-rule dry-run reports WOULD ADD"
+  ok "rule dry-run reports WOULD ADD"
 else
-  bad "add-rule dry-run missing WOULD ADD"
+  bad "rule dry-run missing WOULD ADD"
 fi
-grep -q Two "$TMP_AR/plugin/skills/leo-demo/SKILL.md" && bad "add-rule dry-run wrote the plugin" || ok "add-rule dry-run writes nothing"
+grep -q Two "$TMP_AR/plugin/skills/leo-demo/SKILL.md" && bad "rule dry-run wrote the plugin" || ok "rule dry-run writes nothing"
 if env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$AR" leo-demo Alpha "**Two.** second" --plugin "$TMP_AR/plugin" --repo "$TMP_AR/repo" 2>&1 | grep -q "ADDED \[repo\]"; then
-  ok "add-rule run adds [repo]"
+  ok "rule run adds [repo]"
 else
-  bad "add-rule run missing ADDED [repo]"
+  bad "rule run missing ADDED [repo]"
 fi
-grep -q Two "$TMP_AR/plugin/skills/leo-demo/SKILL.md" && ok "add-rule bullet landed under Alpha" || bad "add-rule bullet missing"
+grep -q Two "$TMP_AR/plugin/skills/leo-demo/SKILL.md" && ok "rule bullet landed under Alpha" || bad "rule bullet missing"
 if env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$AR" leo-demo Alpha "**Two.** second" --plugin "$TMP_AR/plugin" --repo "$TMP_AR/repo" 2>&1 | grep -q "already present"; then
-  ok "add-rule re-run is idempotent"
+  ok "rule re-run is idempotent"
 else
-  bad "add-rule re-run is not idempotent"
+  bad "rule re-run is not idempotent"
 fi
-
 
 echo "$SKILL eval: pass=$PASS fail=$FAIL"
 exit $FAIL
