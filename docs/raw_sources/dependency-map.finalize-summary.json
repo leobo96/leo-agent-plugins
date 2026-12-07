@@ -1,36 +1,116 @@
 {
   "schemaVersion": 1,
-  "ok": true,
+  "ok": false,
   "command": "finalize",
-  "status": "pass",
+  "status": "fail",
   "type": "architecture",
   "quality": "showcase",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
-    "sha256": "e975895a4afa82aaa85fbaeed8265a3bc374cc36be088751e1a6908bf2bd7bff",
-    "bytes": 5460
+    "sha256": "3345fc7679bc5b5aea8b80fa6c3cd5b82d77c0ce4cdb7f6591d920997a015b81",
+    "bytes": 6458
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-    "sha256": "85d48028c4bf0939289b159fb740665641394c9b2190219dceb4073129ec4169",
-    "bytes": 953146
+    "sha256": "98b34de6a3f33cbc200904e55986aa0318f6f966f71bf2aff39e53821736fb0a",
+    "bytes": 953925
   },
   "gates": {
-    "validate": "pass",
-    "deliver": "pass",
-    "check": "pass",
-    "browser-check": "pass"
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
   },
-  "diagnostics": [],
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "architecture/component-sublabel-overflow",
+      "severity": "error",
+      "message": "Sublabel \"code reviewer: convention, CI, load\" needs ~126px at the 6px legible minimum, but component \"reviewer-code\" provides 112px — shorten the sublabel or widen size.",
+      "subject": {
+        "diagramType": "architecture",
+        "nodeId": "reviewer-code",
+        "path": "/components/7/sublabel"
+      },
+      "evidence": {
+        "text": "code reviewer: convention, CI, load",
+        "minimumFontPx": 6,
+        "requiredWidthPx": 126,
+        "availableWidthPx": 112,
+        "verifiedRepair": {
+          "kind": "optional-card-backed-sublabel",
+          "scope": "complete-architecture-compile",
+          "changes": [
+            {
+              "op": "remove",
+              "path": "/components/7/sublabel"
+            },
+            {
+              "op": "remove",
+              "path": "/components/8/sublabel"
+            },
+            {
+              "op": "add",
+              "path": "/cards/7",
+              "value": {
+                "dot": "slate",
+                "title": "reviewer-code",
+                "items": [
+                  "code reviewer: convention, CI, load"
+                ]
+              }
+            },
+            {
+              "op": "add",
+              "path": "/cards/8",
+              "value": {
+                "dot": "slate",
+                "title": "reviewer-codebase",
+                "items": [
+                  "general reviewer: codebase health"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "supportedFixes": [
+        "If readers may find the full component detail in cards below the diagram, apply these edits together: remove /components/7/sublabel, remove /components/8/sublabel, add {\"dot\":\"slate\",\"title\":\"reviewer-code\",\"items\":[\"code reviewer: convention, CI, load\"]} at /cards/7, add {\"dot\":\"slate\",\"title\":\"reviewer-codebase\",\"items\":[\"general reviewer: codebase health\"]} at /cards/8.",
+        "shorten component \"reviewer-code\" sublabel \"code reviewer: convention, CI, load\" while preserving its meaning",
+        "or widen component \"reviewer-code\" so the sublabel keeps at least 126px of text width at the 6px legible minimum"
+      ]
+    },
+    {
+      "code": "architecture/component-sublabel-overflow",
+      "severity": "error",
+      "message": "Sublabel \"general reviewer: codebase health\" needs ~119px at the 6px legible minimum, but component \"reviewer-codebase\" provides 112px — shorten the sublabel or widen size.",
+      "subject": {
+        "diagramType": "architecture",
+        "nodeId": "reviewer-codebase",
+        "path": "/components/8/sublabel"
+      },
+      "evidence": {
+        "text": "general reviewer: codebase health",
+        "minimumFontPx": 6,
+        "requiredWidthPx": 119,
+        "availableWidthPx": 112,
+        "verifiedRepairAt": "/components/7/sublabel"
+      },
+      "supportedFixes": [
+        "If readers may find the full component detail in cards below the diagram, apply the verifiedRepair bundle on /components/7/sublabel together.",
+        "shorten component \"reviewer-codebase\" sublabel \"general reviewer: codebase health\" while preserving its meaning",
+        "or widen component \"reviewer-codebase\" so the sublabel keeps at least 119px of text width at the 6px legible minimum"
+      ]
+    }
+  ],
   "diagnosticSummary": {
-    "total": 0,
-    "shown": 0,
+    "total": 2,
+    "shown": 2,
     "truncated": false
   },
   "evidence": {
     "receipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize.json",
-    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize-summary.json",
-    "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.browser-check.json"
+    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize-summary.json"
   },
   "update": {
     "status": "current",
@@ -43,111 +123,15 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 4213,
+  "durationMs": 718,
   "browserCheck": {
     "requested": true,
-    "ran": true
+    "ran": false
   },
-  "visualReviewRecommendation": {
-    "action": "inspect-route-readability",
-    "signals": {
-      "resolvedCrossovers": 2,
-      "routesOverSuggestedBends": 2
-    },
-    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
-    "affectedRoutes": {
-      "crossings": [
-        {
-          "left": {
-            "id": "l3-product-to-coder",
-            "from": "product-engineer",
-            "to": "coder-skills",
-            "label": "feeds",
-            "collectionIndex": 4,
-            "artifactIndex": 5
-          },
-          "right": {
-            "id": "l3-designer-to-reviewer",
-            "from": "designer",
-            "to": "reviewer-skills",
-            "label": "designer-review audited by",
-            "collectionIndex": 6,
-            "artifactIndex": 7
-          },
-          "point": [
-            274,
-            368
-          ]
-        },
-        {
-          "left": {
-            "id": "l3-coder-to-ddd",
-            "from": "coder-skills",
-            "to": "ddd-cqrs-backend",
-            "label": "FCIS pattern",
-            "collectionIndex": 5,
-            "artifactIndex": 6
-          },
-          "right": {
-            "id": "l3-coder-to-reviewer",
-            "from": "coder-skills",
-            "to": "reviewer-skills",
-            "label": "coder-review audited by",
-            "collectionIndex": 7,
-            "artifactIndex": 8
-          },
-          "point": [
-            364.35088935932646,
-            427
-          ],
-          "sharedNode": "coder-skills"
-        }
-      ],
-      "detours": [
-        {
-          "relationship": {
-            "id": "l3-coder-to-ddd",
-            "from": "coder-skills",
-            "to": "ddd-cqrs-backend",
-            "label": "FCIS pattern",
-            "collectionIndex": 5,
-            "artifactIndex": 6
-          },
-          "bends": 3,
-          "stretch": 1.333
-        },
-        {
-          "relationship": {
-            "id": "l3-coder-to-reviewer",
-            "from": "coder-skills",
-            "to": "reviewer-skills",
-            "label": "coder-review audited by",
-            "collectionIndex": 7,
-            "artifactIndex": 8
-          },
-          "bends": 4,
-          "stretch": 1.246,
-          "directCorridorBlockers": [
-            {
-              "id": "ddd-cqrs-backend",
-              "label": "ddd-cqrs-backend",
-              "box": [
-                388,
-                392,
-                120,
-                60
-              ]
-            }
-          ]
-        }
-      ],
-      "truncated": false
-    },
-    "hints": [
-      "product-engineer → coder-skills crosses designer → reviewer-skills: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
-      "coder-skills → ddd-cqrs-backend and coder-skills → reviewer-skills cross next to coder-skills: move node ddd-cqrs-backend or reviewer-skills so the two reach coder-skills from different sides (for example one level with it, one directly above or below it).",
-      "coder-skills → ddd-cqrs-backend needs 3 bends: move node coder-skills or ddd-cqrs-backend so they share a row or column with matching centers, or sit diagonally with a clear corner."
-    ],
-    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
   }
 }

@@ -1,27 +1,26 @@
 {
   "schemaVersion": 1,
-  "ok": true,
+  "ok": false,
   "command": "finalize",
-  "status": "pass",
+  "status": "fail",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-07T10:27:37.922Z",
+  "startedAt": "2026-12-07T10:58:12.101Z",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
-    "sha256": "e975895a4afa82aaa85fbaeed8265a3bc374cc36be088751e1a6908bf2bd7bff",
-    "bytes": 5460
+    "sha256": "3345fc7679bc5b5aea8b80fa6c3cd5b82d77c0ce4cdb7f6591d920997a015b81",
+    "bytes": 6458
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-    "sha256": "85d48028c4bf0939289b159fb740665641394c9b2190219dceb4073129ec4169",
-    "bytes": 953146
+    "sha256": "98b34de6a3f33cbc200904e55986aa0318f6f966f71bf2aff39e53821736fb0a",
+    "bytes": 953925
   },
   "stages": {
     "validate": {
-      "status": "pass",
-      "exitCode": 0,
+      "status": "fail",
+      "exitCode": 1,
       "durationMs": null,
-      "execution": "embedded-in-deliver",
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -35,61 +34,96 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "ok": true,
-        "command": "validate",
-        "specification": {
-          "sha256": "e975895a4afa82aaa85fbaeed8265a3bc374cc36be088751e1a6908bf2bd7bff",
-          "bytes": 5460
-        },
-        "validation": {
-          "checksPassed": 9,
-          "checkCount": 9,
-          "compositionProfile": "showcase",
-          "compositionStatus": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    "deliver": {
-      "status": "pass",
-      "exitCode": 0,
-      "durationMs": 873,
-      "command": [
-        "/usr/local/bin/node",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
-        "deliver",
-        "architecture",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-        "--quality",
-        "showcase",
-        "--json"
-      ],
-      "receipt": {
-        "schemaVersion": 1,
-        "receiptId": "0f0c3235-8240-40ec-bb09-72c1341fe5cc",
-        "ok": true,
+        "ok": false,
         "command": "deliver",
+        "receiptId": "451aed6a-8724-43e0-90c0-6a2a2e4ffb1b",
+        "stage": "render",
         "type": "architecture",
         "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
         "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-        "specification": {
-          "sha256": "e975895a4afa82aaa85fbaeed8265a3bc374cc36be088751e1a6908bf2bd7bff",
-          "bytes": 5460
-        },
-        "artifact": {
-          "sha256": "85d48028c4bf0939289b159fb740665641394c9b2190219dceb4073129ec4169",
-          "bytes": 953146
-        },
-        "validation": {
-          "checksPassed": 9,
-          "checkCount": 9,
-          "compositionProfile": "showcase",
-          "compositionStatus": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
+        "error": "Architecture layout validation failed:\n- Sublabel \"code reviewer: convention, CI, load\" needs ~126px at the 6px legible minimum, but component \"reviewer-code\" provides 112px — shorten the sublabel or widen size.\n- Sublabel \"general reviewer: codebase health\" needs ~119px at the 6px legible minimum, but component \"reviewer-codebase\" provides 112px — shorten the sublabel or widen size.",
+        "diagnostics": [
+          {
+            "code": "architecture/component-sublabel-overflow",
+            "severity": "error",
+            "message": "Sublabel \"code reviewer: convention, CI, load\" needs ~126px at the 6px legible minimum, but component \"reviewer-code\" provides 112px — shorten the sublabel or widen size.",
+            "subject": {
+              "diagramType": "architecture",
+              "nodeId": "reviewer-code",
+              "path": "/components/7/sublabel"
+            },
+            "evidence": {
+              "text": "code reviewer: convention, CI, load",
+              "minimumFontPx": 6,
+              "requiredWidthPx": 126,
+              "availableWidthPx": 112,
+              "verifiedRepair": {
+                "kind": "optional-card-backed-sublabel",
+                "scope": "complete-architecture-compile",
+                "changes": [
+                  {
+                    "op": "remove",
+                    "path": "/components/7/sublabel"
+                  },
+                  {
+                    "op": "remove",
+                    "path": "/components/8/sublabel"
+                  },
+                  {
+                    "op": "add",
+                    "path": "/cards/7",
+                    "value": {
+                      "dot": "slate",
+                      "title": "reviewer-code",
+                      "items": [
+                        "code reviewer: convention, CI, load"
+                      ]
+                    }
+                  },
+                  {
+                    "op": "add",
+                    "path": "/cards/8",
+                    "value": {
+                      "dot": "slate",
+                      "title": "reviewer-codebase",
+                      "items": [
+                        "general reviewer: codebase health"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "supportedFixes": [
+              "If readers may find the full component detail in cards below the diagram, apply these edits together: remove /components/7/sublabel, remove /components/8/sublabel, add {\"dot\":\"slate\",\"title\":\"reviewer-code\",\"items\":[\"code reviewer: convention, CI, load\"]} at /cards/7, add {\"dot\":\"slate\",\"title\":\"reviewer-codebase\",\"items\":[\"general reviewer: codebase health\"]} at /cards/8.",
+              "shorten component \"reviewer-code\" sublabel \"code reviewer: convention, CI, load\" while preserving its meaning",
+              "or widen component \"reviewer-code\" so the sublabel keeps at least 126px of text width at the 6px legible minimum"
+            ]
+          },
+          {
+            "code": "architecture/component-sublabel-overflow",
+            "severity": "error",
+            "message": "Sublabel \"general reviewer: codebase health\" needs ~119px at the 6px legible minimum, but component \"reviewer-codebase\" provides 112px — shorten the sublabel or widen size.",
+            "subject": {
+              "diagramType": "architecture",
+              "nodeId": "reviewer-codebase",
+              "path": "/components/8/sublabel"
+            },
+            "evidence": {
+              "text": "general reviewer: codebase health",
+              "minimumFontPx": 6,
+              "requiredWidthPx": 119,
+              "availableWidthPx": 112,
+              "verifiedRepairAt": "/components/7/sublabel"
+            },
+            "supportedFixes": [
+              "If readers may find the full component detail in cards below the diagram, apply the verifiedRepair bundle on /components/7/sublabel together.",
+              "shorten component \"reviewer-codebase\" sublabel \"general reviewer: codebase health\" while preserving its meaning",
+              "or widen component \"reviewer-codebase\" so the sublabel keeps at least 119px of text width at the 6px legible minimum"
+            ]
+          }
+        ],
+        "provenance": "failed",
         "update": {
           "status": "unavailable",
           "installedVersion": null,
@@ -101,1006 +135,107 @@
           "noticeText": null,
           "reason": "disabled"
         }
-      }
+      },
+      "execution": "embedded-in-deliver"
     },
-    "check": {
-      "status": "pass",
-      "exitCode": 0,
-      "durationMs": 180,
-      "command": [
-        "/usr/local/bin/node",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
-        "check",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-        "--require-provenance"
-      ],
-      "receipt": {
-        "ok": true,
-        "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-        "artifact": {
-          "sha256": "85d48028c4bf0939289b159fb740665641394c9b2190219dceb4073129ec4169",
-          "bytes": 953146
-        },
-        "checks": [
-          {
-            "name": "single_svg",
-            "ok": true,
-            "details": [
-              "found 1 <svg> block(s)"
-            ]
-          },
-          {
-            "name": "finite_svg",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "orthogonal_arrows",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "label_route_clearance",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "relationship_crossings",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "relationship_corridors",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "container_border_runs",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "route_rhythm",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "legend_clearance",
-            "ok": true,
-            "details": []
-          }
-        ],
-        "composition": {
-          "schemaVersion": 1,
-          "profile": "showcase",
-          "status": "pass",
-          "summary": {
-            "errors": 0,
-            "warnings": 0
-          },
-          "metrics": {
-            "properCrossings": 0,
-            "resolvedCrossovers": 2,
-            "ambiguousCorridors": 0,
-            "arrowheadCollisions": 0,
-            "containerBorderRuns": 0,
-            "labelRouteClearanceIssues": 0,
-            "labelCanvasOverflowIssues": 0,
-            "minLabelRouteClearance": 15.5,
-            "desktopReadabilityIssues": 0,
-            "viewportHeightIssues": 0,
-            "minProjectedNodeTextPx": 6,
-            "maxBends": 4,
-            "routesOverSuggestedBends": 2,
-            "maxStretch": 1.333,
-            "routesOverSuggestedStretch": 0,
-            "minSegmentPx": 18,
-            "minInteriorSegmentPx": 28,
-            "shortSegmentCount": 0,
-            "shortEndpointSegmentCount": 0,
-            "shortInteriorSegmentCount": 0,
-            "microSegmentCount": 0
-          },
-          "suggestedLimits": {
-            "bendsPerRelationship": 2,
-            "stretch": 1.35,
-            "segmentPx": 16,
-            "microSegmentPx": 8
-          },
-          "routeReview": {
-            "crossings": [
-              {
-                "left": {
-                  "id": "l3-product-to-coder",
-                  "from": "product-engineer",
-                  "to": "coder-skills",
-                  "label": "feeds",
-                  "collectionIndex": 4,
-                  "artifactIndex": 5
-                },
-                "right": {
-                  "id": "l3-designer-to-reviewer",
-                  "from": "designer",
-                  "to": "reviewer-skills",
-                  "label": "designer-review audited by",
-                  "collectionIndex": 6,
-                  "artifactIndex": 7
-                },
-                "point": [
-                  274,
-                  368
-                ]
-              },
-              {
-                "left": {
-                  "id": "l3-coder-to-ddd",
-                  "from": "coder-skills",
-                  "to": "ddd-cqrs-backend",
-                  "label": "FCIS pattern",
-                  "collectionIndex": 5,
-                  "artifactIndex": 6
-                },
-                "right": {
-                  "id": "l3-coder-to-reviewer",
-                  "from": "coder-skills",
-                  "to": "reviewer-skills",
-                  "label": "coder-review audited by",
-                  "collectionIndex": 7,
-                  "artifactIndex": 8
-                },
-                "point": [
-                  364.35088935932646,
-                  427
-                ],
-                "sharedNode": "coder-skills"
-              }
-            ],
-            "detours": [
-              {
-                "relationship": {
-                  "id": "l3-coder-to-ddd",
-                  "from": "coder-skills",
-                  "to": "ddd-cqrs-backend",
-                  "label": "FCIS pattern",
-                  "collectionIndex": 5,
-                  "artifactIndex": 6
-                },
-                "bends": 3,
-                "stretch": 1.333
-              },
-              {
-                "relationship": {
-                  "id": "l3-coder-to-reviewer",
-                  "from": "coder-skills",
-                  "to": "reviewer-skills",
-                  "label": "coder-review audited by",
-                  "collectionIndex": 7,
-                  "artifactIndex": 8
-                },
-                "bends": 4,
-                "stretch": 1.246,
-                "directCorridorBlockers": [
-                  {
-                    "id": "ddd-cqrs-backend",
-                    "label": "ddd-cqrs-backend",
-                    "box": [
-                      388,
-                      392,
-                      120,
-                      60
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          "leadingSpace": {
-            "measured": true,
-            "emptyTopPx": 50,
-            "emptyTopRatio": 0.059,
-            "occupiedTop": 50,
-            "viewBoxTop": 0,
-            "canvasHeight": 852,
-            "typicalNodeHeight": 60,
-            "reviewSuggested": false
-          },
-          "desktopReadability": {
-            "budgetBasis": "legacy-930",
-            "readerContract": "declared-wide-v1",
-            "availableDiagramWidth": 930,
-            "actualBudgetPx": 930,
-            "limit": "legacy",
-            "requestedTargetPx": 7.5,
-            "requestedTargetMet": false,
-            "hardFloorPx": 6,
-            "hardFloorMet": true,
-            "minimumOwner": {
-              "kind": "node",
-              "id": "ddd-cqrs-backend"
-            },
-            "minimumSourceTextPx": 6,
-            "minimumProjectedTextPx": 6,
-            "semanticTextCount": 37
-          },
-          "issues": []
-        },
-        "provenance": "current",
-        "deliveryReceiptId": "0f0c3235-8240-40ec-bb09-72c1341fe5cc"
-      }
-    },
-    "browser-check": {
-      "status": "pass",
-      "exitCode": 0,
-      "durationMs": 2989,
-      "command": [
-        "/usr/local/bin/node",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
-        "browser-check",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-        "--json",
-        "--require-provenance"
-      ],
-      "execution": "in-process",
-      "receipt": {
-        "schemaVersion": 1,
-        "ok": true,
-        "command": "browser-check",
-        "evidenceKind": "automated-browser",
-        "status": "pass",
-        "visualReview": "not-requested",
-        "provenance": "current",
-        "deliveryReceiptId": "0f0c3235-8240-40ec-bb09-72c1341fe5cc",
-        "artifact": {
-          "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-          "sha256": "85d48028c4bf0939289b159fb740665641394c9b2190219dceb4073129ec4169",
-          "bytes": 953146
-        },
-        "state": {
-          "detail": "read",
-          "motion": "still"
-        },
-        "chrome": {
-          "status": "available",
-          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-        },
-        "diagnostics": [],
-        "containment": {
-          "status": "pass",
-          "policy": "fit-or-reader-declared-readable-vertical-scroll",
-          "viewports": [
-            {
-              "width": 1440,
-              "height": 900,
-              "theme": "light",
-              "innerWidth": 1440,
-              "innerHeight": 900,
-              "scrollWidth": 1440,
-              "scrollHeight": 1058,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 12,
-                "headerPx": 115,
-                "diagramChromePx": 78,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1600,
-              "height": 1000,
-              "theme": "light",
-              "innerWidth": 1600,
-              "innerHeight": 1000,
-              "scrollWidth": 1600,
-              "scrollHeight": 1124,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 123,
-                "diagramChromePx": 84,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1920,
-              "height": 1080,
-              "theme": "light",
-              "innerWidth": 1920,
-              "innerHeight": 1080,
-              "scrollWidth": 1920,
-              "scrollHeight": 1124,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 123,
-                "diagramChromePx": 84,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "theme": "light",
-              "innerWidth": 2048,
-              "innerHeight": 1320,
-              "scrollWidth": 2048,
-              "scrollHeight": 1320,
-              "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
-              "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 1174,
-              "diagramWidth": 1124,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 115,
-                "diagramChromePx": 94,
-                "svgPx": 1034,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 44,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            }
-          ]
-        },
-        "themeStates": {
-          "status": "pass",
-          "viewports": [
-            {
-              "width": 1440,
-              "height": 900,
-              "requestedTheme": "light",
-              "resolvedTheme": "light",
-              "ok": true
-            },
-            {
-              "width": 1600,
-              "height": 1000,
-              "requestedTheme": "light",
-              "resolvedTheme": "light",
-              "ok": true
-            },
-            {
-              "width": 1920,
-              "height": 1080,
-              "requestedTheme": "light",
-              "resolvedTheme": "light",
-              "ok": true
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "requestedTheme": "light",
-              "resolvedTheme": "light",
-              "ok": true
-            },
-            {
-              "width": 1440,
-              "height": 900,
-              "requestedTheme": "dark",
-              "resolvedTheme": "dark",
-              "ok": true
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "requestedTheme": "dark",
-              "resolvedTheme": "dark",
-              "ok": true
-            }
-          ]
-        },
-        "readability": {
-          "status": "pass",
-          "minimumProjectedNodeTextPx": 6,
-          "viewports": [
-            {
-              "width": 1440,
-              "height": 900,
-              "theme": "light",
-              "innerWidth": 1440,
-              "innerHeight": 900,
-              "scrollWidth": 1440,
-              "scrollHeight": 1058,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 12,
-                "headerPx": 115,
-                "diagramChromePx": 78,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1600,
-              "height": 1000,
-              "theme": "light",
-              "innerWidth": 1600,
-              "innerHeight": 1000,
-              "scrollWidth": 1600,
-              "scrollHeight": 1124,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 123,
-                "diagramChromePx": 84,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1920,
-              "height": 1080,
-              "theme": "light",
-              "innerWidth": 1920,
-              "innerHeight": 1080,
-              "scrollWidth": 1920,
-              "scrollHeight": 1124,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 123,
-                "diagramChromePx": 84,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "theme": "light",
-              "innerWidth": 2048,
-              "innerHeight": 1320,
-              "scrollWidth": 2048,
-              "scrollHeight": 1320,
-              "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
-              "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 1174,
-              "diagramWidth": 1124,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 115,
-                "diagramChromePx": 94,
-                "svgPx": 1034,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 44,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            }
-          ]
-        },
-        "viewerChrome": {
-          "status": "pass",
-          "viewports": [
-            {
-              "width": 1440,
-              "height": 900,
-              "theme": "light",
-              "innerWidth": 1440,
-              "innerHeight": 900,
-              "scrollWidth": 1440,
-              "scrollHeight": 1058,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 12,
-                "headerPx": 115,
-                "diagramChromePx": 78,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1600,
-              "height": 1000,
-              "theme": "light",
-              "innerWidth": 1600,
-              "innerHeight": 1000,
-              "scrollWidth": 1600,
-              "scrollHeight": 1124,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 123,
-                "diagramChromePx": 84,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1920,
-              "height": 1080,
-              "theme": "light",
-              "innerWidth": 1920,
-              "innerHeight": 1080,
-              "scrollWidth": 1920,
-              "scrollHeight": 1124,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 926,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 123,
-                "diagramChromePx": 84,
-                "svgPx": 852,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "theme": "light",
-              "innerWidth": 2048,
-              "innerHeight": 1320,
-              "scrollWidth": 2048,
-              "scrollHeight": 1320,
-              "overflowX": false,
-              "overflowY": false,
-              "verticalScrollAccepted": false,
-              "overflowDisposition": "contained",
-              "readerLayout": "adaptive",
-              "readerOverflow": null,
-              "readerFit": "intrinsic-height",
-              "diagramType": "architecture",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
-              "ok": true,
-              "readerWidth": 1174,
-              "diagramWidth": 1124,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 115,
-                "diagramChromePx": 94,
-                "svgPx": 1034,
-                "cardsPx": 0,
-                "viewBoxHeight": 852
-              },
-              "viewBoxWidth": 926,
-              "minimumProjectedNodeTextPx": 6,
-              "minimumProjectedNonEdgeTextPx": 6,
-              "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "FCIS: modular thought, DDD/CQRS",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "ddd-cqrs-backend"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 44,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            }
-          ]
-        },
-        "captures": {
-          "status": "not-requested",
-          "screenshots": [],
-          "contactSheet": null
-        },
-        "sidecars": {
-          "receipt": "dependency-map.browser-check.json",
-          "files": []
-        }
-      }
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
     }
   },
   "browserCheck": {
     "requested": true,
-    "ran": true
+    "ran": false
   },
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "code": "architecture/component-sublabel-overflow",
+      "severity": "error",
+      "message": "Sublabel \"code reviewer: convention, CI, load\" needs ~126px at the 6px legible minimum, but component \"reviewer-code\" provides 112px — shorten the sublabel or widen size.",
+      "subject": {
+        "diagramType": "architecture",
+        "nodeId": "reviewer-code",
+        "path": "/components/7/sublabel"
+      },
+      "evidence": {
+        "text": "code reviewer: convention, CI, load",
+        "minimumFontPx": 6,
+        "requiredWidthPx": 126,
+        "availableWidthPx": 112,
+        "verifiedRepair": {
+          "kind": "optional-card-backed-sublabel",
+          "scope": "complete-architecture-compile",
+          "changes": [
+            {
+              "op": "remove",
+              "path": "/components/7/sublabel"
+            },
+            {
+              "op": "remove",
+              "path": "/components/8/sublabel"
+            },
+            {
+              "op": "add",
+              "path": "/cards/7",
+              "value": {
+                "dot": "slate",
+                "title": "reviewer-code",
+                "items": [
+                  "code reviewer: convention, CI, load"
+                ]
+              }
+            },
+            {
+              "op": "add",
+              "path": "/cards/8",
+              "value": {
+                "dot": "slate",
+                "title": "reviewer-codebase",
+                "items": [
+                  "general reviewer: codebase health"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "supportedFixes": [
+        "If readers may find the full component detail in cards below the diagram, apply these edits together: remove /components/7/sublabel, remove /components/8/sublabel, add {\"dot\":\"slate\",\"title\":\"reviewer-code\",\"items\":[\"code reviewer: convention, CI, load\"]} at /cards/7, add {\"dot\":\"slate\",\"title\":\"reviewer-codebase\",\"items\":[\"general reviewer: codebase health\"]} at /cards/8.",
+        "shorten component \"reviewer-code\" sublabel \"code reviewer: convention, CI, load\" while preserving its meaning",
+        "or widen component \"reviewer-code\" so the sublabel keeps at least 126px of text width at the 6px legible minimum"
+      ]
+    },
+    {
+      "code": "architecture/component-sublabel-overflow",
+      "severity": "error",
+      "message": "Sublabel \"general reviewer: codebase health\" needs ~119px at the 6px legible minimum, but component \"reviewer-codebase\" provides 112px — shorten the sublabel or widen size.",
+      "subject": {
+        "diagramType": "architecture",
+        "nodeId": "reviewer-codebase",
+        "path": "/components/8/sublabel"
+      },
+      "evidence": {
+        "text": "general reviewer: codebase health",
+        "minimumFontPx": 6,
+        "requiredWidthPx": 119,
+        "availableWidthPx": 112,
+        "verifiedRepairAt": "/components/7/sublabel"
+      },
+      "supportedFixes": [
+        "If readers may find the full component detail in cards below the diagram, apply the verifiedRepair bundle on /components/7/sublabel together.",
+        "shorten component \"reviewer-codebase\" sublabel \"general reviewer: codebase health\" while preserving its meaning",
+        "or widen component \"reviewer-codebase\" so the sublabel keeps at least 119px of text width at the 6px legible minimum"
+      ]
+    }
+  ],
   "evidence": {
     "receipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize.json",
-    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize-summary.json",
-    "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.browser-check.json"
+    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.finalize-summary.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T10:27:42.135Z",
-  "durationMs": 4213,
+  "failedStage": "validate",
+  "finishedAt": "2026-12-07T10:58:12.820Z",
+  "durationMs": 718,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

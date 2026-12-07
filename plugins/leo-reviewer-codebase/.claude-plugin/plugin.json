@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-reviewer-codebase",
+  "version": "0.1.0",
+  "description": "General reviewer skills: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup — codebase health oversight.",
+  "author": {"name": "Leo"},
+  "license": "MIT",
+  "skills": ["./skills/"]
+}

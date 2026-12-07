@@ -9,7 +9,8 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-orchestrator"
   "$SRC/plugins/leo-designer"
   "$SRC/plugins/leo-coder"
-  "$SRC/plugins/leo-reviewer"
+  "$SRC/plugins/leo-reviewer-code"
+  "$SRC/plugins/leo-reviewer-codebase"
   "$SRC/plugins/leo-maintainer"
   "$SRC/plugins/leo-personal-life-plugin"
   "$SRC/plugins/leo-commands"
@@ -18,6 +19,8 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-deployment"
   "$SRC/plugins/leo-verification"
   "$SRC/plugins/leo-factory"
+  "$SRC/plugins/leo-designer-ui"
+  "$SRC/plugins/leo-designer-review"
 )
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"

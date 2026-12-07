@@ -23,9 +23,15 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-designer",
-      "source": "./plugins/leo-designer",
-      "description": "Designer hand skills: canvas spec, design critique review, UI motion, prototype design, user journey flow, UX rules.",
+      "name": "leo-designer-ui",
+      "source": "./plugins/leo-designer-ui",
+      "description": "Designer UI/UX skills: canvas spec, UI motion, prototype design, user journey flow, UX rules.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-designer-review",
+      "source": "./plugins/leo-designer-review",
+      "description": "Designer review hand skill: design critique review — audited by reviewer sidecar.",
       "version": "0.1.0"
     },
     {
@@ -35,9 +41,15 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-reviewer",
-      "source": "./plugins/leo-reviewer",
-      "description": "Reviewer sidecar skills: convention audit, CI failure fixer, frontend load speed, monorepo health check, test suite audit, session prompt audit, repo declutter cleanup.",
+      "name": "leo-reviewer-code",
+      "source": "./plugins/leo-reviewer-code",
+      "description": "Code reviewer skills: convention audit, CI failure fixer, frontend load speed — reviews what the coder hand produces.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-reviewer-codebase",
+      "source": "./plugins/leo-reviewer-codebase",
+      "description": "General reviewer skills: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup — codebase health oversight.",
       "version": "0.1.0"
     },
     {
