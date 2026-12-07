@@ -1,0 +1,1625 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-07T09:54:14.500Z",
+  "specification": {
+    "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
+    "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
+    "bytes": 5476
+  },
+  "artifact": {
+    "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+    "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
+    "bytes": 949090
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
+        "deliver",
+        "workflow",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
+          "bytes": 5476
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 430,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
+        "deliver",
+        "workflow",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "f6e1ff15-cce6-488c-8f40-2d94ab13342a",
+        "ok": true,
+        "command": "deliver",
+        "type": "workflow",
+        "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
+        "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+        "specification": {
+          "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
+          "bytes": 5476
+        },
+        "artifact": {
+          "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
+          "bytes": 949090
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 161,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
+        "check",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+        "artifact": {
+          "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
+          "bytes": 949090
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": null,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.101063829787234,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 32,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "hygiene-ship"
+            },
+            "minimumSourceTextPx": 7.4,
+            "minimumProjectedTextPx": 6.101063829787234,
+            "semanticTextCount": 36
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "f6e1ff15-cce6-488c-8f40-2d94ab13342a"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 3679,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "f6e1ff15-cce6-488c-8f40-2d94ab13342a",
+        "artifact": {
+          "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+          "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
+          "bytes": 949090
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 630,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 705,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1812,
+              "diagramWidth": 1782,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 834,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 875,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 630,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 705,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1812,
+              "diagramWidth": 1782,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 834,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 875,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 630,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 124,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 62,
+                  "spaceAboveNodesPx": 49,
+                  "spaceBelowNodesPx": 13
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 705,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 139,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 69,
+                  "spaceAboveNodesPx": 55,
+                  "spaceBelowNodesPx": 15
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1812,
+              "diagramWidth": 1782,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 834,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 164,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 82,
+                  "spaceAboveNodesPx": 65,
+                  "spaceBelowNodesPx": 17
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "diagramType": "workflow",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 875,
+                "cardsPx": 0,
+                "viewBoxHeight": 528
+              },
+              "viewBoxWidth": 1128,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "entry-points",
+                    "prd",
+                    "tracker-work",
+                    "build-test",
+                    "hygiene-ship",
+                    "promotion-analytics-support"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "backend-service",
+                    "serverless-backend",
+                    "ddd-cqrs",
+                    "frontend-api",
+                    "ci-debug-monorepo",
+                    "sst-schema"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 172,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "preflight",
+                    "spec-driven",
+                    "write-tests",
+                    "pre-pr-gate",
+                    "ship-pr",
+                    "promote"
+                  ],
+                  "nodeSpanPx": 86,
+                  "spaceAboveNodesPx": 68,
+                  "spaceBelowNodesPx": 18
+                }
+              ],
+              "minimumProjectedNodeTextPx": 7.4,
+              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "Pre-PR → squash, back-port",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "hygiene-ship"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "use-case-flowchart.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.finalize.json",
+    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.finalize-summary.json",
+    "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-07T09:54:18.920Z",
+  "durationMs": 4420,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-07T09:52:22.165Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

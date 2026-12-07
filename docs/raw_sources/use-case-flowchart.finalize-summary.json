@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
+    "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
+    "bytes": 5476
+  },
+  "artifact": {
+    "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+    "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
+    "bytes": 949090
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.finalize.json",
+    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.finalize-summary.json",
+    "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-07T09:52:22.165Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4420,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Plugin Dependency Map — Modular",
+    "subtitle": "Layer 1 → Layer 5 → Commands • one-directional, no back edges, exactly 10 cross-cluster edges",
+    "animation": "none",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "output": "docs/raw_sources/dependency-map.html",
+    "feedback_links": false
+  },
+  "layout": { "mode": "grid", "cols": 5, "gapX": 16, "gapY": 34, "cellW": 160, "cellH": 70 },
+  "components": [
+    { "id": "core-plugin", "type": "backend", "label": "core-plugin", "sublabel": "Infra, hooks, rules, settings", "tag": "no deps", "row": 0, "col": 0 },
+    { "id": "designer", "type": "frontend", "label": "designer", "sublabel": "canvas, UI motion, ux", "row": 1, "col": 0 },
+    { "id": "orchestrator", "type": "backend", "label": "orchestrator", "sublabel": "prd-to-tracker, product-to-prd", "row": 1, "col": 2 },
+    { "id": "personal-life", "type": "external", "label": "personal-life", "sublabel": "todoist, notion, resumes", "row": 1, "col": 4 },
+    { "id": "coder-skills", "type": "backend", "label": "coder-skills", "sublabel": "27 skills", "row": 3, "col": 0 },
+    { "id": "serverless-backend", "type": "backend", "label": "serverless-backend", "sublabel": "Lambda, Hono, SST, DynamoDB", "row": 3, "col": 1 },
+    { "id": "ddd-cqrs-backend", "type": "backend", "label": "ddd-cqrs-backend", "sublabel": "DI, command/query handlers", "row": 3, "col": 2 },
+    { "id": "frontend-api-layer", "type": "frontend", "label": "frontend-api-layer", "sublabel": "queries, mutations, forms", "row": 3, "col": 3 },
+    { "id": "react-rules", "type": "frontend", "label": "react-rules", "sublabel": "React 19 + TS", "row": 3, "col": 4 },
+    { "id": "app-routing-rules", "type": "frontend", "label": "app-routing-rules", "sublabel": "code-based routes", "row": 4, "col": 0 },
+    { "id": "git-flow-release", "type": "backend", "label": "git-flow-release", "sublabel": "typed slash skills", "row": 4, "col": 1 },
+    { "id": "preflight-checks", "type": "security", "label": "preflight-checks", "sublabel": "report-only pre-PR gate", "row": 4, "col": 2 },
+    { "id": "ship-feature-pr", "type": "backend", "label": "ship-feature-pr", "sublabel": "ship PR end to end", "row": 4, "col": 3 },
+    { "id": "reviewer-skills", "type": "security", "label": "reviewer-skills", "sublabel": "audit, test, CI, monorepo", "row": 6, "col": 0 },
+    { "id": "convention-audit", "type": "security", "label": "convention-audit", "sublabel": "frontend diff audit", "row": 6, "col": 1 },
+    { "id": "test-suite-audit", "type": "security", "label": "test-suite-audit", "sublabel": "strategy, layer, corpus", "row": 6, "col": 2 },
+    { "id": "monorepo-check", "type": "security", "label": "monorepo-check", "sublabel": "tsc speed, dep resolution", "row": 6, "col": 3 },
+    { "id": "ci-failure-fixer", "type": "security", "label": "ci-failure-fixer", "sublabel": "parallel CI diagnose-and-fix", "row": 6, "col": 4 },
+    { "id": "maintainer-skills", "type": "cloud", "label": "maintainer-skills", "sublabel": "triage, Dependabot, Sentry", "row": 8, "col": 0 },
+    { "id": "dependabot-triage", "type": "cloud", "label": "dependabot-triage", "sublabel": "verdict per open PR", "row": 8, "col": 1 },
+    { "id": "nonprod-triage", "type": "cloud", "label": "nonprod-triage", "sublabel": "stage-based, report-only", "row": 8, "col": 2 },
+    { "id": "prod-error-triage", "type": "cloud", "label": "prod-error-triage", "sublabel": "prod error monitoring", "row": 8, "col": 3 },
+    { "id": "commands", "type": "messagebus", "label": "commands", "sublabel": "user-invoked", "row": 10, "col": 0 },
+    { "id": "add-coding-rule", "type": "backend", "label": "add-coding-rule", "sublabel": "add rule bullet", "row": 10, "col": 1 },
+    { "id": "pr-hygiene-gate", "type": "security", "label": "pr-hygiene-gate", "sublabel": "pre-PR hygiene gate", "row": 10, "col": 2 },
+    { "id": "ship-feature-pr-cmd", "type": "backend", "label": "ship-feature-pr-cmd", "sublabel": "open → merge → tracker", "row": 10, "col": 3 },
+    { "id": "branch-promotion-pr", "type": "backend", "label": "branch-promotion-pr", "sublabel": "draft PR between branches", "row": 10, "col": 4 }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Layer 1 — Base (no deps)", "wraps": ["core-plugin"] },
+    { "kind": "region", "label": "Layer 2 — Consumers of Core", "wraps": ["designer", "orchestrator", "personal-life"] },
+    { "kind": "region", "label": "Layer 3 — Coding", "wraps": ["coder-skills", "serverless-backend", "ddd-cqrs-backend", "frontend-api-layer", "react-rules", "app-routing-rules", "git-flow-release", "preflight-checks", "ship-feature-pr"] },
+    { "kind": "region", "label": "Layer 4 — Review", "wraps": ["reviewer-skills", "convention-audit", "test-suite-audit", "monorepo-check", "ci-failure-fixer"] },
+    { "kind": "region", "label": "Layer 5 — Maintain", "wraps": ["maintainer-skills", "dependabot-triage", "nonprod-triage", "prod-error-triage"] },
+    { "kind": "region", "label": "User-Only Commands", "wraps": ["commands", "add-coding-rule", "pr-hygiene-gate", "ship-feature-pr-cmd", "branch-promotion-pr"] }
+  ],
+  "connections": [
+    { "id": "l1-l2-designer", "from": "core-plugin", "to": "designer", "label": "feeds", "variant": "default" },
+    { "id": "l1-l2-orchestrator", "from": "core-plugin", "to": "orchestrator", "label": "feeds", "variant": "default" },
+    { "id": "l1-l2-personal", "from": "core-plugin", "to": "personal-life", "label": "feeds", "variant": "default" },
+    { "id": "l2-l3-coder", "from": "designer", "to": "coder-skills", "label": "feeds", "variant": "default" },
+    { "id": "l2-l3-coder-2", "from": "orchestrator", "to": "coder-skills", "label": "feeds", "variant": "default" },
+    { "id": "l2-l3-coder-3", "from": "personal-life", "to": "coder-skills", "label": "feeds", "variant": "default" },
+    { "id": "l3-l4-reviewer", "from": "coder-skills", "to": "reviewer-skills", "label": "feeds", "variant": "default" },
+    { "id": "l4-l5-maintainer", "from": "reviewer-skills", "to": "maintainer-skills", "label": "feeds", "variant": "default" },
+    { "id": "l1-l5-commands", "from": "core-plugin", "to": "commands", "label": "feeds", "variant": "default" },
+    { "id": "l3-l4-ci", "from": "ci-failure-fixer", "to": "reviewer-skills", "label": "reports", "variant": "default" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Modularity guarantee", "items": [ "All edges point Layer N → Layer N+1 (or Layer 1 → Commands)" ] },
+    { "dot": "emerald", "title": "No back edges", "items": [ "No bidirectional edges, no skip layers" ] },
+    { "dot": "amber", "title": "Edge count", "items": [ "Exactly 10 cross-cluster edges" ] }
+  ]
+}

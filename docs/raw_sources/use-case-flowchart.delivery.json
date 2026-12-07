@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f6e1ff15-cce6-488c-8f40-2d94ab13342a",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
+  "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
+  "specification": {
+    "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
+    "bytes": 5476
+  },
+  "artifact": {
+    "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
+    "bytes": 949090
+  }
+}

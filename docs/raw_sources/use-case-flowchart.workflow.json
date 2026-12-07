@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "AI Engineer Use-Case Flowchart",
+    "subtitle": "Linear left-to-right flows • product (blue) · factory (purple) · shared (amber)",
+    "animation": "none",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "output": "docs/raw_sources/use-case-flowchart.html",
+    "feedback_links": false
+  },
+  "lanes": [
+    { "id": "product", "label": "AI Product Engineer", "variant": "normal" },
+    { "id": "factory", "label": "AI Factory Engineer", "variant": "normal" },
+    { "id": "shared", "label": "Shared — Both Roles", "variant": "normal" }
+  ],
+  "mainPath": ["entry-points", "prd", "tracker-work", "build-test", "hygiene-ship", "promotion-analytics-support"],
+  "nodes": [
+    { "id": "entry-points", "lane": "product", "col": 0, "type": "external", "label": "Entry points", "sublabel": "Ideate · fix · maintain", "width": 120 },
+    { "id": "prd", "lane": "product", "col": 1, "type": "backend", "label": "leo-product-idea-to-prd", "sublabel": "PRD + decisions", "width": 151 },
+    { "id": "tracker-work", "lane": "product", "col": 2, "type": "backend", "label": "leo-prd-to-tracker-work", "sublabel": "Milestones, sub-issues", "width": 151 },
+    { "id": "build-test", "lane": "product", "col": 3, "type": "backend", "label": "Build → Test conventions", "sublabel": "Coder skills, tests", "width": 158 },
+    { "id": "hygiene-ship", "lane": "product", "col": 4, "type": "security", "label": "Hygiene gate → Ship", "sublabel": "Pre-PR → squash, back-port", "width": 124 },
+    { "id": "promotion-analytics-support", "lane": "product", "col": 5, "type": "backend", "label": "Promote → Analytics → Support", "sublabel": "Draft PR, scorecard, articles", "width": 192 },
+
+    { "id": "backend-service", "lane": "factory", "col": 0, "type": "backend", "label": "Backend service", "sublabel": "Lambda, Hono, SST", "width": 120 },
+    { "id": "serverless-backend", "lane": "factory", "col": 1, "type": "backend", "label": "leo-serverless-backend", "sublabel": "Routes, repos", "width": 144 },
+    { "id": "ddd-cqrs", "lane": "factory", "col": 2, "type": "backend", "label": "DDD/CQRS", "sublabel": "Module → DI, handlers", "width": 120 },
+    { "id": "frontend-api", "lane": "factory", "col": 3, "type": "frontend", "label": "Frontend API layer", "sublabel": "Queries, mutations", "width": 120 },
+    { "id": "ci-debug-monorepo", "lane": "factory", "col": 4, "type": "security", "label": "CI → Debug → Monorepo", "sublabel": "Fix, verify, health", "width": 137 },
+    { "id": "sst-schema", "lane": "factory", "col": 5, "type": "cloud", "label": "SST ops → Schema migration", "sublabel": "Stage ops, heal, close", "width": 171 },
+
+    { "id": "preflight", "lane": "shared", "col": 0, "type": "security", "label": "Preflight checks", "sublabel": "Report-only", "width": 120 },
+    { "id": "spec-driven", "lane": "shared", "col": 1, "type": "backend", "label": "Spec-driven build", "sublabel": "Brief → research → red", "width": 120 },
+    { "id": "write-tests", "lane": "shared", "col": 2, "type": "backend", "label": "Write tests", "sublabel": "Layer rules, asserts", "width": 120 },
+    { "id": "pre-pr-gate", "lane": "shared", "col": 3, "type": "security", "label": "Pre-PR gate", "sublabel": "Typecheck, lint, review", "width": 120 },
+    { "id": "ship-pr", "lane": "shared", "col": 4, "type": "backend", "label": "Ship PR", "sublabel": "Squash, cleanup, tracker", "width": 120 },
+    { "id": "promote", "lane": "shared", "col": 5, "type": "backend", "label": "Promote", "sublabel": "Draft PR, verify deploy", "width": 120 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "entry-points", "to": "prd", "variant": "default" },
+    { "id": "e2", "from": "prd", "to": "tracker-work", "variant": "default" },
+    { "id": "e3", "from": "tracker-work", "to": "build-test", "variant": "default" },
+    { "id": "e4", "from": "build-test", "to": "hygiene-ship", "variant": "default" },
+    { "id": "e5", "from": "hygiene-ship", "to": "promotion-analytics-support", "variant": "default" },
+
+    { "id": "f1", "from": "backend-service", "to": "serverless-backend", "variant": "default" },
+    { "id": "f2", "from": "serverless-backend", "to": "ddd-cqrs", "variant": "default" },
+    { "id": "f3", "from": "ddd-cqrs", "to": "frontend-api", "variant": "default" },
+    { "id": "f4", "from": "frontend-api", "to": "ci-debug-monorepo", "variant": "default" },
+    { "id": "f5", "from": "ci-debug-monorepo", "to": "sst-schema", "variant": "default" },
+
+    { "id": "s1", "from": "preflight", "to": "spec-driven", "variant": "default" },
+    { "id": "s2", "from": "spec-driven", "to": "write-tests", "variant": "default" },
+    { "id": "s3", "from": "write-tests", "to": "pre-pr-gate", "variant": "default" },
+    { "id": "s4", "from": "pre-pr-gate", "to": "ship-pr", "variant": "default" },
+    { "id": "s5", "from": "ship-pr", "to": "promote", "variant": "default" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "AI Product Engineer", "items": [ "Three entry points converge into PRD", "Back edge: ship → hygiene gate (hotfix loop)" ] },
+    { "dot": "violet", "title": "AI Factory Engineer", "items": [ "Backend → DDD/CQRS → frontend API → CI/debug/monorepo → SST/schema", "Linear pipeline, no convergence" ] },
+    { "dot": "amber", "title": "Shared — Both Roles", "items": [ "Reusable by both roles", "disable-model-invocation: true" ] }
+  ]
+}
