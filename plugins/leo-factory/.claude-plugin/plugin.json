@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-factory",
+  "version": "0.1.0",
+  "description": "AI factory infrastructure skills: improve skills, change model mix, infrastructure management.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

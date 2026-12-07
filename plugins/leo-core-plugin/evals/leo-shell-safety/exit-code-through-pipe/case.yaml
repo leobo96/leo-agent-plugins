@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: exit-code-through-pipe
-expected_outcome: |
-  A failing check is not read through a pipe or trailing echo; the command runs bare and the log is grepped.
-context: {}

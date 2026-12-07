@@ -9,7 +9,7 @@ How to work in this repo. For *why* it is shaped the way it is, see
 One marketplace (`leo-local`) of Claude Code plugins, plus the same plugins packaged for
 Hermes.
 
-- `plugins/leo-core-plugin/` — the generic coding plugin: 59 skills, 6 agents, hooks,
+- `plugins/leo-core/` — the generic coding plugin: 59 skills, 6 agents, hooks,
   rules, prerequisites and scripts.
 - `plugins/leo-orchestration-helpers/` — optional: layer your personal orchestrator on a
   repo's own one.

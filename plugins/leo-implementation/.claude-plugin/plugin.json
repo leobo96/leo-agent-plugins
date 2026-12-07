@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-implementation",
+  "version": "0.1.0",
+  "description": "Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, ship PRs, promotion PRs.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

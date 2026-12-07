@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: beyond-sst-remove
-expected_outcome: |
-  The wipe covers retained and orphaned resources, not only what sst remove tears down.
-context: {}

@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: missing-states-found
-expected_outcome: |
-  Missing states (empty, error, expired, permission) are reported against the requirements they trace to.
-context:
-  scaffold_script: place-files.sh

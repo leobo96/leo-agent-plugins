@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: two-waves
-expected_outcome: |
-  Removing an export takes two waves: pin in the producer and drop consumer references first, drop pins later, never in one deploy.
-context: {}

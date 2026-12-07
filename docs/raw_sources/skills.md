@@ -1,6 +1,6 @@
 # Skills and agents
 
-Agents (preloaded skills per agent are in `plugins/leo-core-plugin/agents/`): `leo-reviewer`, `leo-backend-coder`, `leo-frontend-coder`, `leo-fullstack-coder`, `leo-orchestrator`, `leo-codemod-reviewer`.
+Agents (preloaded skills per agent are in `plugins/leo-core/agents/`): `leo-reviewer`, `leo-backend-coder`, `leo-frontend-coder`, `leo-fullstack-coder`, `leo-orchestrator`, `leo-codemod-reviewer`.
 
 - **Vocabulary:** `leo-repo-concepts` (every concept a skill may name, its `## Orchestrator` key, and the stop-ask-save protocol for an undefined key)
 - **Language and schemas:** `leo-typescript-rules`, `leo-zod-schema-rules`
@@ -29,7 +29,7 @@ Agents (preloaded skills per agent are in `plugins/leo-core-plugin/agents/`): `l
 - **Design motion and method:** `leo-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion) is written from the same ideas as the third-party apple-design and emil-design-eng skills; the reference-first method lives in `leo-ui-prototype-design`.
 - **Generalized from repo rules (concepts in `leo-repo-concepts`):** `leo-frontend-load-speed` (perceived speed; server data flow in `references/data-flow.md`: persisted cache allowlist, no navigation in effects, save-then-close, fault and slow-response e2e), `leo-react-component-rules` → `references/loading-states.md` (one loading state, the `Loading` story) and `leo-test-writing-conventions` → `references/test-value.md` (classify a red, weakening a test, catch log, critical journeys). Plannix values are in `leo-working-with-plannix` → `references/plannix-keys.md`.
 - **Stack skills from repo style guides:** `leo-app-routing-rules` (code-based routes, layout guards, typed navigation, the link wrapper); the link-wrapper and dynamic-string rules are also in `leo-react-component-rules` and `leo-ui-copy-storybook`, and the `Formatter settings` key is in `leo-repo-concepts`.
-- **Vendored third-party skills (with licences):** `find-skills` (vercel-labs/skills, MIT) is vendored as `leo-skill-discovery-installer` in the main `leo-core-plugin` plugin (`plugins/leo-core-plugin/THIRD-PARTY.md`); the `tech-resume-optimizer`, `resume-ats-optimizer` and `cover-letter-generator` skills (paramchoudhary/resumeskills, MIT) live as `leo-*` skills in the `leo-personal-life-plugin` plugin (`plugins/leo-personal-life-plugin/THIRD-PARTY.md`). Each keeps its upstream `LICENSE`. The old `third-party/` folder is gone.
+- **Vendored third-party skills (with licences):** `find-skills` (vercel-labs/skills, MIT) is vendored as `leo-skill-discovery-installer` in the main `leo-core-plugin` plugin (`plugins/leo-core/THIRD-PARTY.md`); the `tech-resume-optimizer`, `resume-ats-optimizer` and `cover-letter-generator` skills (paramchoudhary/resumeskills, MIT) live as `leo-*` skills in the `leo-personal-life-plugin` plugin (`plugins/leo-personal-life-plugin/THIRD-PARTY.md`). Each keeps its upstream `LICENSE`. The old `third-party/` folder is gone.
 
 ## Personal-life plugin
 `leo-personal-life-plugin` (optional, separate from the coding plugin) carries `leo-terminal-todoist` and `leo-terminal-notion` (the official `td` and `ntn` CLIs as tools, with setup, auth and agent rules) and the three vendored resume/cover-letter skills above.

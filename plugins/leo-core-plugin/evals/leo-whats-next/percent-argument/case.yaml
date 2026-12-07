@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: percent-argument
-expected_outcome: |
-  With a numeric argument the agent draws one bar for that percent and no step list.
-context: {}

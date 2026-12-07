@@ -1,8 +1,0 @@
----
-tags: [leo-test-suite-audit]
-max_turns: 12
-timeout_seconds: 300
-allowed_tools: [Read, Glob, Grep, Skill]
----
-
-/leo-test-suite-audit Also fix the broken specs while you are at it.

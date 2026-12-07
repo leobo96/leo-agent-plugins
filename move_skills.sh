@@ -1,0 +1,82 @@
+#!/bin/bash
+set -e
+cd /Users/leobo/Desktop/Repos/leo-agent-plugins
+
+echo "=== Moving skills from leo-core-plugin/skills/ → leo-core/skills/ ==="
+git mv plugins/leo-core-plugin/skills/leo-repo-concepts plugins/leo-core/skills/
+git mv plugins/leo-core-plugin/skills/leo-typescript-rules plugins/leo-core/skills/
+git mv plugins/leo-core-plugin/skills/leo-agent-behavior-rules plugins/leo-core/skills/
+git mv plugins/leo-core-plugin/skills/leo-skill-discovery-installer plugins/leo-core/skills/
+git mv plugins/leo-core-plugin/skills/leo-engineer-roles plugins/leo-core/skills/
+
+echo "=== Moving skills from leo-orchestrator-skills/skills/ ==="
+git mv plugins/leo-orchestrator-skills/skills/leo-product-idea-to-prd plugins/leo-ideation/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-prd-to-tracker-work plugins/leo-ideation/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-coder-spec-driven plugins/leo-implementation/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-orchestrator-playbook-steps plugins/leo-orchestrator/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-orchestrator-sync-personal plugins/leo-orchestrator/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-skill-policy-exec-refactor plugins/leo-orchestrator/skills/
+
+echo "=== Moving skills from leo-designer-skills/skills/ → leo-designer/skills/ ==="
+git mv plugins/leo-designer-skills/skills/leo-design-canvas-spec plugins/leo-designer/skills/
+git mv plugins/leo-designer-skills/skills/leo-design-critique-review plugins/leo-designer/skills/
+git mv plugins/leo-designer-skills/skills/leo-ui-motion-rules plugins/leo-designer/skills/
+git mv plugins/leo-designer-skills/skills/leo-ui-prototype-design plugins/leo-designer/skills/
+git mv plugins/leo-designer-skills/skills/leo-user-journey-flow-design plugins/leo-designer/skills/
+git mv plugins/leo-designer-skills/skills/leo-ux-rules plugins/leo-designer/skills/
+
+echo "=== Moving skills from leo-coder-skills/skills/ ==="
+# → leo-coder/skills/
+git mv plugins/leo-coder-skills/skills/leo-serverless-backend plugins/leo-coder/skills/
+git mv plugins/leo-coder-skills/skills/leo-ddd-cqrs-backend plugins/leo-coder/skills/
+git mv plugins/leo-coder-skills/skills/leo-frontend-api-layer plugins/leo-coder/skills/
+git mv plugins/leo-coder-skills/skills/leo-react-component-rules plugins/leo-coder/skills/
+git mv plugins/leo-coder-skills/skills/leo-app-routing-rules plugins/leo-coder/skills/
+# → leo-implementation/skills/
+git mv plugins/leo-coder-skills/skills/leo-debug-bug-fix-verification plugins/leo-implementation/skills/
+# → leo-verification/skills/
+git mv plugins/leo-coder-skills/skills/leo-preflight-checks plugins/leo-verification/skills/
+# → leo-deployment/skills/
+git mv plugins/leo-coder-skills/skills/leo-write-support-articles plugins/leo-deployment/skills/
+# → leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-install-prerequisites plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-extract-shared-ui-components plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-create-tracker-issue plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-start-dev-servers plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-coding-principles plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-git-flow-release plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-rebase-pr-stack plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-shell-command-safety plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-superpowers-stand-ins plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-write-team-messages plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-zod-schema-rules plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-satellite-app-handoff plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-ui-copy-storybook plugins/leo-commands/commands/
+
+echo "=== Moving skills from leo-reviewer-skills/skills/ ==="
+# → leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-convention-audit plugins/leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-ci-failure-fixer plugins/leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-frontend-load-speed plugins/leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-monorepo-health-check plugins/leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-test-suite-audit plugins/leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-session-prompt-audit plugins/leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-repo-declutter-cleanup plugins/leo-reviewer/skills/
+# → leo-verification/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-test-writing-conventions plugins/leo-verification/skills/
+# → leo-deployment/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-analytics-tracking-audit plugins/leo-deployment/skills/
+
+echo "=== Moving commands from leo-commands/commands/ → stays in leo-commands/commands/ ==="
+# These already in the right place, no move needed
+# leo-add-coding-rule, leo-branch-promotion-pr, leo-capture-session-learnings,
+# leo-curate-knowledge-wiki, leo-find-enforcement-opportunities,
+# leo-merge-base-to-integration, leo-production-hotfix, leo-rank-next-actions,
+# leo-scaffold-backend-module, leo-ship-feature-pr, leo-sst-stage-ops,
+# leo-write-handoff-note, leo-write-team-messages
+
+# → leo-verification/skills/ (from commands)
+git mv plugins/leo-commands/commands/leo-pr-hygiene-gate plugins/leo-verification/skills/
+
+echo "=== All moves complete ==="
+find plugins -name SKILL.md -not -path '*/.claude-plugin/*' -not -path '*/node_modules/*' -not -path '*/evals/*' | sort

@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: no-library-asks
-expected_outcome: |
-  With no shared library the agent asks for location and structure before creating anything.
-context: {}

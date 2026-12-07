@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: busy-port-and-singleton
-expected_outcome: |
-  A busy port is attributed to its worktree; a singleton already running elsewhere stops the run.
-context: {}

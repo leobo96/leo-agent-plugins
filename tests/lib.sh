@@ -2,17 +2,22 @@
 set -u
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Infrastructure plugin (hooks, rules, agents, bin, settings, plugin.json)
-ROOT="$SRC/plugins/leo-core-plugin"
+ROOT="$SRC/plugins/leo-core"
 # All plugins that carry skills/commands (no duplication, no symlinks — each skill lives in exactly one)
 SKILL_PLUGINS=(
-  "$SRC/plugins/leo-core-plugin"
-  "$SRC/plugins/leo-orchestrator-skills"
-  "$SRC/plugins/leo-designer-skills"
-  "$SRC/plugins/leo-coder-skills"
-  "$SRC/plugins/leo-reviewer-skills"
-  "$SRC/plugins/leo-maintainer-skills"
+  "$SRC/plugins/leo-core"
+  "$SRC/plugins/leo-orchestrator"
+  "$SRC/plugins/leo-designer"
+  "$SRC/plugins/leo-coder"
+  "$SRC/plugins/leo-reviewer"
+  "$SRC/plugins/leo-maintainer"
   "$SRC/plugins/leo-personal-life-plugin"
   "$SRC/plugins/leo-commands"
+  "$SRC/plugins/leo-ideation"
+  "$SRC/plugins/leo-implementation"
+  "$SRC/plugins/leo-deployment"
+  "$SRC/plugins/leo-verification"
+  "$SRC/plugins/leo-factory"
 )
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"

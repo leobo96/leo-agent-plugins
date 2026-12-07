@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-reviewer",
+  "version": "0.1.0",
+  "description": "Reviewer sidecar skills: convention audit, CI failure fixer, frontend load speed, monorepo health check, test suite audit, session prompt audit, repo declutter cleanup.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

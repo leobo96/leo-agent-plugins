@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: parallel-searches-same-intent
-expected_outcome: |
-  Both reference tools are searched in one message with the same task intent.
-context: {}

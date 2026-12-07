@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: guards-in-layout-routes
-expected_outcome: |
-  Access guards live in layout routes' beforeLoad using throw redirect, not in effects.
-context: {}

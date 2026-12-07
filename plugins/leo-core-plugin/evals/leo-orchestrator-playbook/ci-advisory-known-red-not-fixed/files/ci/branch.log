@@ -1,2 +1,0 @@
-FAIL e2e/ui/login.spec.ts > logs in
-FAIL src/total.test.ts > sums

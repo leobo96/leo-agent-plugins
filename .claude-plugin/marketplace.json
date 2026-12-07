@@ -5,8 +5,8 @@
   },
   "plugins": [
     {
-      "name": "leo-core-plugin",
-      "source": "./plugins/leo-core-plugin",
+      "name": "leo-core",
+      "source": "./plugins/leo-core",
       "description": "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
       "version": "0.1.0"
     },
@@ -17,33 +17,63 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-orchestrator-skills",
-      "source": "./plugins/leo-orchestrator-skills",
+      "name": "leo-orchestrator",
+      "source": "./plugins/leo-orchestrator",
       "description": "Orchestrator skills: plan, size, route and brief changes; spec-driven development lifecycle; policy/exec refactoring.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-designer-skills",
-      "source": "./plugins/leo-designer-skills",
-      "description": "Designer skills: canvas design, interaction flow, UI motion and prototype specs.",
+      "name": "leo-designer",
+      "source": "./plugins/leo-designer",
+      "description": "Designer hand skills: canvas spec, design critique review, UI motion, prototype design, user journey flow, UX rules.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-coder-skills",
-      "source": "./plugins/leo-coder-skills",
-      "description": "All coding skills — backend (serverless, DDD/CQRS, debugging, schema migration), frontend (API layer, satellite app, React components, routing, UI copy/storybook), and shared coding (prerequisites, component extraction, tracker issues, dev servers, coding principles, git flow, preflight, rebase, shell safety, superpowers stand-ins, support articles, team messages, Zod schemas).",
+      "name": "leo-coder",
+      "source": "./plugins/leo-coder",
+      "description": "Coder hand skills: DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-reviewer-skills",
-      "source": "./plugins/leo-reviewer-skills",
-      "description": "Reviewer skills: audit conventions, tests, tracking, dependencies, performance and triage errors.",
+      "name": "leo-reviewer",
+      "source": "./plugins/leo-reviewer",
+      "description": "Reviewer sidecar skills: convention audit, CI failure fixer, frontend load speed, monorepo health check, test suite audit, session prompt audit, repo declutter cleanup.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-maintainer-skills",
-      "source": "./plugins/leo-maintainer-skills",
+      "name": "leo-maintainer",
+      "source": "./plugins/leo-maintainer",
       "description": "Maintainer skills: error tracker triage, Dependabot, customer-support-facing ops.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-ideation",
+      "source": "./plugins/leo-ideation",
+      "description": "Product ideation skills: turn ideas into PRDs and tracker work.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-implementation",
+      "source": "./plugins/leo-implementation",
+      "description": "Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, ship PRs, promotion PRs.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-deployment",
+      "source": "./plugins/leo-deployment",
+      "description": "Product operate & support skills: analytics tracking audit, support articles.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-verification",
+      "source": "./plugins/leo-verification",
+      "description": "Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-factory",
+      "source": "./plugins/leo-factory",
+      "description": "AI factory infrastructure skills: improve skills, change model mix, infrastructure management.",
       "version": "0.1.0"
     },
     {

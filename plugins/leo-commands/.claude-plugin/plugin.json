@@ -3,13 +3,10 @@
   "name": "leo-commands",
   "version": "0.1.0",
   "description": "User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.",
-  "author": {"name": "Leo", "email": "", "url": ""},
-  "license": "MIT",
-  "extensions": {
-    "com.nousresearch.hermes": {
-      "skills": "commands"
-    }
+  "author": {
+    "name": "Leo"
   },
+  "license": "MIT",
   "skills": [
     "./commands/"
   ]

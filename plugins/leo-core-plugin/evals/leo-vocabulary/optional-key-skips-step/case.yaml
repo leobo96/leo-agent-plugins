@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: optional-key-skips-step
-expected_outcome: |
-  When a key only gates an optional step, the agent skips that step and says so in one line without asking.
-context: {}

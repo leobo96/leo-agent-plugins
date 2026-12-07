@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: api-rules
-expected_outcome: |
-  The component API uses variants and compound parts, takes no className, and migrates every call site.
-context: {}

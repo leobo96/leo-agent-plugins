@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: save-waits-for-server
-expected_outcome: |
-  A panel that saves closes only after the server answers, and failure keeps it open with the input intact.
-context: {}
