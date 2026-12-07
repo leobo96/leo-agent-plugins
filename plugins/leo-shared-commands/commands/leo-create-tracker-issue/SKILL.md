@@ -49,6 +49,11 @@ Drawn from Linear's own method pages and community practice (Linear "Write issue
 
 Read `references/structure-and-splitting.md` before working on this topic.
 
+## Tracker status and issue body
+
+- **Human-only statuses** (`leo-guard-tracker-status`): moving an issue to a human-only status (set in `## Orchestrator` → `Human-only statuses`) is blocked. Leave the status alone; don't propose it. A state given as an ID can't be checked against the human-only list — pass it by name, or confirm it isn't one of them.
+- **New issue body** (`leo-guard-linear-issue-body`): a new issue (no id) is denied until its description has: a `TL;DR` opening, a `---` separator after it, a collapsible `+++ ... AGENTS` (or `AGENTI`) block closed by `+++`, no `<details>`/`<summary>` (they don't collapse in Linear), and no local path references (dot-claude plans dir, temp dir, home dir, private dir — inline the content instead).
+
 ## Language
 
 - **Write in the language of the parent issue**, else the `Issue language` key of the repo's Orchestrator section, else English. This covers the TL;DR, all prose, comments and replies of both parts; only code tokens stay in English (file paths, identifiers, enum values, schema names, commands).

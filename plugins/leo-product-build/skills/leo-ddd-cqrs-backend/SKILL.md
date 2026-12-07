@@ -67,6 +67,15 @@ Grep a repo's writers and other consumers before wiring it into a new read, trac
 ## Refactoring an existing module
 Read `references/refactor-module.md` (order, gates, scope per PR) and `references/refactor-target-shape.md` (surface, repo primitives, entity, `Money`, handlers) before moving a module onto this shape.
 
+## Pattern B (backend-guidelines)
+Read `.claude/rules/backend-guidelines.md` for the full Pattern B rules. The `leo-remind-pattern-b` hook reminds them on edits to `*.repo.ts`, `*.serializer.ts`, `*.collection.ts`, `*.aggregate.ts`, `*.dynamoRepo.ts` files:
+
+- The `*.serializer.ts` is the only DAO↔domain converter — no `fromDAO`/`toDAO`/`hydrate` on repo, aggregate or entity; no serializer relaying to another serializer.
+- A mutator rebuilds an entity via an entity method, never read-boundary `fromDAOs`/`hydrate`.
+- Core/domain must not import a repo-layer serializer.
+- Sanitizer stays a static class in `implementations/`, off the `IRepo` interface.
+- Aggregate state is private; mutations are `void`; reads go through `toSnapshot()`.
+
 ## References — folded prereq rules
 - **Module boundary guard** (`references/guard-module-boundary.md`): detection, where to place, how to implement the boundary guard test.
 - **Module cycle guard** (`references/guard-module-cycles.md`): detection, where to place, how to implement the DAG cycle guard test.

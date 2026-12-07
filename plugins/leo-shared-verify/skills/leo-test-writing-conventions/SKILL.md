@@ -56,6 +56,10 @@ Read `references/suite-hygiene.md` before working on this topic.
 ## Test value
 Read `references/test-value.md` before touching a failing or flaky test.
 
+## Test invocation
+
+- **No watch-mode test runs** (`leo-guard-test-invocation`): `pnpm test-ct` never exits (watch mode). Run one-shot instead: `vitest run --project=<name> <file>` or `test-ct:ci`. Only repos that still have browser-mode CT define these scripts. Blocked outright.
+
 ## Also covers
 - **Convert interaction assertions to result assertions:** When converting one test file from call assertions to result assertions: read `references/convert-interaction-test.md`.
 

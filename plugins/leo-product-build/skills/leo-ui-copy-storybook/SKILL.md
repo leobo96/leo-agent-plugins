@@ -33,7 +33,12 @@ Three tiers. Pick the closest match; never split one domain's copy across tiers.
 ## Review handoff
 - **Showing UI, story links, before/after pairs, bulk screenshots:** `references/review-workflow.md`.
 
+## Italian copy
+
+- **Curly apostrophe in Italian copy** (`leo-check-italian-apostrophe`): when the repo's `Copy language` is Italian, a straight apostrophe between letters in glossary/locale copy (`glossary*.ts`, `*/locales/*.json`) should be curly (`’`). Ignore if it is code or a comment. Active only when `Copy language` is `italian`, `it` or `italiano`.
+
 ## shadcn primitives
+
 - **Never modify the vendored primitive.** Neutralize conflicting classes in your own wrapper.
 - **tw-merge overrides need the same breakpoint** (`leo-react-component-rules` → `references/design-tokens-and-layout.md`).
 
