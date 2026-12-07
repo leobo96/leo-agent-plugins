@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-hotfix` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-product-maintain/skills/leo-hotfix/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-product-maintain/skills/leo-hotfix/references/` — execution mechanics
+- `plugins/leo-product-operate/skills/leo-hotfix/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-operate/skills/leo-hotfix/references/` — execution mechanics
 
 Invoke the `leo-hotfix` skill directly rather than this alias when possible.

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-factory-watch",
   "version": "0.1.0",
-  "description": "AI factory watch skills: track DORA cycle time, infrastructure spend, LLM-judged agent run quality.",
+  "description": "AI factory watch skills: track DORA cycle time, infrastructure spend, LLM-judged agent run quality, analytics tracking audit.",
   "author": {
     "name": "Leo"
   },

@@ -1,5 +1,5 @@
 ---
-name: leo-product-maintain
+name: leo-product-operate
 description: Maintainer hand: error tracker triage, Dependabot, customer-support-facing ops. Receives reports from reviewer-codebase.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments

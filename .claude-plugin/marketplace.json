@@ -47,12 +47,6 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-product-maintain",
-      "source": "./plugins/leo-product-maintain",
-      "description": "Maintainer skills: error tracker triage, Dependabot, customer-support-facing ops.",
-      "version": "0.1.0"
-    },
-    {
       "name": "leo-product-ideate",
       "source": "./plugins/leo-product-ideate",
       "description": "Product ideation skills: turn ideas into PRDs and tracker work.",

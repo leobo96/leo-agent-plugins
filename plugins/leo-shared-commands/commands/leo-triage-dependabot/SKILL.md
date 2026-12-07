@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-triage-dependabot` skill. All rules, guard rails, steps and output are defined there:
 
-- `plugins/leo-product-maintain/skills/leo-triage-dependabot/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-product-maintain/skills/leo-triage-dependabot/references/` — execution mechanics
+- `plugins/leo-product-operate/skills/leo-triage-dependabot/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-operate/skills/leo-triage-dependabot/references/` — execution mechanics
 
 Invoke the `leo-triage-dependabot` skill directly rather than this alias when possible.

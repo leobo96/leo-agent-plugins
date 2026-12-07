@@ -16,8 +16,8 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - **leo-product-design-review** (`plugins/leo-product-design-review/agents/leo-product-design-review.md`): Design critique review. Rendered, usability, code lenses. Scoring, P0/P1/P2/P3 severity. Outputs design audit reports.
 - **leo-product-code** (`plugins/leo-product-code/agents/leo-product-code.md`): Writes and reviews backend/frontend code. DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend. Never designs, never reviews its own work.
 - **leo-product-review** (`plugins/leo-product-review/agents/leo-product-review.md`): Code reviewer sidecar. Convention audit, CI failure fixer, frontend load speed. Reviews what designer-ui, designer-review, and coder produce.
-- **leo-factory-review** (`plugins/leo-factory-review/agents/leo-factory-review.md`): General reviewer sidecar. Test suite audit, monorepo health check, session prompt audit, repo declutter cleanup. Reports to leo-product-maintain.
-- **leo-product-maintain** (`plugins/leo-product-maintain/agents/leo-product-maintain.md`): Error tracker triage, Dependabot, support-facing ops. Receives reports from reviewer-codebase. Root-causes prod issues, opens umbrella PRs.
+- **leo-factory-review** (`plugins/leo-factory-review/agents/leo-factory-review.md`): General reviewer sidecar. Test suite audit, monorepo health check, session prompt audit, repo declutter cleanup. Reports to leo-product-operate.
+- **leo-product-operate** (`plugins/leo-product-operate/agents/leo-product-operate.md`): Error tracker triage, Dependabot, support-facing ops. Receives reports from reviewer-codebase. Root-causes prod issues, opens umbrella PRs.
 - **leo-factory-engineer** (`plugins/leo-factory-infra/agents/leo-factory-engineer.md`): Makes the factory itself better. Improves skills, sets context, changes model mix. Watches productivity (DORA, spend, LLM scores). Self-improvement: agent PRs change factory definition stored in code. AI infrastructure management — unrelated to product work.
 
 **Routing rules:**
@@ -28,7 +28,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - Code review → `leo-product-review`
 - Codebase health → `leo-factory-review`
 - Factory/infrastructure → `leo-factory-engineer`
-- Triage/operations → `leo-product-maintain`
+- Triage/operations → `leo-product-operate`
 
 **Full rules:** `leo-orchestrator-playbook-steps`, one file per topic under `references/`. Read the matching one before: sizing a change (`tiers`), planning, routing, briefing or reporting (`plan-route-brief`), using repo values, the base branch or heavy checks (`repo-values`), a repo orchestrator or conflict (`repo-orchestrator`), tier L (`tier-l`), the agent budget (`agent-budget`), review, e2e, CI or git (`review`, `e2e`, `ci`, `git`).
 

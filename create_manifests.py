@@ -52,11 +52,6 @@ plugins = {
         'description': 'Factory codebase review skills: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup — codebase health oversight.',
         'skills': ['./skills/']
     },
-    'leo-product-maintain': {
-        'name': 'leo-product-maintain',
-        'description': 'Maintainer skills: error tracker triage, Dependabot, customer-support-facing ops.',
-        'skills': ['./skills/']
-    },
     'leo-shared-commands': {
         'name': 'leo-shared-commands',
         'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
