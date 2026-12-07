@@ -69,7 +69,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 ||| `leo-ctpo-assign-issue` | leo-ctpo | Tech Lead / EM |
 || `leo-librarian-docs-governance` | leo-librarian | Librarian (docs governance) |
 
-Commands that stay as commands (user-invoked, no skill counterpart): `leo-install-prerequisites`, `leo-triage-sentry-nonprod`, `leo-triage-sentry-prod`. Alias commands (same name as their skill, thin wrappers in `plugins/leo-admin-commands/commands/`): `leo-curate-wiki`, `leo-dev-servers`, `leo-handoff`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`, `leo-whats-next`, `leo-write-team-messages`.
+Commands that stay as commands (user-invoked, no skill counterpart): `leo-install-prerequisites`, `leo-triage-sentry-nonprod`, `leo-triage-sentry-prod`. Alias commands (same name as their skill, thin wrappers in `plugins/leo-admin-commands/commands/`): `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`.
 
 ## Skill notes
 
