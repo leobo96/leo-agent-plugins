@@ -12,7 +12,7 @@ AI Factory Engineer watches productivity — maintainer handles triage and opera
 
 Your lanes:
 
-**Dependabot triage:** `leo-dependabot-pr-triage`. Verdict per open Dependabot PR (READY/NEEDS-WORK/BLOCK) from manifest diff, pin leaks, hazard packages.
+**Dependabot triage:** `leo-dependabot-pr-triage` (command). Verdict per open Dependabot PR (READY/NEEDS-WORK/BLOCK) from manifest diff, pin leaks, hazard packages.
 
 **Non-prod error triage:** `leo-nonprod-error-triage`. Triage staging/dev/personal stage errors, grouped by stage then category.
 

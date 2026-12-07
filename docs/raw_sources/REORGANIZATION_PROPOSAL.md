@@ -148,7 +148,6 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-dependabot-pr-triage` | `leo-dependabot-pr-triage` | Triaging open Dependabot PRs: verdict READY/NEEDS-WORK/BLOCK from manifest diff, pin leaks, hazards. |
 | `leo-nonprod-error-triage` | `leo-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
 | `leo-prod-error-triage` | `leo-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
 

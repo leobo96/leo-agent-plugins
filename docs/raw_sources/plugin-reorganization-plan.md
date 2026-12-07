@@ -65,7 +65,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-test-suite-audit | leo-reviewer | Reviewer sidecar · Test suite audit |
 | leo-session-prompt-audit | leo-reviewer | Reviewer sidecar · Session audit |
 | leo-repo-declutter-cleanup | leo-reviewer | Reviewer sidecar · Declutter |
-| leo-dependabot-pr-triage | leo-product-maintain | Maintain · Dependabot |
+| leo-dependabot-pr-triage | leo-shared-commands | Commands · Dependabot |
 | leo-nonprod-error-triage | leo-product-maintain | Maintain · Non-prod triage |
 | leo-prod-error-triage | leo-product-maintain | Maintain · Prod triage |
 | leo-orchestrator-playbook-steps | leo-orchestrator-plan | Orchestrator · Playbook |

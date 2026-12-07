@@ -36,7 +36,7 @@ The skill folders are flat (`skills/<name>/`); the spec-driven development phase
 
 - **0-core:** `leo-handoff`, `leo-orchestrator-playbook-steps`, `leo-shell-command-safety`, `leo-superpowers-stand-ins`, `leo-write-team-messages`, `leo-repo-concepts`, `leo-whats-next`
 - **1-specify:** `leo-product-idea-to-prd`, `leo-ui-prototype-design`, `leo-write-support-articles`, `leo-ux-rules`
-- **2-plan:** `leo-create-tracker-issue`, `leo-coding-principles`, `leo-prd-to-tracker-work`, `leo-prod-error-triage`, `leo-nonprod-error-triage`, `leo-dependabot-pr-triage`, `leo-preflight-checks`, `leo-persisted-schema-migration`
+- **2-plan:** `leo-create-tracker-issue`, `leo-coding-principles`, `leo-prd-to-tracker-work`, `leo-prod-error-triage`, `leo-nonprod-error-triage`, `leo-preflight-checks`, `leo-persisted-schema-migration`
 - **3-implement:** `leo-serverless-backend`, `leo-coder-spec-driven`, `leo-ddd-cqrs-backend`, `leo-ui-motion-rules`, `leo-frontend-load-speed`, `leo-scaffold-backend-module`, `leo-react-component-rules`, `leo-frontend-api-layer`, `leo-app-routing-rules`, `leo-ui-copy-storybook`, `leo-typescript-rules`, `leo-zod-schema-rules`
 - **4-verify:** `leo-convention-audit`, `leo-debug-bug-fix-verification`, `leo-design-critique-review`, `leo-pr-hygiene-gate`, `leo-test-writing-conventions`
 - **5-ship:** `leo-git-flow-release`, `leo-branch-promotion-pr`, `leo-backport`, `leo-retarget-branch`, `leo-ship`

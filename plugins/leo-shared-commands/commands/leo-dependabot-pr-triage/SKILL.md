@@ -2,6 +2,7 @@
 name: leo-dependabot-pr-triage
 description: Use when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK) from the manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only; needs `Base branch` and `Package manager`.
 argument-hint: "[PR numbers, or empty = every open Dependabot PR]"
+disable-model-invocation: true
 ---
 
 # Triage Dependabot PRs
