@@ -58,8 +58,8 @@
     { "id": "s5", "from": "ship-pr", "to": "promote", "variant": "default" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "AI Product Engineer", "items": [ "Product work: entry → PRD → tracker → build → test → ship → promote → analytics → support", "Back edge: ship → hygiene gate (hotfix loop)" ] },
-    { "dot": "violet", "title": "AI Factory Engineer", "items": [ "AI infrastructure management, unrelated to product work", "Backend service → serverless backend → DDD/CQRS → frontend API → CI → debug → monorepo → SST → schema migration" ] },
+    { "dot": "cyan", "title": "AI Product Engineer", "items": [ "Builds features, fixes bugs, does product engineering through the factory", "Work enters from Slack, Linear/Jira, GitHub PR comments; lands in one central place", "Entry → PRD → tracker → build → test → ship → promote → analytics → support", "Back edge: ship → hygiene gate (hotfix loop)" ] },
+    { "dot": "violet", "title": "AI Factory Engineer", "items": [ "Makes the factory itself better (AI infrastructure mgmt, unrelated to product)", "Improves skills, sets context, changes model mix", "Watches productivity: automation, DORA cycle time, spend, LLM-judged scores", "Self-improvement loop: agents propose PRs to change factory definition (stored in code)", "Backend → serverless → DDD/CQRS → frontend API → CI → debug → monorepo → SST → schema migration" ] },
     { "dot": "amber", "title": "Shared — Both Roles", "items": [ "Reusable by both roles", "disable-model-invocation: true" ] }
   ]
 }

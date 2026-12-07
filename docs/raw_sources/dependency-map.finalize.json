@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-07T10:01:06.935Z",
+  "startedAt": "2026-12-07T10:17:13.262Z",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
-    "sha256": "184815397b443253ea402bfc01f69cf3baa980d1097529da6b833841b3e4d14b",
-    "bytes": 6451
+    "sha256": "db14b34aad5e216eff5ad73fed289fb7cdad6c9b02c91ffc80c8dc8b8c79ab58",
+    "bytes": 5276
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-    "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
-    "bytes": 967399
+    "sha256": "d16f17a721c8c9d4af344038dcca999feade2fbf1035079d54ccfc662f7f5e58",
+    "bytes": 952705
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "184815397b443253ea402bfc01f69cf3baa980d1097529da6b833841b3e4d14b",
-          "bytes": 6451
+          "sha256": "db14b34aad5e216eff5ad73fed289fb7cdad6c9b02c91ffc80c8dc8b8c79ab58",
+          "bytes": 5276
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 525,
+      "durationMs": 423,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "61e4e4ec-8e27-4d49-a41c-3b01d1bfd540",
+        "receiptId": "9fb54ed5-740c-4e2f-9b9f-3f6549e10335",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
         "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
         "specification": {
-          "sha256": "184815397b443253ea402bfc01f69cf3baa980d1097529da6b833841b3e4d14b",
-          "bytes": 6451
+          "sha256": "db14b34aad5e216eff5ad73fed289fb7cdad6c9b02c91ffc80c8dc8b8c79ab58",
+          "bytes": 5276
         },
         "artifact": {
-          "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
-          "bytes": 967399
+          "sha256": "d16f17a721c8c9d4af344038dcca999feade2fbf1035079d54ccfc662f7f5e58",
+          "bytes": 952705
         },
         "validation": {
           "checksPassed": 9,
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 175,
+      "durationMs": 221,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
         "artifact": {
-          "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
-          "bytes": 967399
+          "sha256": "d16f17a721c8c9d4af344038dcca999feade2fbf1035079d54ccfc662f7f5e58",
+          "bytes": 952705
         },
         "checks": [
           {
@@ -186,18 +186,18 @@
             "containerBorderRuns": 0,
             "labelRouteClearanceIssues": 0,
             "labelCanvasOverflowIssues": 0,
-            "minLabelRouteClearance": 17,
+            "minLabelRouteClearance": 20,
             "desktopReadabilityIssues": 0,
             "viewportHeightIssues": 0,
             "minProjectedNodeTextPx": 6.173447537473233,
             "maxBends": 2,
             "routesOverSuggestedBends": 0,
-            "maxStretch": 1.161,
+            "maxStretch": 1.104,
             "routesOverSuggestedStretch": 0,
-            "minSegmentPx": 12,
-            "minInteriorSegmentPx": 298,
-            "shortSegmentCount": 1,
-            "shortEndpointSegmentCount": 1,
+            "minSegmentPx": 22,
+            "minInteriorSegmentPx": 697,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
             "shortInteriorSegmentCount": 0,
             "microSegmentCount": 0
           },
@@ -214,10 +214,10 @@
           "leadingSpace": {
             "measured": true,
             "emptyTopPx": 50,
-            "emptyTopRatio": 0.039,
+            "emptyTopRatio": 0.052,
             "occupiedTop": 50,
             "viewBoxTop": 0,
-            "canvasHeight": 1268,
+            "canvasHeight": 956,
             "typicalNodeHeight": 60,
             "reviewSuggested": false
           },
@@ -237,18 +237,18 @@
             },
             "minimumSourceTextPx": 6.2,
             "minimumProjectedTextPx": 6.173447537473233,
-            "semanticTextCount": 67
+            "semanticTextCount": 39
           },
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "61e4e4ec-8e27-4d49-a41c-3b01d1bfd540"
+        "deliveryReceiptId": "9fb54ed5-740c-4e2f-9b9f-3f6549e10335"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2678,
+      "durationMs": 2448,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -266,11 +266,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "61e4e4ec-8e27-4d49-a41c-3b01d1bfd540",
+        "deliveryReceiptId": "9fb54ed5-740c-4e2f-9b9f-3f6549e10335",
         "artifact": {
           "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-          "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
-          "bytes": 967399
+          "sha256": "d16f17a721c8c9d4af344038dcca999feade2fbf1035079d54ccfc662f7f5e58",
+          "bytes": 952705
         },
         "state": {
           "detail": "read",
@@ -292,7 +292,7 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 1474,
+              "scrollHeight": 1183,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -309,17 +309,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 12,
-                "headerPx": 115,
+                "headerPx": 137,
                 "diagramChromePx": 78,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -346,7 +346,7 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 1540,
+              "scrollHeight": 1249,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -363,17 +363,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 123,
+                "headerPx": 145,
                 "diagramChromePx": 84,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -400,7 +400,7 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 1540,
+              "scrollHeight": 1249,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -417,17 +417,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 123,
+                "headerPx": 145,
                 "diagramChromePx": 84,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -454,34 +454,34 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1558,
+              "scrollHeight": 1320,
               "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
               "readerLayout": "adaptive",
-              "readerOverflow": "authored",
+              "readerOverflow": null,
               "readerFit": "intrinsic-height",
               "diagramType": "architecture",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 984,
-              "diagramWidth": 934,
+              "readerWidth": 1061,
+              "diagramWidth": 1011,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 131,
+                "headerPx": 115,
                 "diagramChromePx": 94,
-                "svgPx": 1268,
+                "svgPx": 1035,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -561,7 +561,7 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 1474,
+              "scrollHeight": 1183,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -578,17 +578,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 12,
-                "headerPx": 115,
+                "headerPx": 137,
                 "diagramChromePx": 78,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -615,7 +615,7 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 1540,
+              "scrollHeight": 1249,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -632,17 +632,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 123,
+                "headerPx": 145,
                 "diagramChromePx": 84,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -669,7 +669,7 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 1540,
+              "scrollHeight": 1249,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -686,17 +686,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 123,
+                "headerPx": 145,
                 "diagramChromePx": 84,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -723,34 +723,34 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1558,
+              "scrollHeight": 1320,
               "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
               "readerLayout": "adaptive",
-              "readerOverflow": "authored",
+              "readerOverflow": null,
               "readerFit": "intrinsic-height",
               "diagramType": "architecture",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 984,
-              "diagramWidth": 934,
+              "readerWidth": 1061,
+              "diagramWidth": 1011,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 131,
+                "headerPx": 115,
                 "diagramChromePx": 94,
-                "svgPx": 1268,
+                "svgPx": 1035,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -782,7 +782,7 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 1474,
+              "scrollHeight": 1183,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -799,17 +799,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 12,
-                "headerPx": 115,
+                "headerPx": 137,
                 "diagramChromePx": 78,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -836,7 +836,7 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 1540,
+              "scrollHeight": 1249,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -853,17 +853,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 123,
+                "headerPx": 145,
                 "diagramChromePx": 84,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -890,7 +890,7 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 1540,
+              "scrollHeight": 1249,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -907,17 +907,17 @@
               "diagramWidth": 934,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 123,
+                "headerPx": 145,
                 "diagramChromePx": 84,
-                "svgPx": 1268,
+                "svgPx": 956,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -944,34 +944,34 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1558,
+              "scrollHeight": 1320,
               "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
               "readerLayout": "adaptive",
-              "readerOverflow": "authored",
+              "readerOverflow": null,
               "readerFit": "intrinsic-height",
               "diagramType": "architecture",
               "qualityProfile": "showcase",
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 984,
-              "diagramWidth": 934,
+              "readerWidth": 1061,
+              "diagramWidth": 1011,
               "pageComposition": {
                 "bodyPaddingPx": 64,
-                "headerPx": 131,
+                "headerPx": 115,
                 "diagramChromePx": 94,
-                "svgPx": 1268,
+                "svgPx": 1035,
                 "cardsPx": 0,
-                "viewBoxHeight": 1268
+                "viewBoxHeight": 956
               },
               "viewBoxWidth": 934,
               "minimumProjectedNodeTextPx": 6.2,
               "minimumProjectedNonEdgeTextPx": 6.2,
               "minimumProjectedEdgeTextPx": 10,
-              "minimumProjectedNodeText": "prd-to-tracker, product-to-prd",
+              "minimumProjectedNodeText": "routes product vs factory work",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -1016,8 +1016,8 @@
     "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T10:01:10.517Z",
-  "durationMs": 3582,
+  "finishedAt": "2026-12-07T10:17:16.514Z",
+  "durationMs": 3251,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

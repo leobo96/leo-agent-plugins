@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
-    "sha256": "184815397b443253ea402bfc01f69cf3baa980d1097529da6b833841b3e4d14b",
-    "bytes": 6451
+    "sha256": "db14b34aad5e216eff5ad73fed289fb7cdad6c9b02c91ffc80c8dc8b8c79ab58",
+    "bytes": 5276
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-    "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
-    "bytes": 967399
+    "sha256": "d16f17a721c8c9d4af344038dcca999feade2fbf1035079d54ccfc662f7f5e58",
+    "bytes": 952705
   },
   "gates": {
     "validate": "pass",
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 3582,
+  "durationMs": 3251,
   "browserCheck": {
     "requested": true,
     "ran": true
