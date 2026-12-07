@@ -51,12 +51,6 @@
       "source": "./plugins/leo-dev-ex",
       "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
       "version": "0.1.0"
-    },
-    {
-      "name": "leo-platform-self",
-      "source": "./plugins/leo-platform-self",
-      "description": "Platform self-improvement skills: agent PRs, platform definition stored in code.",
-      "version": "0.1.0"
     }
   ]
 }

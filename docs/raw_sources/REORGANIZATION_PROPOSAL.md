@@ -87,7 +87,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `leo-platform-retarget-branch` | `leo-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 | `leo-shell-command-safety` | `leo-shell-command-safety` | Shell safety: destructive/background commands, builds, hook scripts, env/secret files, bulk rewrites. |
-| `leo-platform-self-superpowers-stand-ins` | `leo-platform-self-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
+| `leo-shared-core-superpowers-stand-ins` | `leo-shared-core-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `leo-product-operate-write-support-articles` | `leo-product-operate-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
 | `leo-write-team-messages` | `leo-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |

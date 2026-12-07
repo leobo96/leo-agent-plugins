@@ -14,9 +14,8 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-dev-ex | DevEx | `plugins/leo-dev-ex/` |
 | leo-product-operate | Product Ops / SRE | `plugins/leo-product-operate/` |
 | leo-tech-lead | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-tech-lead/` |
-| leo-shared-core | Cross-cutting | `plugins/leo-shared-core/` |
-| leo-platform-self | Personal | `plugins/leo-platform-self/` |
-| leo-shared-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-shared-commands/` |
+|| leo-shared-core | Cross-cutting | `plugins/leo-shared-core/` |
+|| leo-shared-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-shared-commands/` |
 
 Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-tech-lead`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.
 
@@ -90,7 +89,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-repo-concepts | leo-shared-core-repo-concepts |
 | leo-agent-behavior-rules | leo-shared-core-agent-behavior-rules |
 | leo-engineer-roles | leo-shared-core-engineer-roles |
-| leo-superpowers-stand-ins | leo-platform-self-superpowers-stand-ins |
+| leo-superpowers-stand-ins | leo-shared-core-superpowers-stand-ins |
 
 `leo-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
 

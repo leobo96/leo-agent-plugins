@@ -42,11 +42,6 @@ plugins = {
         'description': 'DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.',
         'skills': ['./skills/']
     },
-    'leo-platform-self': {
-        'name': 'leo-platform-self',
-        'description': 'Platform self-improvement skills: agent PRs, platform definition stored in code.',
-        'skills': ['./skills/']
-    }
 }
 
 for pname, pdata in plugins.items():

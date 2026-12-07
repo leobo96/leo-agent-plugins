@@ -55,7 +55,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-dev-ex-monorepo-health-check` | leo-dev-ex | DevEx |
 | `leo-dev-ex-repo-declutter-cleanup` | leo-dev-ex | DevEx |
 | `leo-dev-ex-session-prompt-audit` | leo-dev-ex | DevEx |
-| `leo-platform-self-superpowers-stand-ins` | leo-platform-self | platform self |
+| `leo-shared-core-superpowers-stand-ins` | leo-shared-core | shared core |
 | `leo-tech-lead-orchestrator-playbook-steps` | leo-tech-lead | Tech Lead / EM |
 | `leo-tech-lead-orchestrator-sync-personal` | leo-tech-lead | Tech Lead / EM |
 | `leo-tech-lead-skill-policy-exec-refactor` | leo-tech-lead | Tech Lead / EM |
@@ -83,7 +83,7 @@ Commands that stay as commands (user-invoked, no skill counterpart): `leo-check-
 - **Orchestration and review:** `leo-tech-lead-orchestrator-playbook-steps` (long-form steps of the orchestrator agent), `leo-dev-ex-add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them).
 - **Test corpus and strategy:** `leo-product-qa-test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
 - **Setup:** `leo-install-prerequisites` (installs missing prerequisites).
-- **Superpowers fallback:** `leo-platform-self-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
+- **Superpowers fallback:** `leo-shared-core-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
 - **Coders:** `leo-product-eng-coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
 - **Feature work:** `leo-product-design-ui-prototype-design` (after `leo-product-pm-idea-to-prd`, before `leo-product-pm-prd-to-tracker-work`).
 - **Design references:** `leo-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.

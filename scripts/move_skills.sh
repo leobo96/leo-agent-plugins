@@ -47,7 +47,7 @@ git mv plugins/leo-coder-skills/skills/leo-product-eng-coding-principles plugins
 git mv plugins/leo-coder-skills/skills/leo-platform-git-flow-release plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-platform-retarget-branch plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-shell-command-safety plugins/leo-shared-commands/commands/
-git mv plugins/leo-coder-skills/skills/leo-platform-self-superpowers-stand-ins plugins/leo-shared-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-shared-core-superpowers-stand-ins plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-write-team-messages plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-product-eng-zod-schema-rules plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-product-eng-satellite-app-handoff plugins/leo-shared-commands/commands/
