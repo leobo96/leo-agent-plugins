@@ -1,6 +1,6 @@
 ---
 name: leo-command-to-skill-alias
-description: Use when converting a command into a skill with alias.
+description: Use when converting a user-invoked command into a skill with an alias command.
 version: 0.1.0
 author: {name: Leo}
 license: MIT
@@ -14,7 +14,9 @@ metadata:
 
 ## When to use
 
-A command related to product or factory workflow should live as a skill in its role's plugin, with a thin alias command in `leo-shared-commands/commands/` so user-invoked slash names keep working.
+A user-invoked command that needs implementation lives as a skill in its role's plugin, with a thin alias command in `leo-shared-commands/commands/` so existing slash-name invocations keep working.
+
+**Not every skill needs a command alias.** Skills that are only invoked by agents (preloaded or called via the Skill tool) stay as skills with no command wrapper. Only create an alias command when there's an existing user-facing slash name that needs a skill backing it.
 
 ## Prerequisites
 
@@ -42,9 +44,9 @@ disable-model-invocation: true
 
 Skills do not set this flag; only user-invoked commands do.
 
-### 3. Create the alias command
+### 3. Create the alias command (only if the name was user-invoked)
 
-Create `plugins/leo-shared-commands/commands/<name>/SKILL.md`:
+If the old command name was invoked by users via slash commands, create `plugins/leo-shared-commands/commands/<name>/SKILL.md`:
 
 ```yaml
 ---
@@ -63,6 +65,8 @@ This command is an alias for the `<name>` skill. All rules, guard rails, steps a
 
 Invoke the `<name>` skill directly rather than this alias when possible.
 ```
+
+If the skill is agent-only (preloaded or called via Skill tool), skip this step — no alias command needed.
 
 ### 4. Update `plugin-reorganization-plan.md`
 
@@ -113,7 +117,8 @@ Commit all changes together.
 | `leo-triage-dependabot` | `leo-product-operate` | `leo-triage-dependabot` |
 | `leo-triage-sentry-prod` | `leo-product-operate` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-product-operate` | `leo-triage-sentry-nonprod` |
-| `leo-command-to-skill-alias` | `leo-factory-improve` | `leo-command-to-skill-alias` |
+
+Skills that are agent-only (no command alias): `leo-preflight-checks`, `leo-pr-hygiene-gate`, `leo-test-architecture-rules`, `leo-command-to-skill-alias`.
 
 ## Commands that stay as commands (no skill)
 
