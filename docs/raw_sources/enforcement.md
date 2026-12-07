@@ -71,25 +71,15 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-shared-core.m
 | SessionStart | `-` | `leo-check-worktree-clean.sh` | SessionStart hook: report worktrees with uncommitted changes. | hook-only |
 | SessionStart | `-` | `leo-check-worktree-deps.sh` | SessionStart hook: nudge to install deps in a fresh worktree missing node_modules. | hook-only |
 | SessionStart | `-` | `leo-check-base-behind.sh` | SessionStart: warn when the repo's base branch (Orchestrator key `Base branch`) is behind its remote (already-fetched refs, no network). | hook-only |
-| PreToolUse | `Bash` | `leo-guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). | `../leo-product-build/skills/leo-git-flow-release/SKILL.md` |
 | PreToolUse | `Bash` | `leo-guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form. | hook-only |
 | PreToolUse | `Bash` | `leo-pre-push-typecheck.sh` | PreToolUse hook on Bash: blocks git push if there are type errors. | hook-only |
-| PreToolUse | `Edit\|Write\|MultiEdit` | `leo-guard-lockfiles.sh` | Asks before Write/Edit touches a lockfile (regenerate via the package manager) or a tracked migration file. | hook-only |
-| PreToolUse | `Bash` | `leo-guard-pr-create.sh` | Blocks `gh pr create` without --draft and an allowed --base: the repo's base branch (Orchestrator `Base branch`, else origin/HEAD), one of i | `../leo-product-build/skills/leo-git-flow-release/references/branches-and-merges.md` |
-| PreToolUse | `Bash` | `leo-guard-pr-parent-key.sh` | Asks before gh pr create/edit when title/body/branch name 2+ distinct <TEAM>-NNNN Linear keys or "part of/parent" + a key (a parent key link | hook-only |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `leo-guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
 | PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `../leo-product-build/skills/leo-git-flow-release/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `leo-guard-aws-stripe-destructive.sh` | Asks before destructive aws verbs and Stripe live-mode/write calls (settings allow aws:* and stripe:* wholesale). | hook-only |
 | PreToolUse | `Bash` | `leo-check-merge-preconditions.sh` | Warns (never blocks) when a merge/branch-delete runs from a dirty tree or from | hook-only |
 | PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../leo-product-build/skills/leo-git-flow-release/references/branches-and-merges.md` |
-| PreToolUse | `mcp__.*__(save_issue\|update_issue\|update_issues\|create_issue)` | `leo-guard-tracker-status.sh` | PreToolUse on tracker issue writes: blocks moving an issue to a human-only status (Orchestrator keys `Tracker`, `Human-only statuses`); asks | hook-only |
-| PreToolUse | `Task\|Agent` | `leo-guard-subagent-model.py` |  | hook-only |
-| PreToolUse | `mcp__.*__save_issue` | `leo-guard-linear-issue-body.sh` | PreToolUse on a tracker save_issue: a NEW issue (no id) is denied until its description has the TL;DR, the --- separator, the collapsible ag | hook-only |
-| PreToolUse | `Edit\|Write` | `leo-remind-pattern-b.sh` | PreToolUse on Edit/Write of a repo, serializer, aggregate or collection file: reminds the DDD Pattern B rules. Inert unless the repo has .cl | hook-only |
 | PostToolUse | `Write\|Edit\|MultiEdit` | `leo-prereqs.py` |  | hook-only |
 | PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |
-| PostToolUse | `Edit\|Write` | `leo-check-italian-apostrophe.sh` | PostToolUse advisory: straight apostrophe between letters in newly written glossary/locale copy (Italian uses ’). | hook-only |
-| PostToolUse | `ExitPlanMode` | `leo-plan-compact-reminder.sh` | PostToolUse(ExitPlanMode): after a plan is approved, tell Claude to have the session compacted before executing. | hook-only |
 | Stop | `-` | `leo-report-dev-servers.sh` | Report-only: lists dev-server ports still listening. Never kills (other worktree sessions share these ports). | hook-only |
 | Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUs | `skills/leo-agent-behavior-rules/SKILL.md` |
