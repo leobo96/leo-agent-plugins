@@ -113,6 +113,7 @@ Commit all changes together.
 | `leo-triage-dependabot` | `leo-product-maintain` | `leo-triage-dependabot` |
 | `leo-triage-sentry-prod` | `leo-product-maintain` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-product-maintain` | `leo-triage-sentry-nonprod` |
+| `leo-command-to-skill-alias` | `leo-factory-improve` | `leo-command-to-skill-alias` |
 
 ## Commands that stay as commands (no skill)
 
