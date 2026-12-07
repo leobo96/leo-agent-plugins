@@ -1,16 +1,6 @@
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/../../scripts/setup/leo-prereqs.py\" session",
-            "timeout": 8
-          }
-        ]
-      }
-    ],
+    "SessionStart": [],
     "PreToolUse": [
       {
         "matcher": "Bash",

@@ -67,7 +67,6 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-constitution.
 
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
-| SessionStart | `-` | `leo-prereqs.py` |  | hook-only |
 | PreToolUse | `Bash` | `leo-guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form. | hook-only |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `leo-guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
