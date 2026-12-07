@@ -63,7 +63,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-frontend-load-speed | leo-reviewer | Reviewer sidecar · Load speed |
 | leo-monorepo-health-check | leo-reviewer | Reviewer sidecar · Monorepo health |
 | leo-test-suite-audit | leo-reviewer | Reviewer sidecar · Test suite audit |
-| leo-session-prompt-audit | leo-reviewer | Reviewer sidecar · Session audit |
+| leo-session-prompt-audit | leo-factory-improve | Factory improve · Session audit |
 | leo-repo-declutter-cleanup | leo-reviewer | Reviewer sidecar · Declutter |
 | leo-triage-dependabot | leo-product-operate | Product · Dependabot |
 | leo-prod-error-triage | leo-product-operate | Maintain · Prod triage |

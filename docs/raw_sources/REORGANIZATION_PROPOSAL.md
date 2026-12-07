@@ -115,7 +115,6 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-session-prompt-audit` | `leo-session-prompt-audit` | Audit session logs for repeated prompts; find options accepted every time, propose silent defaults. |
 | `leo-convention-audit` | `leo-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
 | `leo-repo-declutter-cleanup` | `leo-repo-declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
 | `leo-ci-failure-fixer` | `leo-ci-failure-fixer` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |

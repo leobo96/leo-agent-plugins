@@ -43,7 +43,7 @@
     {
       "name": "leo-factory-review",
       "source": "./plugins/leo-factory-review",
-      "description": "General reviewer skills: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup \u2014 codebase health oversight.",
+      "description": "General reviewer skills: test suite audit, monorepo health check, repo declutter cleanup — codebase health oversight.",
       "version": "0.1.0"
     },
     {

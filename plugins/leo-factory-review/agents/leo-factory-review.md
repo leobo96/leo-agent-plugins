@@ -1,6 +1,6 @@
 ---
 name: leo-factory-review
-description: General reviewer hand: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup. Codebase health oversight. Reports to maintainer.
+description: General reviewer hand: test suite audit, monorepo health check, repo declutter cleanup. Codebase health oversight. Reports to maintainer.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
 ---
@@ -15,8 +15,6 @@ Your lanes:
 **Test suite audit:** `leo-test-suite-audit`. Audit test strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring.
 
 **Monorepo health check:** `leo-monorepo-health-check`. Typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit plugin cost.
-
-**Session prompt audit:** `leo-session-prompt-audit`. Audit session logs for prompts the user always answers the same way. Propose silent defaults.
 
 **Repo declutter cleanup:** `leo-repo-declutter-cleanup`. Repo hygiene: branches/worktrees, dead code/deps, stale comments.
 
