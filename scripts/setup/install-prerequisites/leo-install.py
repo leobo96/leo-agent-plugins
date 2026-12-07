@@ -15,12 +15,25 @@ import subprocess
 import sys
 import tempfile
 
-PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Prerequisites were consolidated into scripts/setup/prereqs/. Resolve relative to
+# this plugin's repo root (walk up from this script to find .git).
+def _repo_root():
+    path = os.path.abspath(__file__)
+    for _ in range(10):
+        if os.path.exists(os.path.join(path, ".git")):
+            return path
+        nxt = os.path.dirname(path)
+        if nxt == path:
+            break
+        path = nxt
+    return os.getcwd()
+
+PLUGIN = os.path.join(_repo_root(), "plugins", "leo-shared-core")
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+PREREQS_DIR = os.path.join(_repo_root(), "scripts", "setup", "prereqs")
 TIER1 = ["leo-no-as-cast", "leo-no-undefined-assignment", "leo-no-single-letter-identifier", "leo-no-locale-string-methods",
          "leo-no-dynamodb-scan", "leo-no-console-log-warn", "leo-no-dynamic-error-message", "leo-no-state-reexposing-getter",
          "leo-no-static-async-method", "leo-no-switch-without-default", "leo-no-switch-default-without-never"]
-
 
 def load_json(path, default):
     try:
@@ -28,7 +41,6 @@ def load_json(path, default):
             return json.load(handle)
     except (OSError, ValueError):
         return default
-
 
 def copy_missing(source, dest, dry_run):
     if os.path.exists(dest):
@@ -40,7 +52,6 @@ def copy_missing(source, dest, dry_run):
         shutil.copyfile(source, dest)
     return True
 
-
 def warn_imports(dest):
     if not dest.endswith((".ts", ".tsx")):
         return
@@ -49,9 +60,8 @@ def warn_imports(dest):
             if re.search(r"from ['\"]\.\./", line) or "TODO(ask)" in line:
                 print(f"NEEDS_EDIT {os.path.relpath(dest, ROOT)}:{number}: {line.strip()[:100]}")
 
-
 def install(prereq_id, dry_run):
-    manifest = load_json(os.path.join(PLUGIN, "prereqs", "manifest.json"), {"prereqs": []})
+    manifest = load_json(os.path.join(PREREQS_DIR, "manifest.json"), {"prereqs": []})
     entry = next((item for item in manifest["prereqs"] if item["id"] == prereq_id), None)
     if entry is None:
         sys.exit(f"unknown prerequisite: {prereq_id}")
@@ -63,7 +73,7 @@ def install(prereq_id, dry_run):
     if "<" in path or "+" in path:
         sys.exit(f"{prereq_id}: path '{path}' has a placeholder; set a real path in .claude/prereqs.json first")
     dest_dir = path.rstrip("/") if not os.path.splitext(path)[1] else os.path.dirname(path)
-    source_dir = os.path.join(PLUGIN, entry["template"])
+    source_dir = os.path.join(PREREQS_DIR, entry["template"])
     created = 0
     for base, _, names in os.walk(source_dir):
         for name in sorted(names):
@@ -76,17 +86,14 @@ def install(prereq_id, dry_run):
                 warn_imports(dest)
     print(f"{prereq_id}: {created} file(s) created. Run the Verify command in the owning skill's references/{prereq_id}.md.")
 
-
 def find_biome(explicit):
     candidates = [explicit] if explicit else []
     candidates += [os.path.join(ROOT, "node_modules", ".bin", "biome"), shutil.which("biome")]
     return next((path for path in candidates if path and os.path.exists(path)), None)
 
-
 def source_files():
     out = subprocess.run(["git", "ls-files", "*.ts", "*.tsx"], cwd=ROOT, capture_output=True, text=True).stdout
     return [os.path.join(ROOT, line) for line in out.splitlines() if line]
-
 
 def count_hits(biome, plugin_path, files):
     with tempfile.TemporaryDirectory() as tmp:
@@ -95,10 +102,9 @@ def count_hits(biome, plugin_path, files):
         total = 0
         for start in range(0, len(files), 400):
             result = subprocess.run([biome, "lint", f"--config-path={tmp}", "--max-diagnostics=none", "--reporter=github", *files[start:start + 400]],
-                                    capture_output=True, text=True, timeout=300)
+                                   capture_output=True, text=True, timeout=300)
             total += sum(1 for line in result.stdout.splitlines() if line.startswith("::") and "suppressions/" not in line)
         return total
-
 
 def register(rule_names, dry_run):
     path = os.path.join(ROOT, "biome.json")
@@ -121,7 +127,6 @@ def register(rule_names, dry_run):
         with open(path, "w") as handle:
             handle.write(updated)
 
-
 def biome_pack(biome_arg, threshold, dry_run):
     source = os.path.join(PLUGIN, "biome-plugins")
     for name in sorted(os.listdir(source)):
@@ -142,7 +147,6 @@ def biome_pack(biome_arg, threshold, dry_run):
     if cheap:
         register(cheap, dry_run)
 
-
 def main(argv):
     dry_run = "--dry-run" in argv
     arguments = [item for item in argv if item != "--dry-run"]
@@ -153,7 +157,6 @@ def main(argv):
         threshold = int(arguments[arguments.index("--threshold") + 1]) if "--threshold" in arguments else 500
         return biome_pack(biome, threshold, dry_run)
     sys.exit(__doc__)
-
 
 if __name__ == "__main__":
     main(sys.argv[1:])
