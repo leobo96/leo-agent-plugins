@@ -25,7 +25,7 @@ Role: infrastructure. Lives at `plugins/leo-core-plugin/skills/`
 | `leo-agent-behavior-rules` | `leo-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
 | `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |
 
-Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`, `settings/`, `prereqs/`, `biome-plugins/`, `evals/`.
+Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`, `settings/`, `scripts/setup/prereqs/`, `biome-plugins/`, `evals/`.
 
 ---
 
@@ -121,7 +121,7 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 | `leo-frontend-load-speed` | `leo-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `leo-monorepo-health-check` | `leo-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
 | `leo-test-suite-audit` | `leo-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
-| `leo-test-writing-conventions` | `leo-test-writing-conventions` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
+| `leo-test-architecture-rules` | `leo-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
 | `leo-analytics-tracking-audit` | `leo-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
 
 ---

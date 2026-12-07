@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-shared-verify",
+  "name": "leo-orchestrator-review",
   "version": "0.1.0",
-  "description": "Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.",
+  "description": "Orchestrator review skills: preflight checks, pre-PR hygiene gate, test architecture rules.",
   "author": {
     "name": "Leo"
   },

@@ -17,6 +17,19 @@ import tempfile
 
 PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+# Prerequisites were consolidated into scripts/setup/prereqs/. Resolve relative to
+# this plugin's repo root (walk up from this script to find .git).
+def _repo_root():
+    path = os.path.abspath(__file__)
+    for _ in range(10):
+        if os.path.exists(os.path.join(path, ".git")):
+            return path
+        nxt = os.path.dirname(path)
+        if nxt == path:
+            break
+        path = nxt
+    return os.getcwd()
+PREREQS_DIR = os.path.join(_repo_root(), "scripts", "setup", "prereqs")
 TIER1 = ["leo-no-as-cast", "leo-no-undefined-assignment", "leo-no-single-letter-identifier", "leo-no-locale-string-methods",
          "leo-no-dynamodb-scan", "leo-no-console-log-warn", "leo-no-dynamic-error-message", "leo-no-state-reexposing-getter",
          "leo-no-static-async-method", "leo-no-switch-without-default", "leo-no-switch-default-without-never"]
@@ -51,7 +64,7 @@ def warn_imports(dest):
 
 
 def install(prereq_id, dry_run):
-    manifest = load_json(os.path.join(PLUGIN, "prereqs", "manifest.json"), {"prereqs": []})
+    manifest = load_json(os.path.join(PREREQS_DIR, "manifest.json"), {"prereqs": []})
     entry = next((item for item in manifest["prereqs"] if item["id"] == prereq_id), None)
     if entry is None:
         sys.exit(f"unknown prerequisite: {prereq_id}")
@@ -63,7 +76,7 @@ def install(prereq_id, dry_run):
     if "<" in path or "+" in path:
         sys.exit(f"{prereq_id}: path '{path}' has a placeholder; set a real path in .claude/prereqs.json first")
     dest_dir = path.rstrip("/") if not os.path.splitext(path)[1] else os.path.dirname(path)
-    source_dir = os.path.join(PLUGIN, entry["template"])
+    source_dir = os.path.join(PREREQS_DIR, entry["template"])
     created = 0
     for base, _, names in os.walk(source_dir):
         for name in sorted(names):

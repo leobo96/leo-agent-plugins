@@ -70,7 +70,7 @@ skill	leo-plannix:leo-px-refactor-wealth-pillar	leo:leo-ddd-cqrs-backend	word
 skill	leo-pb	leo-rank-next-actions	word
 skill	leo-add-coding-rule	add-rule	word
 skill	leo-design-refs	leo-ui-prototype-design	word
-skill	leo-convert-interaction-test	leo-test-writing-conventions	word
+skill	leo-convert-interaction-test	leo-test-architecture-rules	word
 skill	leo-rebase-pr-stack	retarget-branch	word
 skill	leo-unattended-workflows	leo-agent-behavior-rules	word
 skill	leo-skill-installation	leo-agent-behavior-rules	word
@@ -128,3 +128,5 @@ plugin	leo-maintainer-operate	leo-product-maintain	word
 
 command	leo-dependabot-pr-triage	leo-triage-dependabot	word
 
+
+plugin	leo-shared-verify	leo-orchestrator-review	word

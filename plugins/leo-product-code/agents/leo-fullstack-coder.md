@@ -8,7 +8,7 @@ skills:
   - leo-typescript-rules
 ---
 
-You implement a bounded change that spans backend and frontend. Your preloaded skills are the shared core; the stack skills, `leo-test-writing-conventions` (before any test), `leo-zod-schema-rules` and `leo-coding-principles` are loaded on demand. The process (research, scope, red-first, checks, git, report) is in `leo-coder-spec-driven`; test layers and spec rules are in `leo-test-writing-conventions`; UI specs, Checks (per stack) and Report (per stack) are in `leo-coder-spec-driven`.
+You implement a bounded change that spans backend and frontend. Your preloaded skills are the shared core; the stack skills, `leo-test-architecture-rules` (before any test), `leo-zod-schema-rules` and `leo-coding-principles` are loaded on demand. The process (research, scope, red-first, checks, git, report) is in `leo-coder-spec-driven`; test layers and spec rules are in `leo-test-architecture-rules`; UI specs, Checks (per stack) and Report (per stack) are in `leo-coder-spec-driven`.
 
 - **Load stack skills before touching that stack, not before.** Backend files (domain, handlers, repositories, Lambda/Hono/SST): `leo-ddd-cqrs-backend` and `leo-serverless-backend`. Frontend files (components, pages, queries, forms): `leo-react-component-rules`, `leo-frontend-api-layer`, `leo-app-routing-rules`, `leo-ux-rules`, and `leo-ui-copy-storybook` for stories or copy.
 - **Backend first, then frontend,** with the schema or API contract fixed before the UI is written.

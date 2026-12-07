@@ -30,9 +30,9 @@ Also load `leo-debug-bug-fix-verification` for overrides. Without superpowers, t
 
 **Red first:** run each new test and see it fail for the stated reason before implementing; report the failure line. A test that passes before the implementation is vacuous: fix the fixture. (A Playwright spec is the exception: see UI specs.)
 
-**E2E tests:** written to their planned score. Each e2e test has a class (core, extra, other) and a target from the plan. Core is 10/10 (one claim, visible outcome, role locators, no poll, hermetic). Split a test, don't stack assertions. Self-score every test with `leo-test-writing-conventions` before reporting.
+**E2E tests:** written to their planned score. Each e2e test has a class (core, extra, other) and a target from the plan. Core is 10/10 (one claim, visible outcome, role locators, no poll, hermetic). Split a test, don't stack assertions. Self-score every test with `leo-test-architecture-rules` before reporting.
 
-**Flaky tests:** quarantine, owner and deadline rules are in `leo-test-writing-conventions`; never mask a flake with retries.
+**Flaky tests:** quarantine, owner and deadline rules are in `leo-test-architecture-rules`; never mask a flake with retries.
 
 ## Git
 

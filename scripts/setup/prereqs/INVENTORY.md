@@ -1,10 +1,10 @@
 # Prerequisite inventory
 
-Things Leo's skills presuppose exist in a target repo. Each is detected by content grep (works with any folder names), then installed from `prereqs/templates/<id>/`.
+Things Leo's skills presuppose exist in a target repo. Each is detected by content grep (works with any folder names), then installed from `scripts/setup/prereqs/templates/<id>/`.
 
 ## Conventions
 
-- `$PLUGIN` = plugin root. Templates live at `$PLUGIN/prereqs/templates/<id>/`.
+- Templates live at `scripts/setup/prereqs/templates/<id>/` (repo root).
 - **Override a path**: the repo may carry `.claude/prereqs.json` as `{ "<id>": { "path": "<dir or file>" } }`. If the key is missing, use the default path. When neither exists and the repo layout differs, locate the nearest existing sibling of the same kind (`packages/*/src`, `src/lib`, `src/shared`) and ask once.
 - **AUTO** = copy, adapt the named imports, done; no question. **ASK** = the template carries `TODO(ask)` markers; resolve each question before installing, then delete the marker.
 - Detection commands use `G='grep -rlE --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist'`. Empty output = missing. Detection checks content, never a path.

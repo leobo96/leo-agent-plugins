@@ -6,7 +6,7 @@
       "mode": "AUTO",
       "skills": [
         "leo-typescript-rules",
-        "leo-test-writing-conventions"
+        "leo-test-architecture-rules"
       ],
       "rule": "Mechanical TS rules (no casts, no undefined assignment, no single-letter names...) run as Biome plugins",
       "path": "biome-plugins/",
@@ -36,7 +36,7 @@
       ],
       "rule": "ADD commands use unwrapNullable(nullable half), never .partial()",
       "path": "src/shared/schemas/unwrap-nullable.ts",
-      "template": "prereqs/templates/unwrap-nullable",
+      "template": "templates/unwrap-nullable",
       "applies": {
         "anyDep": [
           "zod"
@@ -67,7 +67,7 @@
       ],
       "rule": "Static error messages, data in the context object",
       "path": "src/shared/errors/internal-error.ts",
-      "template": "prereqs/templates/internal-error",
+      "template": "templates/internal-error",
       "applies": {
         "anyDep": [
           "hono",
@@ -97,11 +97,11 @@
       "mode": "AUTO",
       "skills": [
         "leo-serverless-backend",
-        "leo-test-writing-conventions"
+        "leo-test-architecture-rules"
       ],
       "rule": "Log through an injected Logger port; tests assert on a RecordingLogger",
       "path": "src/shared/logging/logger.port.ts",
-      "template": "prereqs/templates/logger-port",
+      "template": "templates/logger-port",
       "detect": {
         "allOf": [
           {
@@ -139,7 +139,7 @@
       ],
       "rule": "Report through an injected logger; tests wrap with a recording logger",
       "path": "src/shared/logging/logger-context.tsx",
-      "template": "prereqs/templates/fe-logger-context",
+      "template": "templates/fe-logger-context",
       "applies": {
         "anyDep": [
           "react"
@@ -178,11 +178,11 @@
       "kind": "test-double",
       "mode": "AUTO",
       "skills": [
-        "leo-test-writing-conventions"
+        "leo-test-architecture-rules"
       ],
       "rule": "Repository tests use a fake client, never vi.mock of the cloud SDK",
       "path": "src/shared/testing/fake-document-client.ts",
-      "template": "prereqs/templates/fake-document-client",
+      "template": "templates/fake-document-client",
       "applies": {
         "anyDep": [
           "@aws-sdk/lib-dynamodb"
@@ -212,7 +212,7 @@
       ],
       "rule": "Partial updates use a generated update expression",
       "path": "src/shared/dynamodb/update-expression.ts",
-      "template": "prereqs/templates/dynamodb-update-expression",
+      "template": "templates/dynamodb-update-expression",
       "applies": {
         "anyDep": [
           "@aws-sdk/lib-dynamodb"
@@ -238,11 +238,11 @@
       "kind": "test-double",
       "mode": "AUTO",
       "skills": [
-        "leo-test-writing-conventions"
+        "leo-test-architecture-rules"
       ],
       "rule": "The UI suite mocks the network layer through one fixture",
       "path": "e2e/_fixtures/mock-api.ts",
-      "template": "prereqs/templates/playwright-mock-api",
+      "template": "templates/playwright-mock-api",
       "applies": {
         "anyDep": [
           "@playwright/test"
@@ -268,11 +268,11 @@
       "kind": "lint-config",
       "mode": "AUTO",
       "skills": [
-        "leo-test-writing-conventions"
+        "leo-test-architecture-rules"
       ],
       "rule": "Never spy on observability",
       "path": "biome-plugins/no-observability-assertions.grit",
-      "template": "prereqs/templates/biome-no-observability-assertions",
+      "template": "templates/biome-no-observability-assertions",
       "applies": {
         "anyFile": [
           "biome.json",
@@ -298,7 +298,7 @@
       ],
       "rule": "index.ts is the only door; a guard test asserts no outside deep imports",
       "path": "src/modules/__tests__/module-boundary.test.ts",
-      "template": "prereqs/templates/guard-module-boundary",
+      "template": "templates/guard-module-boundary",
       "applies": {
         "anyFile": [
           "*.ch.ts",
@@ -329,7 +329,7 @@
       ],
       "rule": "Modules form a DAG",
       "path": "src/modules/__tests__/module-cycles.test.ts",
-      "template": "prereqs/templates/guard-module-cycles",
+      "template": "templates/guard-module-cycles",
       "applies": {
         "anyFile": [
           "*.ch.ts",
@@ -354,7 +354,7 @@
       ],
       "rule": "Implementations name the store; a bare .repo.ts is the interface",
       "path": "src/modules/__tests__/repository-naming.test.ts",
-      "template": "prereqs/templates/guard-repository-naming",
+      "template": "templates/guard-repository-naming",
       "applies": {
         "anyFile": [
           "*.ch.ts",
@@ -386,7 +386,7 @@
       ],
       "rule": "A query joining another module's data belongs in composed views",
       "path": "src/modules/__tests__/cross-module-queries.test.ts",
-      "template": "prereqs/templates/guard-cross-module-queries",
+      "template": "templates/guard-cross-module-queries",
       "applies": {
         "anyFile": [
           "*.ch.ts",
@@ -417,7 +417,7 @@
       ],
       "rule": "A shared list lives in one package beside its isXType guard",
       "path": "packages/constants/src/<topic>.constants.ts",
-      "template": "prereqs/templates/shared-constants-guards",
+      "template": "templates/shared-constants-guards",
       "detect": {
         "grep": {
           "re": "export function is[A-Z][A-Za-z]*Type\\(value: unknown\\): value is",
@@ -436,7 +436,7 @@
       ],
       "rule": "Money is integer minor units or Decimal.js, never float math",
       "path": "src/shared/money/money.ts",
-      "template": "prereqs/templates/money-primitive",
+      "template": "templates/money-primitive",
       "detect": {
         "grep": {
           "re": "class Money\\b",
@@ -462,7 +462,7 @@
       ],
       "rule": "Only the logger adapter imports the error-reporting SDK",
       "path": "src/shared/logging/vendor-logger.adapter.ts",
-      "template": "prereqs/templates/vendor-logger-adapter",
+      "template": "templates/vendor-logger-adapter",
       "applies": {
         "anyDep": [
           "@sentry/node",
@@ -499,7 +499,7 @@
       ],
       "rule": "Wrap every handler in the shared observability wrapper",
       "path": "src/shared/lambda/wrap-handler.ts",
-      "template": "prereqs/templates/lambda-handler-wrapper",
+      "template": "templates/lambda-handler-wrapper",
       "applies": {
         "anyDep": [
           "@types/aws-lambda",
@@ -530,7 +530,7 @@
       ],
       "rule": "Restrict the vendor SDK import to the adapter",
       "path": "biome-plugins/no-vendor-sdk-import.grit",
-      "template": "prereqs/templates/biome-no-vendor-sdk-import",
+      "template": "templates/biome-no-vendor-sdk-import",
       "applies": {
         "anyFile": [
           "biome.json",
@@ -552,11 +552,11 @@
       "kind": "lint-config",
       "mode": "ASK",
       "skills": [
-        "leo-test-writing-conventions"
+        "leo-test-architecture-rules"
       ],
       "rule": "Don't vi.mock your own modules",
       "path": "biome-plugins/no-mock-own-modules.grit",
-      "template": "prereqs/templates/biome-no-mock-own-modules",
+      "template": "templates/biome-no-mock-own-modules",
       "applies": {
         "anyFile": [
           "biome.json",
@@ -582,7 +582,7 @@
       ],
       "rule": "Composition-root construction stays in wiring files",
       "path": "biome-plugins/no-registry-outside-wiring.grit",
-      "template": "prereqs/templates/biome-no-registry-outside-wiring",
+      "template": "templates/biome-no-registry-outside-wiring",
       "applies": {
         "anyFile": [
           "biome.json",
@@ -608,7 +608,7 @@
       ],
       "rule": "One shared provider wrapper backs Storybook and component tests",
       "path": "src/testing/test-providers.tsx",
-      "template": "prereqs/templates/test-providers",
+      "template": "templates/test-providers",
       "applies": {
         "anyDep": [
           "storybook",
@@ -638,11 +638,11 @@
       "mode": "ASK",
       "skills": [
         "leo-ui-copy-storybook",
-        "leo-test-writing-conventions"
+        "leo-test-architecture-rules"
       ],
       "rule": "Copy lives in typed glossaries; tests read assertions from them",
       "path": "<module>/glossary.ts",
-      "template": "prereqs/templates/glossary-module",
+      "template": "templates/glossary-module",
       "applies": {
         "anyDep": [
           "react"
@@ -662,11 +662,11 @@
       "kind": "config",
       "mode": "ASK",
       "skills": [
-        "leo-test-writing-conventions"
+        "leo-test-architecture-rules"
       ],
       "rule": "Node and browser-mode vitest configs split by filename",
       "path": "vitest.config.ts + vitest.browser.config.ts",
-      "template": "prereqs/templates/vitest-node-browser-split",
+      "template": "templates/vitest-node-browser-split",
       "applies": {
         "anyFile": [
           "*.ct.test.tsx"
@@ -699,7 +699,7 @@
       ],
       "rule": "A new env var is declared once in a central name list",
       "path": "infra/config/env-names.ts",
-      "template": "prereqs/templates/env-name-list",
+      "template": "templates/env-name-list",
       "applies": {
         "anyDep": [
           "sst"
@@ -723,7 +723,7 @@
       ],
       "rule": "Bind a secret only if every invocation reaches it; else lazy-load",
       "path": "src/shared/secrets/get-secret-lazy.ts",
-      "template": "prereqs/templates/lazy-secret",
+      "template": "templates/lazy-secret",
       "applies": {
         "anyDep": [
           "sst",
@@ -755,7 +755,7 @@
       ],
       "rule": "Use the app's shared toast helper for mutation feedback",
       "path": "src/shared/notifier/notifier.ts",
-      "template": "prereqs/templates/notifier",
+      "template": "templates/notifier",
       "applies": {
         "anyDep": [
           "react"
@@ -786,7 +786,7 @@
       ],
       "rule": "A new endpoint ships with its API-client request",
       "path": "api-client/<app>/<endpoint>.http",
-      "template": "prereqs/templates/api-client-request",
+      "template": "templates/api-client-request",
       "applies": {
         "anyDep": [
           "hono"
@@ -809,7 +809,7 @@
       ],
       "rule": "Run the repo-root type check before push, never per-package",
       "path": ".husky/pre-push",
-      "template": "prereqs/templates/pre-push-typecheck",
+      "template": "templates/pre-push-typecheck",
       "detect": {
         "configMentions": {
           "files": [
@@ -830,7 +830,7 @@
       ],
       "rule": "New backend modules come from the generator, never hand-written",
       "path": "scripts/",
-      "template": "prereqs/templates/module-generator",
+      "template": "templates/module-generator",
       "applies": {
         "anyFile": [
           "*.ch.ts",
@@ -861,7 +861,7 @@
         "module-generator"
       ],
       "path": "scripts/",
-      "template": "prereqs/templates/es-module-generator",
+      "template": "templates/es-module-generator",
       "applies": {
         "anyDep": [
           "@aws-sdk/client-dynamodb"

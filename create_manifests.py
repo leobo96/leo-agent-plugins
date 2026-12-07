@@ -26,8 +26,8 @@ plugins = {
         'description': 'Product operate & support skills: analytics tracking audit, support articles.',
         'skills': ['./skills/']
     },
-    'leo-shared-verify': {
-        'name': 'leo-shared-verify',
+    'leo-orchestrator-review': {
+        'name': 'leo-orchestrator-review',
         'description': 'Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.',
         'skills': ['./skills/']
     },

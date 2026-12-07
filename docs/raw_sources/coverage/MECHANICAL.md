@@ -99,8 +99,8 @@ Rules marked "exempt via overrides" match syntax exactly; scope them (or carve o
 - fg:183 module-level mutable state: IMPLEMENTED(biome-plugins/no-module-level-let.grit (top-level `let`; `useSyncExternalStore` not covered))
 - ux:34 fields.update(): IMPLEMENTED(biome-plugins/no-fields-update.grit (receiver literally named `fields`))
 - fg:188 Sentry.capture in app code: IMPLEMENTED(biome-plugins/no-sentry-capture.grit (exempt the adapter via overrides))
-- tg:25 vi.mock of own modules: EXISTS-AS-PREREQ (prereqs/templates/biome-no-mock-own-modules; moving it into the default Pack is a manifest decision, out of scope here)
-- ta:18 observability assertions: EXISTS-AS-PREREQ (prereqs/templates/biome-no-observability-assertions; moving it into the default Pack is a manifest decision, out of scope here)
+- tg:25 vi.mock of own modules: EXISTS-AS-PREREQ (scripts/setup/prereqs/templates/biome-no-mock-own-modules; moving it into the default Pack is a manifest decision, out of scope here)
+- ta:18 observability assertions: EXISTS-AS-PREREQ (scripts/setup/prereqs/templates/biome-no-observability-assertions; moving it into the default Pack is a manifest decision, out of scope here)
 
 ## Hardened existing rules
 

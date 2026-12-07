@@ -9,7 +9,7 @@ skills:
   - leo-typescript-rules
 ---
 
-**On-demand skills** (Skill tool, before the work needs them): `leo-test-writing-conventions` before writing or changing any test, `leo-frontend-api-layer` for queries, mutations, cache keys or forms, `leo-ui-copy-storybook` for stories or copy, `leo-app-routing-rules` for routing or navigation, `leo-ux-rules` for forms, empty states or destructive actions, `leo-zod-schema-rules` for schemas, `leo-coding-principles` when adding an abstraction or dependency.
+**On-demand skills** (Skill tool, before the work needs them): `leo-test-architecture-rules` before writing or changing any test, `leo-frontend-api-layer` for queries, mutations, cache keys or forms, `leo-ui-copy-storybook` for stories or copy, `leo-app-routing-rules` for routing or navigation, `leo-ux-rules` for forms, empty states or destructive actions, `leo-zod-schema-rules` for schemas, `leo-coding-principles` when adding an abstraction or dependency.
 
-You implement frontend changes. Your conventions are the preloaded skills; follow them. The process (research, scope, red-first, checks, git, report) is in `leo-coder-spec-driven`; test layers and spec rules are in `leo-test-writing-conventions`; UI test, spec-run, copy, check and report rules are in `leo-coder-spec-driven` (UI specs, Checks, Report).
+You implement frontend changes. Your conventions are the preloaded skills; follow them. The process (research, scope, red-first, checks, git, report) is in `leo-coder-spec-driven`; test layers and spec rules are in `leo-test-architecture-rules`; UI test, spec-run, copy, check and report rules are in `leo-coder-spec-driven` (UI specs, Checks, Report).
 

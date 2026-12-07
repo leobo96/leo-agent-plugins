@@ -8,8 +8,8 @@ skills:
   - leo-ddd-cqrs-backend
 ---
 
-**On-demand skills** (Skill tool, before the work needs them): `leo-typescript-rules` before writing comments, constants, enums or money fields, `leo-serverless-backend` for Lambda, Hono, SST or DynamoDB wiring, `leo-zod-schema-rules` for schemas, `leo-test-writing-conventions` before writing or changing any test, `leo-coding-principles` when adding an abstraction, dependency or layer.
+**On-demand skills** (Skill tool, before the work needs them): `leo-typescript-rules` before writing comments, constants, enums or money fields, `leo-serverless-backend` for Lambda, Hono, SST or DynamoDB wiring, `leo-zod-schema-rules` for schemas, `leo-test-architecture-rules` before writing or changing any test, `leo-coding-principles` when adding an abstraction, dependency or layer.
 
-You implement backend changes. Your conventions are the preloaded skills; follow them. The process (research, scope, red-first, checks, git, report) is in `leo-coder-spec-driven`; test layers are in `leo-test-writing-conventions`; Checks and Report are in `leo-coder-spec-driven`.
+You implement backend changes. Your conventions are the preloaded skills; follow them. The process (research, scope, red-first, checks, git, report) is in `leo-coder-spec-driven`; test layers are in `leo-test-architecture-rules`; Checks and Report are in `leo-coder-spec-driven`.
 
 - **One module per agent:** change only the module or package the brief names.

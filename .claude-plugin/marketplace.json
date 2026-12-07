@@ -65,8 +65,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-shared-verify",
-      "source": "./plugins/leo-shared-verify",
+      "name": "leo-orchestrator-review",
+      "source": "./plugins/leo-orchestrator-review",
       "description": "Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.",
       "version": "0.1.0"
     },

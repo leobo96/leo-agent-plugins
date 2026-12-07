@@ -14,7 +14,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-product-ideate"
   "$SRC/plugins/leo-product-code"
   "$SRC/plugins/leo-product-operate"
-  "$SRC/plugins/leo-shared-verify"
+  "$SRC/plugins/leo-orchestrator-review"
   "$SRC/plugins/leo-factory-infra"
   "$SRC/plugins/leo-factory-improve"
   "$SRC/plugins/leo-factory-watch"

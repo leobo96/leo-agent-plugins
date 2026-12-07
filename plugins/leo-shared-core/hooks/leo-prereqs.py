@@ -21,6 +21,10 @@ import time
 
 PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+# Prerequisites were consolidated into scripts/setup/prereqs/. Resolve relative to
+# this plugin's repo root (plugins/ -> repo root).
+REPO_ROOT = os.path.dirname(os.path.dirname(PLUGIN))
+PREREQS_DIR = os.path.join(REPO_ROOT, "scripts", "setup", "prereqs")
 def _vendored_duplicate():
     if "/.agents/plugins/leo-core-plugin/" not in os.path.abspath(__file__):
         return False
@@ -126,7 +130,7 @@ def present(detect):
 
 
 def missing_prereqs(only=None):
-    manifest = load_json(os.path.join(PLUGIN, "prereqs", "manifest.json"), {"prereqs": []})
+    manifest = load_json(os.path.join(PREREQS_DIR, "manifest.json"), {"prereqs": []})
     overrides = load_json(os.path.join(ROOT, ".claude", "prereqs.json"), {})
     deps = project_deps()
     result = []
@@ -148,7 +152,7 @@ def is_ts_project():
 
 def session_cache_path():
     stamp = "|".join(str(os.path.getmtime(path)) if os.path.exists(path) else "-" for path in (
-        os.path.join(PLUGIN, "prereqs", "manifest.json"),
+        os.path.join(PREREQS_DIR, "manifest.json"),
         os.path.join(ROOT, ".claude", "prereqs.json"),
     ))
     key = hashlib.sha1(f"{ROOT}|{stamp}".encode()).hexdigest()[:16]
@@ -205,7 +209,7 @@ def gate():
     except OSError:
         return
     rel = os.path.relpath(file_path, ROOT)
-    manifest = load_json(os.path.join(PLUGIN, "prereqs", "manifest.json"), {"prereqs": []})
+    manifest = load_json(os.path.join(PREREQS_DIR, "manifest.json"), {"prereqs": []})
     candidates = []
     for entry in manifest["prereqs"]:
         trigger = entry.get("triggers")

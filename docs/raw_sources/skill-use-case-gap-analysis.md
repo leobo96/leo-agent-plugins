@@ -29,7 +29,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Build | Build → Test conventions | `leo-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
-| Test conventions | Build → Test conventions | `leo-test-writing-conventions` | COVERED | Layer rules, result assertions (static → unit → UI) |
+| Test conventions | Build → Test conventions | `leo-test-architecture-rules` | COVERED | Layer rules, result assertions (static → unit → UI) |
 | Hygiene gate | Hygiene gate → Ship | `leo-pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
 | Ship PR | Ship PR | `leo-ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
 | Promote | Promote | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches, verify deploy |
@@ -100,7 +100,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 |---|---|---|---|---|
 | Preflight checks | Report-only | `leo-preflight-checks` | COVERED | Report-only checks before a ticket |
 | Spec-driven build | Brief → research → red | `leo-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
-| Write tests | Layer rules, asserts | `leo-test-writing-conventions` | COVERED | Static → unit → UI layer placement |
+| Write tests | Layer rules, asserts | `leo-test-architecture-rules` | COVERED | Static → unit → UI layer placement |
 | Pre-PR gate | Typecheck, lint, review | `leo-pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
 | Ship PR | Squash, cleanup, tracker | `leo-ship` | COVERED | Ship a PR end to end |
 | Promote | Draft PR, verify deploy | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches |

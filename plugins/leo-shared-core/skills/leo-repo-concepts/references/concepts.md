@@ -26,7 +26,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-test-suite-audit` |
 | Persisted data store and its read-only access | `Data store` | `DynamoDB; read-only profile in personal memory` | `leo-persisted-schema-migration` |
 | Identity stores to cross-check users | `Identity stores` | `BetterAuth Postgres, Cognito` | `leo-persisted-schema-migration` |
-| Window to quarantine a flaky test, where catches are logged, and the marker for critical journeys | `Flaky quarantine window`, `Test catch log`, `Critical journeys marker` | `24 hours`, `.docs/raw-sources/web/test-catch-log.md`, `@critical tag` | `leo-test-writing-conventions` (`references/test-value.md`) |
+| Window to quarantine a flaky test, where catches are logged, and the marker for critical journeys | `Flaky quarantine window`, `Test catch log`, `Critical journeys marker` | `24 hours`, `.docs/raw-sources/web/test-catch-log.md`, `@critical tag` | `leo-test-architecture-rules` (`references/test-value.md`) |
 | Persisted query-cache allowlist and the e2e fault helpers | `Persisted cache allowlist`, `Network fault helpers` | `query-persist-allowlist.ts`, `e2e/_fixtures/network-faults.ts` | `leo-frontend-load-speed` |
 | Check that every fetching surface has a `Loading` story | `Loading story check` | `pnpm skeleton-stories` | `leo-react-component-rules` (`references/loading-states.md`) |
 | Hook components call to emit analytics events | `Tracking hook` | `useTracking()` | `leo-analytics-tracking-audit` |
@@ -38,7 +38,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-prod-error-triage`, `leo-superpowers-stand-ins`, `leo-coding-principles`, `leo-repo-declutter-cleanup` |
 | Lint and dead-code commands, the package manager and its directory flag | `Lint command`, `Dead-code command`, `Package manager` | `pnpm lint`, `pnpm knip` and `pnpm sherif`, `pnpm -C <dir>` | `leo-pr-hygiene-gate`, `leo-repo-declutter-cleanup`, `leo-hotfix`, `leo-scaffold-backend-module` |
 | Frontend source roots and the language of user-facing copy | `Frontend paths`, `Copy language` | `apps/web`, `Italian (curly ’)` | `leo-convention-audit` |
-| E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-test-writing-conventions`, `leo-coder-spec-driven` |
+| E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-test-architecture-rules`, `leo-coder-spec-driven` |
 | Whether CI skips draft PRs, and the host that builds and deploys | `CI skips drafts`, `Deploy host` | `yes`, `Vercel` | `leo-ci-failure-fixer`, `leo-git-flow-release`, `leo-debug-bug-fix-verification` |
 | Repositories searched for design references and the repo's own conventions skill | `Design repositories`, `Conventions skill` | `a list of repos`, `leo-working-with-<repo>` | `leo-design-critique-review`, `leo-coding-principles` |
 | Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-coder-spec-driven` |

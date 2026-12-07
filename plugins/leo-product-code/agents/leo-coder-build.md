@@ -16,7 +16,7 @@ Your lanes:
 
 **Frontend:** `leo-react-component-rules` (React 19 + TypeScript), `leo-frontend-api-layer` (TanStack Query, cache keys, mutations).
 
-**Testing:** `leo-test-writing-conventions` (layer rules: static → unit → UI, result-over-interaction).
+**Testing:** `leo-test-architecture-rules` (layer rules: static → unit → UI, result-over-interaction).
 
 **Debugging:** `leo-debug-bug-fix-verification` (find root cause, prove fix before claiming done).
 

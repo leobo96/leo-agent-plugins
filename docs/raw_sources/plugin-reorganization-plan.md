@@ -34,8 +34,8 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-prd-to-tracker-work | leo-product-ideate | Product · Ideate & Plan |
 | leo-coder-spec-driven | leo-product-code | Product · Build & Ship |
 | leo-debug-bug-fix-verification | leo-product-code | Product · Build & Ship |
-| leo-test-writing-conventions | leo-shared-verify | Shared · Verify |
-| leo-pr-hygiene-gate | leo-shared-verify | Shared · Pre-PR gate |
+| leo-test-architecture-rules | leo-orchestrator-review | Shared · Verify |
+| leo-pr-hygiene-gate | leo-orchestrator-review | Shared · Pre-PR gate |
 | leo-ship | leo-product-operate | Product · Ship PR |
 | leo-branch-promotion-pr | leo-product-operate | Product · Promote |
 | leo-analytics-tracking-audit | leo-factory-watch | Factory watch · Analytics |
@@ -52,7 +52,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-react-component-rules | leo-product-code | Coder · Components |
 | leo-frontend-api-layer | leo-product-code | Coder · Frontend API |
 | leo-serverless-backend | leo-product-code | Coder · Backend |
-| leo-preflight-checks | leo-shared-verify | Shared · Preflight |
+| leo-preflight-checks | leo-orchestrator-review | Shared · Preflight |
 | leo-repo-concepts | leo-shared-core | Core · Vocabulary |
 | leo-typescript-rules | leo-shared-core | Core · Type rules |
 | leo-agent-behavior-rules | leo-shared-core | Core · Agent behavior |

@@ -20,7 +20,7 @@ Source: DESIGN.md ID or skill.
 IDs are stable and reuse the project's prefixes. A rule line carries a status, `decided` or `shipped`; a `decided` value is a rule the designer follows and the reviewers accept, even if the code does not do it yet. A rule with no Check is advice and goes to `judgment/`.
 
 ## Scope: design phase only
-If a still image can prove or break the rule, it is a design rule. Motion, keyboard, focus, ARIA, screen-reader names, real touch, performance and real loading and errors belong to the frontend skills (`leo-react-component-rules`, `leo-frontend-api-layer`, `leo-ui-copy-storybook`, `leo-test-writing-conventions`). A design hands those off as pointers to the owning skill.
+If a still image can prove or break the rule, it is a design rule. Motion, keyboard, focus, ARIA, screen-reader names, real touch, performance and real loading and errors belong to the frontend skills (`leo-react-component-rules`, `leo-frontend-api-layer`, `leo-ui-copy-storybook`, `leo-test-architecture-rules`). A design hands those off as pointers to the owning skill.
 
 ## Precedence (working order, first wins)
 1. Resolved-conflict decisions (recorded in the plan).
