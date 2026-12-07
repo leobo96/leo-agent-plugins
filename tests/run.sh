@@ -7,6 +7,11 @@ source "$SRC_DIR/lib.sh" "$@"
 for case_file in "$SRC_DIR"/cases/*.sh; do
   source "$case_file"
 done
+if [ -d "$SRC_DIR/../scripts/setup/tests" ]; then
+  for case_file in "$SRC_DIR"/../scripts/setup/tests/*.sh; do
+    source "$case_file"
+  done
+fi
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

@@ -1,4 +1,6 @@
-# sourced by tests/run.sh; uses its helpers and variables
+# sourced by tests/run.sh; uses its helpers and variables.
+# Run directly: bash scripts/setup/tests/test-prereq-scan-and-gate.sh
+[[ -n "${SRC:-}" ]] || source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/tests/lib.sh"
 echo "== prerequisite scan and gate"
 REPO="$WORK/repo"; mkdir -p "$REPO/src"; cd "$REPO" || exit 1
 git init -q -b main

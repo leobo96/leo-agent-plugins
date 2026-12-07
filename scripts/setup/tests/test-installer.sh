@@ -1,4 +1,6 @@
-# sourced by tests/run.sh; uses its helpers and variables
+# sourced by tests/run.sh; uses its helpers and variables.
+# Run directly: bash scripts/setup/tests/test-installer.sh
+[[ -n "${SRC:-}" ]] || source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/tests/lib.sh"
 echo "== installer"
 IREPO="$WORK/irepo"; mkdir -p "$IREPO"; cd "$IREPO" || exit 1
 git init -q -b main; echo '{}' > tsconfig.json; echo '{"dependencies":{"zod":"4"}}' > package.json
