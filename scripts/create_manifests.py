@@ -22,11 +22,6 @@ plugins = {
         'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.',
         'skills': ['./skills/']
     },
-    'leo-orchestrator-helpers': {
-        'name': 'leo-orchestrator-helpers',
-        'description': "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional.",
-        'skills': ['./skills/']
-    },
     'leo-product': {
         'name': 'leo-product',
         'description': 'Product team skills: pm (idea to PRD to tracker), design (canvas specs, UI motion, prototypes, user journeys, UX rules), design-reviewer (design critique), eng (backend and frontend code), eng-reviewer (convention audit, frontend load speed). PM and team-lead impersonate all roles.',

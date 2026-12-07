@@ -47,12 +47,6 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-orchestrator-helpers",
-      "source": "./plugins/leo-orchestrator-helpers",
-      "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional.",
-      "version": "0.1.0"
-    },
-    {
       "name": "leo-dev-ex",
       "source": "./plugins/leo-dev-ex",
       "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
