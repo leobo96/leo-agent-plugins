@@ -10,5 +10,5 @@
   "skills": [
     "./skills/"
   ],
-  "dependsOn": ["leo-qa", "leo-platform", "leo-product-operate", "leo-constitution", "leo-soft-skills"]
+  "dependsOn": ["leo-constitution", "leo-soft-skills"]
 }
