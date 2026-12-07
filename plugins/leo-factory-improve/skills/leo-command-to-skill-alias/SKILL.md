@@ -117,4 +117,4 @@ Commit all changes together.
 
 ## Commands that stay as commands (no skill)
 
-`leo-check-learnings`, `leo-curate-wiki`, `leo-dev-servers`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`, `leo-handoff`, `leo-install-prerequisites`, `leo-whats-next`, `leo-write-team-messages` — these are user-invoked-only and have no corresponding skill, so they remain commands without aliases.
+`leo-check-learnings`, `leo-curate-wiki`, `leo-dev-servers`, `leo-handoff`, `leo-install-prerequisites`, `leo-whats-next`, `leo-write-team-messages` — these are user-invoked-only and have no corresponding skill, so they remain commands without aliases.

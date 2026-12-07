@@ -74,7 +74,8 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-add-rule | leo-factory-improve | Factory improve · Add rule |
 | leo-backport | leo-shared-commands | Commands · Merge base |
 | leo-curate-wiki | leo-shared-commands | Commands · Curate wiki |
-| leo-find-enforcement-opportunities | leo-shared-commands | Commands · Find enforcement |
+| leo-find-enforcement-opportunities | leo-factory-improve | Factory improve · Find enforcement |
+| leo-fold-corpus-rules | leo-factory-improve | Factory improve · Fold corpus |
 | leo-handoff | leo-shared-commands | Commands · Handoff note |
 | leo-hotfix | leo-shared-commands | Commands · Production hotfix |
 | leo-scaffold-backend-module | leo-shared-commands | Commands · Scaffold backend |
@@ -90,7 +91,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-zod-schema-rules | leo-shared-commands | Commands · Zod schemas |
 | leo-create-tracker-issue | leo-shared-commands | Commands · Create tracker issue |
 | leo-extract-components | leo-shared-commands | Commands · Extract shared UI |
-|| leo-git-flow-release | leo-product-build | Product · Build & Ship |
+| leo-git-flow-release | leo-product-build | Product · Build & Ship |
 | leo-install-prerequisites | leo-shared-commands | Commands · Install prerequisites |
 | leo-persisted-schema-migration | leo-shared-commands | Commands · Persisted schema migration |
 | leo-terminal-notion | leo-personal-life | Personal · Terminal notion |
@@ -108,7 +109,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 |---|---|---|
 | `leo-shell-command-safety` | Destructive/background shell commands — workflow-adjacent, not product/factory core | `references/shell-safety.md` in leo-shared-commands |
 | `leo-superpowers-stand-ins` | Stand-ins for missing superpowers — utility, not workflow step | `references/superpowers-stand-ins.md` in leo-factory-self |
-|| `leo-extract-components` | Extraction utility — not a workflow step | `references/extract-shared-ui.md` in leo-product-build |
+| `leo-extract-components` | Extraction utility — not a workflow step | `references/extract-shared-ui.md` in leo-product-build |
 
 ## Implementation Steps
 
