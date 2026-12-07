@@ -5,7 +5,9 @@ description: Use when asked to design a canvas component before any implementati
 
 # Canvas component design
 
-Produce a **canvas spec** that an implementation skill (`leo-coder-skills:leo-react-component-rules`, `leo-coder-skills:leo-app-routing-rules`) can build from. The spec is the contract; the implementation is a separate skill's job.
+Same layer as product-engineer (`Layer 3 — Product, Designer, Coder`). Part of the designer "hand" that product-engineer feeds; its review sub-skill `leo-design-critique-review` is audited by the reviewer sidecar.
+
+Produce a **canvas spec** that an implementation skill (`leo-coder-skills:leo-react-component-rules`, `leo-coder-skills:leo-app-routing-rules`) can build from.
 
 ## Output shape
 

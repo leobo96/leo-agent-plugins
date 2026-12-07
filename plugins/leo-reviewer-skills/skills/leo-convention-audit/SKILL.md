@@ -4,6 +4,8 @@ description: Use when auditing the current git diff against this repo's committe
 ---
 # Conventions Review
 
+Reviewer sidecar of the hands (designer/coder) — watches what they produce without being downstream of them. Same layer as product-engineer (`Layer 3 — Reviewer sidecar`). Audits conventions on both designer and coder output; reports findings to the maintainer layer.
+
 ## Overview
 
 Audits the current git diff against this repo's committed conventions (`CLAUDE.md`, `.claude/rules/*.md`) and reports violations as `file:line` with a suggested fix. This is a grep-and-read checklist, not a general code reviewer — it only flags the specific rules below. For correctness bugs or general quality, use `code-review` / `simplify` instead; run this alongside or after those.

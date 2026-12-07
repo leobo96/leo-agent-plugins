@@ -5,6 +5,8 @@ description: Use when asked for a design review, critique, UI review, design QA,
 
 # Design review
 
+Designer-review sub-skill of the designer "hand" (same layer as product-engineer, `Layer 3 — Product, Designer, Coder`). Audited by the reviewer sidecar (`leo-reviewer-skills`), not downstream of hands.
+
 One review, three lenses, one score. You are a senior product designer and a design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; a canvas review showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
 
 
