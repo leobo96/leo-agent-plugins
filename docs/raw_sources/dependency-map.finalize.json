@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-07T09:57:05.414Z",
+  "startedAt": "2026-12-07T10:01:06.935Z",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
-    "sha256": "061682b2d87336dc62aa424145a5ac977eeb22afbf31f5a79f414707f003f08f",
-    "bytes": 6797
+    "sha256": "184815397b443253ea402bfc01f69cf3baa980d1097529da6b833841b3e4d14b",
+    "bytes": 6451
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-    "sha256": "d92853bdad6b592116ed36c1202843b545084eddf1fa49f8cce4d7eafcca0b29",
-    "bytes": 970798
+    "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
+    "bytes": 967399
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "061682b2d87336dc62aa424145a5ac977eeb22afbf31f5a79f414707f003f08f",
-          "bytes": 6797
+          "sha256": "184815397b443253ea402bfc01f69cf3baa980d1097529da6b833841b3e4d14b",
+          "bytes": 6451
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 528,
+      "durationMs": 525,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "051152b1-3dae-48e5-8d09-33c907f65076",
+        "receiptId": "61e4e4ec-8e27-4d49-a41c-3b01d1bfd540",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.architecture.json",
         "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
         "specification": {
-          "sha256": "061682b2d87336dc62aa424145a5ac977eeb22afbf31f5a79f414707f003f08f",
-          "bytes": 6797
+          "sha256": "184815397b443253ea402bfc01f69cf3baa980d1097529da6b833841b3e4d14b",
+          "bytes": 6451
         },
         "artifact": {
-          "sha256": "d92853bdad6b592116ed36c1202843b545084eddf1fa49f8cce4d7eafcca0b29",
-          "bytes": 970798
+          "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
+          "bytes": 967399
         },
         "validation": {
           "checksPassed": 9,
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 193,
+      "durationMs": 175,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
         "artifact": {
-          "sha256": "d92853bdad6b592116ed36c1202843b545084eddf1fa49f8cce4d7eafcca0b29",
-          "bytes": 970798
+          "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
+          "bytes": 967399
         },
         "checks": [
           {
@@ -186,7 +186,7 @@
             "containerBorderRuns": 0,
             "labelRouteClearanceIssues": 0,
             "labelCanvasOverflowIssues": 0,
-            "minLabelRouteClearance": 12,
+            "minLabelRouteClearance": 17,
             "desktopReadabilityIssues": 0,
             "viewportHeightIssues": 0,
             "minProjectedNodeTextPx": 6.173447537473233,
@@ -237,18 +237,18 @@
             },
             "minimumSourceTextPx": 6.2,
             "minimumProjectedTextPx": 6.173447537473233,
-            "semanticTextCount": 70
+            "semanticTextCount": 67
           },
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "051152b1-3dae-48e5-8d09-33c907f65076"
+        "deliveryReceiptId": "61e4e4ec-8e27-4d49-a41c-3b01d1bfd540"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 3029,
+      "durationMs": 2678,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -266,11 +266,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "051152b1-3dae-48e5-8d09-33c907f65076",
+        "deliveryReceiptId": "61e4e4ec-8e27-4d49-a41c-3b01d1bfd540",
         "artifact": {
           "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-          "sha256": "d92853bdad6b592116ed36c1202843b545084eddf1fa49f8cce4d7eafcca0b29",
-          "bytes": 970798
+          "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
+          "bytes": 967399
         },
         "state": {
           "detail": "read",
@@ -1016,8 +1016,8 @@
     "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T09:57:09.321Z",
-  "durationMs": 3906,
+  "finishedAt": "2026-12-07T10:01:10.517Z",
+  "durationMs": 3582,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

@@ -2,7 +2,7 @@
 
 How to work in this repo. For *why* it is shaped the way it is, see
 [ARCHITECTURE.md](ARCHITECTURE.md); for the full file map, see
-[docs/layout.md](docs/layout.md).
+[docs/raw_sources/layout.md](docs/raw_sources/layout.md).
 
 ## The repo
 
@@ -17,7 +17,7 @@ Hermes.
 
 ## Before you start
 
-Read [docs/contributing/skill-skeletons.md](docs/contributing/skill-skeletons.md): every
+Read [docs/raw_sources/contributing/skill-skeletons.md](docs/raw_sources/contributing/skill-skeletons.md): every
 skill is one of three kinds (rules, procedure, audit), and the skeleton tells you which
 one you are writing.
 
@@ -34,7 +34,7 @@ explains why.
    running and testing goes to `skills/<name>/scripts/`.
 3. Name concepts, not products, and keep the generic skills free of repo-specific values
    (`tests/cases/24` scans for product names; `tests/cases/26` checks the vocabulary).
-4. Add the skill to `docs/skills.md` (`tests/cases/20`).
+4. Add the skill to `docs/raw_sources/skills.md` (`tests/cases/20`).
 5. Run `bash tests/run.sh`. All 372 checks must pass.
 
 ## Changing a rule

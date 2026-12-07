@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "051152b1-3dae-48e5-8d09-33c907f65076",
+  "deliveryReceiptId": "61e4e4ec-8e27-4d49-a41c-3b01d1bfd540",
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map.html",
-    "sha256": "d92853bdad6b592116ed36c1202843b545084eddf1fa49f8cce4d7eafcca0b29",
-    "bytes": 970798
+    "sha256": "11517de8a89a1307ea7bd98d4bb9aff904cd017a7000d80ab8e27b1ceb5da04d",
+    "bytes": 967399
   },
   "state": {
     "detail": "read",

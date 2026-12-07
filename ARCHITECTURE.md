@@ -2,7 +2,7 @@
 
 Why this repo is shaped the way it is. For *how* to work in it, see
 [CONTRIBUTING.md](CONTRIBUTING.md); for the exhaustive file map, see
-[docs/layout.md](docs/layout.md).
+[docs/raw_sources/layout.md](docs/raw_sources/layout.md).
 
 ## The problem this repo solves
 
@@ -106,7 +106,7 @@ the plugin. Two maintained copies would be a third, worse one.
 ## Layers
 
 The plugin is layered by *when* a thing is loaded, and each layer has one home. The full
-table is in [docs/layout.md](docs/layout.md); the shape is:
+The full table is in [docs/raw_sources/layout.md](docs/raw_sources/layout.md); the shape is:
 
 | Layer | When | Where |
 |---|---|---|

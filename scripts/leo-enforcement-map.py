@@ -2,7 +2,7 @@
 """Build or check docs/enforcement.md: for every Grit rule and every hook script, where the rule is stated.
 
 Usage:
-  leo-enforcement-map.py          rewrite docs/enforcement.md
+  leo-enforcement-map.py          rewrite docs/raw_sources/enforcement.md
   leo-enforcement-map.py --check  exit 1 if docs/enforcement.md is stale, a rule or hook has no entry here,
                                   or a claimed source no longer contains its key phrase
 The skill for each rule is chosen by hand below; the script only verifies the key phrase is really there.
@@ -19,7 +19,7 @@ SKILL_PLUGIN_DIRS = [
         and (os.path.isdir(os.path.join(REPO, "plugins", p, "skills"))
              or os.path.isdir(os.path.join(REPO, "plugins", p, "commands")))
 ]
-OUT = os.path.join(REPO, "docs", "enforcement.md")
+OUT = os.path.join(REPO, "docs", "raw_sources", "enforcement.md")
 
 # rule id -> (source skill or "core", key phrase that must appear in that skill's SKILL.md or references/)
 GRIT = {
