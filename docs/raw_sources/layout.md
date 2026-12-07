@@ -2,7 +2,7 @@
 
 **Layout:** `.claude-plugin/marketplace.json` (the `leo-local` marketplace), `plugins/leo-shared-core/` (the main plugin), `tests/`, `docs/`. Every path in the tables below is relative to `plugins/leo-shared-core/` unless it starts with `plugins/`, `tests/` or `docs/`.
 
-**Plugins in one marketplace (`leo-local`):** `leo-core-plugin` (`plugins/leo-shared-core/`, generic) and the optional `leo-orchestrator-helpers`. Plannix values live in the plannix repo (`.claude/skills/leo-working-with-plannix/`), not in a plugin here. A test fails if the generic plugin ever mentions Plannix.
+**Plugins in one marketplace (`leo-local`):** `leo-core-plugin` (`plugins/leo-shared-core/`, generic). Plannix values live in the plannix repo (`.claude/skills/leo-working-with-plannix/`), not in a plugin here. A test fails if the generic plugin ever mentions Plannix.
 
 | Layer | What | Where |
 |---|---|---|

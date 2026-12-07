@@ -11,8 +11,6 @@ Hermes.
 
 - `plugins/leo-shared-core/` — the generic coding plugin: 59 skills, 6 agents, hooks,
   rules, prerequisites and scripts.
-- `plugins/leo-orchestrator-helpers/` — optional: layer your personal orchestrator on a
-  repo's own one.
 
 ## Before you start
 

@@ -2,14 +2,12 @@
 
 Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.
 
-Plugins in one marketplace (`leo-local`): `leo-shared-core` (generic, `plugins/leo-shared-core/`) plus optional add-ons (`leo-orchestrator-helpers`). Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-repo-concepts`. Slash names: `/leo-shared-core:<skill>`.
+Plugins in one marketplace (`leo-local`): `leo-shared-core` (generic, `plugins/leo-shared-core/`). Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-repo-concepts`. Slash names: `/leo-shared-core:<skill>`.
 
 ## Install from the local checkout
 ```
 claude plugin marketplace add <path-to-this-repo>
 claude plugin install leo-shared-core@leo-local --scope user
-# optional add-ons
-claude plugin install leo-orchestrator-helpers@leo-local --scope user
 ```
 A local-path marketplace serves the working tree, so uncommitted edits go live; do not combine it with `--plugin-dir` for the same plugin.
 
