@@ -39,15 +39,14 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 | `leo-platform-backport` | `leo-platform-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
 | `leo-curate-wiki` | `leo-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-dev-ex-find-enforcement-opportunities` | `leo-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
-| `leo-handoff` | `leo-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
+| `leo-soft-skills-handoff` | `leo-soft-skills-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `leo-prodops-hotfix` | `leo-prodops-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `leo-product-eng-pr-hygiene-gate` | `leo-product-eng-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `leo-ship-feature-pr-feature-pr` | `leo-ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
 | `leo-platform-sst-stage-ops` | `leo-platform-sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
-| `leo-check-learnings` | `leo-check-learnings` | Reflect on session, update notes/memory, route items to home (CLAUDE.md, personal memory, product doc). |
-| `leo-whats-next` | `leo-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
+|| `leo-soft-skills-whats-next` | `leo-soft-skills-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
 
 ---
 
@@ -89,7 +88,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-platform-retarget-branch` | `leo-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 || `leo-soft-skills-superpowers-stand-ins` | `leo-soft-skills-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `leo-prodops-write-support-articles` | `leo-prodops-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
-| `leo-write-team-messages` | `leo-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
+| `leo-soft-skills-write-team-messages` | `leo-soft-skills-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
 ---

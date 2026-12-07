@@ -1,6 +1,6 @@
 # What is next — execution
 
-Command mechanics behind the `leo-whats-next` policy. `SKILL.md` carries the report-only rules and output format; this file carries the exact shell invocations.
+Command mechanics behind the `leo-soft-skills-whats-next` policy. `SKILL.md` carries the report-only rules and output format; this file carries the exact shell invocations.
 
 ## Open PRs
 

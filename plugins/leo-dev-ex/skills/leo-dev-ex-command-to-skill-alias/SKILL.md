@@ -118,8 +118,8 @@ Commit all changes together.
 | `leo-triage-sentry-prod` | `leo-prodops` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-prodops` | `leo-triage-sentry-nonprod` |
 
-Skills that are agent-only (no command alias): `leo-product-eng-preflight-checks`, `leo-product-eng-pr-hygiene-gate`, `leo-qa-test-architecture-rules`, `leo-dev-ex-command-to-skill-alias`.
+Skills that are agent-only (no command alias): `leo-product-eng-preflight-checks`, `leo-product-eng-pr-hygiene-gate`, `leo-qa-test-architecture-rules`.
 
 ## Commands that stay as commands (no skill)
 
-`leo-check-learnings`, `leo-curate-wiki`, `leo-dev-servers`, `leo-handoff`, `leo-install-prerequisites`, `leo-whats-next`, `leo-write-team-messages` — these are user-invoked-only and have no corresponding skill, so they remain commands without aliases.
+`leo-curate-wiki`, `leo-dev-servers`, `leo-install-prerequisites` — these are user-invoked-only and have no corresponding skill, so they remain commands without aliases.

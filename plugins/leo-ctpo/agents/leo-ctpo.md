@@ -29,6 +29,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - Codebase health and triage → `leo-prodops`.
 - **Devops/infrastructure → `leo-platform`**
 - **Release to prod (ship, promote) → `leo-platform`**
+- **Issue assignment → `leo-ctpo-assign-issue`**: size each owned issue, decide which role one layer below is responsible, load that role's skills, verify completion before reporting (`plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`).
 
 ## Full rules
 
