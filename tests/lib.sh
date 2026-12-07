@@ -6,6 +6,7 @@ ROOT="$SRC/plugins/leo-constitution"
 # All plugins that carry skills/commands (no duplication, no symlinks — each skill lives in exactly one)
 SKILL_PLUGINS=(
   "$SRC/plugins/leo-constitution"
+  "$SRC/plugins/leo-librarian"
   "$SRC/plugins/leo-soft-skills"
   "$SRC/plugins/leo-admin-commands"
   "$SRC/plugins/leo-product"

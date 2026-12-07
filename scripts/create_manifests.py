@@ -6,6 +6,11 @@ plugins = {
         'description': "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
         'skills': ['./skills/']
     },
+    'leo-librarian': {
+        'name': 'leo-librarian',
+        'description': 'Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.',
+        'skills': ['./skills/']
+    },
     'leo-admin-commands': {
         'name': 'leo-admin-commands',
         'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',

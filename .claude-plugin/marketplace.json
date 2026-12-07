@@ -11,6 +11,12 @@
       "version": "0.1.0"
     },
     {
+      "name": "leo-librarian",
+      "source": "./plugins/leo-librarian",
+      "description": "Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "version": "0.1.0"
+    },
+    {
       "name": "leo-admin-commands",
       "source": "./plugins/leo-admin-commands",
       "description": "User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.",
