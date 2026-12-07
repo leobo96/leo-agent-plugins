@@ -1,6 +1,6 @@
 # Triage sentry prod execution
 
-Command mechanics behind the `leo-prod-error-triage` policy. `SKILL.md` carries the guard rails, disposition rules and output format; this file carries the exact shell invocations referenced in those rules.
+Command mechanics behind the `leo-triage-sentry-prod` policy. `SKILL.md` carries the guard rails, disposition rules and output format; this file carries the exact shell invocations referenced in those rules.
 
 ## "Live in prod" check
 

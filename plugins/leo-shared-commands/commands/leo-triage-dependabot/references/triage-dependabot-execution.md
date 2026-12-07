@@ -1,6 +1,6 @@
 # Dependabot triage execution
 
-Command mechanics behind the `leo-dependabot-pr-triage` policy. `SKILL.md` carries the guard rails and verdict rules; this file carries the exact shell invocations. All commands are available via `python3 scripts/triage-dependabot.py`.
+Command mechanics behind the `leo-triage-dependabot` policy. `SKILL.md` carries the guard rails and verdict rules; this file carries the exact shell invocations. All commands are available via `python3 scripts/triage-dependabot.py`.
 
 ## Values (from the repo's `## Orchestrator` section via `leo-repo-concepts`)
 

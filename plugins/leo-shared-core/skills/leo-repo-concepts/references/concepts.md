@@ -9,10 +9,10 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Production ships from | `Release branch` | `master` | `leo-branch-promotion-pr` |
 | Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-branch-promotion-pr`, `leo-preflight-checks` |
 | Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-branch-promotion-pr`, `leo-prd-to-tracker-work`, `leo-create-tracker-issue`, `leo-preflight-checks` |
-| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-branch-promotion-pr`, `leo-prod-error-triage`, `leo-ship`, `leo-sst-stage-ops` |
+| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-branch-promotion-pr`, `leo-triage-sentry-prod`, `leo-ship`, `leo-sst-stage-ops` |
 | Paths whose change triggers a backend deploy | `Backend paths` | `apps/api/**, infra/**` | `leo-branch-promotion-pr` |
-| Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-prod-error-triage`, `leo-nonprod-error-triage` |
-| A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` | `leo-prod-error-triage`, `leo-nonprod-error-triage` |
+| Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-triage-sentry-prod`, `leo-triage-sentry-nonprod` |
+| A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` | `leo-triage-sentry-prod`, `leo-triage-sentry-nonprod` |
 | Product analytics tool, its projects and the repo's event rules | `Analytics`, `Analytics projects`, `Tracking guidelines` | `Mixpanel`, `prod 123, non-prod 456`, `docs/TRACKING.md` | `leo-analytics-tracking-audit` |
 | Domain ownership rules a spec must respect | `Domains` | `billing owns payments; sales views live in internal web` | `leo-product-idea-to-prd` |
 | Support inbox, its knowledge reference and ids | `Support inbox`, `Product knowledge`, `Support knowledge ids` | `Intercom`, `docs/product-model.md`, `wrapper skill` | `leo-write-support-articles`, `leo-ui-prototype-design` |
@@ -35,7 +35,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Which coder owns which paths, extra inputs for UI-diff reviews and the deploy environments | `Routing`, `Review inputs for UI diffs`, `Environments` | `apps/web → frontend coder`, `design doc and screenshots`, `dev, staging, prod` | `leo-orchestrator-plan`, `leo-reviewer` |
 | Where worktrees live (default `<repo root>/.claude/worktrees`) and what a new one needs | `Worktrees folder` | `.claude/worktrees` | `leo-git-flow-release`, `leo-orchestrator-playbook-steps` |
 | Catch-all tracker project for CI, tooling and housekeeping PRs | `Housekeeping project` | `Chores` | `leo-ship` |
-| Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-prod-error-triage`, `leo-superpowers-stand-ins`, `leo-coding-principles`, `leo-repo-declutter-cleanup` |
+| Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-triage-sentry-prod`, `leo-superpowers-stand-ins`, `leo-coding-principles`, `leo-repo-declutter-cleanup` |
 | Lint and dead-code commands, the package manager and its directory flag | `Lint command`, `Dead-code command`, `Package manager` | `pnpm lint`, `pnpm knip` and `pnpm sherif`, `pnpm -C <dir>` | `leo-pr-hygiene-gate`, `leo-repo-declutter-cleanup`, `leo-hotfix`, `leo-scaffold-backend-module` |
 | Frontend source roots and the language of user-facing copy | `Frontend paths`, `Copy language` | `apps/web`, `Italian (curly ’)` | `leo-convention-audit` |
 | E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-test-writing-conventions`, `leo-coder-spec-driven` |
