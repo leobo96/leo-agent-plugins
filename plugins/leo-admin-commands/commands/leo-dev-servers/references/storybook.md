@@ -18,7 +18,7 @@ Run `Storybook start command` from `$W/<Storybook directory>` in the background 
 Never guess ids. Read them from `curl -s http://localhost:<port>/index.json`, keep entries with `type == "story"` whose `importPath` is an in-scope story file, and link `http://localhost:<port>/?path=/story/<id>`. Group by component, one line per story.
 
 ## 4. Report
-- The base URL and the PID (kill by PID later, `leo-shell-command-safety`).
+- The base URL and the PID (kill by PID later, `plugins/leo-constitution/hooks/guards/leo-guard-prod-curl-pkill.sh`).
 - Stories grouped by component with their links.
 - Scope files that produced no story in the index (usually a typo in the globs or a story export that failed to load).
 - No browser and no screenshots unless asked.

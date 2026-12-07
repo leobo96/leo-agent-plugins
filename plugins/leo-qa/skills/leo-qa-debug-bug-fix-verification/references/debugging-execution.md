@@ -30,7 +30,7 @@ A new HTTP route is not done until called over HTTP on a deployed stage; a `{"me
 
 ## Never read exit code through pipe
 
-Never read an exit code through a pipe or trailing `echo` (`leo-shell-command-safety`): a masked exit is a false "verified".
+Never read an exit code through a pipe or trailing `echo` (`plugins/leo-constitution/hooks/guards/leo-guard-test-invocation.sh`): a masked exit is a false "verified".
 
 ## Validated counter
 

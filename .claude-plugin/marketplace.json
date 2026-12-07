@@ -35,8 +35,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-product-operate",
-      "source": "./plugins/leo-product-operate",
+      "name": "leo-prodops",
+      "source": "./plugins/leo-prodops",
       "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
       "version": "0.1.0"
     },

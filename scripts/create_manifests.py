@@ -32,8 +32,8 @@ plugins = {
         'description': 'Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.',
         'skills': ['./skills/']
     },
-    'leo-product-operate': {
-        'name': 'leo-product-operate',
+    'leo-prodops': {
+        'name': 'leo-prodops',
         'description': 'Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.',
         'skills': ['./skills/']
     },

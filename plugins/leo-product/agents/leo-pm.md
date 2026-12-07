@@ -28,7 +28,7 @@ You own the product lane end to end: idea → decided PRD → tracker work → (
 - Decided PRD → `leo-product-pm-prd-to-tracker-work` → milestones and tracker issues.
 - Tracker issue needing leo-design → `leo-design`. Design output is audited by `leo-design-reviewer`.
 - Tracker issue needing code → `leo-eng`. Eng output is audited by `leo-eng-reviewer`; QA sign-off (`leo-qa`) gates shipping.
-- Ops/triage (Dependabot, error tracking, support) → `leo-product-operate` (`leo-product-maintain` agent).
+- Ops/triage (Dependabot, error tracking, support) → `leo-prodops` (`leo-product-maintain` agent).
 - Devops/infra and release (ship, promote) → `leo-platform`.
 
 ## Rules

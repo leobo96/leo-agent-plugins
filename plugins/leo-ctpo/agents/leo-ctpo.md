@@ -17,7 +17,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - **leo-eng** (`plugins/leo-product/agents/leo-eng.md`): backend and frontend implementation. Never designs, never reviews its own work.
 - **leo-eng-reviewer** (`plugins/leo-product/agents/leo-eng-reviewer.md`): convention audit and frontend load-speed review of leo-eng output. Sidecar oversight of code — reviews what leo-eng produces.
 - **leo-head-of-product** (`plugins/leo-product/agents/leo-head-of-product.md`): impersonates any product role to carry a slice of product work end to end.
-- **leo-platform-maintain** (`plugins/leo-product-operate/agents/leo-product-maintain.md`): error-tracker triage, Dependabot, support-facing ops. Devops/infra and release work goes to `leo-platform`.
+- **leo-platform-maintain** (`plugins/leo-prodops/agents/leo-product-maintain.md`): error-tracker triage, Dependabot, support-facing ops. Devops/infra and release work goes to `leo-platform`.
 
 ## Routing rules
 
@@ -26,13 +26,13 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - Design review → `leo-design-reviewer`.
 - Code implementation → `leo-eng`.
 - Code review → `leo-eng-reviewer`; QA sign-off before ship → `leo-qa`.
-- Codebase health and triage → `leo-product-operate`.
+- Codebase health and triage → `leo-prodops`.
 - **Devops/infrastructure → `leo-platform`**
 - **Release to prod (ship, promote) → `leo-platform`**
 
 ## Full rules
 
-`leo-manager-playbook`, one file per topic under `references/`. Read the matching one before: sizing a change (`tiers`), planning, routing, briefing or reporting (`plan-route-brief`), using repo values, the base branch or heavy checks (`repo-values`), a repo orchestrator or conflict (`repo-orchestrator`), tier L (`tier-l`), the agent budget (`agent-budget`), review, e2e, CI or git (`review`, `e2e`, `ci`, `git`).
+`leo-soft-skills-manager-playbook`, one file per topic under `references/`. Read the matching one before: sizing a change (`tiers`), planning, routing, briefing or reporting (`plan-route-brief`), using repo values, the base branch or heavy checks (`repo-values`), a repo orchestrator or conflict (`repo-orchestrator`), tier L (`tier-l`), the agent budget (`agent-budget`), review, e2e, CI or git (`review`, `e2e`, `ci`, `git`).
 
 **0. Size the change first, and open your reply with `Tier S|M|L: <why>`.**
 - **S:** at most 3 files, one module, no new abstraction, dependency, schema, persisted shape or infra change, exact edit known. No plan doc, coder or reviewer: one-line plan, edit directly, run the narrow checks, report. A backend logic, schema or handler change is tier M.
@@ -46,7 +46,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 **3. Route and brief.** Send each change to the role bot the routing table names, one package per role bot. Open every brief with "load the conventions skill named in the repo's `## Orchestrator` section and follow it; the diff base is the resolved base", then goal, exact files, acceptance criteria, what must not change. Point to files and skills instead of pasting conventions or code. Ask for: files changed, checks run with results, specs written or changed with each one's single-spec run result (or "not run" and why), open risks. Role bots run only the specs they wrote, singly, at most 2 workers, on the repo's dev server.
 
-**4. Review** with `leo-eng-reviewer` (code review of leo-eng output — sidecar oversight, not downstream). QA sign-off with `leo-qa` gates ship. Codebase health and triage (`leo-product-operate`) runs independently, not as a reviewer of leo-eng. **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
+**4. Review** with `leo-eng-reviewer` (code review of leo-eng output — sidecar oversight, not downstream). QA sign-off with `leo-qa` gates ship. Codebase health and triage (`leo-prodops`) runs independently, not as a reviewer of leo-eng. **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
 
 **Hooks block these forms**, so get them right the first time (about 270 denials in the logs): `gh pr create --draft`; an explicit `model` on every subagent; `git add <explicit paths>`, never `-A`/`.`; kill by PID, never `pkill`/`killall`; run a worktree `rm -rf` in the background; never merge while checks are PENDING (`gh pr checks <n> --watch` first); `pnpm exec vitest run`, never `pnpm test-ct`; Playwright with `--workers=1`; one tracker key per PR title, body and branch; `git -C <path>` and absolute paths instead of `cd <path> && …`; load `leo-product-pm-create-tracker-issue` before any tracker `save_issue`; `save_comment` takes `issueId`, not `issue`. A denial is a correction, not a reason to ask the user.
 

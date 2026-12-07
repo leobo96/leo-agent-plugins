@@ -12,7 +12,7 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-qa | Independent QA | `plugins/leo-qa/` |
 | leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-platform/` |
 | leo-dev-ex | DevEx | `plugins/leo-dev-ex/` |
-| leo-product-operate | Product Ops / SRE | `plugins/leo-product-operate/` |
+| leo-prodops | Product Ops / SRE | `plugins/leo-prodops/` |
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
 | leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
 | leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
@@ -78,13 +78,13 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-monorepo-health-check | leo-dev-ex-monorepo-health-check |
 | leo-repo-declutter-cleanup | leo-dev-ex-repo-declutter-cleanup |
 | leo-analytics-tracking-audit | leo-dev-ex-analytics-tracking-audit |
-| leo-hotfix | leo-product-operate-hotfix |
-| leo-prod-error-triage | leo-product-operate-prod-error-triage |
-| leo-nonprod-error-triage | leo-product-operate-nonprod-error-triage |
-| leo-triage-dependabot | leo-product-operate-triage-dependabot |
-| leo-write-support-articles | leo-product-operate-write-support-articles |
-| leo-orchestrator-playbook-steps | leo-manager-playbook |
-| leo-orchestrator-sync-personal | leo-manager-onboard |
+| leo-hotfix | leo-prodops-hotfix |
+| leo-prod-error-triage | leo-prodops-prod-error-triage |
+| leo-nonprod-error-triage | leo-prodops-nonprod-error-triage |
+| leo-triage-dependabot | leo-prodops-triage-dependabot |
+| leo-write-support-articles | leo-prodops-write-support-articles |
+| leo-orchestrator-playbook-steps | leo-soft-skills-manager-playbook |
+| leo-orchestrator-sync-personal | leo-soft-skills-manager-onboard |
 | leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |
 | leo-repo-concepts | leo-soft-skills-repo-concepts |
 | leo-agent-behavior-rules | leo-soft-skills-agent-behavior-rules |

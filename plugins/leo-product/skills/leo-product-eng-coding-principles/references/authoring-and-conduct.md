@@ -28,4 +28,4 @@
 - **Treat a decision as go.** When the user answers a plan question with a decision ("fold dead code", "keep texts"), start; no extra "say go" step. Ask once, at the plan, only for real decisions, and keep progress reports to results and the next action.
 - **Save specs and plans to the `Plans folder` (gitignored), never `docs/superpowers/` and never committed:** they are scratch; this overrides the superpowers default path.
 - **Before implementing a ticket, search for overlapping work** (`leo-product-eng-preflight-checks`, check 1: overlap); report hits before coding.
-- **A triage or audit with 2+ code fixes** is one umbrella (`leo-platform-persisted-schema-migration`): plan the rest with `leo-product-operate-prod-error-triage`.
+- **A triage or audit with 2+ code fixes** is one umbrella (`leo-platform-persisted-schema-migration`): plan the rest with `leo-prodops-prod-error-triage`.

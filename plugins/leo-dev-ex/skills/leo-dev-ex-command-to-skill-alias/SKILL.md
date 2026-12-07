@@ -20,7 +20,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 
 ## Prerequisites
 
-- Target plugin exists (e.g. `leo-product`, `leo-product-operate`, `leo-dev-ex`, `leo-platform`)
+- Target plugin exists (e.g. `leo-product`, `leo-prodops`, `leo-dev-ex`, `leo-platform`)
 - The command folder exists under `plugins/leo-admin-commands/commands/<name>/`
 - `scripts/leo-renames.tsv` is writable
 
@@ -107,16 +107,16 @@ Commit all changes together.
 | Command | Skill plugin | Alias command |
 |---|---|---|
 | `leo-platform-ship` | `leo-platform` | `leo-platform-ship` |
-| `leo-product-operate-hotfix` | `leo-product-operate` | `leo-product-operate-hotfix` |
+| `leo-prodops-hotfix` | `leo-prodops` | `leo-prodops-hotfix` |
 | `leo-platform-backport` | `leo-platform` | `leo-platform-backport` |
 | `leo-platform-retarget-branch` | `leo-platform` | `leo-platform-retarget-branch` |
 | `leo-platform-promote` | `leo-platform` | `leo-platform-promote` |
 | `leo-product-pm-create-tracker-issue` | `leo-product` | `leo-product-pm-create-tracker-issue` |
 | `leo-product-eng-scaffold-backend-module` | `leo-product` | `leo-product-eng-scaffold-backend-module` |
 | `leo-product-eng-extract-components` | `leo-product` | `leo-product-eng-extract-components` |
-| `leo-product-operate-triage-dependabot` | `leo-product-operate` | `leo-product-operate-triage-dependabot` |
-| `leo-triage-sentry-prod` | `leo-product-operate` | `leo-triage-sentry-prod` |
-| `leo-triage-sentry-nonprod` | `leo-product-operate` | `leo-triage-sentry-nonprod` |
+| `leo-prodops-triage-dependabot` | `leo-prodops` | `leo-prodops-triage-dependabot` |
+| `leo-triage-sentry-prod` | `leo-prodops` | `leo-triage-sentry-prod` |
+| `leo-triage-sentry-nonprod` | `leo-prodops` | `leo-triage-sentry-nonprod` |
 
 Skills that are agent-only (no command alias): `leo-product-eng-preflight-checks`, `leo-product-eng-pr-hygiene-gate`, `leo-qa-test-architecture-rules`, `leo-dev-ex-command-to-skill-alias`.
 

@@ -40,7 +40,7 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 | `leo-curate-wiki` | `leo-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-dev-ex-find-enforcement-opportunities` | `leo-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
 | `leo-handoff` | `leo-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
-| `leo-product-operate-hotfix` | `leo-product-operate-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
+| `leo-prodops-hotfix` | `leo-prodops-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `leo-product-eng-pr-hygiene-gate` | `leo-product-eng-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
@@ -87,9 +87,8 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-platform-git-flow-release` | `leo-platform-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `leo-platform-retarget-branch` | `leo-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
-| `leo-shell-command-safety` | `leo-shell-command-safety` | Shell safety: destructive/background commands, builds, hook scripts, env/secret files, bulk rewrites. |
-| `leo-soft-skills-superpowers-stand-ins` | `leo-soft-skills-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
-| `leo-product-operate-write-support-articles` | `leo-product-operate-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
+|| `leo-soft-skills-superpowers-stand-ins` | `leo-soft-skills-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
+| `leo-prodops-write-support-articles` | `leo-prodops-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
 | `leo-write-team-messages` | `leo-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
@@ -148,8 +147,8 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-product-operate-prod-error-triage` | `leo-product-operate-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
-| `leo-product-operate-nonprod-error-triage` | `leo-product-operate-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
+| `leo-prodops-prod-error-triage` | `leo-prodops-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
+| `leo-prodops-nonprod-error-triage` | `leo-prodops-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
 
 ---
 
