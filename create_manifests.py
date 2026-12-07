@@ -21,8 +21,8 @@ plugins = {
         'description': 'Orchestrator review skills: preflight checks, pre-PR hygiene gate.',
         'skills': ['./skills/']
     },
-    'leo-qa': {
-        'name': 'leo-qa',
+    'leo-product-qa': {
+        'name': 'leo-product-qa',
         'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.',
         'skills': ['./skills/']
     },

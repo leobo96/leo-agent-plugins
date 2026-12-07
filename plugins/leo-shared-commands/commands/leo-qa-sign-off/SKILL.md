@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-qa-sign-off` skill. All rules, guard rails, steps and output are defined there:
 
-- `plugins/leo-qa/skills/leo-qa-sign-off/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-qa/skills/leo-qa-sign-off/references/` — execution mechanics
+- `plugins/leo-product-qa/skills/leo-qa-sign-off/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-qa/skills/leo-qa-sign-off/references/` — execution mechanics
 
 Invoke the `leo-qa-sign-off` skill directly rather than this alias when possible.

@@ -13,7 +13,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-shared-core.m
 | `leo-no-as-cast` | No `as` casts except `as const`; narrow with safeParse or fix the upstream type. | `../leo-product-code/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-bare-use-require-permission` | Bare .use(requirePermission(...)); scope it with a path: .use("/x", ...) and "/x/*". | `../leo-product-code/skills/leo-serverless-backend/references/hono-routes.md` |
 | `leo-no-bare-uuid-entity-id` | Entity ids carry a domain prefix: `prefix_${randomUUID()}`. | `../leo-product-code/skills/leo-ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
-| `leo-no-called-with-assertion` | Interaction assertion in a UI test; assert the visible result instead (scope this rule to UI test globs). Spies on boundary names (Slack, St | `../leo-qa/skills/leo-test-architecture-rules/SKILL.md` |
+| `leo-no-called-with-assertion` | Interaction assertion in a UI test; assert the visible result instead (scope this rule to UI test globs). Spies on boundary names (Slack, St | `../leo-product-qa/skills/leo-test-architecture-rules/SKILL.md` |
 | `leo-no-camelcase-numeric-constant` | Exported numeric constants are SCREAMING_SNAKE_CASE (`MAX_RETRIES`). | `../leo-product-code/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-console-log-warn` | No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope  | `../leo-product-code/skills/leo-serverless-backend/SKILL.md` |
 | `leo-no-declare-then-assign-constructor` | Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`). | `../leo-product-code/skills/leo-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
@@ -43,24 +43,24 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-shared-core.m
 | `leo-no-raw-form-elements` | No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides). | `../leo-product-code/skills/leo-react-component-rules/references/components.md` |
 | `leo-no-raw-table-elements` | No raw table markup; use the shared Table primitive (exempt the primitive itself via biome overrides). | `../leo-product-code/skills/leo-react-component-rules/references/components.md` |
 | `leo-no-raw-tailwind-spacing` | Raw numeric Tailwind spacing in className; use the semantic spacing tokens. | `../leo-product-code/skills/leo-react-component-rules/references/design-tokens-and-layout.md` |
-| `leo-no-render-smoke-test-name` | Render-only smoke test; assert a behavior or a state the user can see change. | `../leo-qa/skills/leo-test-architecture-rules/SKILL.md` |
+| `leo-no-render-smoke-test-name` | Render-only smoke test; assert a behavior or a state the user can see change. | `../leo-product-qa/skills/leo-test-architecture-rules/SKILL.md` |
 | `leo-no-repo-extends-persistence` | Repo composes the Db handle through its constructor; it never inherits persistence. | `../leo-product-code/skills/leo-ddd-cqrs-backend/SKILL.md` |
 | `leo-no-repo-private-normalize` | Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer. | `../leo-product-code/skills/leo-ddd-cqrs-backend/SKILL.md` |
 | `leo-no-returntype-of-module-factory` | Declare the module interface; never ReturnType<typeof createXModule>. | lint-only |
 | `leo-no-route-factory-test-deps-seam` | No makeXRoutes(deps?) seam that exists only for tests; extract a pure function instead. | `../leo-product-code/skills/leo-serverless-backend/references/hono-routes.md` |
 | `leo-no-screaming-case-list` | ALL_CAPS is for numbers, never lists; name taxonomy arrays in camelCase (`coverageTypes`). | `../leo-product-code/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-sentry-capture` | No Sentry.capture* in app code; report through the Logger port (the Logger adapter file itself is exempt). | `../leo-product-code/skills/leo-serverless-backend/SKILL.md` |
-| `leo-no-silent-pass-catch` | Silent-pass guard: .catch(() => false/true/undefined) swallows the failure; assert the state instead. | `../leo-qa/skills/leo-test-architecture-rules/SKILL.md` |
+| `leo-no-silent-pass-catch` | Silent-pass guard: .catch(() => false/true/undefined) swallows the failure; assert the state instead. | `../leo-product-qa/skills/leo-test-architecture-rules/SKILL.md` |
 | `leo-no-single-letter-identifier` | No single-letter names (`_` is allowed); name the value for what it is. | `../leo-product-code/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-state-reexposing-getter` | Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field i | `../leo-product-code/skills/leo-ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
 | `leo-no-static-async-method` | Candidate: static async method; prefer an injected instance method. | lint-only |
 | `leo-no-svg-import` | No ad hoc .svg imports; use the project's icon set. | `../leo-product-code/skills/leo-react-component-rules/references/components.md` |
 | `leo-no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `../leo-product-code/skills/leo-ddd-cqrs-backend/references/cqrs-and-fcis.md` |
 | `leo-no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `../leo-product-code/skills/leo-ddd-cqrs-backend/references/cqrs-and-fcis.md` |
-| `leo-no-testing-library-render` | No new jsdom render tests: extract the pure logic, or cover the behavior in the UI suite. | `../leo-qa/skills/leo-test-architecture-rules/SKILL.md` |
+| `leo-no-testing-library-render` | No new jsdom render tests: extract the pure logic, or cover the behavior in the UI suite. | `../leo-product-qa/skills/leo-test-architecture-rules/SKILL.md` |
 | `leo-no-undefined-assignment` | Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }). | `../leo-product-code/skills/leo-typescript-rules/SKILL.md` |
-| `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `../leo-qa/skills/leo-test-architecture-rules/references/mocks-and-seams.md` |
-| `leo-no-wait-for-timeout` | Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g | `../leo-qa/skills/leo-test-architecture-rules/references/layers-and-e2e.md` |
+| `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `../leo-product-qa/skills/leo-test-architecture-rules/references/mocks-and-seams.md` |
+| `leo-no-wait-for-timeout` | Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g | `../leo-product-qa/skills/leo-test-architecture-rules/references/layers-and-e2e.md` |
 | `leo-prefer-array-methods` | Imperative loop or forEach; prefer array methods (reduce/filter/map/flatMap/some/every/find, Object.entries for objects). for...of is for aw | `../leo-product-code/skills/leo-typescript-rules/SKILL.md` |
 
 ## Hooks (`hooks/hooks.json`)

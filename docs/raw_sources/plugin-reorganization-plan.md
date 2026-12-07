@@ -32,8 +32,8 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-product-idea-to-prd | leo-product-ideate | Product · Ideate & Plan |
 | leo-prd-to-tracker-work | leo-product-ideate | Product · Ideate & Plan |
 | leo-coder-spec-driven | leo-product-code | Product · Build & Ship |
-| leo-debug-bug-fix-verification | leo-qa | QA · Verification |
-| leo-test-architecture-rules | leo-qa | QA · Test architecture |
+| leo-debug-bug-fix-verification | leo-product-qa | QA · Verification |
+| leo-test-architecture-rules | leo-product-qa | QA · Test architecture |
 | leo-pr-hygiene-gate | leo-orchestrator-review | Shared · Pre-PR gate |
 | leo-ship | leo-platform | Platform · Release · Ship PR |
 | leo-promote | leo-platform | Platform · Release · Promote |
@@ -61,8 +61,8 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-ci-failure-fixer | leo-platform | Platform · CI fix |
 | leo-frontend-load-speed | leo-reviewer | Reviewer sidecar · Load speed |
 | leo-monorepo-health-check | leo-product-operate | Product · Operate · Monorepo health |
-| leo-test-suite-audit | leo-qa | QA · Test audit |
-| leo-qa-sign-off | leo-qa | QA · Sign-off gate |
+| leo-test-suite-audit | leo-product-qa | QA · Test audit |
+| leo-qa-sign-off | leo-product-qa | QA · Sign-off gate |
 | leo-session-prompt-audit | leo-platform-improve | Platform improve · Session audit |
 | leo-repo-declutter-cleanup | leo-product-operate | Product · Operate · Declutter |
 | leo-triage-dependabot | leo-product-operate | Product · Dependabot |
