@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
-    "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
-    "bytes": 5476
+    "sha256": "26e77608c74b433fea9d70c3509bcc3ae1a12effd29f7a061495a2fcc8cad7f2",
+    "bytes": 5640
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
-    "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
-    "bytes": 949090
+    "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
+    "bytes": 949298
   },
   "gates": {
     "validate": "pass",
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 4420,
+  "durationMs": 3427,
   "browserCheck": {
     "requested": true,
     "ran": true

@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "workflow",
   "quality": "showcase",
-  "startedAt": "2026-12-07T09:54:14.500Z",
+  "startedAt": "2026-12-07T10:06:14.149Z",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
-    "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
-    "bytes": 5476
+    "sha256": "26e77608c74b433fea9d70c3509bcc3ae1a12effd29f7a061495a2fcc8cad7f2",
+    "bytes": 5640
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
-    "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
-    "bytes": 949090
+    "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
+    "bytes": 949298
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
-          "bytes": 5476
+          "sha256": "26e77608c74b433fea9d70c3509bcc3ae1a12effd29f7a061495a2fcc8cad7f2",
+          "bytes": 5640
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 430,
+      "durationMs": 415,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "f6e1ff15-cce6-488c-8f40-2d94ab13342a",
+        "receiptId": "e29ce45c-1d5e-49c0-8e81-a66415ee0680",
         "ok": true,
         "command": "deliver",
         "type": "workflow",
         "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
         "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
         "specification": {
-          "sha256": "507b80cb17ad034fbdfd9bfb9cb3c0651bc89b5ce13bc09a95c19824b9557b8e",
-          "bytes": 5476
+          "sha256": "26e77608c74b433fea9d70c3509bcc3ae1a12effd29f7a061495a2fcc8cad7f2",
+          "bytes": 5640
         },
         "artifact": {
-          "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
-          "bytes": 949090
+          "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
+          "bytes": 949298
         },
         "validation": {
           "checksPassed": 9,
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 161,
+      "durationMs": 170,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
         "artifact": {
-          "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
-          "bytes": 949090
+          "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
+          "bytes": 949298
         },
         "checks": [
           {
@@ -189,7 +189,7 @@
             "minLabelRouteClearance": null,
             "desktopReadabilityIssues": 0,
             "viewportHeightIssues": 0,
-            "minProjectedNodeTextPx": 6.101063829787234,
+            "minProjectedNodeTextPx": 6.249336870026525,
             "maxBends": 0,
             "routesOverSuggestedBends": 0,
             "maxStretch": 1,
@@ -229,20 +229,20 @@
               "kind": "node",
               "id": "hygiene-ship"
             },
-            "minimumSourceTextPx": 7.4,
-            "minimumProjectedTextPx": 6.101063829787234,
+            "minimumSourceTextPx": 7.6,
+            "minimumProjectedTextPx": 6.249336870026525,
             "semanticTextCount": 36
           },
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "f6e1ff15-cce6-488c-8f40-2d94ab13342a"
+        "deliveryReceiptId": "e29ce45c-1d5e-49c0-8e81-a66415ee0680"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 3679,
+      "durationMs": 2689,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -260,11 +260,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "f6e1ff15-cce6-488c-8f40-2d94ab13342a",
+        "deliveryReceiptId": "e29ce45c-1d5e-49c0-8e81-a66415ee0680",
         "artifact": {
           "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
-          "sha256": "75a4f2d4f2d5af77e7d5761eafd7c807ce0c366319bd9cfe569cfdc1c1ee33ea",
-          "bytes": 949090
+          "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
+          "bytes": 949298
         },
         "state": {
           "detail": "read",
@@ -305,11 +305,11 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 78,
                 "diagramChromePx": 78,
-                "svgPx": 630,
+                "svgPx": 628,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -360,8 +360,8 @@
                   "spaceBelowNodesPx": 13
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -409,15 +409,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 705,
+                "svgPx": 703,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "entry-points",
@@ -433,7 +433,7 @@
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "backend-service",
@@ -449,7 +449,7 @@
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "preflight",
@@ -464,8 +464,8 @@
                   "spaceBelowNodesPx": 15
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -507,8 +507,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1812,
-              "diagramWidth": 1782,
+              "readerWidth": 1817,
+              "diagramWidth": 1787,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
@@ -517,7 +517,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -568,8 +568,8 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -617,11 +617,11 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 94,
                 "diagramChromePx": 94,
-                "svgPx": 875,
+                "svgPx": 873,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -672,8 +672,8 @@
                   "spaceBelowNodesPx": 18
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -774,11 +774,11 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 78,
                 "diagramChromePx": 78,
-                "svgPx": 630,
+                "svgPx": 628,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -829,8 +829,8 @@
                   "spaceBelowNodesPx": 13
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -878,15 +878,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 705,
+                "svgPx": 703,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "entry-points",
@@ -902,7 +902,7 @@
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "backend-service",
@@ -918,7 +918,7 @@
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "preflight",
@@ -933,8 +933,8 @@
                   "spaceBelowNodesPx": 15
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -976,8 +976,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1812,
-              "diagramWidth": 1782,
+              "readerWidth": 1817,
+              "diagramWidth": 1787,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
@@ -986,7 +986,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -1037,8 +1037,8 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -1086,11 +1086,11 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 94,
                 "diagramChromePx": 94,
-                "svgPx": 875,
+                "svgPx": 873,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -1141,8 +1141,8 @@
                   "spaceBelowNodesPx": 18
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -1195,11 +1195,11 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 78,
                 "diagramChromePx": 78,
-                "svgPx": 630,
+                "svgPx": 628,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -1250,8 +1250,8 @@
                   "spaceBelowNodesPx": 13
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -1299,15 +1299,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
                 "diagramChromePx": 84,
-                "svgPx": 705,
+                "svgPx": 703,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "entry-points",
@@ -1323,7 +1323,7 @@
                 },
                 {
                   "frameId": "lane-1",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "backend-service",
@@ -1339,7 +1339,7 @@
                 },
                 {
                   "frameId": "lane-2",
-                  "heightPx": 139,
+                  "heightPx": 138,
                   "nodeCount": 6,
                   "nodeIds": [
                     "preflight",
@@ -1354,8 +1354,8 @@
                   "spaceBelowNodesPx": 15
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -1397,8 +1397,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1812,
-              "diagramWidth": 1782,
+              "readerWidth": 1817,
+              "diagramWidth": 1787,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 86,
@@ -1407,7 +1407,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -1458,8 +1458,8 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -1507,11 +1507,11 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 94,
                 "diagramChromePx": 94,
-                "svgPx": 875,
+                "svgPx": 873,
                 "cardsPx": 0,
                 "viewBoxHeight": 528
               },
-              "viewBoxWidth": 1128,
+              "viewBoxWidth": 1131,
               "workflowLanes": [
                 {
                   "frameId": "lane-0",
@@ -1562,8 +1562,8 @@
                   "spaceBelowNodesPx": 18
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.4,
-              "minimumProjectedNonEdgeTextPx": 7.4,
+              "minimumProjectedNodeTextPx": 7.6,
+              "minimumProjectedNonEdgeTextPx": 7.6,
               "minimumProjectedEdgeTextPx": null,
               "minimumProjectedNodeText": "Pre-PR → squash, back-port",
               "minimumProjectedNodeTextDetail": "context",
@@ -1610,8 +1610,8 @@
     "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T09:54:18.920Z",
-  "durationMs": 4420,
+  "finishedAt": "2026-12-07T10:06:17.576Z",
+  "durationMs": 3427,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

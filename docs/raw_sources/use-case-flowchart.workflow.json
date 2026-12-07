@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "AI Engineer Use-Case Flowchart",
-    "subtitle": "Linear left-to-right flows • product (blue) · factory (purple) · shared (amber)",
+    "subtitle": "Linear left-to-right flows • product (blue, fullstack) · factory (purple) · shared (amber)",
     "animation": "none",
     "visual_preset": "signal-flow",
     "quality_profile": "showcase",
@@ -20,8 +20,8 @@
     { "id": "entry-points", "lane": "product", "col": 0, "type": "external", "label": "Entry points", "sublabel": "Ideate · fix · maintain", "width": 120 },
     { "id": "prd", "lane": "product", "col": 1, "type": "backend", "label": "leo-product-idea-to-prd", "sublabel": "PRD + decisions", "width": 151 },
     { "id": "tracker-work", "lane": "product", "col": 2, "type": "backend", "label": "leo-prd-to-tracker-work", "sublabel": "Milestones, sub-issues", "width": 151 },
-    { "id": "build-test", "lane": "product", "col": 3, "type": "backend", "label": "Build → Test conventions", "sublabel": "Coder skills, tests", "width": 158 },
-    { "id": "hygiene-ship", "lane": "product", "col": 4, "type": "security", "label": "Hygiene gate → Ship", "sublabel": "Pre-PR → squash, back-port", "width": 124 },
+    { "id": "build-test", "lane": "product", "col": 3, "type": "backend", "label": "Build → Test conventions", "sublabel": "Shared coder skills, tests", "width": 158 },
+    { "id": "hygiene-ship", "lane": "product", "col": 4, "type": "security", "label": "Hygiene gate → Ship", "sublabel": "Pre-PR → squash, back-port", "width": 127 },
     { "id": "promotion-analytics-support", "lane": "product", "col": 5, "type": "backend", "label": "Promote → Analytics → Support", "sublabel": "Draft PR, scorecard, articles", "width": 192 },
 
     { "id": "backend-service", "lane": "factory", "col": 0, "type": "backend", "label": "Backend service", "sublabel": "Lambda, Hono, SST", "width": 120 },
@@ -58,8 +58,8 @@
     { "id": "s5", "from": "ship-pr", "to": "promote", "variant": "default" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "AI Product Engineer", "items": [ "Three entry points converge into PRD", "Back edge: ship → hygiene gate (hotfix loop)" ] },
-    { "dot": "violet", "title": "AI Factory Engineer", "items": [ "Backend → DDD/CQRS → frontend API → CI/debug/monorepo → SST/schema", "Linear pipeline, no convergence" ] },
+    { "dot": "cyan", "title": "AI Product Engineer", "items": [ "Product work: entry → PRD → tracker → build → test → ship → promote → analytics → support", "Back edge: ship → hygiene gate (hotfix loop)" ] },
+    { "dot": "violet", "title": "AI Factory Engineer", "items": [ "AI infrastructure management, unrelated to product work", "Backend service → serverless backend → DDD/CQRS → frontend API → CI → debug → monorepo → SST → schema migration" ] },
     { "dot": "amber", "title": "Shared — Both Roles", "items": [ "Reusable by both roles", "disable-model-invocation: true" ] }
   ]
 }
