@@ -1,9 +1,0 @@
-{
-  "name": "leo-config-plugin",
-  "version": "0.1.0",
-  "description": "Leo's configuration plugin: hooks, rules, agents, bin scripts, settings, and commands.",
-  "author": {"name": "Leo", "email": "", "url": ""},
-  "license": "MIT",
-  "extensions": {"com.nousresearch.hermes": {"skills": "commands"}},
-  "skills": ["./commands/"]
-}

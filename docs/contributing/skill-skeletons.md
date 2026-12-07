@@ -18,7 +18,7 @@ One-line scope.
 ## Deeper references
 - `references/<topic>.md`: when to read it.
 ```
-Examples: `leo-typescript-core`, `leo-zod-schemas`, `leo-ddd-fcis`.
+Examples: `leo-typescript-rules`, `leo-zod-schema-rules`, `leo-ddd-cqrs-backend`.
 
 ## 2. Procedure (do X, in order)
 ```
@@ -28,7 +28,7 @@ Preconditions and consent boundary.
 ## 1. <step> ... N. <step>   (stop conditions inline)
 ## Report   (the exact output format)
 ```
-Steps stay in `SKILL.md` when they are read linearly; a long or conditional step becomes a heading plus a pointer to `references/<step>.md`, with the step number kept. Examples: `leo-ship`, `leo-fix-ci`.
+Steps stay in `SKILL.md` when they are read linearly; a long or conditional step becomes a heading plus a pointer to `references/<step>.md`, with the step number kept. Examples: `leo-ship-feature-pr`, `leo-ci-failure-fixer`.
 
 ## 3. Audit (read-only report)
 ```
@@ -37,4 +37,4 @@ Scope and inputs.
 ## Checks   (numbered, each with its evidence)
 ## Report   (format, severities)
 ```
-An audit says "report only" in its body and never edits. Examples: `leo-conventions-review`, `leo-conventions-review`.
+An audit says "report only" in its body and never edits. Examples: `leo-convention-audit`, `leo-convention-audit`.

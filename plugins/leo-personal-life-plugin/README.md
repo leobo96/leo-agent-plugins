@@ -4,11 +4,11 @@ Personal-life tooling that does not belong in the coding plugin.
 
 | Skill | What it does |
 |---|---|
-| `leo-todoist` | Todoist tasks, projects, labels and comments through the official `td` CLI |
-| `leo-notion` | Notion pages, data sources and files through the official `ntn` CLI |
-| `leo-tech-resume-optimizer` | Technical resumes for SWE, PM, data and DevOps roles |
+| `leo-terminal-todoist` | Todoist tasks, projects, labels and comments through the official `td` CLI |
+| `leo-terminal-notion` | Notion pages, data sources and files through the official `ntn` CLI |
+| `leo-tech-resume-writer` | Technical resumes for SWE, PM, data and DevOps roles |
 | `leo-resume-ats-optimizer` | ATS compatibility, keyword match and formatting fixes |
-| `leo-cover-letter-generator` | Cover letters built from a resume and a job description |
+| `leo-cover-letter-writer` | Cover letters built from a resume and a job description |
 
 ## Tools the skills suggest
 

@@ -37,12 +37,12 @@ different risk, and they should not share a diff:
 - Changing the CI tooling edits code. It cannot silently change what the agent is
   allowed to do, because the rule is not in the file.
 
-It also shrinks what the model reads. `leo-fix-ci/SKILL.md` went from 9.6 KB to 5.5 KB
+It also shrinks what the model reads. `leo-ci-failure-fixer/SKILL.md` went from 9.6 KB to 5.5 KB
 when its commands moved to `references/`. The always-loaded part of a skill should carry
 the rules, not the shell.
 
 And it makes mechanics testable. A rule cannot be unit-tested; a script can. Moving the
-failing-job lookup out of the prompt and into `skills/leo-fix-ci/scripts/leo-ci-failures.py`
+failing-job lookup out of the prompt and into `skills/leo-ci-failure-fixer/scripts/leo-ci-failures.py`
 turned an untestable instruction into something with an exit code, three input modes
 (`--sha`, `--run`, `--pr`) and verifiable output. The script exits 1 on error, so a
 failed query is never read as "green".
@@ -62,7 +62,7 @@ A skill that needs code puts it in `skills/<name>/scripts/`, not in the plugin's
 **Why.** The script then travels with the skill, so its path is relative to the skill
 folder — `scripts/<name>.py` — and resolves the same way in every harness. The plugin's
 `bin/` stays for scripts genuinely shared by several skills (`leo-install.py`,
-`leo-add-rule.py`, `leo-link-team-skills.sh`).
+`leo-add-coding-rule.py`, `leo-link-team-skills.sh`).
 
 This is what keeps the payload portable across harnesses. A path built from a
 harness-specific variable would have to be written twice.
@@ -75,7 +75,7 @@ The same plugin directory serves Claude Code and Hermes. Two manifests, one payl
 |---|---|---|
 | `.claude-plugin/plugin.json` | the manifest | ignored (Hermes skips `.claude-plugin` as a foreign harness dir) |
 | `plugin.json` (plugin root) | ignored | Agent Plugins v1 manifest |
-| `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `leo-coding-plugin:<name>` |
+| `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `leo-core-plugin:<name>` |
 | `hooks/hooks.json` | the hooks | the same hooks; Claude's event names are translated |
 | `agents/*.md` | subagents | read by the orchestrator, which dispatches them |
 
@@ -122,7 +122,7 @@ rule, one of them is wrong: it is a reference, not a second copy.
 ## What a skill looks like now
 
 ```
-skills/leo-fix-ci/
+skills/leo-ci-failure-fixer/
   SKILL.md                              policy: rules, output contract, guardrails
   references/ci-diagnosis-execution.md  mechanism: the commands, in order
   references/triage-sweep.md            mechanism: the sweep variant

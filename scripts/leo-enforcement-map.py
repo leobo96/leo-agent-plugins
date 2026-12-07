@@ -10,69 +10,77 @@ The skill for each rule is chosen by hand below; the script only verifies the ke
 import glob, json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(REPO, "plugins", "leo-coding-plugin")
+ROOT = os.path.join(REPO, "plugins", "leo-core-plugin")
+# All plugin directories that carry skills/ (for cross-plugin skill lookup)
+SKILL_PLUGIN_DIRS = [
+    os.path.join(REPO, "plugins", p)
+    for p in os.listdir(os.path.join(REPO, "plugins"))
+    if os.path.isdir(os.path.join(REPO, "plugins", p))
+        and (os.path.isdir(os.path.join(REPO, "plugins", p, "skills"))
+             or os.path.isdir(os.path.join(REPO, "plugins", p, "commands")))
+]
 OUT = os.path.join(REPO, "docs", "enforcement.md")
 
 # rule id -> (source skill or "core", key phrase that must appear in that skill's SKILL.md or references/)
 GRIT = {
-    'leo-handler-deps-repositories-only': ('leo-ddd-fcis', 'repositories only'),
-    'leo-no-arbitrary-tailwind-size': ('leo-react-components', 'arbitrary'),
+    'leo-handler-deps-repositories-only': ('leo-ddd-cqrs-backend', 'repositories only'),
+    'leo-no-arbitrary-tailwind-size': ('leo-react-component-rules', 'arbitrary'),
     'leo-no-as-cast': ('core', '`as` cast'),
-    'leo-no-maybe-prefix': ('leo-typescript-core', '`find<Thing>`'),
-    'leo-no-destructure-input': ('leo-typescript-core', 'Never destructure'),
-    'leo-no-bare-use-require-permission': ('leo-aws-lambda-hono-sst', 'requirePermission'),
-    'leo-no-bare-uuid-entity-id': ('leo-ddd-fcis', 'randomUUID'),
-    'leo-no-called-with-assertion': ('leo-testing', 'toHaveBeenCalledWith'),
-    'leo-no-console-log-warn': ('leo-aws-lambda-hono-sst', 'console.warn'),
-    'leo-no-declare-then-assign-constructor': ('leo-ddd-fcis', 'parameter property'),
-    'leo-no-dynamic-error-message': ('leo-aws-lambda-hono-sst', 'Static error messages'),
-    'leo-no-dynamodb-scan': ('leo-aws-lambda-hono-sst', 'never `Scan`'),
-    'leo-no-enabled-on-is-valid': ('leo-react-components', 'isValid'),
-    'leo-no-camelcase-numeric-constant': ('leo-typescript-core', 'ALL_CAPS is for numbers only'),
-    'leo-no-enum-type-from-z-infer': ('leo-typescript-core', 'Enum types come from the const array'),
-    'leo-no-envelope-typed-execute': ('leo-ddd-fcis', 'never the whole envelope'),
-    'leo-no-expect-in-story-play': ('leo-storybook-and-i18n', '`play` function only drives'),
-    'leo-no-handler-deps-on-handler': ('leo-ddd-fcis', 'another handler'),
-    'leo-no-handler-free-function-with-deps': ('leo-ddd-fcis', 'run<'),
-    'leo-no-hex-color-literal': ('leo-react-components', 'hexes'),
-    'leo-no-list-by-method': ('leo-ddd-fcis', 'list_by'),
-    'leo-no-literal-motion-duration': ('leo-react-components', 'duration'),
-    'leo-no-locale-string-methods': ('leo-react-components', 'toLocale'),
-    'leo-no-process-env-in-core': ('leo-ddd-fcis', 'No `process.env` in `core/`'),
-    'leo-no-randomness-in-mutator': ('leo-ddd-fcis', 'never mints randomness'),
-    'leo-no-testing-library-render': ('leo-testing', 'No new jsdom render tests'),
-    'leo-no-module-level-let': ('leo-react-components', 'No module-level mutable state'),
-    'leo-no-onclick-navigate': ('leo-routing', 'router.push'),
-    'leo-no-original-display-wrapper': ('leo-typescript-core', 'in_display_currency'),
-    'leo-no-partial-on-nullable-schema': ('leo-zod-schemas', 'unwrapNullable'),
-    'leo-no-raw-form-elements': ('leo-react-components', 'over raw'),
-    'leo-no-raw-table-elements': ('leo-react-components', 'over raw'),
-    'leo-no-raw-tailwind-spacing': ('leo-react-components', 'never raw numeric utilities'),
-    'leo-no-render-smoke-test-name': ('leo-testing', 'smoke'),
-    'leo-no-repo-extends-persistence': ('leo-ddd-fcis', 'never inherits persistence'),
-    'leo-no-repo-private-normalize': ('leo-ddd-fcis', 'normalizeOnRead'),
-    'leo-no-route-factory-test-deps-seam': ('leo-aws-lambda-hono-sst', "Don't HTTP-test plumbing"),
-    'leo-no-screaming-case-list': ('leo-typescript-core', 'ALL_CAPS is for numbers only'),
-    'leo-no-sentry-capture': ('leo-aws-lambda-hono-sst', 'error-reporting SDK'),
-    'leo-no-silent-pass-catch': ('leo-testing', '.catch('),
+    'leo-no-maybe-prefix': ('leo-typescript-rules', '`find<Thing>`'),
+    'leo-no-destructure-input': ('leo-typescript-rules', 'Never destructure'),
+    'leo-no-bare-use-require-permission': ('leo-serverless-backend', 'requirePermission'),
+    'leo-no-bare-uuid-entity-id': ('leo-ddd-cqrs-backend', 'randomUUID'),
+    'leo-no-called-with-assertion': ('leo-test-writing-conventions', 'toHaveBeenCalledWith'),
+    'leo-no-console-log-warn': ('leo-serverless-backend', 'console.warn'),
+    'leo-no-declare-then-assign-constructor': ('leo-ddd-cqrs-backend', 'parameter property'),
+    'leo-no-dynamic-error-message': ('leo-serverless-backend', 'Static error messages'),
+    'leo-no-dynamodb-scan': ('leo-serverless-backend', 'never `Scan`'),
+    'leo-no-enabled-on-is-valid': ('leo-react-component-rules', 'isValid'),
+    'leo-no-camelcase-numeric-constant': ('leo-typescript-rules', 'ALL_CAPS is for numbers only'),
+    'leo-no-enum-type-from-z-infer': ('leo-typescript-rules', 'Enum types come from the const array'),
+    'leo-no-envelope-typed-execute': ('leo-ddd-cqrs-backend', 'never the whole envelope'),
+    'leo-no-expect-in-story-play': ('leo-ui-copy-storybook', 'function only drives'),
+    'leo-no-handler-deps-on-handler': ('leo-ddd-cqrs-backend', 'another handler'),
+    'leo-no-handler-free-function-with-deps': ('leo-ddd-cqrs-backend', 'run<'),
+    'leo-no-hex-color-literal': ('leo-react-component-rules', 'hexes'),
+    'leo-no-list-by-method': ('leo-ddd-cqrs-backend', 'list_by'),
+    'leo-no-literal-motion-duration': ('leo-react-component-rules', 'duration'),
+    'leo-no-locale-string-methods': ('leo-react-component-rules', 'toLocale'),
+    'leo-no-process-env-in-core': ('leo-ddd-cqrs-backend', 'No `process.env` in `core/`'),
+    'leo-no-randomness-in-mutator': ('leo-ddd-cqrs-backend', 'never mints randomness'),
+    'leo-no-testing-library-render': ('leo-test-writing-conventions', 'No new jsdom render tests'),
+    'leo-no-module-level-let': ('leo-react-component-rules', 'No module-level mutable state'),
+    'leo-no-onclick-navigate': ('leo-app-routing-rules', 'router.push'),
+    'leo-no-original-display-wrapper': ('leo-typescript-rules', 'in_display_currency'),
+    'leo-no-partial-on-nullable-schema': ('leo-zod-schema-rules', 'unwrapNullable'),
+    'leo-no-raw-form-elements': ('leo-react-component-rules', 'over raw'),
+    'leo-no-raw-table-elements': ('leo-react-component-rules', 'over raw'),
+    'leo-no-raw-tailwind-spacing': ('leo-react-component-rules', 'never raw numeric utilities'),
+    'leo-no-render-smoke-test-name': ('leo-test-writing-conventions', 'smoke'),
+    'leo-no-repo-extends-persistence': ('leo-ddd-cqrs-backend', 'never inherits persistence'),
+    'leo-no-repo-private-normalize': ('leo-ddd-cqrs-backend', 'normalizeOnRead'),
+    'leo-no-route-factory-test-deps-seam': ('leo-serverless-backend', "Don't HTTP-test plumbing"),
+    'leo-no-screaming-case-list': ('leo-typescript-rules', 'ALL_CAPS is for numbers only'),
+    'leo-no-sentry-capture': ('leo-serverless-backend', 'error-reporting SDK'),
+    'leo-no-silent-pass-catch': ('leo-test-writing-conventions', '.catch('),
     'leo-no-single-letter-identifier': ('core', 'single-letter'),
-    'leo-no-state-reexposing-getter': ('leo-ddd-fcis', 'no getter whose body is'),
-    'leo-no-svg-import': ('leo-react-components', 'svg'),
-    'leo-no-switch-default-without-never': ('leo-ddd-fcis', 'switch ends in an exhaustiveness guard'),
-    'leo-no-switch-without-default': ('leo-ddd-fcis', 'switch ends in an exhaustiveness guard'),
+    'leo-no-state-reexposing-getter': ('leo-ddd-cqrs-backend', 'no getter whose body is'),
+    'leo-no-svg-import': ('leo-react-component-rules', 'svg'),
+    'leo-no-switch-default-without-never': ('leo-ddd-cqrs-backend', 'switch ends in an exhaustiveness guard'),
+    'leo-no-switch-without-default': ('leo-ddd-cqrs-backend', 'switch ends in an exhaustiveness guard'),
     'leo-no-undefined-assignment': ('core', 'Never assign `undefined`'),
-    'leo-no-use-mock-data-toggle': ('leo-testing', 'USE_MOCK_DATA'),
-    'leo-no-wait-for-timeout': ('leo-testing', 'waitForTimeout'),
-    'leo-prefer-array-methods': ('leo-typescript-core', 'Declarative loops'),
+    'leo-no-use-mock-data-toggle': ('leo-test-writing-conventions', 'USE_MOCK_DATA'),
+    'leo-no-wait-for-timeout': ('leo-test-writing-conventions', 'waitForTimeout'),
+    'leo-prefer-array-methods': ('leo-typescript-rules', 'Declarative loops'),
 }
 # hook script -> (source skill or "core", key phrase)
 HOOKS = {
-    'leo-prereqs.py': ('leo-bootstrap', 'prerequisite'),
-    'leo-guard-git-footguns.sh': ('leo-git-and-release-workflow', 'git add -A'),
-    'leo-guard-pr-create.sh': ('leo-git-and-release-workflow', 'Check the PR base before opening it'),
-    'leo-guard-force-push.sh': ('leo-git-and-release-workflow', 'Never force-push a shared long-lived branch'),
-    'leo-merge-ci-gate.sh': ('leo-git-and-release-workflow', 'Wait for CI to finish before merging'),
-    'leo-check-ts-core.sh': ('leo-typescript-core', 'Zero by default'),
+    'leo-prereqs.py': ('leo-install-prerequisites', 'prerequisite'),
+    'leo-guard-git-footguns.sh': ('leo-git-flow-release', 'git add -A'),
+    'leo-guard-pr-create.sh': ('leo-git-flow-release', 'Check the PR base before opening it'),
+    'leo-guard-force-push.sh': ('leo-git-flow-release', 'Never force-push a shared long-lived branch'),
+    'leo-merge-ci-gate.sh': ('leo-git-flow-release', 'Wait for CI to finish before merging'),
+    'leo-check-ts-core.sh': ('leo-typescript-rules', 'Zero by default'),
     'leo-require-ask-user-question.sh': ('core', 'AskUserQuestion'),
 }
 # not stated in any skill on purpose; shown as lint-only or hook-only
@@ -110,8 +118,23 @@ def read_source(name):
     if name == "core":
         paths = [os.path.join(ROOT, "rules", "leo-core.md")]
     else:
-        hits = glob.glob(os.path.join(ROOT, "skills", "*", name)) + glob.glob(os.path.join(ROOT, "skills", "*", "*", name))
-        base = hits[0] if hits else os.path.join(ROOT, "skills", name)
+        # Search across all plugins that carry skills/commands
+        hits = []
+        for pdir in SKILL_PLUGIN_DIRS:
+            hits += glob.glob(os.path.join(pdir, "skills", name))          # skills/<name>/
+            hits += glob.glob(os.path.join(pdir, "skills", "*", name))     # skills/*/<name>/
+            hits += glob.glob(os.path.join(pdir, "skills", "*", "*", name))  # skills/*/*/<name>/
+            hits += glob.glob(os.path.join(pdir, "commands", name))        # commands/<name>/
+        base = hits[0] if hits else None
+        if base is None:
+            # Fallback: try direct skills/<name> under each plugin
+            for pdir in SKILL_PLUGIN_DIRS:
+                cand = os.path.join(pdir, "skills", name)
+                if os.path.isdir(cand):
+                    base = cand
+                    break
+        if base is None:
+            base = os.path.join(ROOT, "skills", name)
         paths = [os.path.join(base, "SKILL.md")] + sorted(glob.glob(os.path.join(base, "references", "*.md")))
     return [(p, open(p).read()) for p in paths if os.path.exists(p)]
 

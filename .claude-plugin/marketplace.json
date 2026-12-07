@@ -5,9 +5,15 @@
   },
   "plugins": [
     {
-      "name": "leo-config-plugin",
-      "source": "./plugins/leo-config-plugin",
-      "description": "Leo's configuration plugin: hooks, rules, agents, bin scripts, settings, and commands.",
+      "name": "leo-core-plugin",
+      "source": "./plugins/leo-core-plugin",
+      "description": "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-commands",
+      "source": "./plugins/leo-commands",
+      "description": "User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.",
       "version": "0.1.0"
     },
     {
@@ -23,33 +29,9 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-coder-backend-skills",
-      "source": "./plugins/leo-coder-backend-skills",
-      "description": "Backend coding skills: AWS Lambda/Hono/SST, DDD/FCIS, debugging, module creation, stored-shape migration.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-coder-frontend-skills",
-      "source": "./plugins/leo-coder-frontend-skills",
-      "description": "Frontend coding skills: React components, React Query/forms, routing, app linking, Storybook/i18n.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-coder-common-skills",
-      "source": "./plugins/leo-coder-common-skills",
-      "description": "Common coding skills shared between frontend and backend: bootstrap, engineering principles, preflight, shell safety, SST ops, team comms.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-common-skills",
-      "source": "./plugins/leo-common-skills",
-      "description": "Common cross-role skills: vocabulary, working style, TypeScript core.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-designer-common-skills",
-      "source": "./plugins/leo-designer-common-skills",
-      "description": "Common design skills: UX principles.",
+      "name": "leo-coder-skills",
+      "source": "./plugins/leo-coder-skills",
+      "description": "All coding skills — backend (serverless, DDD/CQRS, debugging, schema migration), frontend (API layer, satellite app, React components, routing, UI copy/storybook), and shared coding (prerequisites, component extraction, tracker issues, dev servers, coding principles, git flow, preflight, rebase, shell safety, superpowers stand-ins, support articles, team messages, Zod schemas).",
       "version": "0.1.0"
     },
     {

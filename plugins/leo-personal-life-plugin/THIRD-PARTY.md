@@ -6,6 +6,6 @@ Only the frontmatter `name` and `description` and the `#` heading changed; the r
 
 | Skill | Upstream folder | Licence |
 |---|---|---|
-| `leo-tech-resume-optimizer` | `skills/tech-resume-optimizer` | MIT (`LICENSE`) |
+| `leo-tech-resume-writer` | `skills/tech-resume-optimizer` | MIT (`LICENSE`) |
 | `leo-resume-ats-optimizer` | `skills/resume-ats-optimizer` | MIT (`LICENSE`) |
-| `leo-cover-letter-generator` | `skills/cover-letter-generator` | MIT (`LICENSE`) |
+| `leo-cover-letter-writer` | `skills/cover-letter-generator` | MIT (`LICENSE`) |
