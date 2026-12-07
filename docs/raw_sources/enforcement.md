@@ -68,18 +68,11 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-shared-core.m
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
 | SessionStart | `-` | `leo-prereqs.py` |  | hook-only |
-| SessionStart | `-` | `leo-check-worktree-clean.sh` | SessionStart hook: report worktrees with uncommitted changes. | hook-only |
-| SessionStart | `-` | `leo-check-worktree-deps.sh` | SessionStart hook: nudge to install deps in a fresh worktree missing node_modules. | hook-only |
-| SessionStart | `-` | `leo-check-base-behind.sh` | SessionStart: warn when the repo's base branch (Orchestrator key `Base branch`) is behind its remote (already-fetched refs, no network). | hook-only |
 | PreToolUse | `Bash` | `leo-guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form. | hook-only |
 | PreToolUse | `Bash` | `leo-pre-push-typecheck.sh` | PreToolUse hook on Bash: blocks git push if there are type errors. | hook-only |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `leo-guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
 | PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `../leo-product-build/skills/leo-git-flow-release/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `leo-guard-aws-stripe-destructive.sh` | Asks before destructive aws verbs and Stripe live-mode/write calls (settings allow aws:* and stripe:* wholesale). | hook-only |
-| PreToolUse | `Bash` | `leo-check-merge-preconditions.sh` | Warns (never blocks) when a merge/branch-delete runs from a dirty tree or from | hook-only |
 | PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../leo-product-build/skills/leo-git-flow-release/references/branches-and-merges.md` |
-| PostToolUse | `Write\|Edit\|MultiEdit` | `leo-prereqs.py` |  | hook-only |
-| PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |
-| Stop | `-` | `leo-report-dev-servers.sh` | Report-only: lists dev-server ports still listening. Never kills (other worktree sessions share these ports). | hook-only |
 | Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUs | `skills/leo-agent-behavior-rules/SKILL.md` |

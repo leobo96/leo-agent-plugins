@@ -9,29 +9,6 @@
             "timeout": 8
           }
         ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-worktree-clean.sh\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-worktree-deps.sh\"",
-            "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-base-behind.sh\"",
-            "timeout": 5
-          }
-        ]
       }
     ],
     "PreToolUse": [
@@ -75,11 +52,6 @@
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-merge-preconditions.sh\"",
-            "timeout": 20
-          },
-          {
-            "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-merge-ci-gate.sh\"",
             "timeout": 20,
             "statusMessage": "Checking PR CI status before merge..."
@@ -87,38 +59,8 @@
         ]
       }
     ],
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-prereqs.py\" gate",
-            "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/reports/leo-report-push-sha.sh\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
+    "PostToolUse": [],
     "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/reports/leo-report-dev-servers.sh\"",
-            "timeout": 10
-          }
-        ]
-      },
       {
         "hooks": [
           {
