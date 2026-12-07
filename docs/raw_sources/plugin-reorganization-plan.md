@@ -21,7 +21,6 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-designer | `plugins/leo-designer/` | Layer 3 — Designer (hand) | canvas, UI motion, ux, designer-review |
 | leo-product-code | `plugins/leo-product-code/` | Layer 3 — Coder (hand) | coder-review, FCIS per coder + backend, frontend |
 | leo-reviewer | `plugins/leo-reviewer/` | Layer 3 — Reviewer sidecar | audits designer/coder, reports to maintainer |
-| leo-factory-infra | `plugins/leo-factory-infra/` | Layer 3 — Factory (independent) | infra mgmt, improve, watch, self-improve |
 | leo-product-operate | `plugins/leo-product-operate/` | Layer 4 — Product · Operate & Maintain | triage, Dependabot, Sentry, error tracking, hotfix |
 | leo-shared-commands | `plugins/leo-shared-commands/` | User-only commands | disable-model-invocation: true |
 | leo-personal-life | `plugins/leo-personal-life/` | Personal life tooling | unchanged |
@@ -36,9 +35,9 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-debug-bug-fix-verification | leo-product-code | Product · Build & Ship |
 | leo-test-architecture-rules | leo-orchestrator-review | Shared · Verify |
 | leo-pr-hygiene-gate | leo-orchestrator-review | Shared · Pre-PR gate |
-| leo-ship | leo-product-operate | Product · Ship PR |
-| leo-branch-promotion-pr | leo-product-operate | Product · Promote |
-| leo-analytics-tracking-audit | leo-factory-watch | Factory watch · Analytics |
+| leo-ship | leo-devops | Devops · Release · Ship PR |
+| leo-promote | leo-devops | Devops · Release · Promote |
+| leo-analytics-tracking-audit | leo-product-operate | Product · Operate · Analytics |
 | leo-write-support-articles | leo-product-operate | Product · Operate · Support |
 | leo-design-canvas-spec | leo-designer | Designer · Canvas spec |
 | leo-design-critique-review | leo-designer | Designer · Designer-review |
@@ -59,12 +58,12 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-engineer-roles | leo-shared-core | Core · Role definitions |
 | leo-skill-discovery-installer | leo-shared-core | Core · Skill discovery |
 | leo-convention-audit | leo-reviewer | Reviewer sidecar · Convention audit |
-| leo-ci-failure-fixer | leo-factory-watch | Factory watch · CI fix |
+| leo-ci-failure-fixer | leo-devops | Devops · CI fix |
 | leo-frontend-load-speed | leo-reviewer | Reviewer sidecar · Load speed |
-| leo-monorepo-health-check | leo-reviewer | Reviewer sidecar · Monorepo health |
-| leo-test-suite-audit | leo-reviewer | Reviewer sidecar · Test suite audit |
+| leo-monorepo-health-check | leo-product-operate | Product · Operate · Monorepo health |
+| leo-test-suite-audit | leo-product-operate | Product · Operate · Test audit |
 | leo-session-prompt-audit | leo-factory-improve | Factory improve · Session audit |
-| leo-repo-declutter-cleanup | leo-reviewer | Reviewer sidecar · Declutter |
+| leo-repo-declutter-cleanup | leo-product-operate | Product · Operate · Declutter |
 | leo-triage-dependabot | leo-product-operate | Product · Dependabot |
 | leo-prod-error-triage | leo-product-operate | Maintain · Prod triage |
 | leo-nonprod-error-triage | leo-product-operate | Maintain · Non-prod triage |
@@ -80,7 +79,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-hotfix | leo-shared-commands | Commands · Production hotfix |
 | leo-scaffold-backend-module | leo-shared-commands | Commands · Scaffold backend |
 | leo-retarget-branch | leo-shared-commands | Commands · Rebase PR stack |
-| leo-sst-stage-ops | leo-factory-infra | Factory infra · SST stage ops |
+| leo-sst-stage-ops | leo-devops | Devops · Infra ops |
 | leo-check-learnings | leo-shared-commands | Commands · Capture learnings |
 | leo-whats-next | leo-shared-commands | Commands · Rank next actions |
 | leo-write-team-messages | leo-shared-commands | Commands · Team messages |

@@ -16,9 +16,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - **leo-product-design-review** (`plugins/leo-product-design-review/agents/leo-product-design-review.md`): Design critique review. Rendered, usability, code lenses. Scoring, P0/P1/P2/P3 severity. Outputs design audit reports.
 - **leo-product-code** (`plugins/leo-product-code/agents/leo-product-code.md`): Writes and reviews backend/frontend code. DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend. Never designs, never reviews its own work.
 - **leo-product-review** (`plugins/leo-product-review/agents/leo-product-review.md`): Code reviewer sidecar. Convention audit, CI failure fixer, frontend load speed. Reviews what designer-ui, designer-review, and coder produce.
-- **leo-factory-review** (`plugins/leo-factory-review/agents/leo-factory-review.md`): General reviewer sidecar. Test suite audit, monorepo health check, session prompt audit, repo declutter cleanup. Reports to leo-product-operate.
-- **leo-product-operate** (`plugins/leo-product-operate/agents/leo-product-operate.md`): Error tracker triage, Dependabot, support-facing ops. Receives reports from reviewer-codebase. Root-causes prod issues, opens umbrella PRs.
-- **leo-factory-engineer** (`plugins/leo-factory-infra/agents/leo-factory-engineer.md`): Makes the factory itself better. Improves skills, sets context, changes model mix. Watches productivity (DORA, spend, LLM scores). Self-improvement: agent PRs change factory definition stored in code. AI infrastructure management — unrelated to product work.
+- **leo-product-operate** (`plugins/leo-product-operate/agents/leo-product-maintain.md`): Error tracker triage, Dependabot, support-facing ops, plus codebase health (test suite audit, monorepo health check, repo declutter cleanup). Receives reports from reviewer-codebase. Root-causes prod issues, opens umbrella PRs.
 
 **Routing rules:**
 - Product work (features, bugs, product engineering) → `leo-product-engineer`
@@ -26,8 +24,9 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - Design review → `leo-product-design-review`
 - Code implementation → `leo-product-code`
 - Code review → `leo-product-review`
-- Codebase health → `leo-factory-review`
-- Factory/infrastructure → `leo-factory-engineer`
+- Codebase health → `leo-product-operate`
+- Devops/infrastructure → `leo-devops`
+- Release to prod (ship, promote) → `leo-devops`
 - Triage/operations → `leo-product-operate`
 
 **Full rules:** `leo-orchestrator-playbook-steps`, one file per topic under `references/`. Read the matching one before: sizing a change (`tiers`), planning, routing, briefing or reporting (`plan-route-brief`), using repo values, the base branch or heavy checks (`repo-values`), a repo orchestrator or conflict (`repo-orchestrator`), tier L (`tier-l`), the agent budget (`agent-budget`), review, e2e, CI or git (`review`, `e2e`, `ci`, `git`).
@@ -44,7 +43,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 **3. Route and brief.** Send each change to the role bot the repo's routing table names, one package per role bot. Open every brief with "load the conventions skill named in the repo's `## Orchestrator` section and follow it; the diff base is the resolved base", then goal, exact files, acceptance criteria, what must not change. Point to files and skills instead of pasting conventions or code. Ask for: files changed, checks run with results, specs written or changed with each one's single-spec run result (or "not run" and why), open risks. Role bots run only the specs they wrote, singly, at most 2 workers, on the repo's dev server.
 
-**4. Review** with `leo-product-review` (code) and `leo-factory-review` (codebase health), never stacked (`references/review.md`). **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
+**4. Review** with `leo-product-review` (code) and `leo-product-operate` (codebase health), never stacked (`references/review.md`). **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
 
 **Hooks block these forms, so get them right the first time** (about 270 denials in the logs): `gh pr create --draft`; an explicit `model` on every subagent; `git add <explicit paths>`, never `-A`/`.`; kill by PID, never `pkill`/`killall`; run a worktree `rm -rf` in the background; never merge while checks are PENDING (`gh pr checks <n> --watch` first); `pnpm exec vitest run`, never `pnpm test-ct`; Playwright with `--workers=1`; one tracker key per PR title, body and branch; `git -C <path>` and absolute paths instead of `cd <path> && …` (the user rejected about 190 of those prompts); load `leo-create-tracker-issue` before any tracker `save_issue`; `save_comment` takes `issueId`, not `issue`. A denial is a correction, not a reason to ask the user.
 

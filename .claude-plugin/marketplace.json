@@ -37,13 +37,7 @@
     {
       "name": "leo-product-review",
       "source": "./plugins/leo-product-review",
-      "description": "Code reviewer skills: convention audit, CI failure fixer, frontend load speed \u2014 reviews what the coder hand produces.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-factory-review",
-      "source": "./plugins/leo-factory-review",
-      "description": "General reviewer skills: test suite audit, monorepo health check, repo declutter cleanup — codebase health oversight.",
+      "description": "Code reviewer skills: convention audit, frontend load speed \u2014 reviews what the coder hand produces.",
       "version": "0.1.0"
     },
     {
@@ -55,25 +49,25 @@
     {
       "name": "leo-product-code",
       "source": "./plugins/leo-product-code",
-      "description": "Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, ship PRs, promotion PRs.",
+      "description": "Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, plus DDD/CQRS backend, React components, frontend API layer, app routing, serverless backend, TypeScript/Zod conventions, coding principles, satellite app hand-off.",
       "version": "0.1.0"
     },
     {
       "name": "leo-product-operate",
       "source": "./plugins/leo-product-operate",
-      "description": "Product operate & support skills: analytics tracking audit, support articles.",
+      "description": "Product operate & support skills: analytics tracking audit, support articles, repo declutter cleanup, error tracker triage, Dependabot, hotfix, monorepo health check, test suite audit \u2014 codebase-wide audits and cleanups.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-devops",
+      "source": "./plugins/leo-devops",
+      "description": "Devops/platform and release skills: CI failure fixing, SST stage ops, cloud infrastructure management, ship PRs, promotion PRs — release manager for prod deployments.",
       "version": "0.1.0"
     },
     {
       "name": "leo-orchestrator-review",
       "source": "./plugins/leo-orchestrator-review",
       "description": "Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-factory-infra",
-      "source": "./plugins/leo-factory-infra",
-      "description": "AI factory infrastructure skills: improve skills, change model mix, infrastructure management.",
       "version": "0.1.0"
     },
     {
@@ -86,12 +80,6 @@
       "name": "leo-factory-improve",
       "source": "./plugins/leo-factory-improve",
       "description": "AI factory improve skills: improve agent capabilities, set context for agents, change model mix.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-factory-watch",
-      "source": "./plugins/leo-factory-watch",
-      "description": "AI factory watch skills: track DORA cycle time, infrastructure spend, LLM-judged agent run quality.",
       "version": "0.1.0"
     },
     {

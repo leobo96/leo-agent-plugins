@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-factory-review",
-  "version": "0.1.0",
-  "description": "Factory codebase review skills: test suite audit, monorepo health check, repo declutter cleanup — codebase health oversight.",
-  "author": {"name": "Leo"},
-  "license": "MIT",
-  "skills": ["./skills/"]
-}

@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-promote` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-product-code/skills/leo-promote/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-product-code/skills/leo-promote/references/` — execution mechanics
+- `plugins/leo-devops/skills/leo-promote/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-devops/skills/leo-promote/references/` — execution mechanics
 
 Invoke the `leo-promote` skill directly rather than this alias when possible.

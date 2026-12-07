@@ -39,7 +39,7 @@ The skill folders are flat (`skills/<name>/`); the spec-driven development phase
 - **2-plan:** `leo-create-tracker-issue`, `leo-coding-principles`, `leo-prd-to-tracker-work`, `leo-prod-error-triage`, `leo-nonprod-error-triage`, `leo-preflight-checks`, `leo-persisted-schema-migration`
 - **3-implement:** `leo-serverless-backend`, `leo-coder-spec-driven`, `leo-ddd-cqrs-backend`, `leo-ui-motion-rules`, `leo-frontend-load-speed`, `leo-scaffold-backend-module`, `leo-react-component-rules`, `leo-frontend-api-layer`, `leo-app-routing-rules`, `leo-ui-copy-storybook`, `leo-typescript-rules`, `leo-zod-schema-rules`
 - **4-verify:** `leo-convention-audit`, `leo-debug-bug-fix-verification`, `leo-design-critique-review`, `leo-pr-hygiene-gate`, `leo-test-architecture-rules`
-- **5-ship:** `leo-git-flow-release`, `leo-branch-promotion-pr`, `leo-backport`, `leo-retarget-branch`, `leo-ship`
-- **6-maintain:** `leo-install-prerequisites`, `plannix-curate-wiki`, `leo-ci-failure-fixer`, `leo-hotfix`, `leo-sst-stage-ops`
+- **5-ship:** `leo-git-flow-release`, `leo-branch-promotion-pr`, `leo-backport`, `leo-retarget-branch` (product-code); `leo-ship`, `leo-promote` (devops — release manager)
+- **6-maintain:** `leo-install-prerequisites`, `plannix-curate-wiki`, `leo-hotfix` (product-operate); `leo-ci-failure-fixer`, `leo-sst-stage-ops` (devops)
 - **7-analysis:** `leo-extract-components`, `leo-repo-declutter-cleanup`, `leo-start-dev-servers`, `leo-monorepo-health-check`, `leo-test-suite-audit`, `leo-analytics-tracking-audit`
 - **8-agent-improvement:** `leo-add-rule`, `leo-agent-behavior-rules`, `leo-session-prompt-audit`, `leo-check-learnings`, `leo-find-enforcement-opportunities`
