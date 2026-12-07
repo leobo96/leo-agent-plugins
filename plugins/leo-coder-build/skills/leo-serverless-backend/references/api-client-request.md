@@ -1,6 +1,6 @@
 # api-client-request
 
-**Rule:** A new endpoint ships with its API-client request in the same change.
+**Rule:** A new endpoint ships with its API-client request
 
 **Why:** the collection stays in step with real mounts.
 
@@ -8,9 +8,7 @@
 
 **Kind:** config · **Mode:** ASK
 
-**Questions:** client (API client tool); collection folder; base-URL and token variables.
-
-**Template:** `prereqs/templates/api-client-request/example-endpoint.http`
+**Template:** `templates/api-client-request/example-endpoint.http` (keep templates in their original location; they are install artifacts)
 
 **Adapt:** format and variables.
 

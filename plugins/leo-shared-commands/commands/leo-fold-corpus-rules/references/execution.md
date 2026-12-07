@@ -8,8 +8,8 @@ Read the manifest for the corpus you are folding:
 
 | Corpus | Manifest path |
 |---|---|
-| Prereq inventory | `plugins/leo-core/prereqs/manifest.json` |
-| Hooks | `plugins/leo-core/hooks/hooks.json` |
+| Prereq inventory | `plugins/leo-shared-core/prereqs/manifest.json` |
+| Hooks | `plugins/leo-shared-core/hooks/hooks.json` |
 | Skill references | each skill's `SKILL.md` |
 
 Each manifest entry has:

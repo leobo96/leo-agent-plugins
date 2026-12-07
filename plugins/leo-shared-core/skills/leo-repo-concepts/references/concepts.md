@@ -32,7 +32,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Hook components call to emit analytics events | `Tracking hook` | `useTracking()` | `leo-analytics-tracking-audit` |
 | Wiki folder, index file, raw sources, language, layout, external sources and protected paths | `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths` | `.docs/wiki/`, `WIKI.md`, `.docs/raw-sources/**`, `Italian` |
 | Where DDD modules live, the folder of server functions and the import alias | `Module root`, `Server functions folder`, `Import alias` | `src/lib`, `src/server`, `#/` | `leo-app-routing-rules`, `leo-ddd-cqrs-backend` |
-| Which coder owns which paths, extra inputs for UI-diff reviews and the deploy environments | `Routing`, `Review inputs for UI diffs`, `Environments` | `apps/web → frontend coder`, `design doc and screenshots`, `dev, staging, prod` | `leo-orchestrator`, `leo-reviewer` |
+| Which coder owns which paths, extra inputs for UI-diff reviews and the deploy environments | `Routing`, `Review inputs for UI diffs`, `Environments` | `apps/web → frontend coder`, `design doc and screenshots`, `dev, staging, prod` | `leo-orchestrator-plan`, `leo-reviewer` |
 | Where worktrees live (default `<repo root>/.claude/worktrees`) and what a new one needs | `Worktrees folder` | `.claude/worktrees` | `leo-git-flow-release`, `leo-orchestrator-playbook-steps` |
 | Catch-all tracker project for CI, tooling and housekeeping PRs | `Housekeeping project` | `Chores` | `leo-ship` |
 | Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-prod-error-triage`, `leo-superpowers-stand-ins`, `leo-coding-principles`, `leo-repo-declutter-cleanup` |
@@ -61,7 +61,7 @@ How the repo wants a behavior to run. Each has a default, so an undefined policy
 | Concept | Key | Values (default first) | Used by |
 |---|---|---|---|
 | When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | every skill that runs a root typecheck (`leo-coder-spec-driven`, `leo-ship`, `leo-pr-hygiene-gate`, `leo-hotfix`, `leo-repo-declutter-cleanup`, `leo-git-flow-release` and others) |
-| Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-orchestrator`, `leo-ci-failure-fixer`, `leo-git-flow-release` |
-| How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-orchestrator` |
-| UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-orchestrator` |
+| Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-orchestrator-plan`, `leo-ci-failure-fixer`, `leo-git-flow-release` |
+| How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-orchestrator-plan` |
+| UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-orchestrator-plan` |
 

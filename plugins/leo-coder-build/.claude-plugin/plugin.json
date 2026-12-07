@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-coder",
+  "name": "leo-coder-build",
   "version": "0.1.0",
   "description": "Coder hand skills: DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend.",
   "author": {

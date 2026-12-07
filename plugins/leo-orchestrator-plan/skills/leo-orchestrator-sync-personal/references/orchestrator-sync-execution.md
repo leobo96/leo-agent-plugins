@@ -30,4 +30,4 @@ python3 -I scripts/build-agent.py --repo-orchestrator <path> --extras $TMPDIR/le
 git rev-parse --path-format=absolute --git-common-dir
 ```
 
-Add `.claude/agents/personal-leo-orchestrator.md` to `<git-common-dir>/info/exclude` if missing, and ensure the repo's `.claude/settings.local.json` has `"agent": "leo-orchestrator"` (add it if missing, keep other keys).
+Add `.claude/agents/personal-leo-orchestrator.md` to `<git-common-dir>/info/exclude` if missing, and ensure the repo's `.claude/settings.local.json` has `"agent": "leo-orchestrator-plan"` (add it if missing, keep other keys).

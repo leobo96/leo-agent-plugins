@@ -1,5 +1,5 @@
 {
-  "name": "leo-orchestration-helpers",
+  "name": "leo-orchestrator-helpers",
   "description": "Bring your own orchestrator: layers Leo's personal orchestrator on a repo's own orchestrator, resolves conflicts once, and warns at session start when the repo orchestrator changed. Optional.",
   "version": "0.1.0",
   "license": "MIT",

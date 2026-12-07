@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-orchestrator",
+  "name": "leo-orchestrator-plan",
   "version": "0.1.0",
   "description": "Orchestrator skills: plan, size, route and brief changes; spec-driven development lifecycle; policy/exec refactoring.",
   "author": {

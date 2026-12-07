@@ -2,22 +2,22 @@
 set -u
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Infrastructure plugin (hooks, rules, agents, bin, settings, plugin.json)
-ROOT="$SRC/plugins/leo-core"
+ROOT="$SRC/plugins/leo-shared-core"
 # All plugins that carry skills/commands (no duplication, no symlinks — each skill lives in exactly one)
 SKILL_PLUGINS=(
-  "$SRC/plugins/leo-core"
-  "$SRC/plugins/leo-orchestrator"
+  "$SRC/plugins/leo-shared-core"
+  "$SRC/plugins/leo-orchestrator-plan"
   "$SRC/plugins/leo-designer"
-  "$SRC/plugins/leo-coder"
+  "$SRC/plugins/leo-coder-build"
   "$SRC/plugins/leo-reviewer-code"
   "$SRC/plugins/leo-reviewer-codebase"
-  "$SRC/plugins/leo-maintainer"
-  "$SRC/plugins/leo-commands"
-  "$SRC/plugins/leo-ideation"
-  "$SRC/plugins/leo-implementation"
-  "$SRC/plugins/leo-deployment"
-  "$SRC/plugins/leo-verification"
-  "$SRC/plugins/leo-factory"
+  "$SRC/plugins/leo-maintainer-operate"
+  "$SRC/plugins/leo-shared-commands"
+  "$SRC/plugins/leo-product-ideate"
+  "$SRC/plugins/leo-product-build"
+  "$SRC/plugins/leo-product-operate"
+  "$SRC/plugins/leo-shared-verify"
+  "$SRC/plugins/leo-factory-infra"
   "$SRC/plugins/leo-designer-ui"
   "$SRC/plugins/leo-designer-review"
 )

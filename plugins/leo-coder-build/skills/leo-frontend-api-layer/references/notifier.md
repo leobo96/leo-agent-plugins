@@ -1,6 +1,6 @@
 # notifier
 
-**Rule:** Use the app's shared toast helper for mutation feedback; `onSuccess` and `onError` toasts are mandatory.
+**Rule:** Use the app's shared toast helper for mutation feedback
 
 **Why:** a recordable port in front of the toast library.
 
@@ -8,9 +8,7 @@
 
 **Kind:** wrapper · **Mode:** ASK
 
-**Questions:** toast library (sonner, radix, custom); existing helper to adopt instead.
-
-**Template:** `prereqs/templates/notifier/notifier.ts` (+ `notifier.test.ts`)
+**Template:** `templates/notifier/notifier.ts` (+ `notifier.test.ts`) (keep templates in their original location; they are install artifacts)
 
 **Adapt:** implement over the toast library; expose via context.
 
@@ -18,9 +16,6 @@
 
 **How to implement:** if the repo already has a helper, skip and record its path; else copy and implement.
 
-**Usage:**
-```ts
-useMutation({ mutationFn, onSuccess: () => notifier.success(glossary.saved), onError: () => notifier.error(glossary.failed) })
-```
+**Usage:** `useMutation({ mutationFn, onSuccess: () => notifier.success(glossary.saved), onError: () => notifier.error(glossary.failed) })`
 
-**Verify:** `tsc --noEmit && vitest run notifier`
+**Verify:** `tsc --noEmit && Test runner run notifier`

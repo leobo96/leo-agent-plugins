@@ -1,6 +1,6 @@
 # pre-push-typecheck
 
-**Rule:** Run the repo-root type check before push, never per-package.
+**Rule:** Run the repo-root type check before push, never per-package
 
 **Why:** a filtered or skipped check hides sibling-package breakage until CI.
 
@@ -8,9 +8,7 @@
 
 **Kind:** config · **Mode:** ASK
 
-**Questions:** the repo's documented root check command; husky vs lefthook vs plain hook; accept a slow hook or use CI only.
-
-**Template:** `prereqs/templates/pre-push-typecheck/pre-push`
+**Template:** `templates/pre-push-typecheck/pre-push` (keep templates in their original location; they are install artifacts)
 
 **Adapt:** `CHECK_COMMAND`.
 

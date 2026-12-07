@@ -34,6 +34,6 @@ tcpush() { jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd 
 check "typecheck hook blocks on a TS error" "$(tcpush ts "$(tcrepo ts)" | jq -r '.decision + "|" + (.reason | contains("error TS2322") | tostring)')" "block|true"
 check "typecheck hook blocks on a non-TS failure and shows the output tail" "$(tcpush crash "$(tcrepo crash)" | jq -r '.decision + "|" + (.reason | contains("ELIFECYCLE") | tostring)')" "block|true"
 check "typecheck hook allows a passing check" "$(tcpush ok "$(tcrepo ok)")" ""
-check "load-core injects the core rules without CLAUDE_PLUGIN_ROOT" "$(env -u CLAUDE_PLUGIN_ROOT bash "$ROOT/hooks/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-core.md")"
-check "load-core honours CLAUDE_PLUGIN_ROOT" "$(CLAUDE_PLUGIN_ROOT="$ROOT" bash "$ROOT/hooks/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-core.md")"
+check "load-core injects the core rules without CLAUDE_PLUGIN_ROOT" "$(env -u CLAUDE_PLUGIN_ROOT bash "$ROOT/hooks/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-shared-core.md")"
+check "load-core honours CLAUDE_PLUGIN_ROOT" "$(CLAUDE_PLUGIN_ROOT="$ROOT" bash "$ROOT/hooks/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-shared-core.md")"
 jq -e '.hooks.PreToolUse and .hooks.Stop' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register the guards"

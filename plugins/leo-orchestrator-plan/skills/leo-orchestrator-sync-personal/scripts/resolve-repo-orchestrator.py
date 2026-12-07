@@ -13,7 +13,7 @@ def main():
     root = pathlib.Path(top.stdout.strip())
     settings = load(root / ".claude/settings.json")
     agent = settings.get("agent")
-    if not agent or agent == "leo-orchestrator":
+    if not agent or agent == "leo-orchestrator-plan":
         return 3
     if ":" not in agent:
         path = root / ".claude/agents" / f"{agent}.md"

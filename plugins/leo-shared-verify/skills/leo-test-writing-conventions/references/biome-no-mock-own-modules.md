@@ -1,6 +1,6 @@
 # biome-no-mock-own-modules
 
-**Rule:** Don't `vi.mock` your own modules.
+**Rule:** Don't vi.mock your own modules
 
 **Why:** under `isolate: false` the first registered mock leaks into every later file.
 
@@ -8,9 +8,7 @@
 
 **Kind:** lint-config · **Mode:** ASK
 
-**Questions:** workspace package scopes and path aliases that count as "own".
-
-**Template:** `prereqs/templates/biome-no-mock-own-modules/no-mock-own-modules.grit`
+**Template:** `templates/biome-no-mock-own-modules/no-mock-own-modules.grit` (keep templates in their original location; they are install artifacts)
 
 **Adapt:** extend the regex with the repo's package names.
 

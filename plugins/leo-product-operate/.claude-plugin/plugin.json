@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-deployment",
+  "name": "leo-product-operate",
   "version": "0.1.0",
   "description": "Product operate & support skills: analytics tracking audit, support articles.",
   "author": {

@@ -1,11 +1,11 @@
 ---
 name: leo-orchestrator-playbook-steps
-description: Use when the leo-orchestrator sizes a change (tier S, M, L), plans, routes or briefs coders, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the agent points to.
+description: Use when the leo-orchestrator-plan sizes a change (tier S, M, L), plans, routes or briefs coders, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the agent points to.
 ---
 
 # Orchestrator playbook
 
-The `leo-orchestrator` agent keeps tiers, routing, the agent budget and the hard rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
+The `leo-orchestrator-plan` agent keeps tiers, routing, the agent budget and the hard rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
 
 ## References
 

@@ -1,27 +1,25 @@
 # fake-document-client
 
-**Rule:** Repository tests hand the repo a fake client instead of mocking the cloud SDK.
+**Rule:** Repository tests use a fake client, never vi.mock of the cloud SDK
 
-**Why:** a real cloud client whose unlisted calls throw, so a repo test fakes only what it reaches.
+**Why:** a real `DatabaseDocument` whose unlisted calls throw, so a repo test fakes only what it reaches.
 
-**Detection:** `$G 'fakeDocumentClient' --include='*.ts' .` (applies only when cloud SDK is a dependency: `grep -l cloud-sdk package.json`)
+**Detection:** `$G 'fakeDocumentClient' --include='*.ts' .` (applies only when `@aws-sdk/lib-dynamodb` is a dependency: `grep -l lib-dynamodb package.json`).
 
-**Kind:** test-double · **Mode:** AUTO (skip if no cloud SDK)
+**Kind:** test-double · **Mode:** AUTO
 
-**Template:** `prereqs/templates/fake-document-client/fake-document-client.ts` (+ `fake-document-client.test.ts`)
+**Template:** `templates/fake-document-client/fake-document-client.ts` (+ `fake-document-client.test.ts`) (keep templates in their original location; they are install artifacts)
 
 **Adapt:** none. Other stores: write the equivalent (`fakePgPool`) from the same idea.
 
 **Where to place:** default `src/shared/testing/`; the repo's existing test-fixtures folder (`__fixtures__`, `test-utils`).
 
-**How to implement:**
-1. Copy. 2. Import it in each `*.dynamoRepo.test.ts`.
+**How to implement:** 1. Copy. 2. Import it in each `*.dynamoRepo.test.ts`.
 
-**Usage:**
-```ts
+**Usage:** ```ts
 const client = fakeDocumentClient({ query: async () => ({ Items: [row] }) });
-const repo = new OrdersRepo({ db: new Db(client) });
+const repo = new OrdersDynamoRepo({ db: new Db(client) });
 expect(await repo.list("user-1")).toEqual([order]);
 ```
 
-**Verify:** `tsc --noEmit && test runner run fake-document-client`
+**Verify:** `tsc --noEmit && Test runner run fake-document-client`

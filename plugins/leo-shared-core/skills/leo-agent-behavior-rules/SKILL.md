@@ -40,7 +40,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Scheduled, headless or cloud-run work:** Before writing the spec for anything scheduled, headless or cloud-run: read `references/unattended-workflows.md`.
 - **Weigh adding a skill, plugin, MCP server or rule:** When weighing adding a plugin, skill, MCP server, rule or always-loaded instruction: read `references/skill-installation.md`.
 
-## Core working agreement (from leo-core rules)
+## Core working agreement (from leo-shared-core rules)
 - **Questions go through `AskUserQuestion`**, never prose, overriding skill text that asks in the output: report first, then 2-4 options, recommended first. Only a commit/push confirmation with no choice may stay text.
 - **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change, no backend logic or handler change: one-line plan, proceed.
 - **Bugs:** ranked root-cause hypotheses and a report before touching code.

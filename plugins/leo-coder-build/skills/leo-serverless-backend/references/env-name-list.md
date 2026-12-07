@@ -1,6 +1,6 @@
 # env-name-list
 
-**Rule:** A new env var is declared once in a central name list; validate at the composition root.
+**Rule:** A new env var is declared once in a central name list
 
 **Why:** one list feeds stack wiring, typings and cold-start validation.
 
@@ -8,9 +8,7 @@
 
 **Kind:** config · **Mode:** ASK
 
-**Questions:** IaC tool (SST, CDK, serverless); where stack code lives; how typings are generated.
-
-**Template:** `prereqs/templates/env-name-list/env-names.ts`
+**Template:** `templates/env-name-list/env-names.ts` (keep templates in their original location; they are install artifacts)
 
 **Adapt:** variable list.
 
@@ -18,10 +16,6 @@
 
 **How to implement:** copy; import `envVarNames` in stacks; call `requireEnv` where the container is built.
 
-**Usage:**
-```ts
-const env = requireEnv(["TABLE_NAME"]);
-env("TABLE_NAME");
-```
+**Usage:** `const env = requireEnv(["TABLE_NAME"]); env("TABLE_NAME");`
 
 **Verify:** `tsc --noEmit`; remove one variable locally and confirm cold start throws the named error.

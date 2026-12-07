@@ -23,10 +23,10 @@ For each source file in the corpus:
 
 | Corpus folder | Manifest file | Source pattern | Owner field |
 |---|---|---|---|
-| `plugins/leo-core/prereqs/inventory/` | `plugins/leo-core/prereqs/manifest.json` | `inventory/<id>.md` | `skills[0]` |
+| `plugins/leo-shared-core/prereqs/inventory/` | `plugins/leo-shared-core/prereqs/manifest.json` | `inventory/<id>.md` | `skills[0]` |
 | `plugins/*/skills/*/references/*.md` | skill's own `SKILL.md` | `references/<name>.md` | skill name |
 | `plugins/*/agents/*.md` | agent's own frontmatter | `agents/<name>.md` | agent name |
-| `plugins/leo-core/hooks/*.sh` | `plugins/leo-core/hooks/hooks.json` | `hooks/*.sh` | hook's mapped skill |
+| `plugins/leo-shared-core/hooks/*.sh` | `plugins/leo-shared-core/hooks/hooks.json` | `hooks/*.sh` | hook's mapped skill |
 
 ## Vocabulary technique applied
 

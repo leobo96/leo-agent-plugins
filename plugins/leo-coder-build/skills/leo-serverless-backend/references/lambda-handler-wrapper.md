@@ -1,6 +1,6 @@
 # lambda-handler-wrapper
 
-**Rule:** Wrap every entry point in the shared observability wrapper.
+**Rule:** Wrap every handler in the shared observability wrapper
 
 **Why:** one place owns env reading, error reporting and flush; entries stay thin glue.
 
@@ -8,20 +8,16 @@
 
 **Kind:** wrapper · **Mode:** ASK
 
-**Questions:** trigger kinds (HTTP gateway, queue, cron); auth and body/query validation in the wrapper or a route middleware; response format.
-
-**Template:** `prereqs/templates/lambda-handler-wrapper/wrap-handler.ts` (+ `wrap-handler.test.ts`) (env validation, error log, flush).
+**Template:** `templates/lambda-handler-wrapper/wrap-handler.ts` (+ `wrap-handler.test.ts`) (env validation, error log, flush). (keep templates in their original location; they are install artifacts)
 
 **Adapt:** add auth/validation/response formatting at the `TODO(ask)`; `Logger` import.
 
 **Where to place:** default `src/shared/lambda/`; the shared backend utils package.
 
-**How to implement:**
-1. Answer questions. 2. Copy. 3. Wrap every entry; keep `new Registry(...)` spelled out in the entry.
+**How to implement:** 1. Answer questions. 2. Copy. 3. Wrap every entry; keep `new Registry(...)` spelled out in the entry.
 
-**Usage:**
-```ts
+**Usage:** ```ts
 export const main = wrapHandler({ envVarNames, logger, handler: async (event, { env }) => importOrders(deps(env), event) });
 ```
 
-**Verify:** `tsc --noEmit && test runner run wrap-handler`
+**Verify:** `tsc --noEmit && Test runner run wrap-handler`

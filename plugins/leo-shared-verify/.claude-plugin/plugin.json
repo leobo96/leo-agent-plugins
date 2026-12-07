@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-verification",
+  "name": "leo-shared-verify",
   "version": "0.1.0",
   "description": "Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.",
   "author": {

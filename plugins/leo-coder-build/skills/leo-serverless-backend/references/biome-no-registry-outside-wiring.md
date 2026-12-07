@@ -1,6 +1,6 @@
 # biome-no-registry-outside-wiring
 
-**Rule:** Composition-root construction stays spelled out at each Lambda entry; nothing else builds the container.
+**Rule:** Composition-root construction stays in wiring files
 
 **Why:** constructing the DI container makes a file wiring, not application code.
 
@@ -8,9 +8,7 @@
 
 **Kind:** lint-config · **Mode:** ASK
 
-**Questions:** container class name; which files are composition roots (entries, middleware).
-
-**Template:** `prereqs/templates/biome-no-registry-outside-wiring/no-registry-outside-wiring.grit`
+**Template:** `templates/biome-no-registry-outside-wiring/no-registry-outside-wiring.grit` (keep templates in their original location; they are install artifacts)
 
 **Adapt:** class name regex.
 

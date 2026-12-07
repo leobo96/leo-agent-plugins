@@ -12,7 +12,7 @@ chk "plugin agent exit 0" "[ $rc -eq 0 ]"
 chk "path" "[ \"\$(echo \"\$out\" | sed -n 1p)\" = \"$R/.agents/plugins/pl/00-core/agents/orchestrator.md\" ]"
 chk "prefix" "[ \"\$(echo \"\$out\" | sed -n 2p)\" = 'pl:' ]"
 chk "repo name" "[ \"\$(echo \"\$out\" | sed -n 3p)\" = 'myrepo' ]"
-echo '{"agent":"leo-orchestrator"}' > $R/.claude/settings.json
+echo '{"agent":"leo-orchestrator-plan"}' > $R/.claude/settings.json
 (cd $R && python3 -I $D/resolve-repo-orchestrator.py >/dev/null 2>&1); chk "self agent exit 3" "[ $? -eq 3 ]"
 echo '{}' > $R/.claude/settings.json
 (cd $R && python3 -I $D/resolve-repo-orchestrator.py >/dev/null 2>&1); chk "unset exit 3" "[ $? -eq 3 ]"

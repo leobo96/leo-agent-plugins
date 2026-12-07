@@ -22,5 +22,5 @@ Your lanes:
 
 ## Rules
 - You review codebase health, not individual PRs. PR review goes to `leo-reviewer-code`.
-- Your output is audit reports and recommendations to `leo-maintainer`.
+- Your output is audit reports and recommendations to `leo-maintainer-operate`.
 - You never write production code.

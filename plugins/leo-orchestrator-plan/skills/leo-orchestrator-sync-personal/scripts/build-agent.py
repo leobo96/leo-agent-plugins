@@ -22,7 +22,7 @@ def main():
     front, body = m.group(1), m.group(2)
     desc = re.search(r"^description:.*$", front, re.M)
     skills = re.findall(r"^  - (\S+)$", front, re.M)
-    lines = ["---", "name: leo-orchestrator", desc.group(0) if desc else "description: Personal orchestrator", "model: inherit"]
+    lines = ["---", "name: leo-orchestrator-plan", desc.group(0) if desc else "description: Personal orchestrator", "model: inherit"]
     if skills:
         lines.append("skills:")
         lines += [f"  - {a.skill_prefix}{s}" for s in skills]

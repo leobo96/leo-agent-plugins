@@ -1,33 +1,33 @@
 import json, os
 
 plugins = {
-    'leo-core': {
-        'name': 'leo-core',
+    'leo-shared-core': {
+        'name': 'leo-shared-core',
         'description': 'Leos infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.',
         'skills': ['./skills/']
     },
-    'leo-orchestrator': {
-        'name': 'leo-orchestrator',
+    'leo-orchestrator-plan': {
+        'name': 'leo-orchestrator-plan',
         'description': 'Orchestrator skills: plan, size, route and brief changes; spec-driven development lifecycle; policy/exec refactoring.',
         'skills': ['./skills/']
     },
-    'leo-ideation': {
-        'name': 'leo-ideation',
+    'leo-product-ideate': {
+        'name': 'leo-product-ideate',
         'description': 'Product ideation skills: turn ideas into PRDs and tracker work.',
         'skills': ['./skills/']
     },
-    'leo-implementation': {
-        'name': 'leo-implementation',
+    'leo-product-build': {
+        'name': 'leo-product-build',
         'description': 'Product build & ship skills: spec-driven coding, debug/verify, hygiene gate, ship PRs, promotion PRs.',
         'skills': ['./skills/']
     },
-    'leo-deployment': {
-        'name': 'leo-deployment',
+    'leo-product-operate': {
+        'name': 'leo-product-operate',
         'description': 'Product operate & support skills: analytics tracking audit, support articles.',
         'skills': ['./skills/']
     },
-    'leo-verification': {
-        'name': 'leo-verification',
+    'leo-shared-verify': {
+        'name': 'leo-shared-verify',
         'description': 'Shared verification skills: preflight checks, pre-PR hygiene gate, test writing conventions.',
         'skills': ['./skills/']
     },
@@ -36,8 +36,8 @@ plugins = {
         'description': 'Designer hand skills: canvas spec, design critique review, UI motion, prototype design, user journey flow, UX rules.',
         'skills': ['./skills/']
     },
-    'leo-coder': {
-        'name': 'leo-coder',
+    'leo-coder-build': {
+        'name': 'leo-coder-build',
         'description': 'Coder hand skills: DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend.',
         'skills': ['./skills/']
     },
@@ -46,18 +46,18 @@ plugins = {
         'description': 'Reviewer sidecar skills: convention audit, CI failure fixer, frontend load speed, monorepo health check, test suite audit, session prompt audit, repo declutter cleanup.',
         'skills': ['./skills/']
     },
-    'leo-factory': {
-        'name': 'leo-factory',
+    'leo-factory-infra': {
+        'name': 'leo-factory-infra',
         'description': 'AI factory infrastructure skills: improve skills, change model mix, infrastructure management.',
         'skills': ['./skills/']
     },
-    'leo-maintainer': {
-        'name': 'leo-maintainer',
+    'leo-maintainer-operate': {
+        'name': 'leo-maintainer-operate',
         'description': 'Maintainer skills: error tracker triage, Dependabot, customer-support-facing ops.',
         'skills': ['./skills/']
     },
-    'leo-commands': {
-        'name': 'leo-commands',
+    'leo-shared-commands': {
+        'name': 'leo-shared-commands',
         'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
         'skills': ['./commands/']
     }

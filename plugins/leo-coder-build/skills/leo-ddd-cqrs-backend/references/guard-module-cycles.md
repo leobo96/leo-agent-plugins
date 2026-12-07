@@ -1,6 +1,6 @@
 # guard-module-cycles
 
-**Rule:** A module never imports its own barrel; modules form a DAG.
+**Rule:** Modules form a DAG
 
 **Why:** type-only cycles type-check clean and break at module-init.
 
@@ -8,9 +8,7 @@
 
 **Kind:** guard-test · **Mode:** ASK
 
-**Questions:** same as `guard-module-boundary` (shares its `guard-config.ts`).
-
-**Template:** `prereqs/templates/guard-module-cycles/module-cycles.test.ts`
+**Template:** `templates/guard-module-cycles/module-cycles.test.ts` (keep templates in their original location; they are install artifacts)
 
 **Adapt:** imports from `./guard-config` and `./guard-fs`.
 
@@ -20,4 +18,4 @@
 
 **Usage:** red output `["orders <-> billing"]` names the cycle whole.
 
-**Verify:** `vitest run module-cycles`
+**Verify:** `Test runner run module-cycles`

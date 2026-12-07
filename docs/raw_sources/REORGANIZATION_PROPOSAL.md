@@ -29,9 +29,9 @@ Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`,
 
 ---
 
-## Cluster 2 — `leo-commands` (user-only commands, `disable-model-invocation: true`)
+## Cluster 2 — `leo-shared-commands` (user-only commands, `disable-model-invocation: true`)
 
-Role: commands. Lives at `plugins/leo-commands/commands/`
+Role: commands. Lives at `plugins/leo-shared-commands/commands/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
@@ -157,7 +157,7 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 ## Migration plan (11 steps)
 
 1. Rename `plugins/leo-core-plugin/` → `plugins/leo-core-plugin/`; patch its `plugin.json` name field.
-2. Rename `plugins/leo-commands/` → `plugins/leo-commands/`; patch its `plugin.json` name field.
+2. Rename `plugins/leo-shared-commands/` → `plugins/leo-shared-commands/`; patch its `plugin.json` name field.
 3. Merge `plugins/leo-coder-skills/`, `plugins/leo-coder-skills/`, `plugins/leo-coder-skills/` → `plugins/leo-coder-skills/`.
 4. Merge `plugins/leo-designer-skills/`, `plugins/leo-designer-skills/` → `plugins/leo-designer-skills/`.
 5. Rename all skill folders per the proposed-name tables above (`git mv`).

@@ -1,16 +1,14 @@
 # lazy-secret
 
-**Rule:** Bind a secret only if every invocation reaches it; otherwise lazy-load.
+**Rule:** Bind a secret only if every invocation reaches it; else lazy-load
 
-**Why:** a bound-but-unset secret takes the whole serverless function down.
+**Why:** a bound-but-unset secret takes the whole Lambda down.
 
 **Detection:** `$G 'getSecretLazy|createLazySecret' --include='*.ts' .`
 
 **Kind:** code-helper · **Mode:** ASK
 
-**Questions:** secret store (SSM, Secrets Manager, env); parameter path convention.
-
-**Template:** `prereqs/templates/lazy-secret/get-secret-lazy.ts` (+ `get-secret-lazy.test.ts`)
+**Template:** `templates/lazy-secret/get-secret-lazy.ts` (+ `get-secret-lazy.test.ts`) (keep templates in their original location; they are install artifacts)
 
 **Adapt:** supply the fetcher.
 
@@ -18,10 +16,6 @@
 
 **How to implement:** copy; build one loader per rarely-used secret next to the client that needs it.
 
-**Usage:**
-```ts
-const getWebhookSecret = createLazySecret(() => secretStore.get("/app/webhook"));
-await getWebhookSecret();
-```
+**Usage:** `const getWebhookSecret = createLazySecret(() => ssm.get("/app/webhook")); await getWebhookSecret();`
 
-**Verify:** `tsc --noEmit && test runner run get-secret-lazy`
+**Verify:** `tsc --noEmit && Test runner run get-secret-lazy`
