@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "workflow",
   "quality": "showcase",
-  "startedAt": "2026-12-07T10:06:14.149Z",
+  "startedAt": "2026-12-07T10:18:28.414Z",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
-    "sha256": "26e77608c74b433fea9d70c3509bcc3ae1a12effd29f7a061495a2fcc8cad7f2",
-    "bytes": 5640
+    "sha256": "8f59d49054f17eb33d0184e5483b0ecabbbe182fd2bcd2dd14e13e5b347a367e",
+    "bytes": 6019
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
-    "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
-    "bytes": 949298
+    "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
+    "bytes": 949757
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "26e77608c74b433fea9d70c3509bcc3ae1a12effd29f7a061495a2fcc8cad7f2",
-          "bytes": 5640
+          "sha256": "8f59d49054f17eb33d0184e5483b0ecabbbe182fd2bcd2dd14e13e5b347a367e",
+          "bytes": 6019
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 415,
+      "durationMs": 467,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "e29ce45c-1d5e-49c0-8e81-a66415ee0680",
+        "receiptId": "658d70a5-1fcd-43dd-a1a3-77d4dd6061f2",
         "ok": true,
         "command": "deliver",
         "type": "workflow",
         "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
         "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
         "specification": {
-          "sha256": "26e77608c74b433fea9d70c3509bcc3ae1a12effd29f7a061495a2fcc8cad7f2",
-          "bytes": 5640
+          "sha256": "8f59d49054f17eb33d0184e5483b0ecabbbe182fd2bcd2dd14e13e5b347a367e",
+          "bytes": 6019
         },
         "artifact": {
-          "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
-          "bytes": 949298
+          "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
+          "bytes": 949757
         },
         "validation": {
           "checksPassed": 9,
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
         "artifact": {
-          "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
-          "bytes": 949298
+          "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
+          "bytes": 949757
         },
         "checks": [
           {
@@ -236,13 +236,13 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "e29ce45c-1d5e-49c0-8e81-a66415ee0680"
+        "deliveryReceiptId": "658d70a5-1fcd-43dd-a1a3-77d4dd6061f2"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2689,
+      "durationMs": 2307,
       "command": [
         "/usr/local/bin/node",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
@@ -260,11 +260,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "e29ce45c-1d5e-49c0-8e81-a66415ee0680",
+        "deliveryReceiptId": "658d70a5-1fcd-43dd-a1a3-77d4dd6061f2",
         "artifact": {
           "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
-          "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
-          "bytes": 949298
+          "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
+          "bytes": 949757
         },
         "state": {
           "detail": "read",
@@ -1610,8 +1610,8 @@
     "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T10:06:17.576Z",
-  "durationMs": 3427,
+  "finishedAt": "2026-12-07T10:18:31.535Z",
+  "durationMs": 3120,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

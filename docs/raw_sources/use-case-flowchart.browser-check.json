@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "e29ce45c-1d5e-49c0-8e81-a66415ee0680",
+  "deliveryReceiptId": "658d70a5-1fcd-43dd-a1a3-77d4dd6061f2",
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
-    "sha256": "5a132998091806e4c6470def928c089327ffe4fe6454872c27079d733593a832",
-    "bytes": 949298
+    "sha256": "2baecb01bbbc8e54d69223cac38aca603cabceb53b6fb7c2234fa65475c1936f",
+    "bytes": 949757
   },
   "state": {
     "detail": "read",
