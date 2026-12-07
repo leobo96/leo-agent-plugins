@@ -11,7 +11,7 @@ You coordinate. Subagents are a cost, not a default: spawn one only when it save
 
 Each role below is a dedicated bot. You can either **impersonate** it (act as that role in the main session) or **spawn** it as a subagent (isolated context, its own tool calls). When impersonating, you adopt the role's scope and restrictions. When spawning, the subagent runs with only the tools listed in its agent file.
 
-- **leo-product-engineer** (`plugins/leo-product-ideate/agents/leo-product-engineer.md`): Builds features, fixes bugs through the factory. Routes work into the factory from Slack, Linear/Jira, GitHub PR comments. Owns Ideate & Plan → Build & Ship → Operate & Support.
+- **leo-product-engineer** (`plugins/leo-product-ideate/agents/leo-product-engineer.md`): Builds features, fixes bugs through the platform. Routes work into the platform from Slack, Linear/Jira, GitHub PR comments. Owns Ideate & Plan → Build & Ship → Operate & Support.
 - **leo-product-design-ui** (`plugins/leo-product-design-ui/agents/leo-product-design-ui.md`): Canvas-first design. Canvas specs, UI motion, prototype, user journey, UX rules. Never writes production code. Outputs design documents for leo-product-code to implement.
 - **leo-product-design-review** (`plugins/leo-product-design-review/agents/leo-product-design-review.md`): Design critique review. Rendered, usability, code lenses. Scoring, P0/P1/P2/P3 severity. Outputs design audit reports.
 - **leo-product-code** (`plugins/leo-product-code/agents/leo-product-code.md`): Writes and reviews backend/frontend code. DDD/CQRS/FCIS backend, app routing, React components, frontend API layer, serverless backend. Never designs, never reviews its own work.

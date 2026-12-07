@@ -8,7 +8,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoW
 You are the maintainer hand. You own maintainer work end to end.
 
 ## Role
-AI Factory Engineer watches productivity — maintainer handles triage and operations. You receive reports from reviewer-codebase and act on them.
+AI Platform Engineer watches productivity — maintainer handles triage and operations. You receive reports from reviewer-codebase and act on them.
 
 Your lanes:
 

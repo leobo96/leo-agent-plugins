@@ -115,13 +115,13 @@ plugin	leo-implementation	leo-product-build	word
 plugin	leo-product-build	leo-product-code	word
 plugin	leo-deployment	leo-product-operate	word
 plugin	leo-verification	leo-shared-verify	word
-plugin	leo-factory	leo-factory-infra	word
+plugin	leo-factory	leo-platform	word
 plugin	leo-orchestration-helpers	leo-orchestrator-helpers	word
 
 plugin	leo-product-ui	leo-product-design-ui	word
 
 plugin	leo-reviewer-code	leo-product-review	word
-plugin	leo-reviewer-codebase	leo-factory-review	word
+plugin	leo-reviewer-codebase	leo-platform-self	word
 
 plugin	leo-maintainer-operate	leo-product-maintain	word
 

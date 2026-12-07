@@ -54,8 +54,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `leo-add-rule` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
-| Set context | Shape what agents know | `leo-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the factory. |
-| Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the factory. |
+| Set context | Shape what agents know | `leo-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
+| Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the platform. |
 
 **Gaps:** 2 (Improve skills, Change model mix)
 
@@ -77,8 +77,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Agent PRs | Propose changes | `leo-add-rule` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as factory self-improvement PRs specifically. |
-| Factory definition | Stored in code | — | GAP | No skill for managing the factory definition stored in code. |
+| Agent PRs | Propose changes | `leo-add-rule` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
+| Platform definition | Stored in code | — | GAP | No skill for managing the platform definition stored in code (self-improvement loop target). |
 
 **Gaps:** 1 (Factory definition); 1 partial (Agent PRs)
 

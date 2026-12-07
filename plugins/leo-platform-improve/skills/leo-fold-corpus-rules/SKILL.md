@@ -1,6 +1,6 @@
 ---
 name: leo-fold-corpus-rules
-description: Use when folding a corpus of rules from any source (prereq inventory, skill references, agent docs, hook scripts) into their owning skill's references/ as generic, vocabulary-based rule docs. Command implements the factory skill pattern: it reads each source file, extracts the rule, writes references/<id>.md into the owning skill, and links the source file to point at the skill reference.
+description: Use when folding a corpus of rules from any source (prereq inventory, skill references, agent docs, hook scripts) into their owning skill's references/ as generic, vocabulary-based rule docs. Command implements the platform skill pattern: it reads each source file, extracts the rule, writes references/<id>.md into the owning skill, and links the source file to point at the skill reference.
 model: inherit
 tools: Read, Grep, Glob, Write, Patch, Bash, Agent, AskUserQuestion, Skill, TodoWrite, ToolSearch, Artifact, ArtifactData, ArtifactComments
 ---
