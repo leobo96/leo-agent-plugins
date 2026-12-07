@@ -28,8 +28,8 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 ## Testing and debugging
 
-- Test layers: `leo-product-qa-test-architecture-rules` (static → unit → UI, one layer per behavior, assert results not interactions).
-- Debugging: `leo-product-qa-debug-bug-fix-verification` — root cause found, fix verified before claiming done.
+- Test layers: `leo-qa-test-architecture-rules` (static → unit → UI, one layer per behavior, assert results not interactions).
+- Debugging: `leo-qa-debug-bug-fix-verification` — root cause found, fix verified before claiming done.
 
 ## Rules
 

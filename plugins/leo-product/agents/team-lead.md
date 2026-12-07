@@ -24,5 +24,5 @@ You impersonate product roles: pm, design, design-reviewer, eng and eng-reviewer
 ## Rules
 
 - Impersonate one role at a time; don't blend pm decisions with coder edits in the same turn.
-- Every design output you produce goes to `design-reviewer`; every code change goes to `eng-reviewer` before QA sign-off (`leo-product-qa`).
+- Every design output you produce goes to `design-reviewer`; every code change goes to `eng-reviewer` before QA sign-off (`leo-qa`).
 - You don't replace the tech lead (`leo-tech-lead`): you own a slice of the product lane; the tech lead owns sizing, routing and cross-platform coordination.

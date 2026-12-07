@@ -15,7 +15,7 @@
 - **20 journey contexts run instead of the 3 decided core contexts.** The decision existed only in docs, not in the manifest. Fix: contexts are implemented before validation (steps 5 and 7).
 - **The context task ignores extra spec arguments.** A core run matched no tests. Fix: run whole contexts and check the test count is above 0 (step 7).
 - **An orphan dev server on the test port.** 17 contexts exited in about 2 seconds. Fix: check the port, and kill by PID, never `pkill` (step 7).
-- **Playwright called directly, or one run over several contexts.** Fix: one context at a time through turbo (step 7, `leo-product-qa-test-architecture-rules`).
+- **Playwright called directly, or one run over several contexts.** Fix: one context at a time through turbo (step 7, `leo-qa-test-architecture-rules`).
 - **Validation and rescoring on partial passes.** "we said we would have run all tests at the end"; "complete all, then check together". Fix: steps 6 and 7 follow a finished, committed pass.
 - **Run or rescore proposed before the reorganization was done.** "I supposed you already did this job when you proposed me to run". Fix: done-conditions per step.
 - **A decided organization left as a documented target.** The core contexts still held every test in the core folders. Fix: apply end to end (step 3).

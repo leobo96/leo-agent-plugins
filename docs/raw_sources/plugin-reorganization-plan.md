@@ -9,7 +9,7 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | Plugin | Real-world role | Folder |
 |---|---|---|
 | leo-product | Product team (separate agents; PM impersonates all) | `plugins/leo-product/` |
-| leo-product-qa | Independent QA | `plugins/leo-product-qa/` |
+| leo-qa | Independent QA | `plugins/leo-qa/` |
 | leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-platform/` |
 | leo-dev-ex | DevEx | `plugins/leo-dev-ex/` |
 | leo-product-operate | Product Ops / SRE | `plugins/leo-product-operate/` |
@@ -60,10 +60,10 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-pr-hygiene-gate | leo-product-eng-pr-hygiene-gate |
 | leo-convention-audit | leo-product-eng-reviewer-convention-audit |
 | leo-frontend-load-speed | leo-product-eng-reviewer-frontend-load-speed |
-| leo-debug-bug-fix-verification | leo-product-qa-debug-bug-fix-verification |
-| leo-test-architecture-rules | leo-product-qa-test-architecture-rules |
-| leo-test-suite-audit | leo-product-qa-test-suite-audit |
-| leo-qa-sign-off | leo-product-qa-qa-sign-off |
+| leo-debug-bug-fix-verification | leo-qa-debug-bug-fix-verification |
+| leo-test-architecture-rules | leo-qa-test-architecture-rules |
+| leo-test-suite-audit | leo-qa-test-suite-audit |
+| leo-qa-sign-off | leo-qa-qa-sign-off |
 | leo-ship | leo-platform-ship |
 | leo-promote | leo-platform-promote |
 | leo-git-flow-release | leo-platform-git-flow-release |

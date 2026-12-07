@@ -62,9 +62,9 @@
 - [ ] `bash tests/run.sh && bash tests/eval-plannix.sh` Expected: PASS.
 
 ### Task 7: Skill merges (item 5)
-**Files:** Create `leo-design/`, `leo-product-qa-test-suite-audit/`, extend `leo-platform-git-flow-release/` with `references/`; delete merged dirs; Modify agents' `skills:` lists, `leo-shared-core-superpowers-stand-ins`, `docs/enforcement.md`
+**Files:** Create `leo-design/`, `leo-qa-test-suite-audit/`, extend `leo-platform-git-flow-release/` with `references/`; delete merged dirs; Modify agents' `skills:` lists, `leo-shared-core-superpowers-stand-ins`, `docs/enforcement.md`
 - [ ] Design: merge `leo-product-design-reviewer-critique-review`, `leo-product-design-reviewer-critique-review`, `leo-product-design-reviewer-critique-review`; description must keep every old trigger phrase.
-- [ ] Test audit: merge `leo-product-qa-test-suite-audit`, `leo-product-qa-test-suite-audit`, `leo-product-qa-test-suite-audit`.
+- [ ] Test audit: merge `leo-qa-test-suite-audit`, `leo-qa-test-suite-audit`, `leo-qa-test-suite-audit`.
 - [ ] Git: fold `leo-platform-retarget-branch`, `leo-platform-retarget-branch`, `leo-dev-ex-repo-declutter-cleanup` as `references/` procedures. Keep user-invoked slash names working through thin stubs if needed.
 - [ ] Add rename rows; run `python3 plugins/leo/bin/leo-apply-renames.py <repo> --dry-run`.
 - [ ] `bash tests/run.sh` Expected: PASS; frontmatter size limits from `docs/contributing/skill-skeletons.md` hold.

@@ -11,8 +11,8 @@ The outcome of a full pass:
 Repo values (spec root, context manifest, context command, timeouts module, critical tag) come from the repo's `## Orchestrator` E2E values.
 
 Related rules, not restated here:
-- `leo-product-qa-test-architecture-rules`: E2E runs, plus the two context-run rules above it.
-- `leo-product-qa-test-architecture-rules` `references/layers-and-e2e.md`, "Writing a 10/10 UI test": the fixes a coder applies.
+- `leo-qa-test-architecture-rules`: E2E runs, plus the two context-run rules above it.
+- `leo-qa-test-architecture-rules` `references/layers-and-e2e.md`, "Writing a 10/10 UI test": the fixes a coder applies.
 - `leo-product-eng-coding-principles`: "Finish the whole planned pass before validating it" and "Apply a decided organization end to end".
 
 ## The rubric (0-2 each)
@@ -31,7 +31,7 @@ Related rules, not restated here:
 
 ## The classes (decide them in step 0, never re-decide)
 - **core:** the single test whose failure means the goal is broken for a real user.
-  - One goal is one spec name, and a goal has exactly one core test (`leo-product-qa-test-architecture-rules` → `references/layers-and-e2e.md`).
+  - One goal is one spec name, and a goal has exactly one core test (`leo-qa-test-architecture-rules` → `references/layers-and-e2e.md`).
   - For a critical spec (`.t0` / `@critical`), the core test is the one carrying the critical claim.
   - Parts split off a critical test do not stay core automatically: each part is classified on its own merits.
 - **extra (the default):** validation, error and empty states, navigation, keyboard, URL state, display preferences, secondary parts of a goal, one claim of a split.

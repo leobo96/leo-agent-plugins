@@ -24,15 +24,15 @@ When `superpowers:test-driven-development`, `superpowers:systematic-debugging` o
 /hermes/skills/autonomous-ai-agents/<superpower-name>/SKILL.md
 ```
 
-Also load `leo-product-qa-debug-bug-fix-verification` for overrides. Without superpowers, the Red first and Checks sections in `SKILL.md` apply. On conflict, this skill's check commands and no-worktree rule win.
+Also load `leo-qa-debug-bug-fix-verification` for overrides. Without superpowers, the Red first and Checks sections in `SKILL.md` apply. On conflict, this skill's check commands and no-worktree rule win.
 
 ## Test execution
 
 **Red first:** run each new test and see it fail for the stated reason before implementing; report the failure line. A test that passes before the implementation is vacuous: fix the fixture. (A Playwright spec is the exception: see UI specs.)
 
-**E2E tests:** written to their planned score. Each e2e test has a class (core, extra, other) and a target from the plan. Core is 10/10 (one claim, visible outcome, role locators, no poll, hermetic). Split a test, don't stack assertions. Self-score every test with `leo-product-qa-test-architecture-rules` before reporting.
+**E2E tests:** written to their planned score. Each e2e test has a class (core, extra, other) and a target from the plan. Core is 10/10 (one claim, visible outcome, role locators, no poll, hermetic). Split a test, don't stack assertions. Self-score every test with `leo-qa-test-architecture-rules` before reporting.
 
-**Flaky tests:** quarantine, owner and deadline rules are in `leo-product-qa-test-architecture-rules`; never mask a flake with retries.
+**Flaky tests:** quarantine, owner and deadline rules are in `leo-qa-test-architecture-rules`; never mask a flake with retries.
 
 ## Git
 

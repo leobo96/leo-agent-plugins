@@ -33,7 +33,7 @@ git mv plugins/leo-coder-skills/skills/leo-product-eng-frontend-api-layer plugin
 git mv plugins/leo-coder-skills/skills/leo-product-eng-react-component-rules plugins/leo-product/skills/
 git mv plugins/leo-coder-skills/skills/leo-product-eng-app-routing-rules plugins/leo-product/skills/
 # → leo-product/skills/
-git mv plugins/leo-coder-skills/skills/leo-product-qa-debug-bug-fix-verification plugins/leo-product/skills/
+git mv plugins/leo-coder-skills/skills/leo-qa-debug-bug-fix-verification plugins/leo-product/skills/
 # → leo-orchestrator-review/skills/
 git mv plugins/leo-coder-skills/skills/leo-product-eng-preflight-checks plugins/leo-orchestrator-review/skills/
 # → leo-product-operate/skills/
@@ -59,11 +59,11 @@ git mv plugins/leo-reviewer-skills/skills/leo-product-eng-reviewer-convention-au
 git mv plugins/leo-reviewer-skills/skills/leo-product-eng-ci-failure-fixer plugins/leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-product-eng-reviewer-frontend-load-speed plugins/leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-monorepo-health-check plugins/leo-reviewer/skills/
-git mv plugins/leo-reviewer-skills/skills/leo-product-qa-test-suite-audit plugins/leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-qa-test-suite-audit plugins/leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-session-prompt-audit plugins/leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-repo-declutter-cleanup plugins/leo-reviewer/skills/
 # → leo-orchestrator-review/skills/
-git mv plugins/leo-reviewer-skills/skills/leo-product-qa-test-architecture-rules plugins/leo-orchestrator-review/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-qa-test-architecture-rules plugins/leo-orchestrator-review/skills/
 # → leo-product-operate/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-product-operate-analytics-tracking-audit plugins/leo-product-operate/skills/
 

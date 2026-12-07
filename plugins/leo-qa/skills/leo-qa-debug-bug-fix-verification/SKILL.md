@@ -1,5 +1,5 @@
 ---
-name: leo-product-qa-debug-bug-fix-verification
+name: leo-qa-debug-bug-fix-verification
 description: Use when asked to fix or investigate a bug or failing test, to prove something exists, is still used or is gone (a repo-wide search, logs, data), or before claiming work is done, fixed or passing (typecheck, lint, tests, UI checks).
 ---
 

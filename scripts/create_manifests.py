@@ -17,8 +17,8 @@ plugins = {
         'skills': ['./skills/']
     },
 
-    'leo-product-qa': {
-        'name': 'leo-product-qa',
+    'leo-qa': {
+        'name': 'leo-qa',
         'description': 'Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.',
         'skills': ['./skills/']
     },

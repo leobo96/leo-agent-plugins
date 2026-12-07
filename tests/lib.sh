@@ -9,7 +9,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-shared-commands"
   "$SRC/plugins/leo-product"
   "$SRC/plugins/leo-product-operate"
-  "$SRC/plugins/leo-product-qa"
+  "$SRC/plugins/leo-qa"
   "$SRC/plugins/leo-dev-ex"
   "$SRC/plugins/leo-platform"
   "$SRC/plugins/leo-tech-lead"

@@ -11,7 +11,7 @@ git rev-parse --abbrev-ref HEAD && git status --short
 git diff origin/$BASE...HEAD --name-status
 ```
 
-Empty diff: say so and stop. Read the skills that match the changed files (`${CLAUDE_PLUGIN_ROOT}/skills/` (any phase folder): `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-ui-copy-storybook`, `leo-product-eng-app-routing-rules`, `leo-product-qa-test-architecture-rules`, `leo-product-design-ux-rules`, `leo-product-eng-typescript-rules`) or the repo's `.agents/skills/` copies if present. Read them fresh; never audit from memory.
+Empty diff: say so and stop. Read the skills that match the changed files (`${CLAUDE_PLUGIN_ROOT}/skills/` (any phase folder): `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-ui-copy-storybook`, `leo-product-eng-app-routing-rules`, `leo-qa-test-architecture-rules`, `leo-product-design-ux-rules`, `leo-product-eng-typescript-rules`) or the repo's `.agents/skills/` copies if present. Read them fresh; never audit from memory.
 
 ## Step 1: Conventions pass
 

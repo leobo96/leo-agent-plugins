@@ -6,7 +6,7 @@ The residual pass in step 4 uses the same brief, with only the rows still below 
 
 ---
 
-Load `{{conventions skill}}`, `leo-product-qa-test-architecture-rules` and `leo-product-eng-coder-spec-driven` first.
+Load `{{conventions skill}}`, `leo-qa-test-architecture-rules` and `leo-product-eng-coder-spec-driven` first.
 
 - **Worktree:** `{{worktree}}` (branch `{{branch}}`). Other coders work on other journeys in parallel.
 - **What you may touch:**
@@ -36,7 +36,7 @@ The journey may have changed since: locate a test by spec path and title, then b
    - Each title states the single outcome in the user's verb.
    - A chained walk splits into one test per step when each step has a setup shortcut (a mock, a seed). Otherwise keep one test and name the step that cannot be reached directly.
 3. **TRIM:** drop the named incidental assertion only when another test asserts it (name that test). Otherwise it becomes its own test.
-4. **Quality fixes** for the reasons in `left` (`leo-product-qa-test-architecture-rules` "Writing a 10/10 UI test"):
+4. **Quality fixes** for the reasons in `left` (`leo-qa-test-architecture-rules` "Writing a 10/10 UI test"):
    - Add a visible end state after the result lands.
    - Use `exact: true` on glossary copy, and role or accessible-name locators.
    - Use named timeouts from `{{timeouts module}}`, or a one-line why.

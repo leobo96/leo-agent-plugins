@@ -1,6 +1,6 @@
 # Debugging and verification execution
 
-Command mechanics behind the `leo-product-qa-debug-bug-fix-verification` policy. `SKILL.md` carries the iron law, hypotheses-before-edits and verification standards; this file carries the exact shell invocations referenced in the verification standards.
+Command mechanics behind the `leo-qa-debug-bug-fix-verification` policy. `SKILL.md` carries the iron law, hypotheses-before-edits and verification standards; this file carries the exact shell invocations referenced in the verification standards.
 
 ## Proof is a command
 

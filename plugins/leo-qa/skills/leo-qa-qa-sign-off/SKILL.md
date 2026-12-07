@@ -1,5 +1,5 @@
 ---
-name: leo-product-qa-qa-sign-off
+name: leo-qa-qa-sign-off
 description: Use when asked to sign off a PR before shipping to prod — independent QA verification that the change is tested, verified, and safe to release. Blocks ship until QA signs off.
 argument-hint: '[PR number or branch]'
 disable-model-invocation: true
@@ -17,8 +17,8 @@ QA is independent of the coder. The coder writes code and self-tests; QA verifie
 
 Before signing off, QA verifies each item:
 
-1. **Verification complete:** `leo-product-qa-debug-bug-fix-verification` has been run — root cause found, fix verified, failing test written first
-2. **Test layers correct:** `leo-product-qa-test-architecture-rules` layer rules followed — static → unit → UI, one layer per behavior, no component tests over stories
+1. **Verification complete:** `leo-qa-debug-bug-fix-verification` has been run — root cause found, fix verified, failing test written first
+2. **Test layers correct:** `leo-qa-test-architecture-rules` layer rules followed — static → unit → UI, one layer per behavior, no component tests over stories
 3. **E2E coverage:** Critical journeys have Playwright specs; UI changes update or add e2e specs that cover them
 4. **No flaky tests:** No silent-pass guards, no `toHaveBeenCalledWith` on UI tests, no observability spying
 5. **CI green:** `leo-product-eng-ci-failure-fixer` has resolved any CI failures; no red checks remain

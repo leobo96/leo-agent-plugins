@@ -22,11 +22,11 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Language of issues and product pages | `Issue language` | `Italian` | `leo-product-pm-prd-to-tracker-work`, `leo-product-pm-idea-to-prd` |
 | How to confirm a release deployed | `Release deploy checks` | `workflow deploy-prod.yml; deployment Production` | `leo-branch-promotion-pr` |
 | Which cloud account a task needs | `Cloud account check` | `aws sts get-caller-identity --query Account --output text` | `leo-product-eng-preflight-checks` |
-| Web source directory | `Web source path` | `apps/web/src` | `leo-product-qa-test-suite-audit` |
-| E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-product-qa-test-suite-audit` |
+| Web source directory | `Web source path` | `apps/web/src` | `leo-qa-test-suite-audit` |
+| E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-qa-test-suite-audit` |
 | Persisted data store and its read-only access | `Data store` | `DynamoDB; read-only profile in personal memory` | `leo-platform-persisted-schema-migration` |
 | Identity stores to cross-check users | `Identity stores` | `BetterAuth Postgres, Cognito` | `leo-platform-persisted-schema-migration` |
-| Window to quarantine a flaky test, where catches are logged, and the marker for critical journeys | `Flaky quarantine window`, `Test catch log`, `Critical journeys marker` | `24 hours`, `.docs/raw-sources/web/test-catch-log.md`, `@critical tag` | `leo-product-qa-test-architecture-rules` (`references/test-value.md`) |
+| Window to quarantine a flaky test, where catches are logged, and the marker for critical journeys | `Flaky quarantine window`, `Test catch log`, `Critical journeys marker` | `24 hours`, `.docs/raw-sources/web/test-catch-log.md`, `@critical tag` | `leo-qa-test-architecture-rules` (`references/test-value.md`) |
 | Persisted query-cache allowlist and the e2e fault helpers | `Persisted cache allowlist`, `Network fault helpers` | `query-persist-allowlist.ts`, `e2e/_fixtures/network-faults.ts` | `leo-product-eng-reviewer-frontend-load-speed` |
 | Check that every fetching surface has a `Loading` story | `Loading story check` | `pnpm skeleton-stories` | `leo-product-eng-react-component-rules` (`references/loading-states.md`) |
 | Hook components call to emit analytics events | `Tracking hook` | `useTracking()` | `leo-product-operate-analytics-tracking-audit` |
@@ -38,8 +38,8 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-product-operate-prod-error-triage`, `leo-shared-core-superpowers-stand-ins`, `leo-product-eng-coding-principles`, `leo-dev-ex-repo-declutter-cleanup` |
 | Lint and dead-code commands, the package manager and its directory flag | `Lint command`, `Dead-code command`, `Package manager` | `pnpm lint`, `pnpm knip` and `pnpm sherif`, `pnpm -C <dir>` | `leo-product-eng-pr-hygiene-gate`, `leo-dev-ex-repo-declutter-cleanup`, `leo-product-operate-hotfix`, `leo-product-eng-scaffold-backend-module` |
 | Frontend source roots and the language of user-facing copy | `Frontend paths`, `Copy language` | `apps/web`, `Italian (curly ’)` | `leo-product-eng-reviewer-convention-audit` |
-| E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-product-qa-test-architecture-rules`, `leo-product-eng-coder-spec-driven` |
-| Whether CI skips draft PRs, and the host that builds and deploys | `CI skips drafts`, `Deploy host` | `yes`, `Vercel` | `leo-product-eng-ci-failure-fixer`, `leo-platform-git-flow-release`, `leo-product-qa-debug-bug-fix-verification` |
+| E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-qa-test-architecture-rules`, `leo-product-eng-coder-spec-driven` |
+| Whether CI skips draft PRs, and the host that builds and deploys | `CI skips drafts`, `Deploy host` | `yes`, `Vercel` | `leo-product-eng-ci-failure-fixer`, `leo-platform-git-flow-release`, `leo-qa-debug-bug-fix-verification` |
 | Repositories searched for design references and the repo's own conventions skill | `Design repositories`, `Conventions skill` | `a list of repos`, `leo-working-with-<repo>` | `leo-product-design-reviewer-critique-review`, `leo-product-eng-coding-principles` |
 | Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-product-eng-coder-spec-driven` |
 | Team chat tool and the format of a thread title | `Team chat`, `Thread title format` | `Slack`, `🧵 <topic> e <request> @person` | `leo-write-team-messages` |
@@ -47,11 +47,11 @@ One row per concept: what it means, the key a repo defines, an example value and
 | The dev servers, their log patterns, the env files a worktree needs and extra preflight | `Dev servers`, `Local env files`, `Dev server preflight`, `Install command` | `pnpm web (ready: Ready in)`, `apps/web/.env.local`, `docs/dev-server-preflight.md`, `pnpm install --frozen-lockfile --prefer-offline` | `leo-start-dev-servers` |
 | Secret storage, how a secret is set, where functions bind secrets and how reads are eager or lazy | `Secret store`, `Secret set command`, `Secret binding`, `Secret read modes` | `AWS SSM`, `gh workflow run set-secret.yml`, `bind: list in infra/stacks/api.ts`, `getSecret vs getSecretLazy` | `leo-platform-sst-stage-ops` |
 | Design system artifact and doc, the decision page, where UI decisions are stored and the skill that exports them | `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill` | `the product design system`, `DESIGN.md`, `Decided`, `.docs/decisions/ui/`, `a repo skill` | `leo-product-design-ui-prototype-design` |
-| Published audit artifact of the e2e corpus | `E2E audit artifact` | `an artifact URL` | `leo-product-qa-test-suite-audit` |
+| Published audit artifact of the e2e corpus | `E2E audit artifact` | `an artifact URL` | `leo-qa-test-suite-audit` |
 | Worked-example modules for a refactor and the check that the wire contract did not change | `Refactor reference modules`, `Wire contract check` | `cash and alternatives modules (paths and PRs)`, `balanced add and remove of wire keys in the diff` | `leo-product-eng-ddd-cqrs-backend` |
-| Where application logs are read | `Log store` | `CloudWatch` | `leo-product-qa-debug-bug-fix-verification` |
+| Where application logs are read | `Log store` | `CloudWatch` | `leo-qa-debug-bug-fix-verification` |
 | Component and token reuse rules a prototype must follow | `Component reuse rules` | `a repo reference` | `leo-product-design-ui-prototype-design` |
-| Folder map, UI project and class-to-folder rules of the e2e corpus | `E2E audit layout` | `a repo reference` | `leo-product-qa-test-suite-audit` |
+| Folder map, UI project and class-to-folder rules of the e2e corpus | `E2E audit layout` | `a repo reference` | `leo-qa-test-suite-audit` |
 
 Add a concept here when a second skill needs it; a skill that needs a key not listed adds a row in the same change.
 

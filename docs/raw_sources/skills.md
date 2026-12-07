@@ -32,10 +32,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-product-eng-pr-hygiene-gate` | leo-product | eng |
 | `leo-product-eng-reviewer-convention-audit` | leo-product | eng-reviewer |
 | `leo-product-eng-reviewer-frontend-load-speed` | leo-product | eng-reviewer |
-| `leo-product-qa-debug-bug-fix-verification` | leo-product-qa | QA |
-| `leo-product-qa-test-architecture-rules` | leo-product-qa | QA |
-| `leo-product-qa-test-suite-audit` | leo-product-qa | QA |
-| `leo-product-qa-qa-sign-off` | leo-product-qa | QA |
+| `leo-qa-debug-bug-fix-verification` | leo-qa | QA |
+| `leo-qa-test-architecture-rules` | leo-qa | QA |
+| `leo-qa-test-suite-audit` | leo-qa | QA |
+| `leo-qa-qa-sign-off` | leo-qa | QA |
 | `leo-product-operate-analytics-tracking-audit` | leo-product-operate | Product Ops |
 | `leo-product-operate-hotfix` | leo-product-operate | Product Ops |
 | `leo-product-operate-nonprod-error-triage` | leo-product-operate | Product Ops |
@@ -70,18 +70,18 @@ Commands that stay as commands (user-invoked, no skill counterpart): `leo-check-
 
 - **Vocabulary:** `leo-shared-core-repo-concepts` (every concept a skill may name, its `## Orchestrator` key, and the stop-ask-save protocol for an undefined key).
 - **Language and schemas:** `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`.
-- **Frontend:** `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-ui-copy-storybook`, `leo-product-eng-app-routing-rules`, `leo-product-design-ux-rules`, `leo-product-eng-reviewer-frontend-load-speed` (eng-reviewer), `leo-product-qa-test-architecture-rules` (QA).
+- **Frontend:** `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-ui-copy-storybook`, `leo-product-eng-app-routing-rules`, `leo-product-design-ux-rules`, `leo-product-eng-reviewer-frontend-load-speed` (eng-reviewer), `leo-qa-test-architecture-rules` (QA).
 - **Backend:** `leo-product-eng-ddd-cqrs-backend`, `leo-product-eng-serverless-backend`.
 - **Context and CI:** `leo-shared-core-agent-behavior-rules` (weigh per-session token cost; also scheduled, headless and cloud-run work), `leo-product-eng-ci-failure-fixer` (parallel CI diagnose-and-fix).
 - **Git flow by repo roles:** `leo-product-eng-preflight-checks` (report-only checks before a ticket), `leo-product-operate-hotfix`, `leo-platform-backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's `## Orchestrator` section (concepts in `leo-shared-core-repo-concepts`).
-- **Generalized:** `leo-platform-ship` (ship a PR end to end by repo roles), `leo-product-operate-prod-error-triage`, `leo-product-operate-nonprod-error-triage`, `leo-product-operate-triage-dependabot`, `leo-product-operate-analytics-tracking-audit`, `leo-product-pm-idea-to-prd`, `leo-product-pm-prd-to-tracker-work`, `leo-product-operate-write-support-articles`, `leo-product-qa-test-suite-audit`, `leo-platform-persisted-schema-migration` (also PR split and release sequencing), `leo-platform-sst-stage-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's `## Orchestrator` keys.
+- **Generalized:** `leo-platform-ship` (ship a PR end to end by repo roles), `leo-product-operate-prod-error-triage`, `leo-product-operate-nonprod-error-triage`, `leo-product-operate-triage-dependabot`, `leo-product-operate-analytics-tracking-audit`, `leo-product-pm-idea-to-prd`, `leo-product-pm-prd-to-tracker-work`, `leo-product-operate-write-support-articles`, `leo-qa-test-suite-audit`, `leo-platform-persisted-schema-migration` (also PR split and release sequencing), `leo-platform-sst-stage-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's `## Orchestrator` keys.
 - **New apps:** `leo-product-eng-satellite-app-handoff`.
 - **Shell and environment:** `leo-shell-command-safety`.
-- **Working style:** `leo-product-eng-coding-principles`, `leo-product-qa-debug-bug-fix-verification` (QA), `leo-shared-core-agent-behavior-rules`, `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-shared-core-engineer-roles`.
+- **Working style:** `leo-product-eng-coding-principles`, `leo-qa-debug-bug-fix-verification` (QA), `leo-shared-core-agent-behavior-rules`, `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-shared-core-engineer-roles`.
 - **Session:** `leo-check-learnings` (capture learnings; also triages the /insights report).
 - **Feature work:** `leo-product-design-ui-prototype-design` (after `leo-product-pm-idea-to-prd`, before `leo-product-pm-prd-to-tracker-work`).
 - **Orchestration and review:** `leo-tech-lead-orchestrator-playbook-steps` (long-form steps of the orchestrator agent), `leo-dev-ex-add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them).
-- **Test corpus and strategy:** `leo-product-qa-test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
+- **Test corpus and strategy:** `leo-qa-test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
 - **Setup:** `leo-install-prerequisites` (installs missing prerequisites).
 - **Superpowers fallback:** `leo-shared-core-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
 - **Coders:** `leo-product-eng-coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
@@ -91,7 +91,7 @@ Commands that stay as commands (user-invoked, no skill counterpart): `leo-check-
 - **Ported from `~/.claude`:** `leo-product-eng-extract-components` (extract, set up and audit a component library; long detail in references); the `leo-tech-lead-orchestrator-sync-personal` skill (in `leo-tech-lead`) layers a personal orchestrator on a repo's own one.
 - **Typed skills and utilities:** `leo-handoff` (note for a teammate taking over), `leo-product-eng-pr-hygiene-gate` (pre-PR hygiene gate and PR body lint), `leo-platform-persisted-schema-migration` (platform; when a change must split into separate PRs), `leo-platform-sst-stage-ops` (missing or unbound secret), `leo-dev-ex-repo-declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
 - **Design motion and method:** `leo-product-design-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion).
-- **Generalized from repo rules:** `leo-product-eng-reviewer-frontend-load-speed` (perceived speed), `leo-product-eng-react-component-rules` → `references/loading-states.md`, `leo-product-qa-test-architecture-rules` → `references/test-value.md`.
+- **Generalized from repo rules:** `leo-product-eng-reviewer-frontend-load-speed` (perceived speed), `leo-product-eng-react-component-rules` → `references/loading-states.md`, `leo-qa-test-architecture-rules` → `references/test-value.md`.
 - **Stack skills from repo style guides:** `leo-product-eng-app-routing-rules` (code-based routes, layout guards, typed navigation, the link wrapper); the `Formatter settings` key is in `leo-shared-core-repo-concepts`.
 - **Vendored third-party skills (with licences):** `find-skills` (vercel-labs/skills, MIT) is vendored as `leo-skill-discovery-installer`; the resume/cover-letter skills moved to the separate `leo-personal-life-plugin` repository.
 
@@ -103,10 +103,10 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 - **1-specify:** `leo-product-pm-idea-to-prd`, `leo-product-design-ui-prototype-design`, `leo-product-operate-write-support-articles`, `leo-product-design-ux-rules`
 - **2-plan:** `leo-product-pm-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-pm-prd-to-tracker-work`, `leo-product-operate-prod-error-triage`, `leo-product-operate-nonprod-error-triage`, `leo-product-eng-preflight-checks`, `leo-platform-persisted-schema-migration` (platform)
 - **3-implement:** `leo-product-eng-serverless-backend`, `leo-product-eng-coder-spec-driven`, `leo-product-eng-ddd-cqrs-backend`, `leo-product-design-ui-motion-rules`, `leo-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-app-routing-rules`, `leo-ui-copy-storybook`, `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`
-- **4-verify:** `leo-product-eng-reviewer-convention-audit` (eng-reviewer), `leo-product-qa-debug-bug-fix-verification` (QA), `leo-product-design-reviewer-critique-review` (design-reviewer), `leo-product-eng-pr-hygiene-gate`, `leo-product-qa-test-architecture-rules` (QA)
-- **5-ship:** `leo-platform-git-flow-release` (platform), `leo-platform-backport` (platform), `leo-platform-retarget-branch` (platform); `leo-platform-ship`, `leo-platform-promote` (platform — release manager); `leo-product-qa-qa-sign-off` (QA — independent sign-off before ship)
+- **4-verify:** `leo-product-eng-reviewer-convention-audit` (eng-reviewer), `leo-qa-debug-bug-fix-verification` (QA), `leo-product-design-reviewer-critique-review` (design-reviewer), `leo-product-eng-pr-hygiene-gate`, `leo-qa-test-architecture-rules` (QA)
+- **5-ship:** `leo-platform-git-flow-release` (platform), `leo-platform-backport` (platform), `leo-platform-retarget-branch` (platform); `leo-platform-ship`, `leo-platform-promote` (platform — release manager); `leo-qa-qa-sign-off` (QA — independent sign-off before ship)
 - **6-maintain:** `leo-install-prerequisites`, `leo-curate-wiki`, `leo-product-operate-hotfix` (product-operate); `leo-product-eng-ci-failure-fixer`, `leo-platform-sst-stage-ops` (platform)
-- **7-analysis:** `leo-product-eng-extract-components`, `leo-dev-ex-repo-declutter-cleanup` (dev-ex), `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-product-qa-test-suite-audit`, `leo-product-operate-analytics-tracking-audit`
+- **7-analysis:** `leo-product-eng-extract-components`, `leo-dev-ex-repo-declutter-cleanup` (dev-ex), `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-qa-test-suite-audit`, `leo-product-operate-analytics-tracking-audit`
 - **8-agent-improvement:** `leo-dev-ex-add-rule` (dev-ex), `leo-shared-core-agent-behavior-rules`, `leo-dev-ex-session-prompt-audit` (dev-ex), `leo-check-learnings`, `leo-dev-ex-find-enforcement-opportunities` (dev-ex)
 
 ## Deleted plugins

@@ -61,7 +61,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 |--------------|-------------|--------------|
 | `leo-product-eng-serverless-backend` | `leo-product-eng-serverless-backend` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
 | `leo-product-eng-ddd-cqrs-backend` | `leo-product-eng-ddd-cqrs-backend` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
-| `leo-product-qa-debug-bug-fix-verification` | `leo-product-qa-debug-bug-fix-verification` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
+| `leo-qa-debug-bug-fix-verification` | `leo-qa-debug-bug-fix-verification` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
 | `leo-platform-persisted-schema-migration` | `leo-platform-persisted-schema-migration` | Change persisted row shape, multi-PR safe deploy with heal/classify/close-out steps. |
 
 ### Frontend coding
@@ -120,8 +120,8 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 | `leo-product-eng-ci-failure-fixer` | `leo-product-eng-ci-failure-fixer` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
 | `leo-product-eng-reviewer-frontend-load-speed` | `leo-product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `leo-dev-ex-monorepo-health-check` | `leo-dev-ex-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
-| `leo-product-qa-test-suite-audit` | `leo-product-qa-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
-| `leo-product-qa-test-architecture-rules` | `leo-product-qa-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
+| `leo-qa-test-suite-audit` | `leo-qa-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
+| `leo-qa-test-architecture-rules` | `leo-qa-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
 | `leo-product-operate-analytics-tracking-audit` | `leo-product-operate-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
 
 ---
