@@ -9,7 +9,7 @@ Read the manifest for the corpus you are folding:
 | Corpus | Manifest path |
 |---|---|
 | Prereq inventory | `scripts/setup/prereqs/manifest.json` |
-| Hooks | `plugins/leo-constitution/hooks/hooks.json` |
+| Hooks | `plugins/leo-guardians/hooks/hooks.json` |
 | Skill references | each skill's `SKILL.md` |
 
 Each manifest entry has:

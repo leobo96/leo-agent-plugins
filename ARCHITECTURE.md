@@ -61,7 +61,7 @@ A skill that needs code puts it in `skills/<name>/scripts/`, not in the plugin's
 
 **Why.** The script then travels with the skill, so its path is relative to the skill
 folder — `scripts/<name>.py` — and resolves the same way in every harness. The plugin's
-`bin/` stays for scripts genuinely shared by several skills (`leo-install-settings.py`, `leo-link-team-skills.sh`).
+Shared setup scripts live in `scripts/setup/` (`leo-install-settings.py`, `leo-link-team-skills.sh`); a skill's own script goes in `skills/<name>/scripts/`.
 
 This is what keeps the payload portable across harnesses. A path built from a
 harness-specific variable would have to be written twice.

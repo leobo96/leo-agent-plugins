@@ -10,7 +10,7 @@ The skill for each rule is chosen by hand below; the script only verifies the ke
 import glob, json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(REPO, "plugins", "leo-constitution")
+ROOT = os.path.join(REPO, "plugins", "leo-guardians")
 # All plugin directories that carry skills/ (for cross-plugin skill lookup)
 SKILL_PLUGIN_DIRS = [
     os.path.join(REPO, "plugins", p)

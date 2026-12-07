@@ -9,6 +9,5 @@
   "license": "MIT",
   "skills": [
     "./commands/"
-  ],
-  "dependsOn": ["leo-ctpo", "leo-product", "leo-qa", "leo-platform", "leo-prodops", "leo-dev-ex", "leo-constitution", "leo-soft-skills"]
+  ]
 }

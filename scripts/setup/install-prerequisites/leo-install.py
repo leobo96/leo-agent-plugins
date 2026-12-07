@@ -28,7 +28,7 @@ def _repo_root():
         path = nxt
     return os.getcwd()
 
-PLUGIN = os.path.join(_repo_root(), "plugins", "leo-constitution")
+PLUGIN = os.path.join(_repo_root(), "plugins", "leo-guardians")
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 PREREQS_DIR = os.path.join(_repo_root(), "scripts", "setup", "prereqs")
 TIER1 = ["leo-no-as-cast", "leo-no-undefined-assignment", "leo-no-single-letter-identifier", "leo-no-locale-string-methods",

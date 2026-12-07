@@ -3,8 +3,13 @@ import json, os
 plugins = {
     'leo-constitution': {
         'name': 'leo-constitution',
-        'description': "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
+        'description': "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
         'skills': ['./skills/']
+    },
+    'leo-guardians': {
+        'name': 'leo-guardians',
+        'description': "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
+        'skills': []
     },
     'leo-librarian': {
         'name': 'leo-librarian',

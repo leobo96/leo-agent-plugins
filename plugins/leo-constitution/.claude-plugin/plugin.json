@@ -2,9 +2,12 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-constitution",
   "version": "0.1.0",
-  "description": "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and cross-cutting infrastructure. Soft skills live in leo-soft-skills.",
-  "author": {"name": "Leo"},
+  "description": "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
+  "author": {
+    "name": "Leo"
+  },
   "license": "MIT",
-  "skills": [],
-  "dependsOn": []
+  "skills": [
+    "./skills/"
+  ]
 }

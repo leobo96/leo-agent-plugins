@@ -9,6 +9,5 @@
   "license": "MIT",
   "skills": [
     "./skills/"
-  ],
-  "dependsOn": ["leo-constitution", "leo-soft-skills"]
+  ]
 }

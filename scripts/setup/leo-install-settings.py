@@ -4,7 +4,7 @@
   leo-install-settings.py [--target PATH] [--template PATH] [--dry-run]
 
 Plugins cannot carry permissions, model or theme, so this sets just the leaf keys listed in
-settings/leo-settings.template.json (nested objects are merged leaf by leaf, so siblings such
+`scripts/setup/settings/leo-settings.template.json` (nested objects are merged leaf by leaf, so siblings such
 as permissions.allow survive). Keys outside the template are never touched. A no-op run and
 --dry-run write nothing and create no backup. A real change backs the file up first, then
 writes through a temp file in the same directory and an atomic rename.
@@ -19,7 +19,7 @@ import sys
 import tempfile
 import time
 
-PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SETUP = os.path.dirname(os.path.abspath(__file__))
 MISSING = object()
 
 
@@ -108,7 +108,7 @@ def write_atomic(target, settings):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--target", default=os.path.expanduser("~/.claude/settings.json"))
-    parser.add_argument("--template", default=os.path.join(PLUGIN, "settings", "leo-settings.template.json"))
+    parser.add_argument("--template", default=os.path.join(SETUP, "settings", "leo-settings.template.json"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     args.target = os.path.realpath(args.target)

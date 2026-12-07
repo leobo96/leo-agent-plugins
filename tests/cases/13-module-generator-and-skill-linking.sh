@@ -9,9 +9,9 @@ python3 "$SRC/scripts/setup/install-prerequisites/leo-install.py" install module
 ESREPO="$WORK/esrepo"; mkdir -p "$ESREPO"; git -C "$ESREPO" init -q -b main; echo '{}' > "$ESREPO/package.json"
 CLAUDE_PROJECT_DIR="$ESREPO" python3 "$SRC/scripts/setup/install-prerequisites/leo-install.py" install es-module-generator >/dev/null
 [[ -f "$ESREPO/scripts/gen-es-module.ts" && -f "$ESREPO/scripts/gen-module/derive-names.ts" ]] && ok || bad "es-module-generator should install its required module-generator"
-bash "$ROOT/bin/leo-link-team-skills.sh" >/dev/null 2>&1
+bash "$SRC/scripts/setup/leo-link-team-skills.sh" >/dev/null 2>&1
 [[ -L "$MREPO/.claude/skills/alpha" ]] && ok || bad "link-team-skills should symlink .agents/skills/alpha"
 mkdir -p "$MREPO/.agents/plugins/leo-core-plugin/skills/leo-beta"
-bash "$ROOT/bin/leo-link-team-skills.sh" >/dev/null 2>&1
+bash "$SRC/scripts/setup/leo-link-team-skills.sh" >/dev/null 2>&1
 [[ -L "$MREPO/.claude/skills/leo-beta" && -d "$MREPO/.claude/skills/leo-beta" ]] && ok || bad "link-team-skills should link vendored plugin skills"
 cd "$ROOT" || exit 1

@@ -19,7 +19,7 @@ Run the checks `Dev server preflight` names (a repo may require env values point
 - A port busy: report the PID's cwd (`lsof -p <pid> | grep cwd`). Same worktree: reuse. Another worktree: ask before killing.
 
 ## 3. Start every server
-Run each in the background from `$W`, leading with `pwd`. Then wait with ONE blocking loop per server on its output file (no repeated polls): its ready pattern means up, its failure pattern means stop and show the tail. A tool that never exits is watched, not waited on, and killed by PID (`plugins/leo-constitution/hooks/guards/leo-guard-prod-curl-pkill.sh`).
+Run each in the background from `$W`, leading with `pwd`. Then wait with ONE blocking loop per server on its output file (no repeated polls): its ready pattern means up, its failure pattern means stop and show the tail. A tool that never exits is watched, not waited on, and killed by PID (`plugins/leo-guardians/hooks/guards/leo-guard-prod-curl-pkill.sh`).
 
 ## 4. Report
 One line per file checked or copied, one per server with its URL and worktree, then how to sign in if the repo says so. Servers stay up until the user says stop; kill them and their children before the worktree is removed or the session ends.

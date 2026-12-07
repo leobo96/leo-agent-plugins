@@ -1,18 +1,18 @@
-# leo-constitution
+# leo-guardians
 
-Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.
+Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.
 
-Plugins in one marketplace (`leo-local`): `leo-constitution` (generic, `plugins/leo-constitution/`). Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-soft-skills-repo-concepts`. Slash names: `/leo-constitution:<skill>`.
+Plugins in one marketplace (`leo-local`): `leo-guardians` (`plugins/leo-guardians/`, hooks and Biome guard plugins). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-soft-skills-repo-concepts`.
 
 ## Install from the local checkout
 ```
 claude plugin marketplace add <path-to-this-repo>
-claude plugin install leo-constitution@leo-local --scope user
+claude plugin install leo-guardians@leo-local --scope user
 ```
 A local-path marketplace serves the working tree, so uncommitted edits go live; do not combine it with `--plugin-dir` for the same plugin.
 
 ## Try it
-`claude --plugin-dir /path/to/leo-constitution`
+`claude --plugin-dir /path/to/leo-guardians`
 
 ## Docs
 - [Architecture](ARCHITECTURE.md): why the plugin is shaped this way (the policy/mechanism split, one payload for two harnesses)

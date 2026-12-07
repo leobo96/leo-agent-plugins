@@ -5,9 +5,15 @@
   },
   "plugins": [
     {
+      "name": "leo-guardians",
+      "source": "./plugins/leo-guardians",
+      "description": "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
+      "version": "0.1.0"
+    },
+    {
       "name": "leo-constitution",
       "source": "./plugins/leo-constitution",
-      "description": "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
+      "description": "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
       "version": "0.1.0"
     },
     {

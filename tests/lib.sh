@@ -1,8 +1,9 @@
 # Shared setup and helpers for tests/run.sh (sourced, not executed).
 set -u
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# Infrastructure plugin (hooks, rules, agents, bin, settings, plugin.json)
-ROOT="$SRC/plugins/leo-constitution"
+# Guard plugin (hooks, biome-plugins); no skills/commands of its own
+ROOT="$SRC/plugins/leo-guardians"
+# Constitution plugin carries the four core soft skills
 # All plugins that carry skills/commands (no duplication, no symlinks — each skill lives in exactly one)
 SKILL_PLUGINS=(
   "$SRC/plugins/leo-constitution"

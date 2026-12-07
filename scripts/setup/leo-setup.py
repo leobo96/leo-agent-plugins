@@ -43,9 +43,10 @@ from textual.widgets import (
 
 PLUGIN = Path(
     os.environ.get("CLAUDE_PLUGIN_ROOT")
-    or Path(__file__).resolve().parent.parent.parent.parent
-    / "leo-constitution"
+    or Path(__file__).resolve().parent
 )
+# Prerequisites (manifest + templates) live in scripts/setup/prereqs/,
+# i.e. PLUGIN/prereqs/ when PLUGIN resolves to this scripts/setup folder.
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 MANIFEST_PATH = PLUGIN / "prereqs" / "manifest.json"
 TEMPLATES_DIR = PLUGIN / "prereqs" / "templates"
@@ -351,14 +352,14 @@ class DetectScreen(Screen):
             self._claude_md = None
             self._existing_keys = {}
         # package manager
-        leo-pm = "unknown"
+        leo_pm = "unknown"
         for lock in ("pnpm-lock.yaml", "yarn.lock", "bun.lockb", "bun.lock", "package-lock.json"):
             if (root / lock).is_file():
-                leo-pm = lock
+                leo_pm = lock
                 break
-        self.query_one("#lbl-pkg-mgr", Label).update(f"package manager: {leo-pm}")
+        self.query_one("#lbl-pkg-mgr", Label).update(f"package manager: {leo_pm}")
         self._root = root
-        self._pkg_mgr = leo-pm
+        self._pkg_mgr = leo_pm
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "continue":
