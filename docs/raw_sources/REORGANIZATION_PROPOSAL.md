@@ -154,20 +154,6 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 
 ---
 
-## Cluster 8 — `leo-personal-life-plugin` (personal life tooling — unchanged)
-
-Role: personal-life. Lives at `plugins/leo-personal-life-plugin/`
-
-| Type | SKILL.md name | Folder name | What it does |
-|------|--------------|-------------|--------------|
-| Command | `leo-cover-letter-writer` | `leo-cover-letter-writer` | Write cover letter from resume + job description; personalized opening, company research, 250-400 words. |
-| Command | `leo-resume-ats-optimizer` | `leo-resume-ats-optimizer` | Optimize resume for ATS: compatibility, keyword match vs JD, formatting fixes, match scores. |
-| Command | `leo-tech-resume-writer` | `leo-tech-resume-writer` | Optimize tech resume for SWE/PM/Data/DevOps roles; skills sections, impact bullets, GitHub, ATS-safe formatting. |
-| Skill | `leo-terminal-notion` | `leo-terminal-notion` | Notion from terminal (`ntn` CLI): read/edit pages, data sources, comments, files; setup + headless auth. |
-| Skill | `leo-terminal-todoist` | `leo-terminal-todoist` | Todoist from terminal (`td` CLI): read/change tasks, projects, labels, sections, comments; setup + headless auth. |
-
----
-
 ## Migration plan (11 steps)
 
 1. Rename `plugins/leo-core-plugin/` → `plugins/leo-core-plugin/`; patch its `plugin.json` name field.
@@ -182,4 +168,4 @@ Role: personal-life. Lives at `plugins/leo-personal-life-plugin/`
 10. Run `bash tests/run.sh` — all green.
 11. Commit and push.
 
-**8 clusters total.** Under the 20 cap, biased towards minimum. Skill names are human-descriptive (tell a human what the skill does). **IMPLEMENTATION COMPLETE** — all 11 migration steps executed, all skill-related tests pass, committed.
+**7 clusters total.** Under the 20 cap, biased towards minimum. Skill names are human-descriptive (tell a human what the skill does). **IMPLEMENTATION COMPLETE** — all 11 migration steps executed, all skill-related tests pass, committed.

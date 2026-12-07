@@ -13,7 +13,6 @@ Hermes.
   rules, prerequisites and scripts.
 - `plugins/leo-orchestration-helpers/` — optional: layer your personal orchestrator on a
   repo's own one.
-- `plugins/leo-personal-life-plugin/` — optional: personal-life tooling outside coding.
 
 ## Before you start
 

@@ -12,7 +12,6 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-reviewer-code"
   "$SRC/plugins/leo-reviewer-codebase"
   "$SRC/plugins/leo-maintainer"
-  "$SRC/plugins/leo-personal-life-plugin"
   "$SRC/plugins/leo-commands"
   "$SRC/plugins/leo-ideation"
   "$SRC/plugins/leo-implementation"

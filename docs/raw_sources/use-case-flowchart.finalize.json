@@ -24,7 +24,7 @@
       "execution": "embedded-in-deliver",
       "command": [
         "/usr/local/bin/node",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
+        "/Users/leobo/Desktop/Repos/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
         "deliver",
         "workflow",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
@@ -57,7 +57,7 @@
       "durationMs": 415,
       "command": [
         "/usr/local/bin/node",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
+        "/Users/leobo/Desktop/Repos/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
         "deliver",
         "workflow",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.workflow.json",
@@ -109,7 +109,7 @@
       "durationMs": 166,
       "command": [
         "/usr/local/bin/node",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
+        "/Users/leobo/Desktop/Repos/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
         "check",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
         "--require-provenance"
@@ -245,7 +245,7 @@
       "durationMs": 2312,
       "command": [
         "/usr/local/bin/node",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/plugins/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
+        "/Users/leobo/Desktop/Repos/leo-personal-life-plugin/skills/leo-archify/bin/archify.mjs",
         "browser-check",
         "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart.html",
         "--json",

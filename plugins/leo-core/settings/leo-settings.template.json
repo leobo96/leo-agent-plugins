@@ -3,7 +3,7 @@
     "defaultMode": "auto"
   },
   "model": "sonnet",
-  "effortLevel": "high",
+  "effortLevel": "low",
   "theme": "dark-ansi",
   "editorMode": "normal",
   "verbose": false,

@@ -110,7 +110,7 @@ The full table is in [docs/raw_sources/layout.md](docs/raw_sources/layout.md); t
 
 | Layer | When | Where |
 |---|---|---|
-| Always loaded | every session | `rules/leo-core.md` (injected at SessionStart) |
+| Always loaded | every session | none (rules live in skills: `leo-agent-behavior-rules`, `leo-typescript-rules`) |
 | On demand | a skill is invoked | `skills/<name>/SKILL.md` |
 | Mechanic | the skill needs it | `skills/<name>/references/`, `skills/<name>/scripts/` |
 | Event-driven | SessionStart, PreToolUse, PostToolUse, Stop, UserPromptSubmit | `hooks/` |

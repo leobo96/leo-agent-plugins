@@ -8,15 +8,6 @@
 - **Without it:** `leo-superpowers-stand-ins` maps each superpowers skill to a stand-in: `leo-coder-spec-driven`, `leo-debug-bug-fix-verification`, `leo-agent-behavior-rules`, `leo-git-flow-release`, or a compact section in the fallback skill itself (brainstorm, plan, subagent and inline execution, request and receive review, finish a branch, write a skill).
 - **Adding a leo skill that overlaps a superpowers one:** add a row to the coverage map in `skills/leo-superpowers-stand-ins/SKILL.md`.
 
-## Personal-life CLIs (optional)
-The `leo-personal-life-plugin` plugin suggests two official CLIs as tools and needs none of them installed to be present; the skills check before use.
-
-```sh
-npm install --global @todoist/cli && td auth login
-curl -fsSL https://ntn.dev | bash && ntn login   # or: npm install --global ntn
-```
-
-Headless runs use `td auth token <token>` and `NOTION_API_TOKEN`; keep both out of the repo. The plugin also vendors the resume, ATS and cover-letter skills from paramchoudhary/resumeskills (MIT); provenance is in `plugins/leo-personal-life-plugin/THIRD-PARTY.md`.
 
 ## Prerequisites
 `prereqs/manifest.json` lists each util with a content-grep detector. At SessionStart the plugin reports what the repo lacks; when an edit relies on a missing one a PostToolUse gate tells Claude to create it first (once per session per id). The `leo-install-prerequisites` skill installs from `prereqs/templates/<id>/` after one confirmation. `prereqs/INVENTORY.md` documents where to place each, how to implement it, a usage example, and how to verify it.

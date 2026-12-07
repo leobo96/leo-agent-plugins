@@ -25,7 +25,7 @@ OUT = os.path.join(REPO, "docs", "raw_sources", "enforcement.md")
 GRIT = {
     'leo-handler-deps-repositories-only': ('leo-ddd-cqrs-backend', 'repositories only'),
     'leo-no-arbitrary-tailwind-size': ('leo-react-component-rules', 'arbitrary'),
-    'leo-no-as-cast': ('core', '`as` cast'),
+    'leo-no-as-cast': ('leo-typescript-rules', 'as cast'),
     'leo-no-maybe-prefix': ('leo-typescript-rules', '`find<Thing>`'),
     'leo-no-destructure-input': ('leo-typescript-rules', 'Never destructure'),
     'leo-no-bare-use-require-permission': ('leo-serverless-backend', 'requirePermission'),
@@ -63,12 +63,12 @@ GRIT = {
     'leo-no-screaming-case-list': ('leo-typescript-rules', 'ALL_CAPS is for numbers only'),
     'leo-no-sentry-capture': ('leo-serverless-backend', 'error-reporting SDK'),
     'leo-no-silent-pass-catch': ('leo-test-writing-conventions', '.catch('),
-    'leo-no-single-letter-identifier': ('core', 'single-letter'),
+    'leo-no-single-letter-identifier': ('leo-typescript-rules', 'single-letter'),
     'leo-no-state-reexposing-getter': ('leo-ddd-cqrs-backend', 'no getter whose body is'),
     'leo-no-svg-import': ('leo-react-component-rules', 'svg'),
     'leo-no-switch-default-without-never': ('leo-ddd-cqrs-backend', 'switch ends in an exhaustiveness guard'),
     'leo-no-switch-without-default': ('leo-ddd-cqrs-backend', 'switch ends in an exhaustiveness guard'),
-    'leo-no-undefined-assignment': ('core', 'Never assign `undefined`'),
+    'leo-no-undefined-assignment': ('leo-typescript-rules', 'Never assign `undefined`'),
     'leo-no-use-mock-data-toggle': ('leo-test-writing-conventions', 'USE_MOCK_DATA'),
     'leo-no-wait-for-timeout': ('leo-test-writing-conventions', 'waitForTimeout'),
     'leo-prefer-array-methods': ('leo-typescript-rules', 'Declarative loops'),
@@ -81,7 +81,7 @@ HOOKS = {
     'leo-guard-force-push.sh': ('leo-git-flow-release', 'Never force-push a shared long-lived branch'),
     'leo-merge-ci-gate.sh': ('leo-git-flow-release', 'Wait for CI to finish before merging'),
     'leo-check-ts-core.sh': ('leo-typescript-rules', 'Zero by default'),
-    'leo-require-ask-user-question.sh': ('core', 'AskUserQuestion'),
+    'leo-require-ask-user-question.sh': ('leo-agent-behavior-rules', 'AskUserQuestion'),
 }
 # not stated in any skill on purpose; shown as lint-only or hook-only
 NO_SOURCE = {

@@ -34,7 +34,19 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 ## References
 - `references/conduct.md`: request conduct.
 - `references/subagents.md`: briefing and verifying subagents, async vs foreground, fan-out limits, final whole-branch review.
+- `references/unattended-workflows.md`: anything scheduled, headless or cloud-run.
 
 ## Also covers
 - **Scheduled, headless or cloud-run work:** Before writing the spec for anything scheduled, headless or cloud-run: read `references/unattended-workflows.md`.
 - **Weigh adding a skill, plugin, MCP server or rule:** When weighing adding a plugin, skill, MCP server, rule or always-loaded instruction: read `references/skill-installation.md`.
+
+## Core working agreement (from leo-core rules)
+- **Questions go through `AskUserQuestion`**, never prose, overriding skill text that asks in the output: report first, then 2-4 options, recommended first. Only a commit/push confirmation with no choice may stay text.
+- **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change, no backend logic or handler change: one-line plan, proceed.
+- **Bugs:** ranked root-cause hypotheses and a report before touching code.
+- **Never claim done** without the project's documented typecheck, lint and tests, at the scope `Typecheck policy` allows.
+- **Git:** absolute paths, explicit staging only, no `git stash` for checks.
+- **Surgical changes;** no feature flags or speculative abstractions unless asked.
+- **Personal config stays out of team repos** (skills, hooks, scripts) unless asked; the team's own plugin is fine.
+- **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means AskUserQuestion.
+- **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through `leo-repo-concepts`; never guess a tool.

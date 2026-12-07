@@ -11,7 +11,8 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **Hard limit: 2 lines**, for `//`, `/* */` and JSDoc alike. A longer explanation goes to a doc, with a one-line pointer at the call site.
 - **Justified `<=2`-line cases:** a why that can't be named; an invariant, workaround or bug ref that must travel with the code (`// keep before X: Z depends on the side effect`); an intentional anti-pattern a reviewer would "fix".
 - **A non-obvious side effect earns one comment with the why** (the single exception to zero by default).
-- **An approved `as` cast carries a one-line comment naming the runtime invariant that makes it safe.**
+- **No `as` casts** without asking; an `as cast` carries a one-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.
+- **Never assign `undefined`**; omit the key with a conditional spread: `...(x != null && { key: x })`.
 - **Delete on sight, including in code you only edit nearby:**
   - diff narration (`// add null check`)
   - identifier restatement (`// fetch the user` over `fetchUser()`)

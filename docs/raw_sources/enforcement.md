@@ -10,7 +10,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 |---|---|---|
 | `leo-handler-deps-repositories-only` | A module handler is injected with repositories only; another module's facts are read-only repos in core/repos; the current time is `now` on  | `../leo-coder/skills/leo-ddd-cqrs-backend/SKILL.md` |
 | `leo-no-arbitrary-tailwind-size` | Arbitrary Tailwind size (e.g. max-w-[560px]); use a named size token. | `../leo-coder/skills/leo-react-component-rules/SKILL.md` |
-| `leo-no-as-cast` | No `as` casts except `as const`; narrow with safeParse or fix the upstream type. | `rules/leo-core.md` |
+| `leo-no-as-cast` | No `as` casts except `as const`; narrow with safeParse or fix the upstream type. | `../leo-coder/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-bare-use-require-permission` | Bare .use(requirePermission(...)); scope it with a path: .use("/x", ...) and "/x/*". | `../leo-coder/skills/leo-serverless-backend/references/hono-routes.md` |
 | `leo-no-bare-uuid-entity-id` | Entity ids carry a domain prefix: `prefix_${randomUUID()}`. | `../leo-coder/skills/leo-ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
 | `leo-no-called-with-assertion` | Interaction assertion in a UI test; assert the visible result instead (scope this rule to UI test globs). Spies on boundary names (Slack, St | `../leo-verification/skills/leo-test-writing-conventions/SKILL.md` |
@@ -51,14 +51,14 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-screaming-case-list` | ALL_CAPS is for numbers, never lists; name taxonomy arrays in camelCase (`coverageTypes`). | `../leo-coder/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-sentry-capture` | No Sentry.capture* in app code; report through the Logger port (the Logger adapter file itself is exempt). | `../leo-coder/skills/leo-serverless-backend/SKILL.md` |
 | `leo-no-silent-pass-catch` | Silent-pass guard: .catch(() => false/true/undefined) swallows the failure; assert the state instead. | `../leo-verification/skills/leo-test-writing-conventions/SKILL.md` |
-| `leo-no-single-letter-identifier` | No single-letter names (`_` is allowed); name the value for what it is. | `rules/leo-core.md` |
+| `leo-no-single-letter-identifier` | No single-letter names (`_` is allowed); name the value for what it is. | `../leo-coder/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-state-reexposing-getter` | Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field i | `../leo-coder/skills/leo-ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
 | `leo-no-static-async-method` | Candidate: static async method; prefer an injected instance method. | lint-only |
 | `leo-no-svg-import` | No ad hoc .svg imports; use the project's icon set. | `../leo-coder/skills/leo-react-component-rules/references/components.md` |
 | `leo-no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `../leo-coder/skills/leo-ddd-cqrs-backend/references/cqrs-and-fcis.md` |
 | `leo-no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `../leo-coder/skills/leo-ddd-cqrs-backend/references/cqrs-and-fcis.md` |
 | `leo-no-testing-library-render` | No new jsdom render tests: extract the pure logic, or cover the behavior in the UI suite. | `../leo-verification/skills/leo-test-writing-conventions/SKILL.md` |
-| `leo-no-undefined-assignment` | Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }). | `rules/leo-core.md` |
+| `leo-no-undefined-assignment` | Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }). | `../leo-coder/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `../leo-verification/skills/leo-test-writing-conventions/references/mocks-and-seams.md` |
 | `leo-no-wait-for-timeout` | Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g | `../leo-verification/skills/leo-test-writing-conventions/references/layers-and-e2e.md` |
 | `leo-prefer-array-methods` | Imperative loop or forEach; prefer array methods (reduce/filter/map/flatMap/some/every/find, Object.entries for objects). for...of is for aw | `../leo-coder/skills/leo-typescript-rules/SKILL.md` |
@@ -67,7 +67,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
-| SessionStart | `-` | `leo-load-core.sh` | SessionStart hook: injects rules/leo-core.md as always-loaded context. | hook-only |
+| SessionStart | `-` | `leo-load-core.sh` | No always-loaded rules file — rules live in skills (leo-agent-behavior-rules, leo-typescript-rules). | hook-only |
 | SessionStart | `-` | `leo-prereqs.py` |  | `../leo-commands/commands/leo-install-prerequisites/SKILL.md` |
 | SessionStart | `-` | `leo-check-worktree-clean.sh` | SessionStart hook: report worktrees with uncommitted changes. | hook-only |
 | SessionStart | `-` | `leo-check-worktree-deps.sh` | SessionStart hook: nudge to install deps in a fresh worktree missing node_modules. | hook-only |
@@ -94,5 +94,5 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | PostToolUse | `Edit\|Write` | `leo-check-italian-apostrophe.sh` | PostToolUse advisory: straight apostrophe between letters in newly written glossary/locale copy (Italian uses ’). | hook-only |
 | PostToolUse | `ExitPlanMode` | `leo-plan-compact-reminder.sh` | PostToolUse(ExitPlanMode): after a plan is approved, tell Claude to have the session compacted before executing. | hook-only |
 | Stop | `-` | `leo-report-dev-servers.sh` | Report-only: lists dev-server ports still listening. Never kills (other worktree sessions share these ports). | hook-only |
-| Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUs | `rules/leo-core.md` |
+| Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUs | `skills/leo-agent-behavior-rules/SKILL.md` |
 | UserPromptSubmit | `-` | `leo-adhd-reminder.sh` | Re-inject compressed ADHD output rules on every prompt so they stay adjacent | hook-only |
