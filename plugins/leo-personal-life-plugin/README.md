@@ -9,6 +9,7 @@ Personal-life tooling that does not belong in the coding plugin.
 | `leo-tech-resume-writer` | Technical resumes for SWE, PM, data and DevOps roles |
 | `leo-resume-ats-optimizer` | ATS compatibility, keyword match and formatting fixes |
 | `leo-cover-letter-writer` | Cover letters built from a resume and a job description |
+| `leo-archify` | Architecture, workflow, sequence, dataflow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML |
 
 ## Tools the skills suggest
 
