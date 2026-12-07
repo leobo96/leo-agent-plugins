@@ -1,18 +1,14 @@
 ---
 name: leo-backport
-description: Use when the base branch must be merged back into the integration branch after a squash, a hotfix or a release (a real merge commit, in a temporary worktree). Needs an `Integration branch` key.
+description: Use when the base branch must be merged back into the integration branch — alias for the `leo-backport` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 ---
 
-# Back-port the base branch
-Roles come from the repo's `## Orchestrator` section (`leo-repo-concepts`): `<base>` is `Base branch`, `<integ>` is `Integration branch`. No `Integration branch` set: say there is nothing to back-port and stop.
+# Back-port the base branch (alias)
 
-Use a real merge commit, never a squash. see `references/backport-execution.md`.
+This command is an alias for the `leo-backport` skill. All rules, steps and output are defined there:
 
-## Steps
+- `plugins/leo-product-build/skills/leo-backport/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-build/skills/leo-backport/references/` — execution mechanics
 
-see `references/backport-execution.md`.
-
-## Report
-
-Report the final `origin/<integ>` tip and the number of commits brought over.
+Invoke the `leo-backport` skill directly rather than this alias when possible.

@@ -1,26 +1,15 @@
 ---
 name: leo-triage-dependabot
-description: Use when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK) from the manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only; needs `Base branch` and `Package manager`.
+description: Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-triage-dependabot` skill; see that skill for full rules, steps and output.
 argument-hint: "[PR numbers, or empty = every open Dependabot PR]"
 disable-model-invocation: true
 ---
 
-# Triage Dependabot PRs
+# Triage Dependabot PRs (alias)
 
-see `references/triage-dependabot-execution.md`.
+This command is an alias for the `leo-triage-dependabot` skill. All rules, guard rails, steps and output are defined there:
 
-Print one verdict per open Dependabot PR. `$ARGUMENTS` = PR numbers, or empty for all. **Report-only:** never merge, approve, close, rebase, push or post `@dependabot` comments. Each row ends with ONE suggested command, printed and not run.
+- `plugins/leo-product-maintain/skills/leo-triage-dependabot/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-maintain/skills/leo-triage-dependabot/references/` — execution mechanics
 
-Values: the repo's `## Orchestrator` keys (`leo-repo-concepts`): `Base branch`, `Integration branch` (Dependabot may target it; use it as `<target>` when set, else the Base branch), `Package manager`. The repo slug comes from `gh repo view --json nameWithOwner`.
-
-## Guard rails
-
-see `references/triage-dependabot-execution.md`.
-
-## Steps
-
-see `references/triage-dependabot-execution.md`.
-
-## Output
-
-First line `N PRs: x READY, y NEEDS-WORK, z BLOCK`, then one table, BLOCK rows first: `PR | Verdict | Deciding reason | Suggested command (not run)`. Under it, per PR, at most 5 bullets (leaks with the quoted pin reason, hazards, drift, the CI matrix). End with the single highest-value next action.
+Invoke the `leo-triage-dependabot` skill directly rather than this alias when possible.

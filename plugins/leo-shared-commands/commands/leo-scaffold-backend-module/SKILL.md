@@ -1,18 +1,15 @@
 ---
 name: leo-scaffold-backend-module
-description: Use when scaffolding a new backend module (gen:module) or, with the es argument, a new event-sourced subdomain (gen:es-module); installs the generator from the plugin if the repo lacks it.
+description: Use when scaffolding a new backend module (gen:module) or, with the es argument, a new event-sourced subdomain — alias for the `leo-scaffold-backend-module` skill; see that skill for full rules, steps and output.
 argument-hint: '[es] <name, kebab, plural> [--prefix <id prefix>]'
 disable-model-invocation: true
 ---
 
-# New module
+# New module (alias)
 
-Scaffold a new module: $ARGUMENTS
+This command is an alias for the `leo-scaffold-backend-module` skill. All rules, steps and output are defined there:
 
-**First word `es`** → event-sourced subdomain: follow `references/es-module.md` (same arguments minus `es`) instead of the steps below.
+- `plugins/leo-product-build/skills/leo-scaffold-backend-module/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-product-build/skills/leo-scaffold-backend-module/references/` — execution mechanics
 
-## Steps
-
-see `references/new-module-execution.md`.
-
-Never hand-write a module folder when the script exists. If it cannot express what is needed, fix the templates rather than generating and then editing the files.
+Invoke the `leo-scaffold-backend-module` skill directly rather than this alias when possible.
