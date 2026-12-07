@@ -114,7 +114,7 @@ plugin	leo-ideation	leo-product-ideate	word
 plugin	leo-implementation	leo-product-build	word
 plugin	leo-product-build	leo-product-code	word
 plugin	leo-deployment	leo-product-operate	word
-plugin	leo-verification	leo-shared-verify	word
+
 plugin	leo-factory	leo-platform	word
 plugin	leo-orchestration-helpers	leo-orchestrator-helpers	word
 
@@ -129,4 +129,4 @@ plugin	leo-maintainer-operate	leo-product-maintain	word
 command	leo-dependabot-pr-triage	leo-triage-dependabot	word
 
 
-plugin	leo-shared-verify	leo-orchestrator-review	word
+
