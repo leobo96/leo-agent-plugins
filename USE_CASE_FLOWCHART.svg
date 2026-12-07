@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1100" viewBox="0 0 1300 1100" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .lane-bg { fill: #111827; stroke: #374151; stroke-width: 1; }
+      .lane-label { fill: #9ca3af; font-size: 13px; font-weight: 700; }
+      .title { fill: #f3f4f6; font-size: 20px; font-weight: 700; }
+      .subtitle { fill: #9ca3af; font-size: 13px; }
+      .node { fill: #1f2937; stroke: #4b5563; stroke-width: 1.5; rx: 6; }
+      .node-product { stroke: #38bdf8; stroke-width: 2; }
+      .node-platform { stroke: #a855f7; stroke-width: 2; }
+      .node-shared { stroke: #fbbf24; stroke-width: 2; }
+      .node-name { fill: #f3f4f6; font-size: 11px; font-weight: 600; text-anchor: middle; }
+      .node-desc { fill: #9ca3af; font-size: 8.5px; text-anchor: middle; }
+      .edge { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .edge-product { stroke: #38bdf8; marker-end: url(#arrowhead-product); }
+      .edge-platform { stroke: #a855f7; marker-end: url(#arrowhead-platform); }
+      .edge-shared { stroke: #fbbf24; marker-end: url(#arrowhead-shared); }
+      .edge-label { fill: #9ca3af; font-size: 9px; pointer-events: none; background: #0f172a; }
+      .group-label { fill: #6b7280; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#6b7280"/>
+    </marker>
+    <marker id="arrowhead-product" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowhead-platform" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#a855f7"/>
+    </marker>
+    <marker id="arrowhead-shared" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1300" height="1100"/>
+
+  <text x="20" y="30" class="title">AI Engineer Use-Case Flowchart</text>
+  <text x="20" y="50" class="subtitle">Product engineer (blue) · Platform engineer (purple) · Shared (amber)</text>
+
+  <!-- Swimlane backgrounds -->
+  <rect x="20" y="70" width="630" height="100" class="lane-bg"/>
+  <rect x="670" y="70" width="610" height="100" class="lane-bg"/>
+  <rect x="20" y="190" width="1260" height="900" class="lane-bg"/>
+
+  <text x="35" y="92" class="lane-label">AI PRODUCT ENGINEER</text>
+  <text x="685" y="92" class="lane-label">AI PLATFORM ENGINEER</text>
+  <text x="35" y="212" class="lane-label">SHARED — both roles</text>
+
+  <!-- Product engineer flow -->
+  <g id="product-flow">
+    <!-- Idea → PRD -->
+    <rect x="35" y="240" width="140" height="55" class="node node-product"/>
+    <text x="105" y="259" class="node-name">Product idea</text>
+    <text x="105" y="272" class="node-desc">campaign, offer, pricing</text>
+    <rect x="195" y="240" width="140" height="55" class="node node-product"/>
+    <text x="265" y="259" class="node-name">leo-product-idea-to-prd</text>
+    <text x="265" y="272" class="node-desc">PRD page + decisions tab</text>
+    <rect x="35" y="310" width="140" height="55" class="node node-product"/>
+    <text x="105" y="329" class="node-name">leo-prd-to-tracker-work</text>
+    <text x="105" y="342" class="node-desc">milestones, sub-issues</text>
+    <rect x="195" y="310" width="140" height="55" class="node node-product"/>
+    <text x="265" y="329" class="node-name">Track build</text>
+    <text x="265" y="342" class="node-desc">milestone by milestone</text>
+
+    <!-- Prototype branch -->
+    <rect x="35" y="380" width="140" height="55" class="node node-product"/>
+    <text x="105" y="399" class="node-name">Prototype needed?</text>
+    <text x="105" y="412" class="node-desc">A/B variants, references</text>
+    <rect x="195" y="380" width="140" height="55" class="node node-product"/>
+    <text x="265" y="399" class="node-name">leo-ui-prototype-design</text>
+    <text x="265" y="412" class="node-desc">canvas artifact for alignment</text>
+
+    <!-- Design review branch -->
+    <rect x="35" y="450" width="140" height="55" class="node node-product"/>
+    <text x="105" y="469" class="node-name">Design ready?</text>
+    <text x="105" y="482" class="node-desc">screen or flow</text>
+    <rect x="195" y="450" width="140" height="55" class="node node-product"/>
+    <text x="265" y="469" class="node-name">leo-design-critique-review</text>
+    <text x="265" y="482" class="node-desc">P0/P1/P2 scoring, fix loop</text>
+
+    <!-- Analytics -->
+    <rect x="35" y="520" width="140" height="55" class="node node-product"/>
+    <text x="105" y="539" class="node-name">Post-launch</text>
+    <text x="105" y="552" class="node-desc">track funnel, drop-off</text>
+    <rect x="195" y="520" width="140" height="55" class="node node-product"/>
+    <text x="265" y="539" class="node-name">leo-analytics-tracking-audit</text>
+    <text x="265" y="552" class="node-desc">scorecard 0-10, gaps</text>
+
+    <!-- Support -->
+    <rect x="35" y="590" width="140" height="55" class="node node-product"/>
+    <text x="105" y="609" class="node-name">Support tickets</text>
+    <text x="105" y="622" class="node-desc">recurring questions</text>
+    <rect x="195" y="590" width="140" height="55" class="node node-product"/>
+    <text x="265" y="609" class="node-name">leo-write-support-articles</text>
+    <text x="265" y="622" class="node-desc">AI inbox deflection</text>
+  </g>
+
+  <!-- Platform engineer flow -->
+  <g id="platform-flow">
+    <!-- Backend -->
+    <rect x="685" y="240" width="140" height="55" class="node node-platform"/>
+    <text x="755" y="259" class="node-name">Backend service</text>
+    <text x="755" y="272" class="node-desc">Lambda, Hono, SST, DynamoDB</text>
+    <rect x="845" y="240" width="140" height="55" class="node node-platform"/>
+    <text x="915" y="259" class="node-name">leo-serverless-backend</text>
+    <text x="915" y="272" class="node-desc">entry points, routes, repos</text>
+    <rect x="685" y="310" width="140" height="55" class="node node-platform"/>
+    <text x="755" y="329" class="node-name">DDD/CQRS module</text>
+    <text x="755" y="342" class="node-desc">aggregates, repos, handlers</text>
+    <rect x="845" y="310" width="140" height="55" class="node node-platform"/>
+    <text x="915" y="329" class="node-name">leo-ddd-cqrs-backend</text>
+    <text x="915" y="342" class="node-desc">DI, command/query handlers</text>
+
+    <!-- Frontend API -->
+    <rect x="685" y="380" width="140" height="55" class="node node-platform"/>
+    <text x="755" y="399" class="node-name">Frontend API layer</text>
+    <text x="755" y="412" class="node-desc">queries, mutations, forms</text>
+    <rect x="845" y="380" width="140" height="55" class="node node-platform"/>
+    <text x="915" y="399" class="node-name">leo-frontend-api-layer</text>
+    <text x="915" y="412" class="node-desc">cache keys, optimistic updates</text>
+
+    <!-- CI / debugging -->
+    <rect x="685" y="450" width="140" height="55" class="node node-platform"/>
+    <text x="755" y="469" class="node-name">CI failing?</text>
+    <text x="755" y="482" class="node-desc">red shards, root cause</text>
+    <rect x="845" y="450" width="140" height="55" class="node node-platform"/>
+    <text x="915" y="469" class="node-name">leo-ci-failure-fixer</text>
+    <text x="915" y="482" class="node-desc">parallel diagnosis, CI-only fix</text>
+    <rect x="685" y="520" width="140" height="55" class="node node-platform"/>
+    <text x="755" y="539" class="node-name">Bug in prod?</text>
+    <text x="755" y="552" class="node-desc">root cause before edit</text>
+    <rect x="845" y="520" width="140" height="55" class="node node-platform"/>
+    <text x="915" y="539" class="node-name">leo-debug-bug-fix-verification</text>
+    <text x="915" y="552" class="skill-desc">systematic debugging fallback</text>
+
+    <!-- Monorepo / SST -->
+    <rect x="685" y="590" width="140" height="55" class="node node-platform"/>
+    <text x="755" y="609" class="node-name">Monorepo health</text>
+    <text x="755" y="622" class="node-desc">typecheck, lockfile, Biome</text>
+    <rect x="845" y="590" width="140" height="55" class="node node-platform"/>
+    <text x="915" y="609" class="node-name">leo-monorepo-health-check</text>
+    <text x="915" y="622" class="node-desc">tsc speed, dependency resolution</text>
+    <rect x="685" y="660" width="140" height="55" class="node node-platform"/>
+    <text x="755" y="679" class="node-name">SST stage ops</text>
+    <text x="755" y="692" class="node-desc">CFN export, secret, wipe</text>
+    <rect x="845" y="660" width="140" height="55" class="node node-platform"/>
+    <text x="915" y="679" class="node-name">leo-sst-stage-ops</text>
+    <text x="915" y="692" class="node-desc">remove export, fix secret, wipe</text>
+
+    <!-- Schema migration -->
+    <rect x="685" y="730" width="140" height="55" class="node node-platform"/>
+    <text x="755" y="749" class="node-name">Persisted schema change</text>
+    <text x="755" y="762" class="node-desc">multi-PR, deploy-safe</text>
+    <rect x="845" y="730" width="140" height="55" class="node node-platform"/>
+    <text x="915" y="749" class="node-name">leo-persisted-schema-migration</text>
+    <text x="915" y="762" class="node-desc">heal, classify, close out</text>
+  </g>
+
+  <!-- Shared flow -->
+  <g id="shared-flow">
+    <rect x="35" y="760" width="140" height="55" class="node node-shared"/>
+    <text x="105" y="779" class="node-name">Before coding</text>
+    <text x="105" y="792" class="node-desc">check overlap, base freshness</text>
+    <rect x="195" y="760" width="140" height="55" class="node node-shared"/>
+    <text x="265" y="779" class="node-name">leo-preflight-checks</text>
+    <text x="265" y="792" class="node-desc">report-only, no changes</text>
+    <rect x="355" y="760" width="140" height="55" class="node node-shared"/>
+    <text x="425" y="779" class="node-name">Spec-driven build</text>
+    <text x="425" y="792" class="node-desc">brief → research → red-first</text>
+    <rect x="515" y="760" width="140" height="55" class="node node-shared"/>
+    <text x="585" y="779" class="node-name">leo-coder-spec-driven</text>
+    <text x="585" y="792" class="node-desc">checks, forbidden-runs, report</text>
+    <rect x="35" y="830" width="140" height="55" class="node node-shared"/>
+    <text x="105" y="849" class="node-name">Write tests</text>
+    <text x="105" y="862" class="node-desc">layer rules, result assertions</text>
+    <rect x="195" y="830" width="140" height="55" class="node node-shared"/>
+    <text x="265" y="849" class="node-name">leo-test-writing-conventions</text>
+    <text x="265" y="862" class="node-desc">static → unit → UI</text>
+    <rect x="355" y="830" width="140" height="55" class="node node-shared"/>
+    <text x="425" y="849" class="node-name">Pre-PR gate</text>
+    <text x="425" y="862" class="node-desc">typecheck, lint, reviewer</text>
+    <rect x="515" y="830" width="140" height="55" class="node node-shared"/>
+    <text x="585" y="849" class="node-name">leo-pr-hygiene-gate</text>
+    <text x="585" y="862" class="node-desc">report-only, fixes nothing</text>
+    <rect x="35" y="900" width="140" height="55" class="node node-shared"/>
+    <text x="105" y="919" class="node-name">Ship PR</text>
+    <text x="105" y="932" class="node-desc">squash, cleanup, back-port</text>
+    <rect x="195" y="900" width="140" height="55" class="node node-shared"/>
+    <text x="265" y="919" class="node-name">leo-ship-feature-pr</text>
+    <text x="265" y="932" class="node-desc">open PR → merge → tracker</text>
+    <rect x="355" y="900" width="140" height="55" class="node node-shared"/>
+    <text x="425" y="919" class="node-name">Promote</text>
+    <text x="425" y="932" class="node-desc">draft PR between branches</text>
+    <rect x="515" y="900" width="140" height="55" class="node node-shared"/>
+    <text x="585" y="919" class="node-name">leo-branch-promotion-pr</text>
+    <text x="585" y="932" class="node-desc">verify release deploy</text>
+  </g>
+
+  <!-- Edges — Product engineer -->
+  <g id="product-edges">
+    <line x1="175" y1="268" x2="195" y2="268" class="edge-product"/>
+    <line x1="335" y1="268" x2="355" y2="268" class="edge-product"/>
+    <line x1="335" y1="268" x2="355" y2="338" class="edge-product"/>
+    <line x1="335" y1="338" x2="265" y2="338" class="edge-product"/>
+    <line x1="105" y1="295" x2="105" y2="338" class="edge-product"/>
+    <line x1="105" y1="365" x2="105" y2="380" class="edge-product"/>
+    <line x1="105" y1="412" x2="105" y2="450" class="edge-product"/>
+    <line x1="175" y1="468" x2="195" y2="468" class="edge-product"/>
+    <line x1="335" y1="468" x2="355" y2="468" class="edge-product"/>
+    <line x1="335" y1="468" x2="355" y2="520" class="edge-product"/>
+    <line x1="105" y1="495" x2="105" y2="520" class="edge-product"/>
+    <line x1="105" y1="552" x2="105" y2="590" class="edge-product"/>
+    <line x1="175" y1="618" x2="195" y2="618" class="edge-product"/>
+  </g>
+
+  <!-- Edges — Platform engineer -->
+  <g id="platform-edges">
+    <line x1="825" y1="268" x2="845" y2="268" class="edge-platform"/>
+    <line x1="985" y1="268" x2="1005" y2="268" class="edge-platform"/>
+    <line x1="1005" y1="268" x2="1005" y2="338" class="edge-platform"/>
+    <line x1="1005" y1="338" x2="915" y2="338" class="edge-platform"/>
+    <line x1="755" y1="295" x2="755" y2="338" class="edge-platform"/>
+    <line x1="755" y1="365" x2="755" y2="380" class="edge-platform"/>
+    <line x1="755" y1="412" x2="755" y2="450" class="edge-platform"/>
+    <line x1="825" y1="468" x2="845" y2="468" class="edge-platform"/>
+    <line x1="985" y1="468" x2="1005" y2="468" class="edge-platform"/>
+    <line x1="1005" y1="468" x2="1005" y2="520" class="edge-platform"/>
+    <line x1="1005" y1="520" x2="915" y2="520" class="edge-platform"/>
+    <line x1="755" y1="495" x2="755" y2="520" class="edge-platform"/>
+    <line x1="755" y1="552" x2="755" y2="590" class="edge-platform"/>
+    <line x1="825" y1="618" x2="845" y2="618" class="edge-platform"/>
+    <line x1="985" y1="618" x2="1005" y2="618" class="edge-platform"/>
+    <line x1="1005" y1="618" x2="1005" y2="660" class="edge-platform"/>
+    <line x1="1005" y1="660" x2="915" y2="660" class="edge-platform"/>
+    <line x1="755" y1="645" x2="755" y2="660" class="edge-platform"/>
+    <line x1="755" y1="692" x2="755" y2="730" class="edge-platform"/>
+    <line x1="825" y1="688" x2="845" y2="688" class="edge-platform"/>
+    <line x1="985" y1="688" x2="1005" y2="688" class="edge-platform"/>
+    <line x1="1005" y1="688" x2="1005" y2="730" class="edge-platform"/>
+    <line x1="1005" y1="730" x2="915" y2="730" class="edge-platform"/>
+    <line x1="755" y1="715" x2="755" y2="730" class="edge-platform"/>
+  </g>
+
+  <!-- Edges — Shared -->
+  <g id="shared-edges">
+    <line x1="175" y1="788" x2="195" y2="788" class="edge-shared"/>
+    <line x1="335" y1="788" x2="355" y2="788" class="edge-shared"/>
+    <line x1="495" y1="788" x2="515" y2="788" class="edge-shared"/>
+    <line x1="105" y1="792" x2="105" y2="830" class="edge-shared"/>
+    <line x1="175" y1="848" x2="195" y2="848" class="edge-shared"/>
+    <line x1="335" y1="848" x2="355" y2="848" class="edge-shared"/>
+    <line x1="105" y1="862" x2="105" y2="900" class="edge-shared"/>
+    <line x1="175" y1="919" x2="195" y2="919" class="edge-shared"/>
+    <line x1="335" y1="919" x2="355" y2="919" class="edge-shared"/>
+    <line x1="335" y1="919" x2="515" y2="919" class="edge-shared"/>
+    <line x1="105" y1="932" x2="105" y2="1000" class="edge-shared"/>
+    <line x1="105" y1="1000" x2="265" y2="1000" class="edge-shared"/>
+    <line x1="265" y1="1000" x2="265" y2="955" class="edge-shared"/>
+  </g>
+
+  <!-- Edge labels -->
+  <g id="edge-labels">
+    <text x="255" y="265" class="edge-label">PRD page</text>
+    <text x="255" y="315" class="edge-label">tracker work</text>
+    <text x="105" y="378" class="edge-label">need prototype?</text>
+    <text x="105" y="463" class="edge-label">design ready?</text>
+    <text x="255" y="463" class="edge-label">review</text>
+    <text x="105" y="533" class="edge-label">track</text>
+    <text x="255" y="533" class="edge-label">audit</text>
+    <text x="255" y="609" class="edge-label">article</text>
+
+    <text x="825" y="265" class="edge-label">backend</text>
+    <text x="1005" y="265" class="edge-label">skill</text>
+    <text x="755" y="295" class="edge-label">module</text>
+    <text x="755" y="365" class="edge-label">frontend</text>
+    <text x="825" y="463" class="edge-label">fix</text>
+    <text x="1005" y="463" class="edge-label">skill</text>
+    <text x="755" y="495" class="edge-label">bug?</text>
+    <text x="825" y="613" class="edge-label">health</text>
+    <text x="1005" y="613" class="edge-label">skill</text>
+    <text x="755" y="645" class="edge-label">stage</text>
+    <text x="825" y="683" class="edge-label">ops</text>
+    <text x="755" y="715" class="edge-label">migration</text>
+    <text x="825" y="749" class="edge-label">skill</text>
+
+    <text x="105" y="792" class="edge-label">preflight</text>
+    <text x="255" y="792" class="edge-label">spec-driven</text>
+    <text x="105" y="862" class="edge-label">tests</text>
+    <text x="255" y="862" class="edge-label">conventions</text>
+    <text x="425" y="862" class="edge-label">gate</text>
+    <text x="105" y="919" class="edge-label">ship</text>
+    <text x="255" y="919" class="edge-label">promote</text>
+  </g>
+</svg>
