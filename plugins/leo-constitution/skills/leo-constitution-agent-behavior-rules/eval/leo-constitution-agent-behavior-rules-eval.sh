@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-soft-skills-engineer-roles — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-constitution-agent-behavior-rules — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-soft-skills-engineer-roles"
+SKILL="leo-constitution-agent-behavior-rules"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

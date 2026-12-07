@@ -1,5 +1,5 @@
 ## money-primitive
-- **required-by**: leo-soft-skills-agent-behavior-rules + leo-product-eng-typescript-rules (integer cents or Decimal.js; totals pivot through one conversion).
+- **required-by**: leo-constitution-agent-behavior-rules + leo-product-eng-typescript-rules (integer cents or Decimal.js; totals pivot through one conversion).
 - **why**: float math on money produces cent drift; one primitive owns rounding and currency mixing.
 - **detection**: `$G 'class Money\b|Decimal\(' --include='*.ts' .` and `grep -l decimal.js package.json`
 - **kind** code-helper · **mode** ASK

@@ -80,7 +80,7 @@ HOOKS = {
     'leo-guard-force-push.sh': ('leo-platform-git-flow-release', 'Never force-push a shared long-lived branch'),
     'leo-merge-ci-gate.sh': ('leo-platform-git-flow-release', 'Wait for CI to finish before merging'),
     'leo-check-ts-core.sh': ('leo-product-eng-typescript-rules', 'Zero by default'),
-    'leo-require-ask-user-question.sh': ('leo-soft-skills-agent-behavior-rules', 'AskUserQuestion'),
+    'leo-require-ask-user-question.sh': ('leo-constitution-agent-behavior-rules', 'AskUserQuestion'),
 }
 # not stated in any skill on purpose; shown as lint-only or hook-only
 NO_SOURCE = {

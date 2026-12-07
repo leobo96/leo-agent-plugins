@@ -2,7 +2,7 @@
 
 Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.
 
-Plugins in one marketplace (`leo-local`): `leo-guardians` (`plugins/leo-guardians/`, hooks and Biome guard plugins). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-soft-skills-repo-concepts`.
+Plugins in one marketplace (`leo-local`): `leo-guardians` (`plugins/leo-guardians/`, hooks and Biome guard plugins). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-constitution-repo-concepts`.
 
 ## Install from the local checkout
 ```

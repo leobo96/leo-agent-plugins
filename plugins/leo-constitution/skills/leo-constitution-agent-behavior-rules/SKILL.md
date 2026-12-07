@@ -1,5 +1,5 @@
 ---
-name: leo-soft-skills-agent-behavior-rules
+name: leo-constitution-agent-behavior-rules
 description: Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.
 ---
 
@@ -17,7 +17,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Don't ask for confirmation the harness would auto-approve in bypass mode** (running a command, writing a file, picking among independent targets; adding a new dependency is not covered, see `leo-product-eng-coding-principles`). Ask only for real ambiguity, destructive or outward actions, and the explicit gates (the 5-bullet plan then "go", merge or push to a shared branch, report-then-wait on bugs).
 - **For a topic spanning subsystems, read the plan or doc named in the request before choosing a target**; a truncated `ls` can hide it.
 - **Check the skill list before a task and invoke the matching skill**, never the underlying MCP or CLI: house style lives in the skill.
-- **New rules go to the personal config file by default** (vocabulary keys follow `leo-soft-skills-repo-concepts`: repo CLAUDE.md by default). A rule enters the plugin only through `leo-dev-ex-add-rule`, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
+- **New rules go to the personal config file by default** (vocabulary keys follow `leo-constitution-repo-concepts`: repo CLAUDE.md by default). A rule enters the plugin only through `leo-dev-ex-add-rule`, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
 
 ## Output and documents
 - **Chat replies: TL;DR first, then themed headings** (root cause / changes / tests / deviations / outstanding), not chronology. One-theme answers skip headings.
@@ -49,4 +49,4 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
 - **Personal config stays out of team repos** (skills, hooks, scripts) unless asked; the team's own plugin is fine.
 - **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means AskUserQuestion.
-- **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through `leo-soft-skills-repo-concepts`; never guess a tool.
+- **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through `leo-constitution-repo-concepts`; never guess a tool.

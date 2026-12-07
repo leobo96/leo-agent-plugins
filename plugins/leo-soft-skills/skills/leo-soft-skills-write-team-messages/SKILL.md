@@ -5,7 +5,7 @@ description: Use when drafting a team-channel message or transactional email cop
 
 # Team messages and email copy
 
-Keys: `Team chat` (the tool), `Thread title format` (default `🧵 <topic> and <request> @person`), `Issue language` (language of the copy, default English). One undefined: `leo-soft-skills-repo-concepts`.
+Keys: `Team chat` (the tool), `Thread title format` (default `🧵 <topic> and <request> @person`), `Issue language` (language of the copy, default English). One undefined: `leo-constitution-repo-concepts`.
 
 ## Channel drafts
 - **No introductory line** ("Hi X! I'm writing to...").

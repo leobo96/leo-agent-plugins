@@ -6,7 +6,7 @@ allowed-tools: 'mcp__intercom__search_conversations, mcp__intercom__get_conversa
 
 # Support deflection wiki
 
-Keys come from the repo's `## Orchestrator` section (`leo-soft-skills-repo-concepts`): `Support inbox` (the tool), `Product knowledge` (the repo's reference for how its product works, read before writing about it), `Support knowledge ids` (collections, teams, author), `Issue language`. Tool calls and traps are in the tool's file under `references/` (`references/intercom.md`). The published articles are the AI agent's only retrieval source, so article quality is deflection quality. An undefined key follows `leo-soft-skills-repo-concepts`.
+Keys come from the repo's `## Orchestrator` section (`leo-constitution-repo-concepts`): `Support inbox` (the tool), `Product knowledge` (the repo's reference for how its product works, read before writing about it), `Support knowledge ids` (collections, teams, author), `Issue language`. Tool calls and traps are in the tool's file under `references/` (`references/intercom.md`). The published articles are the AI agent's only retrieval source, so article quality is deflection quality. An undefined key follows `leo-constitution-repo-concepts`.
 
 ## Core principles (non-negotiable)
 1. **Evidence-based, no invention.** Ground every article in real agent replies mined from actual conversations. Where evidence is thin, set expectations and route to support rather than invent a fix, and flag the gap for product input. Wrong self-serve advice makes the AI agent worse, not better.

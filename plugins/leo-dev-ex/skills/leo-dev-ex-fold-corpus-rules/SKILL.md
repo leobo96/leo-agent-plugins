@@ -7,7 +7,7 @@ tools: Read, Grep, Glob, Write, Patch, Bash, Agent, AskUserQuestion, Skill, Todo
 
 # Fold corpus rules into skill references
 
-This command folds rules from any corpus into their owning skill's `references/` as generic rule docs, using the **vocabulary technique** (concepts, not products — see `leo-soft-skills-repo-concepts`). It follows the **policy/exec refactor** pattern: `SKILL.md` carries policy, `references/` carries the exec steps.
+This command folds rules from any corpus into their owning skill's `references/` as generic rule docs, using the **vocabulary technique** (concepts, not products — see `leo-constitution-repo-concepts`). It follows the **policy/exec refactor** pattern: `SKILL.md` carries policy, `references/` carries the exec steps.
 
 ## What it does
 

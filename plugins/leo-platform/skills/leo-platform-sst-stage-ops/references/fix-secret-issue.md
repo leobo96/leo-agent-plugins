@@ -1,6 +1,6 @@
 # Fix a missing or unbound secret
 
-Keys: `Error monitoring`, `Secret store`, `Secret set command`, `Secret binding` (where a function's secrets are bound), `Secret read modes` (how to tell an eager read from a lazy one). One undefined: `leo-soft-skills-repo-concepts`. `$ARGUMENTS` is an issue URL or short id, or a secret name and stage.
+Keys: `Error monitoring`, `Secret store`, `Secret set command`, `Secret binding` (where a function's secrets are bound), `Secret read modes` (how to tell an eager read from a lazy one). One undefined: `leo-constitution-repo-concepts`. `$ARGUMENTS` is an issue URL or short id, or a secret name and stage.
 
 A secret failure is almost always **two independent bugs wearing one error message**. Diagnose both before writing any fix: shipping one alone leaves the error identical and looks like the fix did not work.
 

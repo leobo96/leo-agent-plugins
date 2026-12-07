@@ -9,7 +9,7 @@ One **PRD page** (a claude.ai artifact: document tab + decisions tab with a shar
 
 **This skill never touches the tracker**: no reads, no writes, no project or issue links. Turning the page into milestones and issues is [`leo-product-pm-prd-to-tracker-work`](../leo-product-pm-prd-to-tracker-work/SKILL.md), run after this skill whenever the page version changes.
 
-Product work, done by the main session (not coders). Page text in the repo's `Issue language` (else English); this skill in English. Keys come from the repo's `## Orchestrator` section (`leo-soft-skills-repo-concepts`): `Domains` (domain rules to respect), `Issue language`.
+Product work, done by the main session (not coders). Page text in the repo's `Issue language` (else English); this skill in English. Keys come from the repo's `## Orchestrator` section (`leo-constitution-repo-concepts`): `Domains` (domain rules to respect), `Issue language`.
 
 ## 0. Every run starts here: find the state
 

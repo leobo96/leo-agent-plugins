@@ -87,10 +87,10 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-orchestrator-playbook-steps | leo-soft-skills-manager-playbook |
 | leo-orchestrator-sync-personal | leo-soft-skills-manager-onboard |
 | leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |
-| leo-repo-concepts | leo-soft-skills-repo-concepts |
-| leo-agent-behavior-rules | leo-soft-skills-agent-behavior-rules |
-| leo-engineer-roles | leo-soft-skills-engineer-roles |
-| leo-superpowers-stand-ins | leo-soft-skills-superpowers-stand-ins |
+| leo-repo-concepts | leo-constitution-repo-concepts |
+| leo-agent-behavior-rules | leo-constitution-agent-behavior-rules |
+| leo-engineer-roles | leo-constitution-engineer-roles |
+| leo-superpowers-stand-ins | leo-constitution-superpowers-stand-ins |
 
 `leo-dev-ex-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
 

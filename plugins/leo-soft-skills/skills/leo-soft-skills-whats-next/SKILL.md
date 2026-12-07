@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # What is next
 
-Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (`leo-soft-skills-repo-concepts`).
+Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (`leo-constitution-repo-concepts`).
 
 ## Read in this order
 

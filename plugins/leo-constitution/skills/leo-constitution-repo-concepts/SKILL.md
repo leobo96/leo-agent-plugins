@@ -1,5 +1,5 @@
 ---
-name: leo-soft-skills-repo-concepts
+name: leo-constitution-repo-concepts
 description: Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool, typecheck command or a policy key, or when a key it needs is not defined in the repo's CLAUDE.md.
 ---
 

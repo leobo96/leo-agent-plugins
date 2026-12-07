@@ -1,5 +1,5 @@
 ---
-name: leo-soft-skills-superpowers-stand-ins
+name: leo-constitution-superpowers-stand-ins
 description: Use when planning, executing, reviewing or finishing a non-trivial change and the matching `superpowers:*` skill is NOT in the skill list. Maps every superpowers skill to its stand-in in this plugin, with compact stand-ins for the ones leo has no other skill for.
 ---
 
@@ -71,4 +71,4 @@ One owner: `leo-platform-git-flow-release` (consent for shared branches only, on
 1. A skill earns its place only if a session got something wrong without it. Write the failure first, then the smallest rule that prevents it; check that it fails without the skill and passes with it.
 2. The `description` says when to use it (symptoms and triggers), never what the skill does.
 3. One topic per skill, rules as one-line bullets with the why, details in `references/`. Scripts a skill needs ship inside the plugin and are called through `skills/<name>/scripts/`.
-4. Name it `leo-<topic>` and add it to the README. Weigh its always-loaded cost first (`leo-soft-skills-agent-behavior-rules`).
+4. Name it `leo-<topic>` and add it to the README. Weigh its always-loaded cost first (`leo-constitution-agent-behavior-rules`).

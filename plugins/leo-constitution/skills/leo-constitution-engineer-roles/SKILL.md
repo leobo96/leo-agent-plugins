@@ -1,5 +1,5 @@
 ---
-name: leo-soft-skills-engineer-roles
+name: leo-constitution-engineer-roles
 description: Use when the user asks about product engineer vs platform engineer roles, what each does, or how work is divided between them in the AI engineering platform model.
 ---
 

@@ -20,9 +20,9 @@ Role: infrastructure. Lives at `plugins/leo-core-plugin/skills/`
 
 | SKILL.md name | Folder name | What it does (from SKILL.md description) |
 |--------------|-------------|------------------------------------------|
-| `leo-soft-skills-repo-concepts` | `leo-soft-skills-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
+| `leo-constitution-repo-concepts` | `leo-constitution-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
 | `leo-product-eng-typescript-rules` | `leo-product-eng-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
-| `leo-soft-skills-agent-behavior-rules` | `leo-soft-skills-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
+| `leo-constitution-agent-behavior-rules` | `leo-constitution-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
 | `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |
 
 Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`, `settings/`, `scripts/setup/prereqs/`, `biome-plugins/`, `evals/`.
@@ -86,7 +86,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-platform-git-flow-release` | `leo-platform-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `leo-platform-retarget-branch` | `leo-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
-|| `leo-soft-skills-superpowers-stand-ins` | `leo-soft-skills-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
+|| `leo-constitution-superpowers-stand-ins` | `leo-constitution-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `leo-prodops-write-support-articles` | `leo-prodops-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
 | `leo-soft-skills-write-team-messages` | `leo-soft-skills-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
