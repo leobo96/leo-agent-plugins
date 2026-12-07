@@ -23,21 +23,21 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-coding-backend-skills",
-      "source": "./plugins/leo-coding-backend-skills",
+      "name": "leo-coder-backend-skills",
+      "source": "./plugins/leo-coder-backend-skills",
       "description": "Backend coding skills: AWS Lambda/Hono/SST, DDD/FCIS, debugging, module creation, stored-shape migration.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-coding-frontend-skills",
-      "source": "./plugins/leo-coding-frontend-skills",
+      "name": "leo-coder-frontend-skills",
+      "source": "./plugins/leo-coder-frontend-skills",
       "description": "Frontend coding skills: React components, React Query/forms, routing, app linking, Storybook/i18n.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-coding-common-skills",
-      "source": "./plugins/leo-coding-common-skills",
-      "description": "Shared coding skills: create-linear-issue, dev-servers, git workflow.",
+      "name": "leo-coder-common-skills",
+      "source": "./plugins/leo-coder-common-skills",
+      "description": "Common coding skills shared between frontend and backend: bootstrap, engineering principles, preflight, shell safety, SST ops, team comms.",
       "version": "0.1.0"
     },
     {
@@ -47,14 +47,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-coding-common-skills",
-      "source": "./plugins/leo-coding-common-skills",
-      "description": "Common coding skills: bootstrap, engineering principles, preflight, shell safety, SST ops, team comms.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-design-common-skills",
-      "source": "./plugins/leo-design-common-skills",
+      "name": "leo-designer-common-skills",
+      "source": "./plugins/leo-designer-common-skills",
       "description": "Common design skills: UX principles.",
       "version": "0.1.0"
     },

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-coding-backend-skills",
+  "name": "leo-coder-frontend-skills",
   "version": "0.1.0",
-  "description": "Backend coder skills: AWS Lambda/Hono/SST, DDD/FCIS, debugging, module creation, stored-shape migration.",
+  "description": "Frontend coder skills: React components, React Query/forms, routing, app linking, Storybook/i18n.",
   "author": {
     "name": "Leo",
     "email": "",

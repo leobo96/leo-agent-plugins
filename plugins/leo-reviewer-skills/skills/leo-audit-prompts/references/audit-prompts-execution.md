@@ -5,7 +5,7 @@ Command mechanics behind the `leo-audit-prompts` policy. `SKILL.md` carries the 
 ## Step 1 — Run the audit
 
 ```bash
-python3 <skill dir>/bin/leo-audit-prompts.py
+python3 scripts/leo-audit-prompts.py
 ```
 
 Add a projects dir to audit another repo. It scans `~/.claude/projects/<cwd-slug>/*.jsonl` and prints the report; run it in the background, it takes about 2 minutes on 200 sessions.

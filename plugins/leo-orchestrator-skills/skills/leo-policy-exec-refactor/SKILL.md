@@ -30,6 +30,12 @@ This skill documents how to refactor any `SKILL.md` so that **policy** (what mus
 
 6. **Validate** — `hermes plugins validate .` must pass with zero skill errors; `bash tests/run.sh` must be green.
 
+## Corpus-level references
+
+- `references/corpus-audit.md` — how to audit a whole skills corpus for policy/exec compliance: scan every `SKILL.md`, flag inline commands, identify skills that need refactoring, produce a refactor plan.
+- `references/script-extraction-plan.md` — how to plan which commands to extract into `scripts/*.py`: identify complex multi-tool pipelines, gh/jq/git combos, and repeated command patterns that benefit from being a Python script with structured output.
+- `references/refactor-execution.md` — how to execute the refactor across a corpus: order of operations, dependency management between skills, validation at each step, rollback strategy.
+
 ## Conventions to preserve
 
 - `SKILL.md` frontmatter: line 1 `---`, line 2 `name:`, line 3 `description: Use when ...` (unquoted — a plain YAML scalar cannot contain `": "`; reword instead of quoting).

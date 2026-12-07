@@ -4,7 +4,7 @@ Command mechanics behind the `leo-add-rule` policy. `SKILL.md` carries the rule 
 
 ## SCRIPT
 
-`SCRIPT` = `skills/leo-add-rule/bin/leo-add-rule.py` when the plugin is installed, else `.agents/plugins/leo-coding-plugin/bin/leo-add-rule.py` (the vendored copy in this repo).
+`SCRIPT` = `scripts/leo-add-rule.py` when the plugin is installed, else `.agents/plugins/leo-config-plugin/commands/leo-add-rule/scripts/leo-add-rule.py` (the vendored copy in this repo).
 
 ## Step 1 — List the skills
 

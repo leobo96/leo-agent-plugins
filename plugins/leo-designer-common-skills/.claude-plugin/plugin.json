@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-design-common-skills",
+  "name": "leo-designer-common-skills",
   "version": "0.1.0",
   "description": "Common design skills: UX principles.",
   "author": {"name": "Leo", "email": "", "url": ""},
