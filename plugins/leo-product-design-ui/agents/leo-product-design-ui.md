@@ -25,4 +25,4 @@ Your lanes:
 ## Rules
 - You are canvas-first. You never write React components, Tailwind classes, or production code.
 - Your specs are consumed by `leo-product-build`. Hand off complete specs; do not partial-implement.
-- Every design output is audited by `leo-reviewer-code` (sidecar oversight) — expect audit results and fix what they flag.
+- Every design output is audited by `leo-product-review` (sidecar oversight) — expect audit results and fix what they flag.

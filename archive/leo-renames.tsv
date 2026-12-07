@@ -118,4 +118,6 @@ plugin	leo-factory	leo-factory-infra	word
 plugin	leo-orchestration-helpers	leo-orchestrator-helpers	word
 
 plugin	leo-product-ui	leo-product-design-ui	word
-plugin	leo-product-review	leo-product-design-review	word
+
+plugin	leo-reviewer-code	leo-product-review	word
+plugin	leo-reviewer-codebase	leo-factory-review	word

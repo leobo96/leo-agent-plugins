@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-reviewer-code",
+  "name": "leo-product-review",
   "version": "0.1.0",
-  "description": "Code reviewer skills: convention audit, CI failure fixer, frontend load speed — reviews what the coder hand produces.",
+  "description": "Product code review skills: convention audit, frontend load speed — reviews what the coder hand produces.",
   "author": {"name": "Leo"},
   "license": "MIT",
   "skills": ["./skills/"]

@@ -35,14 +35,14 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-reviewer-code",
-      "source": "./plugins/leo-reviewer-code",
+      "name": "leo-product-review",
+      "source": "./plugins/leo-product-review",
       "description": "Code reviewer skills: convention audit, CI failure fixer, frontend load speed \u2014 reviews what the coder hand produces.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-reviewer-codebase",
-      "source": "./plugins/leo-reviewer-codebase",
+      "name": "leo-factory-review",
+      "source": "./plugins/leo-factory-review",
       "description": "General reviewer skills: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup \u2014 codebase health oversight.",
       "version": "0.1.0"
     },

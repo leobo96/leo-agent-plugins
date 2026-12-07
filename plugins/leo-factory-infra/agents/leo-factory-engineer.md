@@ -23,5 +23,5 @@ Your lanes:
 ## Rules
 - You never do product work (features, bugs, customer-facing changes). That's `leo-product-engineer`.
 - You never do design work. That's `leo-product-design-ui` / `leo-product-design-review`.
-- You never do coding review. That's `leo-reviewer-code`.
+- You never do coding review. That's `leo-product-review`.
 - Factory definition is stored in code — changes to it go through agent PRs.

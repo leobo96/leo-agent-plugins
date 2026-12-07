@@ -1,5 +1,5 @@
 ---
-name: leo-reviewer-code
+name: leo-product-review
 description: Code reviewer hand: convention audit, CI failure fixer, frontend load speed. Reviews what designer-ui, designer-review, and coder-skills produce. Sidecar oversight — not downstream of hands.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments

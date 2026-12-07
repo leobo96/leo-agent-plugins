@@ -36,14 +36,20 @@ plugins = {
         'description': 'Designer hand skills: canvas spec, design critique review, UI motion, prototype design, user journey flow, UX rules.',
         'skills': ['./skills/']
     },
-    'leo-reviewer': {
-        'name': 'leo-reviewer',
-        'description': 'Reviewer sidecar skills: convention audit, CI failure fixer, frontend load speed, monorepo health check, test suite audit, session prompt audit, repo declutter cleanup.',
-        'skills': ['./skills/']
-    },
     'leo-factory-infra': {
         'name': 'leo-factory-infra',
         'description': 'AI factory infrastructure skills: improve skills, change model mix, infrastructure management.',
+        'skills': ['./skills/']
+    },
+
+    'leo-product-review': {
+        'name': 'leo-product-review',
+        'description': 'Product code review skills: convention audit, frontend load speed — reviews what the coder hand produces.',
+        'skills': ['./skills/']
+    },
+    'leo-factory-review': {
+        'name': 'leo-factory-review',
+        'description': 'Factory codebase review skills: test suite audit, monorepo health check, session prompt audit, repo declutter cleanup — codebase health oversight.',
         'skills': ['./skills/']
     },
     'leo-maintainer-operate': {
