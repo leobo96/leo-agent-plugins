@@ -166,14 +166,15 @@ def hook_rows():
     for event, items in hooks.items():
         for item in items:
             for hook in item["hooks"]:
-                m = re.search(r"hooks/([\w./-]+)", hook["command"])
+                m = re.search(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\" ]+)", hook["command"])
                 if not m:
                     continue
                 path = m.group(1)
                 script = os.path.basename(path)
                 purpose = ""
                 if script.endswith(".sh"):
-                    for line in open(os.path.join(ROOT, "hooks", path)).read().split("\n")[1:6]:
+                    resolved = os.path.normpath(os.path.join(ROOT, path))
+                    for line in open(resolved).read().split("\n")[1:6]:
                         if line.startswith("#") and len(line) > 3:
                             purpose = line.lstrip("# ").strip()
                             break

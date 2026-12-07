@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-prereqs.py\" session",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/../../scripts/setup/leo-prereqs.py\" session",
             "timeout": 8
           }
         ]

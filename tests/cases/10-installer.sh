@@ -9,5 +9,5 @@ echo "$out1" | grep -q "CREATE src/shared/schemas/unwrap-nullable.ts" && ok || b
 out2="$(python3 "$SRC/scripts/setup/install-prerequisites/leo-install.py" install unwrap-nullable)"
 echo "$out2" | grep -q "SKIP (exists)" && ok || bad "second install must skip, never overwrite"
 git add tsconfig.json package.json src/shared/schemas/unwrap-nullable.ts
-python3 "$ROOT/hooks/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q "unwrap-nullable" && bad "installed util must be detected" || ok
+python3 "$SRC/scripts/setup/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q "unwrap-nullable" && bad "installed util must be detected" || ok
 python3 "$SRC/scripts/setup/install-prerequisites/leo-install.py" install glossary-module 2>&1 | grep -q "placeholder" && ok || bad "placeholder paths must be refused"

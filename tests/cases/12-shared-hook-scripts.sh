@@ -72,6 +72,6 @@ for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-prod
 done
 jq -e '.hooks.SessionStart' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register session hooks"
 while read -r hookcmd; do
-  hookfile="$(printf '%s' "$hookcmd" | sed -nE 's|.*CLAUDE_PLUGIN_ROOT}/(hooks/[^" ]+).*|\1|p')"
+  hookfile="$(printf '%s' "$hookcmd" | sed -nE 's|.*CLAUDE_PLUGIN_ROOT}/([^" ]+).*|\1|p')"
   [[ -n "$hookfile" && -f "$ROOT/$hookfile" ]] && ok || bad "hooks.json command does not resolve to a script: $hookcmd"
 done < <(jq -r '.. | .command? // empty' "$ROOT/hooks/hooks.json")
