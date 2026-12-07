@@ -3,15 +3,15 @@
 Method and severities come from `SKILL.md` (P0-P3, evidence, merged findings, adversarial stance). This mode fixes the rules it applies and its own score. Read `corpus/corpus`.
 
 ## Independence
-Run in a fresh subagent that saw none of the design work. Brief it with the target, the plan and recorded conflict answers, and the report directory. Never pass your own findings.
+Run in a fresh subagent that saw none of the leo-design work. Brief it with the target, the plan and recorded conflict answers, and the report directory. Never pass your own findings.
 
 ## Setup
 1. Read the project's DESIGN.md rules in full and the plan.
 2. Resolved-conflict decisions are reported under "Decided, not graded down" and checked against their own text. An unrecorded deviation from DESIGN.md is a finding.
-3. Two rules that seem to clash: `corpus-conflict`, scored for neither. Never a design finding.
+3. Two rules that seem to clash: `corpus-conflict`, scored for neither. Never a leo-design finding.
 
 ## Order
-Product index and decisions -> design floor -> design rules (cite rule IDs) -> usability heuristics (Nielsen, with n/a for what a still canvas cannot show) -> score.
+Product index and decisions -> leo-design floor -> leo-design rules (cite rule IDs) -> usability heuristics (Nielsen, with n/a for what a still canvas cannot show) -> score.
 
 Design floor: task completion across screens, touch-target size (the size drawn at the board's own width: a target that is 44px only under a touch-screen media query is not drawn and does not pass), contrast, labels, destructive confirmation drawn (destructive as defined in `corpus/rules/STATES`: a resend that invalidates the old link counts). Any failure is P0.
 
@@ -22,4 +22,4 @@ Every finding: rule ID, board and element or screenshot, fix, confidence. Never 
 ## Score
 See `scoring-canvas`. Score = round(0.5 U + 0.5 C), capped at 59 with any P0. Not comparable with built-UI mode scores.
 
-Baseline file: `design-baseline.json` with `"reviewer": "canvas"`. Stability target: spread of 6 points or less over repeated independent runs.
+Baseline file: `leo-design-baseline.json` with `"reviewer": "canvas"`. Stability target: spread of 6 points or less over repeated independent runs.

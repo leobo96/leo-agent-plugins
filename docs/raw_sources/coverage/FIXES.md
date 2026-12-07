@@ -6,7 +6,7 @@
 - FE-214 -> typescript-core "Comments" (delete history comments you meet)
 - FE-218 -> typescript-core "Comments" (three justified <=2-line cases)
 - FE-219 -> typescript-core "Comments" (comment every non-obvious side effect with the why)
-- FE-220 -> typescript-core "Comments" (design rationale states the constraint, never alternatives)
+- FE-220 -> typescript-core "Comments" (leo-design rationale states the constraint, never alternatives)
 - FE-221 -> typescript-core "Comments" (no reference to the mock/artifact ported from)
 - FE-222 -> typescript-core "Comments" (no JSX-anatomy walkthrough)
 - FE-231 -> core.md + typescript-core "Comments" (approved cast carries invariant comment)

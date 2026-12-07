@@ -21,7 +21,7 @@ Project rules override these wherever they conflict.
 - **Don't force functional style.** Pure functions for small stateless helpers and calculations.
 - **Never put inline copy in components** (rule and glossary layout: `leo-ui-copy-storybook`).
 
-## Object-oriented design
+## Object-oriented leo-design
 - **Prefer OO for core domain concepts and stateful behavior**: model entities, value objects, services, repositories, adapters and policies as classes.
 - **Small, single-responsibility classes; composition over inheritance.**
 - **Interfaces/protocols** for polymorphism and dependency boundaries.
@@ -58,7 +58,7 @@ Project rules override these wherever they conflict.
 
 ## References
 - `references/change-safety-and-refactoring.md`: scoped cleanups, copy-rename scope, not softening signals, async-gate evidence, refactor plan/step workflow, AST codemods.
-- `references/authoring-and-conduct.md`: plan and PR authoring, doc and convention hygiene. Request conduct is in `leo-shared-core-agent-behavior-rules`.
+- `references/authoring-and-conduct.md`: plan and PR authoring, doc and convention hygiene. Request conduct is in `leo-soft-skills-agent-behavior-rules`.
 - `references/forwarder-sweep.md`: the reviewer's mandatory forwarder sweep over added or moved functions.
 
 Repo-specific defaults (module imports, schema nullability, spec location) live in the repo's conventions skill (the Orchestrator `Conventions skill` key).

@@ -109,7 +109,7 @@ The full table is in [docs/raw_sources/layout.md](docs/raw_sources/layout.md); t
 
 | Layer | When | Where |
 |---|---|---|
-| Always loaded | every session | none (rules live in skills: `leo-shared-core-agent-behavior-rules`, `leo-product-eng-typescript-rules`) |
+| Always loaded | every session | none (rules live in skills: `leo-soft-skills-agent-behavior-rules`, `leo-product-eng-typescript-rules`) |
 | On demand | a skill is invoked | `skills/<name>/SKILL.md` |
 | Mechanic | the skill needs it | `skills/<name>/references/`, `skills/<name>/scripts/` |
 | Event-driven | SessionStart, PreToolUse, PostToolUse, Stop, UserPromptSubmit | `hooks/` |
@@ -143,3 +143,51 @@ skills/leo-product-eng-ci-failure-fixer/
 - **The frontmatter constraint is a real constraint.** A colon in a description is not a
   cosmetic problem: it breaks the YAML parse in one harness or fails the repo's own test
   in the other. Reword it.
+
+## Org model: tiered roles with leo-head-of-product routing
+
+The repo's roles follow a tiered organigram. Every role is separate; sub-tier 2 members
+communicate only through `leo-head-of-product` (sub-tier 1). `leo-ctpo` is Tier 2 and
+directs all Tier 3 pillars.
+
+### Tiers
+
+| Tier | Role | Responsibility |
+|------|------|----------------|
+| Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonates each. Directs Tier 3 pillars. |
+| Tier 3 | `leo-head-of-product` | Sub-tier 1. Sole communication hub for the product team. |
+| Tier 3 | `product-qa` | Independent verification, sign-off gate. |
+| Tier 3 | `product-platform` | CI/CD, git flow, SST ops, release & infra. |
+| Tier 3 | `product-operate` | Triage, Dependabot, Sentry, live product ops. |
+
+### Product team sub-hierarchy (under leo-head-of-product)
+
+| Sub-tier | Sub-team | Roles | Edge to hub |
+|----------|----------|-------|-------------|
+| Sub-tier 1 | — | `leo-head-of-product` | — |
+| Sub-tier 2 | PM | `product-leo-pm`, `product-leo-pm-reviewer` | `reports when done` |
+| Sub-tier 2 | Design | `product-leo-design`, `product-leo-design-reviewer` | `reports when done` |
+| Sub-tier 2 | Eng | `product-leo-eng`, `product-leo-eng-reviewer` | `reports when done` |
+
+`leo-head-of-product` directs each sub-tier 2 member (`directs`). Each sub-tier 2 member
+reports to `leo-head-of-product` (`reports when done`). **Zero direct peer-to-peer edges**
+exist among sub-tier 2 members — leo-pm never talks directly to leo-design, leo-eng never talks
+directly to leo-design-reviewer, etc. All internal product-team communication routes through
+`leo-head-of-product`.
+
+### Sidecar reviewers
+
+- `product-leo-pm-reviewer` — sidecar PRD quality review. Shares no skills with PM.
+- `product-leo-design-reviewer` — leo-design critique. Shares leo-design skills with designer.
+- `product-leo-eng-reviewer` — convention audit. Shares leo-eng skills with leo-eng.
+
+Reviewers never write code or merge. Output is audit reports + fix recommendations,
+consumed by the doer. Report verdict to `leo-head-of-product` when review is complete.
+
+### Diagram sources
+
+- `docs/raw_sources/dependency-map.html` — live organigram (edited directly, no rebuild).
+- `docs/raw_sources/use-case-flowchart.html` — workflow routes through `leo-head-of-product`.
+- `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md` — tier model + dependency mismatches (M1–M7).
+- `docs/raw_sources/ORGANOGRAM_CHART.html` — standalone render of the organigram.
+

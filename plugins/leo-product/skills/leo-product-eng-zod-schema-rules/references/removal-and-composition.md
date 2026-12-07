@@ -11,7 +11,7 @@
 ## Adding a field to a live add-command
 - A required add-field breaks BOTH rollout orders: back end first rejects an old client's payload (missing field, 400); front end first fails to parse an old back end's read response. No safe order exists, and unit, component, e2e and type checks all stay green.
 - Ship `.optional()` and coalesce where the entity is built from the raw command: `?? default` when a sensible default exists, `?? null` when "unknown" is a real, distinct state (ask the product owner before assuming a default is correct). Edit commands are already `.partial()`.
-- The read schema stays required (or `.nullable()`) because the producer always emits the key; asymmetry between add-optional and read-required is correct. Flag it in design review for any new field threaded through an existing add command.
+- The read schema stays required (or `.nullable()`) because the producer always emits the key; asymmetry between add-optional and read-required is correct. Flag it in leo-design review for any new field threaded through an existing add command.
 
 ## `unwrapNullable` limits
 - It maps over `schema.shape` at the top level only. A field that is itself an object or union keeps its inner `.nullable()` fields, so `Required.extend(unwrapNullable(Nullable).shape)` can reject input a hand-written command accepts (an omitted inner field).

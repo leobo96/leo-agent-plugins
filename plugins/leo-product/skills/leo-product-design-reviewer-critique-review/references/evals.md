@@ -22,7 +22,7 @@ Each case is a fixture page with a known answer key, in the folder layout `claud
 - **Precision proxy** = 1 − (P0/P1 findings on the clean control). Target 1.0.
 - **Decision respect** = decided items not graded down. Target 1.0.
 - **Verdict accuracy** across cases. Target 1.0.
-- **Score stability** = spread of the design score over 3 runs of the same case. Target ≤ 6 points; more means the scoring rules are too loose.
+- **Score stability** = spread of the leo-design score over 3 runs of the same case. Target ≤ 6 points; more means the scoring rules are too loose.
 - **Cost** = tokens and minutes per run (from the run notification); a rule that doubles cost for no metric gain gets cut.
 
 ### Running it
@@ -37,11 +37,11 @@ A change ships only if no metric drops below target and at least one improves. R
 
 Every real review appends one line per finding (SKILL.md section 9): accepted, rejected (with reason), deferred, or missed (found later by another review or the user).
 
-Every 5 reviews, or when asked "improve the design review skill":
+Every 5 reviews, or when asked "improve the leo-design review skill":
 1. **Acceptance by rule** = accepted / (accepted + rejected). A rule under 70% with ≥5 data points is reworded, demoted a severity, or scoped (which surface/mode it misfires on).
 2. **Misses by lens and rule.** A rule missed twice becomes (a) a checklist item or escalation trigger and (b) a seeded defect in case 1 or a new case, so the benchmark guards it from now on.
 3. **Cross-review agreement.** When two independent reviews ran on the same target (e.g. rendered vs code, or this skill vs emil-ui-review), log the overlap; findings only one lens caught tell you which lens to strengthen.
-4. **Score calibration.** Compare the design score with the user's own verdict ("ship it", "needs work"). Systematic over- or under-scoring means re-anchoring scoring, then re-running Loop A.
+4. **Score calibration.** Compare the leo-design score with the user's own verdict ("ship it", "needs work"). Systematic over- or under-scoring means re-anchoring scoring, then re-running Loop A.
 5. Write the change, run Loop A, record metrics before/after in CHANGELOG.md.
 
 ## What the first data says (26/11/2026, a decided-flow canvas)
@@ -50,4 +50,4 @@ Two independent reviews of the same 10 boards: the rendered gstack-style review 
 
 ## Provenance
 
-Sources, merged and rewritten: impeccable `critique` (Nielsen heuristics, cognitive load, personas, P0–P3), gstack `design-review` v2.0.0 (rendered audit, 10 craft categories, AI-slop score, goodwill, trunk test, fix loop; MIT, © 2026 Garry Tan), `emil-ui-review` (code craft bar, accessibility floor, escalation triggers, Blocked/Ship verdict). Credits in NOTICE.
+Sources, merged and rewritten: impeccable `critique` (Nielsen heuristics, cognitive load, personas, P0–P3), gstack `leo-design-review` v2.0.0 (rendered audit, 10 craft categories, AI-slop score, goodwill, trunk test, fix loop; MIT, © 2026 Garry Tan), `emil-ui-review` (code craft bar, accessibility floor, escalation triggers, Blocked/Ship verdict). Credits in NOTICE.

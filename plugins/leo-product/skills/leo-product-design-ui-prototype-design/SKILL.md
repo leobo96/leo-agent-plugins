@@ -5,7 +5,7 @@ description: Use when asked to prototype a page or feature from meeting notes or
 
 # Prototype a feature
 
-Keys: `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill`, `Issue language`, `Tracker`. One undefined: `leo-shared-core-repo-concepts`.
+Keys: `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill`, `Issue language`, `Tracker`. One undefined: `leo-soft-skills-repo-concepts`.
 
 The output is a Design-type Artifact canvas. The goal is usually *alignment*, not a
 build spec: the team looks at it, argues, and the requirements change. Optimize for
@@ -13,10 +13,10 @@ build spec: the team looks at it, argues, and the requirements change. Optimize 
 
 ## The sequence
 
-1. **Extract requirements. Do not design.**
+1. **Extract requirements. Do not leo-design.**
 2. **Resolve contradictions with the user, one round per dependency layer.**
 3. **Grill before drawing** — the whole open frontier, with recommendations.
-4. **Anchor on the real design system** before writing any markup.
+4. **Anchor on the real leo-design system** before writing any markup.
 5. **Build the canvas.** One artboard per page state.
 6. **Expect the brief to change after they see it.** This is the point.
 
@@ -66,7 +66,7 @@ Ask the whole frontier in one round, numbered, each with a
 recommendation. Respect dependency order — a question whose answer depends on another
 open question belongs in a later round.
 
-**Dispatch scouts for facts while asking.** Questions about the existing design
+**Dispatch scouts for facts while asking.** Questions about the existing leo-design
 language don't block questions about information hierarchy. Run them in parallel.
 
 **When a scout finds something that contradicts a user answer, say so and build both.**
@@ -76,7 +76,7 @@ version, added the alternative as a third artboard. Seeing it beat arguing about
 **When the user picks options that combine badly, flag it before building.** Two
 answers can each be reasonable and still leave a column with one number in it.
 
-## 4. Anchor on the real design system
+## 4. Anchor on the real leo-design system
 Read `references/design-system-anchor.md` before working on this topic.
 
 ## 5. The action-queue page shape

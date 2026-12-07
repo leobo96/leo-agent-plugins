@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-soft-skills",
+  "version": "0.1.0",
+  "description": "Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.",
+  "author": {"name": "Leo"},
+  "license": "MIT",
+  "skills": ["./skills/"],
+  "dependsOn": []
+}

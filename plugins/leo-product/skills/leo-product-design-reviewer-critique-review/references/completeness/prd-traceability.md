@@ -1,6 +1,6 @@
 # Using the PRD as the completeness source
 
-The PRD lists what must exist; the design is the evidence. Trace top-down.
+The PRD lists what must exist; the leo-design is the evidence. Trace top-down.
 
 ## Extract rows (ledger A)
 
@@ -24,17 +24,17 @@ Skip: metrics, risks, dependencies, internal tooling, unless the PRD says the us
 | partial | Some conditions shown; name the missing one |
 | missing | Searched every in-scope board and state, not found |
 | n/a | Not a UI concern (backend rule, data retention, tracking); one-line reason |
-| decided | A recorded decision moved it out of this design (later phase, other canvas, copy owner) |
+| decided | A recorded decision moved it out of this leo-design (later phase, other canvas, copy owner) |
 | out of page | Drawn on another page of the same canvas; cite it, don't count as missing |
 
 ## Decisions and drift
 
 - Read every recorded decision before grading. A decision that changes a requirement updates the row's expectation; cite its ID.
-- When the PRD text and a decision disagree, or a canvas note says a decision is open that the PRD marks decided, record **drift** with both quotes. Drift is a documentation fix, not a design gap, unless the design followed the stale side.
-- Open decisions are not gaps in the design: list the rows they block.
+- When the PRD text and a decision disagree, or a canvas note says a decision is open that the PRD marks decided, record **drift** with both quotes. Drift is a documentation fix, not a leo-design gap, unless the leo-design followed the stale side.
+- Open decisions are not gaps in the leo-design: list the rows they block.
 
 ## Gap classes (borrowed from PRD-vs-delivery reviews)
 
 - **Omission**: the requirement is clear and has no screen. Fix: add the screen/state.
-- **Reasoned change**: the design does it differently and a decision or constraint backs it. Keep; sync the PRD.
-- **Needs a decision**: the design differs and nothing records why, or adding the state needs a product choice. Prepare 2-3 options for the PM.
+- **Reasoned change**: the leo-design does it differently and a decision or constraint backs it. Keep; sync the PRD.
+- **Needs a decision**: the leo-design differs and nothing records why, or adding the state needs a product choice. Prepare 2-3 options for the PM.

@@ -1,8 +1,8 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== vocabulary"
 check "no reference to the old concept-map path" "$(grep -rl 'repo-concepts' "$SRC/plugins" "$SRC/docs" "$SRC/README.md" | wc -l | tr -d ' ')" "0"
-check "vocabulary skill states the undefined-key protocol" "$(grep -c 'A key is undefined' "$(sk leo-shared-core-repo-concepts)/SKILL.md" | tr -d ' ')" "1"
-CONCEPT_KEYS="$(awk -F'|' 'NF>=5 && $3 ~ /`/ {print $3}' "$(sk leo-shared-core-repo-concepts)/references/concepts.md" | grep -o '`[A-Z][A-Za-z0-9 -]*`' | tr -d '`' | sort -u)"
+check "vocabulary skill states the undefined-key protocol" "$(grep -c 'A key is undefined' "$(sk leo-soft-skills-repo-concepts)/SKILL.md" | tr -d ' ')" "1"
+CONCEPT_KEYS="$(awk -F'|' 'NF>=5 && $3 ~ /`/ {print $3}' "$(sk leo-soft-skills-repo-concepts)/references/concepts.md" | grep -o '`[A-Z][A-Za-z0-9 -]*`' | tr -d '`' | sort -u)"
 while read -r file; do
   skill="$(basename "$(dirname "$file")")"
   while read -r key; do

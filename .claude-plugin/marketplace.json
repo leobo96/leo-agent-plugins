@@ -5,8 +5,8 @@
   },
   "plugins": [
     {
-      "name": "leo-shared-core",
-      "source": "./plugins/leo-shared-core",
+      "name": "leo-constitution",
+      "source": "./plugins/leo-constitution",
       "description": "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
       "version": "0.1.0"
     },
@@ -17,15 +17,21 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-tech-lead",
-      "source": "./plugins/leo-tech-lead",
+      "name": "leo-soft-skills",
+      "source": "./plugins/leo-soft-skills",
+      "description": "Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-ctpo",
+      "source": "./plugins/leo-ctpo",
       "description": "Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.",
       "version": "0.1.0"
     },
     {
       "name": "leo-product",
       "source": "./plugins/leo-product",
-      "description": "Product team skills: pm (idea to PRD to tracker), design (canvas specs, UI motion, prototypes, user journeys, UX rules), design-reviewer (design critique), eng (backend and frontend code), eng-reviewer (convention audit, frontend load speed). PM and team-lead impersonate all roles.",
+      "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.",
       "version": "0.1.0"
     },
     {

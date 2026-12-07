@@ -1,8 +1,8 @@
 import json, os
 
 plugins = {
-    'leo-shared-core': {
-        'name': 'leo-shared-core',
+    'leo-constitution': {
+        'name': 'leo-constitution',
         'description': "Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.",
         'skills': ['./skills/']
     },
@@ -11,8 +11,13 @@ plugins = {
         'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
         'skills': ['./commands/']
     },
-    'leo-tech-lead': {
-        'name': 'leo-tech-lead',
+    'leo-soft-skills': {
+        'name': 'leo-soft-skills',
+        'description': 'Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.',
+        'skills': ['./skills/']
+    },
+    'leo-ctpo': {
+        'name': 'leo-ctpo',
         'description': 'Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.',
         'skills': ['./skills/']
     },
@@ -24,7 +29,7 @@ plugins = {
     },
     'leo-product': {
         'name': 'leo-product',
-        'description': 'Product team skills: pm (idea to PRD to tracker), design (canvas specs, UI motion, prototypes, user journeys, UX rules), design-reviewer (design critique), eng (backend and frontend code), eng-reviewer (convention audit, frontend load speed). PM and team-lead impersonate all roles.',
+        'description': 'Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.',
         'skills': ['./skills/']
     },
     'leo-product-operate': {

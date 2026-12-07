@@ -17,7 +17,7 @@
     { "id": "product-engineer", "type": "frontend", "label": "product-engineer", "sublabel": "Fullstack product work", "row": 2, "col": 0 },
     { "id": "platform-engineer", "type": "backend", "label": "platform-engineer", "sublabel": "AI infrastructure mgmt", "row": 2, "col": 4 },
     { "id": "designer-ui", "type": "frontend", "label": "designer-ui", "sublabel": "canvas, UI motion, ux", "row": 3, "col": 0 },
-    { "id": "designer-review", "type": "frontend", "label": "designer-review", "sublabel": "design critique review", "row": 3, "col": 1 },
+    { "id": "designer-review", "type": "frontend", "label": "designer-review", "sublabel": "leo-design critique review", "row": 3, "col": 1 },
     { "id": "coder-skills", "type": "backend", "label": "coder-skills", "sublabel": "Backend, frontend", "row": 3, "col": 2 },
     { "id": "reviewer-code", "type": "security", "label": "reviewer-code", "sublabel": "code reviewer", "row": 3, "col": 3 },
     { "id": "reviewer-codebase", "type": "security", "label": "reviewer-codebase", "sublabel": "general reviewer", "row": 3, "col": 4 },
@@ -49,7 +49,7 @@
   "cards": [
     { "dot": "cyan", "title": "Product engineer", "items": [ "Builds features, fixes bugs through the platform", "Work enters from Slack, Linear/Jira, GitHub PR comments", "All work lands in one central place", "Same layer as designer-ui, designer-review, coder" ] },
     { "dot": "violet", "title": "Platform engineer", "items": [ "Makes the platform itself better (AI infrastructure mgmt, unrelated to product)", "Improves skills, sets context, changes model mix", "Watches productivity: automation, DORA cycle time, spend, LLM-judged scores", "Self-improvement loop: agents propose PRs to change platform definition (stored in code)" ] },
-    { "dot": "emerald", "title": "Designer-UI & Designer-Review (hands)", "items": [ "Same layer as product-engineer — NOT frontend coder", "Designer-UI: canvas specs, UI motion, prototype, user journey, UX rules (canvas-first, no code)", "Designer-Review: design critique review", "Each audited by reviewer-code sidecar" ] },
+    { "dot": "emerald", "title": "Designer-UI & Designer-Review (hands)", "items": [ "Same layer as product-engineer — NOT frontend coder", "Designer-UI: canvas specs, UI motion, prototype, user journey, UX rules (canvas-first, no code)", "Designer-Review: leo-design critique review", "Each audited by reviewer-code sidecar" ] },
     { "dot": "slate", "title": "Coder (hand)", "items": [ "Same layer as product-engineer", "Coder-review + backend, frontend", "FCIS (ddd-cqrs-backend) in core layer — generic per coder" ] },
     { "dot": "rose", "title": "Reviewer-code (sidecar of hands)", "items": [ "Code reviewer: convention audit, CI failure fixer, frontend load speed", "Watches designer-ui, designer-review, coder output", "Not downstream — sidecar oversight" ] },
     { "dot": "orange", "title": "Reviewer-codebase (sidecar of hands)", "items": [ "General reviewer: test suite audit, monorepo health, session prompt audit, declutter", "Codebase health oversight", "Reports to maintainer" ] },

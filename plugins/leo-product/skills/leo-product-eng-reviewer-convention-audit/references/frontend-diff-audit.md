@@ -1,6 +1,6 @@
 # Frontend diff audit
 
-Three passes over the branch diff: **conform** (violations of the skills' rules), **reuse** (hand-rolled UI that an existing design-system primitive covers), **extract** (a repeated pattern worth a component).
+Three passes over the branch diff: **conform** (violations of the skills' rules), **reuse** (hand-rolled UI that an existing leo-design-system primitive covers), **extract** (a repeated pattern worth a component).
 
 Scope: `$ARGUMENTS` if given, else every changed frontend file vs the base branch. `BASE` = the PR base if one is open (`gh pr view --json baseRefName`), else the `Base branch`.
 
@@ -19,7 +19,7 @@ Grep the added lines for candidates, then open each file to confirm. A `+`-line 
 
 ```bash
 git diff origin/$BASE...HEAD -- '*.tsx' | grep -nE '^\+.*<(table|thead|tbody|select|input )'      # raw markup
-git diff origin/$BASE...HEAD -- '*.tsx' | grep -nE '^\+.*<(Card|Link|Button|Typography|Alert)[^>]*className'  # className on design-system parts
+git diff origin/$BASE...HEAD -- '*.tsx' | grep -nE '^\+.*<(Card|Link|Button|Typography|Alert)[^>]*className'  # className on leo-design-system parts
 git diff origin/$BASE...HEAD -- '*.tsx' | grep -nE '^\+.*toLocale'                              # raw formatters
 git diff origin/$BASE...HEAD -- '*.tsx' | grep -nE '^\+.*border-(t|b)\b'                        # hand-rolled dividers
 git diff origin/$BASE...HEAD -- '*.tsx' | grep -nE '^\+.*<ul|<li'                               # raw lists
@@ -43,11 +43,11 @@ Every remaining hunk must be an intended change (import rewrite, injected seam, 
 
 ## Step 3: Reuse pass
 
-Find the design-system package (`rg -l "Typography|NumberText" --glob "**/components/**" -g "!node_modules" | head`) and list its components. Swap hand-rolled constructs for primitives that match on behavior, not name: lists and dividers, tables, number display, form fields, debounce hooks.
+Find the leo-design-system package (`rg -l "Typography|NumberText" --glob "**/components/**" -g "!node_modules" | head`) and list its components. Swap hand-rolled constructs for primitives that match on behavior, not name: lists and dividers, tables, number display, form fields, debounce hooks.
 
 ## Step 4: Extraction pass
 
-Only two things justify a new component: Storybook-worthy states, or a loosely coupled reusable UX pattern (props in, no section knowledge). Reject a thin wrapper `<div className>` with variant props and no states; width and gap that vary on every use are the tell. Accept when the sites are identical modulo data and the component carries an invariant that call sites keep breaking. Build it locally in the module; promote to the design system only when a second unrelated domain needs it. A new component needs a story; behavior beyond rendering is covered by a unit test or a UI spec, not a new component test.
+Only two things justify a new component: Storybook-worthy states, or a loosely coupled reusable UX pattern (props in, no section knowledge). Reject a thin wrapper `<div className>` with variant props and no states; width and gap that vary on every use are the tell. Accept when the sites are identical modulo data and the component carries an invariant that call sites keep breaking. Build it locally in the module; promote to the leo-design system only when a second unrelated domain needs it. A new component needs a story; behavior beyond rendering is covered by a unit test or a UI spec, not a new component test.
 
 ## Step 5: Verify
 

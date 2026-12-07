@@ -6,7 +6,7 @@
 - **A plan that follows an approved spec links it** in one line and does not restate its goal, rationale or data tables. New information (which pattern a task mirrors, exact signatures, commands) still belongs in the plan.
 - **Approving a spec is standing consent to write its plan** as its own file, no re-ask. Starting implementation from the plan is still a separate gate. Requested spec changes cancel the consent until the revised spec is approved.
 - **Never reference local-only or gitignored plan files** in PR descriptions or commit messages; the link 404s. Summarize inline.
-- **Never commit spec, plan or design docs to git,** and skip the "commit the design doc" step of brainstorming/writing-plans flows: plans are working scratch, not history.
+- **Never commit spec, plan or leo-design docs to git,** and skip the "commit the leo-design doc" step of brainstorming/writing-plans flows: plans are working scratch, not history.
 
 ## PRs
 - **Refresh the PR description after each logical chunk**: rewrite it (don't append) so it reflects all current commits and any scope shift: per-chunk summary, a Verification checklist with the latest typecheck/hygiene state, a Commits list (hash plus one-liner).
@@ -19,8 +19,8 @@
 
 ## Plan before code
 
-- **Plan before code, and its small-change exception, are defined in `leo-shared-core-agent-behavior-rules` (Core working agreement).** This skill adds the rules below.
-- **Checkpoint ticket work in `.claude/handoff/<ticket>.md`** in the primary repo (never a worktree that cleanup deletes): done so far, open PRs/branches/worktrees, open design questions, an exact next-step kickoff prompt. Update after each PR.
+- **Plan before code, and its small-change exception, are defined in `leo-soft-skills-agent-behavior-rules` (Core working agreement).** This skill adds the rules below.
+- **Checkpoint ticket work in `.claude/handoff/<ticket>.md`** in the primary repo (never a worktree that cleanup deletes): done so far, open PRs/branches/worktrees, open leo-design questions, an exact next-step kickoff prompt. Update after each PR.
 - **No feature flags, rollout gates or config toggles unless explicitly asked.** Default to YAGNI; ship the change directly.
 - **Refactors don't change behavior**; tests pass before and after. A worthwhile behavior change is proposed separately, never committed inside the refactor.
 - **Refactors stay inside the modules the current PR or ticket touches.** No codebase-wide extension unless asked.

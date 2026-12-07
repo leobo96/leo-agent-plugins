@@ -7,7 +7,7 @@ tools: Read, Grep, Glob, Write, Patch, Bash, Agent, AskUserQuestion, Skill, Todo
 
 # Fold corpus rules into skill references
 
-This command folds rules from any corpus into their owning skill's `references/` as generic rule docs, using the **vocabulary technique** (concepts, not products — see `leo-shared-core-repo-concepts`). It follows the **policy/exec refactor** pattern: `SKILL.md` carries policy, `references/` carries the exec steps.
+This command folds rules from any corpus into their owning skill's `references/` as generic rule docs, using the **vocabulary technique** (concepts, not products — see `leo-soft-skills-repo-concepts`). It follows the **policy/exec refactor** pattern: `SKILL.md` carries policy, `references/` carries the exec steps.
 
 ## What it does
 
@@ -26,7 +26,7 @@ For each source file in the corpus:
 | `scripts/setup/prereqs/inventory/` (folded — all ids now in owning skill `references/`) | `scripts/setup/prereqs/manifest.json` | → `references/<id>.md` | `skills[0]` |
 | `plugins/*/skills/*/references/*.md` | skill's own `SKILL.md` | `references/<name>.md` | skill name |
 | `plugins/*/agents/*.md` | agent's own frontmatter | `agents/<name>.md` | agent name |
-| `plugins/leo-shared-core/hooks/*.sh` | `plugins/leo-shared-core/hooks/hooks.json` | `hooks/*.sh` | hook's mapped skill |
+| `plugins/leo-constitution/hooks/*.sh` | `plugins/leo-constitution/hooks/hooks.json` | `hooks/*.sh` | hook's mapped skill |
 
 ## Vocabulary technique applied
 

@@ -234,7 +234,7 @@ Enforcement caveat: ENFORCED here means a hook, Grit rule or guard-test template
 | BE-223 | SB:9-11 | Sandbox server is a REAL backend (Postgres, Vercel preview), not the in-memory fake | DROPPED-PLANNIX | - | Sandbox-specific architecture |
 | BE-224 | SB:13-15 | backend-guidelines governs the sandbox server; read it manually there | DROPPED-PLANNIX | - | Plannix path-scoping artefact |
 | BE-225 | SB:19 | Postgres not DynamoDB; no @aws-sdk in server/ | DROPPED-PLANNIX | - | Sandbox persistence choice |
-| BE-226 | SB:21-25 | IDocumentRepository key-addressed only; richer query = design conversation, not interface addition | DROPPED-PLANNIX | - | Sandbox kernel-specific interface |
+| BE-226 | SB:21-25 | IDocumentRepository key-addressed only; richer query = leo-design conversation, not interface addition | DROPPED-PLANNIX | - | Sandbox kernel-specific interface |
 | BE-227 | SB:26-28 | Fixed sandbox subject (one pk), no real auth | DROPPED-PLANNIX | - | Sandbox-specific |
 | BE-228 | SB:32 | Node runtime never Edge (pg TCP sockets) | DROPPED-PLANNIX | - | Next/pg sandbox specific |
 | BE-229 | SB:34 | Client code must not import server/ (Biome noRestrictedImports) | DROPPED-PLANNIX | - | Sandbox bundle boundary |

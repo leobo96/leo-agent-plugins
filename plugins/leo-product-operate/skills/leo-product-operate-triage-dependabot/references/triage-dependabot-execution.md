@@ -2,7 +2,7 @@
 
 Command mechanics behind the `leo-product-operate-triage-dependabot` policy. `SKILL.md` carries the guard rails and verdict rules; this file carries the exact shell invocations. All commands are available via `python3 scripts/triage-dependabot.py`.
 
-## Values (from the repo's `## Orchestrator` section via `leo-shared-core-repo-concepts`)
+## Values (from the repo's `## Orchestrator` section via `leo-soft-skills-repo-concepts`)
 
 - **`Base branch`**: the PR target. `gh repo view --json nameWithOwner` gives the repo slug.
 - **`Integration branch`** (optional): Dependabot may target it; use it as `<target>` when set, else the Base branch.

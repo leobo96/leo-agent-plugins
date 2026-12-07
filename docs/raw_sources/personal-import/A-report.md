@@ -96,7 +96,7 @@ Result: 91 rules ported, 0 dropped, 3 ported with trimmed machine detail (marked
 |---|---|
 | Working agreement (5: assumptions, ask when ambiguous, definition of done, tests, small vs large) | EP / Working agreement |
 | Code style (3) | EP / Code style |
-| OOP (7) | EP / Object-oriented design |
+| OOP (7) | EP / Object-oriented leo-design |
 | Architecture (3) | EP / Architecture |
 | Simplicity and scope (5) | EP / Simplicity and scope |
 | Surgical changes (7) | EP / Surgical changes |

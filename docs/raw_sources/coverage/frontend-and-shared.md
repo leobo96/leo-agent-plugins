@@ -6,10 +6,10 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 
 | id | source | rule | status | plugin location | note |
 |---|---|---|---|---|---|
-| FE-001 | fg:16 | Visual values only from DESIGN.md "today in code" sections | PORTED | RC/design-tokens-and-layout.md §Tailwind token traps ("Visual values come only from the shipped design doc") |  |
-| FE-002 | fg:16 | "Decided, rolling out" rows ship only in a whole-app PR naming decision ID | PARTIAL | RC/design-tokens-and-layout.md §Tailwind token traps | Off-limits-until-shipped kept; the whole-app-PR / decision-ID (Migration Rule) mechanism lost |
+| FE-001 | fg:16 | Visual values only from DESIGN.md "today in code" sections | PORTED | RC/leo-design-tokens-and-layout.md §Tailwind token traps ("Visual values come only from the shipped leo-design doc") |  |
+| FE-002 | fg:16 | "Decided, rolling out" rows ship only in a whole-app PR naming decision ID | PARTIAL | RC/leo-design-tokens-and-layout.md §Tailwind token traps | Off-limits-until-shipped kept; the whole-app-PR / decision-ID (Migration Rule) mechanism lost |
 | FE-003 | fg:16 | Redesigned pages behind flags.redesign2026, sibling -2026 folder, no v2 shared copy | DROPPED-PLANNIX | - | Redesign-flag mechanism is Plannix-only |
-| FE-004 | fg:16 | New design decision lands in DESIGN.md in same PR as tokens/components | MISSING | - | Portable "design doc updated with the tokens PR" rule not carried; no stated reason |
+| FE-004 | fg:16 | New leo-design decision lands in DESIGN.md in same PR as tokens/components | MISSING | - | Portable "leo-design doc updated with the tokens PR" rule not carried; no stated reason |
 | FE-005 | fg:11-14 | Enforceable slices live in Biome, pruned from prose once linted | DROPPED-PLANNIX | - | Repo doc-governance note only |
 | FE-006 | fg:20 | No redundant information; cut elements restating a neighbour | PORTED | react-components/SKILL.md §Core rules |  |
 | FE-007 | fg:21 | Shared components do not accept className; use variants, wrapper for layout | PORTED | RC/components.md §Shared primitives |  |
@@ -169,16 +169,16 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 | FE-161 | fg:205 | Don't wrap an existing shared key (back/cancel/save) in a local glossary | PORTED | storybook-and-i18n/SKILL.md §Glossary scoping |  |
 | FE-162 | fg:209 | Nav list starts minimal: Links + aria-current, no badges/progress/navigate prop | PORTED | RC/page-architecture.md §Nav / list components |  |
 | FE-163 | fg:209 | Each app uses its own router Link | PORTED | nextjs/SKILL.md |  |
-| FE-164 | fg:217 | Colors from project token set only (px2-*) | PORTED | RC/design-tokens-and-layout.md §Tokens |  |
-| FE-165 | fg:217 | Text hierarchy tokens default/secondary/muted/subtle; disabled never for readable text | PORTED | RC/design-tokens-and-layout.md §Tokens |  |
-| FE-166 | fg:218 | Spacing uses semantic tokens, never raw numeric Tailwind utilities | PORTED | RC/design-tokens-and-layout.md §Tokens |  |
+| FE-164 | fg:217 | Colors from project token set only (px2-*) | PORTED | RC/leo-design-tokens-and-layout.md §Tokens |  |
+| FE-165 | fg:217 | Text hierarchy tokens default/secondary/muted/subtle; disabled never for readable text | PORTED | RC/leo-design-tokens-and-layout.md §Tokens |  |
+| FE-166 | fg:218 | Spacing uses semantic tokens, never raw numeric Tailwind utilities | PORTED | RC/leo-design-tokens-and-layout.md §Tokens |  |
 | FE-167 | fg:218 | Spacing scale values xxs..5xl | DROPPED-PLANNIX | - | Plannix token scale |
-| FE-168 | fg:219 | Sizing named tokens, never arbitrary max-w-[560px] | PORTED | RC/design-tokens-and-layout.md §Tokens |  |
-| FE-169 | fg:220 | Typography always with preset; never size/weight | PORTED | RC/design-tokens-and-layout.md §Tokens |  |
-| FE-170 | fg:220 | colorScheme only for semantic overrides | PORTED | RC/design-tokens-and-layout.md §Tokens |  |
-| FE-171 | fg:221 | Interactive state selectors use ToggleGroup/RadioGroup | PORTED | RC/design-tokens-and-layout.md §Tokens |  |
-| FE-172 | fg:222 | Dates via date-fns format(); never toLocaleDateString() | PORTED+ENFORCED | RC/design-tokens-and-layout.md §Tokens; biome-plugins/no-locale-string-methods.grit; scripts/check-ts-core.sh |  |
-| FE-173 | fg:226 | New pages declare layout wrapper (getLayout -> ActiveUserLayout) | PORTED | RC/design-tokens-and-layout.md §Layout | Component name generalized |
+| FE-168 | fg:219 | Sizing named tokens, never arbitrary max-w-[560px] | PORTED | RC/leo-design-tokens-and-layout.md §Tokens |  |
+| FE-169 | fg:220 | Typography always with preset; never size/weight | PORTED | RC/leo-design-tokens-and-layout.md §Tokens |  |
+| FE-170 | fg:220 | colorScheme only for semantic overrides | PORTED | RC/leo-design-tokens-and-layout.md §Tokens |  |
+| FE-171 | fg:221 | Interactive state selectors use ToggleGroup/RadioGroup | PORTED | RC/leo-design-tokens-and-layout.md §Tokens |  |
+| FE-172 | fg:222 | Dates via date-fns format(); never toLocaleDateString() | PORTED+ENFORCED | RC/leo-design-tokens-and-layout.md §Tokens; biome-plugins/no-locale-string-methods.grit; scripts/check-ts-core.sh |  |
+| FE-173 | fg:226 | New pages declare layout wrapper (getLayout -> ActiveUserLayout) | PORTED | RC/leo-design-tokens-and-layout.md §Layout | Component name generalized |
 | FE-174 | fg:227 | router.back() only when history guaranteed; give fallback URL | PORTED | RC/page-architecture.md §Routing split; nextjs/SKILL.md |  |
 | FE-175 | fg:231 | Never modify shadcn primitives; neutralize in fe-common wrapper | PORTED | storybook-and-i18n/SKILL.md §shadcn primitives |  |
 | FE-176 | fg:232 | tw-merge override needs same breakpoint (sm:max-w-none) | PORTED | storybook-and-i18n/SKILL.md §shadcn primitives |  |
@@ -204,18 +204,18 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 | FE-196 | fg:258 | sr-only radio/checkbox intercepts clicks, creates phantom scroll | PORTED | RC/react19-and-traps.md §Debugging UI and layout bugs |  |
 | FE-197 | fg:260 | Layout fix removes only offending space; never delete copy/tests | PORTED | RC/react19-and-traps.md §Debugging UI and layout bugs |  |
 | FE-198 | fg:264 | SILENT_FAILURE_TRAPS.md pointer | DROPPED-PLANNIX | - | Repo doc pointer |
-| FE-199 | fg:266 | Neutral palette is project's own, not default Tailwind Gray hexes | PORTED | RC/design-tokens-and-layout.md §Tailwind token traps |  |
-| FE-200 | fg:267 | Undefined colour utility emits no rule (inert, uncaught by tsc/lint) | PORTED | RC/design-tokens-and-layout.md §Tailwind token traps |  |
-| FE-201 | fg:268 | Theme namespace reset reroutes max-w-2xl/text-2xl to spacing/no rule | PORTED | RC/design-tokens-and-layout.md §Tailwind token traps |  |
-| FE-202 | fg:269 | Fields match Buttons' radius; wrapper must override shadcn rounded-lg | PORTED | RC/design-tokens-and-layout.md §Tokens |  |
-| FE-203 | fg:270 | Feedback surfaces -600 on -100 knowingly below WCAG AA; don't "fix" | PORTED | RC/design-tokens-and-layout.md §Tailwind token traps |  |
+| FE-199 | fg:266 | Neutral palette is project's own, not default Tailwind Gray hexes | PORTED | RC/leo-design-tokens-and-layout.md §Tailwind token traps |  |
+| FE-200 | fg:267 | Undefined colour utility emits no rule (inert, uncaught by tsc/lint) | PORTED | RC/leo-design-tokens-and-layout.md §Tailwind token traps |  |
+| FE-201 | fg:268 | Theme namespace reset reroutes max-w-2xl/text-2xl to spacing/no rule | PORTED | RC/leo-design-tokens-and-layout.md §Tailwind token traps |  |
+| FE-202 | fg:269 | Fields match Buttons' radius; wrapper must override shadcn rounded-lg | PORTED | RC/leo-design-tokens-and-layout.md §Tokens |  |
+| FE-203 | fg:270 | Feedback surfaces -600 on -100 knowingly below WCAG AA; don't "fix" | PORTED | RC/leo-design-tokens-and-layout.md §Tailwind token traps |  |
 | FE-204 | fg:270 | -700 step for interactive semantics; keep error_secondary equal to error | DROPPED-PLANNIX | - | Plannix token-step decisions |
-| FE-205 | fg:274 | Time motion with tokens, never literal; nothing above 280ms | PORTED | RC/design-tokens-and-layout.md §Motion |  |
-| FE-206 | fg:274 | Animate transform/opacity only | PORTED | RC/design-tokens-and-layout.md §Motion |  |
-| FE-207 | fg:274 | Reduced motion: CSS global guard, Motion components gate on hook | PORTED | RC/design-tokens-and-layout.md §Motion |  |
-| FE-208 | fg:275 | Page loading belongs to router; no in-page skeleton for awaited data | PORTED | RC/design-tokens-and-layout.md §Motion |  |
-| FE-209 | fg:275 | Non-awaited section reserves final size and fades in at 150ms | PORTED | RC/design-tokens-and-layout.md §Motion |  |
-| FE-210 | fg:275 | Stagger only rare moments, never a daily page | PORTED | RC/design-tokens-and-layout.md §Motion |  |
+| FE-205 | fg:274 | Time motion with tokens, never literal; nothing above 280ms | PORTED | RC/leo-design-tokens-and-layout.md §Motion |  |
+| FE-206 | fg:274 | Animate transform/opacity only | PORTED | RC/leo-design-tokens-and-layout.md §Motion |  |
+| FE-207 | fg:274 | Reduced motion: CSS global guard, Motion components gate on hook | PORTED | RC/leo-design-tokens-and-layout.md §Motion |  |
+| FE-208 | fg:275 | Page loading belongs to router; no in-page skeleton for awaited data | PORTED | RC/leo-design-tokens-and-layout.md §Motion |  |
+| FE-209 | fg:275 | Non-awaited section reserves final size and fades in at 150ms | PORTED | RC/leo-design-tokens-and-layout.md §Motion |  |
+| FE-210 | fg:275 | Stagger only rare moments, never a daily page | PORTED | RC/leo-design-tokens-and-layout.md §Motion |  |
 | FE-211 | cs:7 | Default to zero comments; only for a non-obvious why | PORTED | rules/core.md (Comments) |  |
 | FE-212 | cs:8 | No history in comments (previously/formerly/phase tags) | PORTED+ENFORCED | rules/core.md; scripts/check-ts-core.sh | Hook greps previously/formerly/used to/no longer/migration step only; phase tags (C4), "scheduled for deletion" not caught |
 | FE-213 | cs:8 | One-line history allowed only when it is the reason for a live constraint | MISSING | - | Narrow carve-out absent; core says "never history" |
@@ -225,7 +225,7 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 | FE-217 | cs:10 | Longer prose goes to an architecture doc with one-line pointer; docs under .docs/raw-sources | DROPPED-PLANNIX | - | Doc-location convention repo-specific; hook text keeps generic pointer advice |
 | FE-218 | cs:11 | A <=2-line comment is justified for unnameable why, invariant/workaround/bug-ref, anti-pattern guard | PARTIAL | rules/core.md | Core allows "non-obvious why"; the three concrete justified cases lost |
 | FE-219 | cs:12 | Comment every non-obvious side-effect, explaining why | MISSING | - | Positive duty not carried; core only limits comments |
-| FE-220 | cs:13 | Design rationale states the constraint, never alternatives considered | MISSING | - | No guidance on layout/visual comments; reviewers catch 5-line design essays |
+| FE-220 | cs:13 | Design rationale states the constraint, never alternatives considered | MISSING | - | No guidance on layout/visual comments; reviewers catch 5-line leo-design essays |
 | FE-221 | cs:13 | No references to the mock/artifact a component was ported from in comments | MISSING | - | Same bullet; not carried |
 | FE-222 | cs:13 | No walkthrough of JSX anatomy in comments | MISSING | - | Same bullet; not carried |
 | FE-223 | cs:17 | Enum types come from the const array, never z.infer | PORTED | typescript-core/SKILL.md §Constants and types |  |
@@ -376,7 +376,7 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 | FE-368 | tr:11-16 | tracking.md: Mixpanel useTracking hook, event schemas, non-prod project check | DROPPED-PLANNIX | - | Nothing portable beyond "inject a port", already in logger rule |
 | FE-369 | em:8-15 | email-templates.md: absolute image URLs, no SVG/WebP, Font component, legal footer | DROPPED-PLANNIX | - | Email-client facts portable but not preferences; legal/brand Plannix-only |
 | FE-370 | sb:10-49 | sandbox.md: two tiers, prototype glossary holds literal copy, no locale keys | DROPPED-PLANNIX | - | Sandbox paths; "waives ceremony only, codestyle applies" is portable idea but Plannix-only workflow |
-| FE-371 | si:3-13 | skill-installation.md: weigh context cost; prefer on-demand over always-loaded | DROPPED-PLANNIX | - | Embodied by plugin design (1KB core + on-demand skills, README); no rule text |
+| FE-371 | si:3-13 | skill-installation.md: weigh context cost; prefer on-demand over always-loaded | DROPPED-PLANNIX | - | Embodied by plugin leo-design (1KB core + on-demand skills, README); no rule text |
 
 ## 1. Counts per status (371 rows)
 
@@ -399,7 +399,7 @@ H = a reviewer would catch violations in PRs; M = plausible catch; L = trivia. T
 | id | source | status | rule | what is lost |
 |---|---|---|---|---|
 | FE-215 | cs:9 | PARTIAL | Delete process-narration on sight (diff-narration, restatement, work-marking, scaffolding, hedging) | Five named categories and "on sight, incl. nearby code" lost; only diff narration kept |
-| FE-220 | cs:13 | MISSING | Design rationale states the constraint, never alternatives considered | No guidance on layout/visual comments; reviewers catch 5-line design essays |
+| FE-220 | cs:13 | MISSING | Design rationale states the constraint, never alternatives considered | No guidance on layout/visual comments; reviewers catch 5-line leo-design essays |
 | FE-255 | cs:48 | PARTIAL | Never name constant/API field/glossary/locale key after the UI that renders it | Core lists card/tile/badge/modal; the full banned-noun list, locale-key and wire-field scope, and "renaming a shipped wire field is a migration" lost |
 
 ### Medium
@@ -418,7 +418,7 @@ H = a reviewer would catch violations in PRs; M = plausible catch; L = trivia. T
 | id | source | status | rule | what is lost |
 |---|---|---|---|---|
 | FE-002 | fg:16 | PARTIAL | "Decided, rolling out" rows ship only in a whole-app PR naming decision ID | Off-limits-until-shipped kept; the whole-app-PR / decision-ID (Migration Rule) mechanism lost |
-| FE-004 | fg:16 | MISSING | New design decision lands in DESIGN.md in same PR as tokens/components | Portable "design doc updated with the tokens PR" rule not carried; no stated reason |
+| FE-004 | fg:16 | MISSING | New leo-design decision lands in DESIGN.md in same PR as tokens/components | Portable "leo-design doc updated with the tokens PR" rule not carried; no stated reason |
 | FE-010 | fg:24 | PARTIAL | Typed *.glossary.ts keys; never inline t("glossary:...") strings | Typed glossary const kept; "never inline the namespaced key string at call sites" lost |
 | FE-043 | fg:51 | MISSING | Component's own outline: prefer component variant (Card border_size) over raw class | Portable "variant before raw class for own perimeter"; implied by variants rule but not stated |
 | FE-055 | fg:62 | MISSING | Tables built on @tanstack/react-table with createColumnHelper | Library choice is portable but not stated; may be intentional Plannix-only |

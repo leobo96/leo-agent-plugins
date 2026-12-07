@@ -5,7 +5,7 @@ description: Use when changing a persisted row's stored shape or renaming persis
 
 # Stored-shape migration
 
-Drive the migration for `$ARGUMENTS` (the row or DAO being reshaped). Roles and tools come from the repo's `## Orchestrator` section (`leo-shared-core-repo-concepts`): `<base>`, `<release>` (the branch production ships from), the `Data store` and the `Identity stores`. An undefined key follows `leo-shared-core-repo-concepts`.
+Drive the migration for `$ARGUMENTS` (the row or DAO being reshaped). Roles and tools come from the repo's `## Orchestrator` section (`leo-soft-skills-repo-concepts`): `<base>`, `<release>` (the branch production ships from), the `Data store` and the `Identity stores`. An undefined key follows `leo-soft-skills-repo-concepts`.
 
 ## 0. Spec (local, never committed)
 

@@ -3,7 +3,7 @@
 Which layer covers a behavior, flaky-test policy and how specs get run: `SKILL.md` (Layers, Flaky tests, E2E runs; the only home of those rules).
 
 ## Remaining component tests
-- Component tests (CT) exist only for design-system primitives in the shared UI package, plus legacy ones awaiting retirement (not extended). On a routed page, a routed-flow step or a section of a routed page, a legacy component test keeps only validation gates (error / `aria-invalid` / submit blocked on invalid input) and states the routed app cannot reach (redirect-unreachable prop combos, pre-hydration frames, tracking-callback contracts); the Playwright UI suite covers per-data-state rendering, gating, navigation and payloads.
+- Component tests (CT) exist only for leo-design-system primitives in the shared UI package, plus legacy ones awaiting retirement (not extended). On a routed page, a routed-flow step or a section of a routed page, a legacy component test keeps only validation gates (error / `aria-invalid` / submit blocked on invalid input) and states the routed app cannot reach (redirect-unreachable prop combos, pre-hydration frames, tracking-callback contracts); the Playwright UI suite covers per-data-state rendering, gating, navigation and payloads.
 - Component tests use accessible-name queries (Testing Library), so they survive DOM-shape drift that breaks xpath/CSS locators.
 - "Integration tests" in the frontend means the UI Playwright suite, never a vitest suite.
 
@@ -35,7 +35,7 @@ Which layer covers a behavior, flaky-test policy and how specs get run: `SKILL.m
 - **Sheet/dialog titles gated on viewport**: at a small viewport, so assert `getByRole("dialog")` plus a field label. A header rendered at every viewport (e.g. when `onBack` is passed) makes the title queryable.
 - **Changing callout/info copy**: grep both the message key and the literal string across tests and specs; some assert by key (survives a key-preserving change), some by hardcoded literal (breaks on any change). Removing a callout also breaks tests asserting it renders.
 - **Reveal-on-scroll content in shared-package CT** (mounts at `opacity: 0`, animates in on `IntersectionObserver`): the observer often never fires, so `toBeVisible()` fails on correct content. Assert DOM presence (`expect(await screen.findByText(...)).toBeInTheDocument()`). A value split across sibling text nodes in one element still matches `getByText` on the concatenated text; assert the exact short string to avoid matching similar text.
-- **Playwright locators are user-facing first:** `getByRole` with a name, `getByLabel`, `getByText`, rows via `getByRole("row", { name })`. No CSS or positional `.nth()/.first()/.last()` unless the list repeats by design; add an `aria-label`/`data-testid` in app code only when no accessible name exists, and never a visible label or other visible UI just for a test (use `aria-label`).
+- **Playwright locators are user-facing first:** `getByRole` with a name, `getByLabel`, `getByText`, rows via `getByRole("row", { name })`. No CSS or positional `.nth()/.first()/.last()` unless the list repeats by leo-design; add an `aria-label`/`data-testid` in app code only when no accessible name exists, and never a visible label or other visible UI just for a test (use `aria-label`).
 
 ## Planning and scoring e2e: core, extra, other
 Every e2e test is planned in one class and scored 0-10 by the rubric below (the "E2E spec audit" method). The plan names each test, its class and its target score before any spec is written.

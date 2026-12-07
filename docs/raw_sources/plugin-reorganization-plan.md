@@ -2,7 +2,7 @@
 
 ## Goal
 
-Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Every skill carries the name of its plugin (`leo-[plugin]-[skill]`; product skills prefixed `leo-product-[role]-`), lives in exactly one plugin, and there are no symlinks or duplicates. Reviewer roles (eng-reviewer, design-reviewer) check that conventions are respected; PM and team-lead impersonate all roles.
+Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Every skill carries the name of its plugin (`leo-[plugin]-[skill]`; product skills prefixed `leo-product-[role]-`), lives in exactly one plugin, and there are no symlinks or duplicates. Reviewer roles (leo-eng-reviewer, leo-design-reviewer) check that conventions are respected; PM and leo-head-of-product impersonate all roles.
 
 ## Plugin directory structure
 
@@ -13,22 +13,23 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-platform/` |
 | leo-dev-ex | DevEx | `plugins/leo-dev-ex/` |
 | leo-product-operate | Product Ops / SRE | `plugins/leo-product-operate/` |
-| leo-tech-lead | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-tech-lead/` |
-|| leo-shared-core | Cross-cutting | `plugins/leo-shared-core/` |
+| leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
+| leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
+| leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
 || leo-shared-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-shared-commands/` |
 
-Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-tech-lead`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.
+Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-ctpo`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.
 
 ## Roles inside leo-product
 
 | Role | Agent file |
 |---|---|
-| pm | `plugins/leo-product/agents/pm.md` |
-| design | `plugins/leo-product/agents/design.md` |
-| design-reviewer | `plugins/leo-product/agents/design-reviewer.md` |
-| eng | `plugins/leo-product/agents/eng.md` |
-| eng-reviewer | `plugins/leo-product/agents/eng-reviewer.md` |
-| team-lead | `plugins/leo-product/agents/team-lead.md` (impersonates pm, design, design-reviewer, eng, eng-reviewer) |
+| leo-pm | `plugins/leo-product/agents/leo-pm.md` |
+| leo-design | `plugins/leo-product/agents/leo-design.md` |
+| leo-design-reviewer | `plugins/leo-product/agents/leo-design-reviewer.md` |
+| leo-eng | `plugins/leo-product/agents/leo-eng.md` |
+| leo-eng-reviewer | `plugins/leo-product/agents/leo-eng-reviewer.md` |
+| leo-head-of-product | `plugins/leo-product/agents/leo-head-of-product.md` (impersonates leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer) |
 
 ## Skill rename mapping
 
@@ -37,12 +38,12 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-product-idea-to-prd | leo-product-pm-idea-to-prd |
 | leo-prd-to-tracker-work | leo-product-pm-prd-to-tracker-work |
 | leo-create-tracker-issue | leo-product-pm-create-tracker-issue |
-| leo-design-canvas-spec | leo-product-design-canvas-spec |
+| leo-leo-design-canvas-spec | leo-product-design-canvas-spec |
 | leo-ui-motion-rules | leo-product-design-ui-motion-rules |
-| leo-ui-prototype-design | leo-product-design-ui-prototype-design |
-| leo-user-journey-flow-design | leo-product-design-user-journey-flow-design |
+| leo-ui-prototype-leo-design | leo-product-design-ui-prototype-design |
+| leo-user-journey-flow-leo-design | leo-product-design-user-journey-flow-design |
 | leo-ux-rules | leo-product-design-ux-rules |
-| leo-design-critique-review | leo-product-design-reviewer-critique-review |
+| leo-leo-design-critique-review | leo-product-design-reviewer-critique-review |
 | leo-coder-spec-driven | leo-product-eng-coder-spec-driven |
 | leo-ddd-cqrs-backend | leo-product-eng-ddd-cqrs-backend |
 | leo-serverless-backend | leo-product-eng-serverless-backend |
@@ -83,15 +84,15 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-nonprod-error-triage | leo-product-operate-nonprod-error-triage |
 | leo-triage-dependabot | leo-product-operate-triage-dependabot |
 | leo-write-support-articles | leo-product-operate-write-support-articles |
-| leo-orchestrator-playbook-steps | leo-tech-lead-orchestrator-playbook-steps |
-| leo-orchestrator-sync-personal | leo-tech-lead-orchestrator-sync-personal |
-| leo-skill-policy-exec-refactor | leo-tech-lead-skill-policy-exec-refactor |
-| leo-repo-concepts | leo-shared-core-repo-concepts |
-| leo-agent-behavior-rules | leo-shared-core-agent-behavior-rules |
-| leo-engineer-roles | leo-shared-core-engineer-roles |
-| leo-superpowers-stand-ins | leo-shared-core-superpowers-stand-ins |
+| leo-orchestrator-playbook-steps | leo-manager-playbook |
+| leo-orchestrator-sync-personal | leo-manager-onboard |
+| leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |
+| leo-repo-concepts | leo-soft-skills-repo-concepts |
+| leo-agent-behavior-rules | leo-soft-skills-agent-behavior-rules |
+| leo-engineer-roles | leo-soft-skills-engineer-roles |
+| leo-superpowers-stand-ins | leo-soft-skills-superpowers-stand-ins |
 
-`leo-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
+`leo-dev-ex-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
 
 ## What to touch per skill rename
 
@@ -107,7 +108,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 - `tests/lib.sh` — `SKILL_PLUGINS` array
 - `docs/raw_sources/plugin-reorganization-plan.md` — this file (skill → plugin mapping table)
 - `docs/raw_sources/skills.md` — skill phase groups and role annotations; every skill name listed
-- Agent files — `plugins/leo-tech-lead/agents/leo-tech-lead.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-product/agents/{pm,design,design-reviewer,eng,eng-reviewer,team-lead}.md`
+- Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-product/agents/{leo-pm,leo-design,leo-design-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
 - Shared-command alias files under `plugins/leo-shared-commands/commands/`
 
 ## Verification
@@ -118,5 +119,5 @@ Run `bash tests/run.sh` — only pre-existing failures allowed (`leo-coder-build
 
 - [x] No symlinks
 - [x] No duplication — each skill in exactly one plugin
-- [x] Reviewer checks conventions are respected (eng-reviewer: convention audit + frontend load speed; design-reviewer: design critique)
-- [x] PM and team-lead impersonate all product roles
+- [x] Reviewer checks conventions are respected (leo-eng-reviewer: convention audit + frontend load speed; leo-design-reviewer: leo-design critique)
+- [x] PM and leo-head-of-product impersonate all product roles

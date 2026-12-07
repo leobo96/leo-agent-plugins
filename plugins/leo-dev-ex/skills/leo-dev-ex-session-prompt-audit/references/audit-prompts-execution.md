@@ -12,7 +12,7 @@ Add a projects dir to audit another repo. It scans `~/.claude/projects/<cwd-slug
 
 ## Step 4 — Apply approved edits
 
-Apply approved edits: playbook and agent text under `plugins/leo-core-plugin/`, user-level allowlist and env in `~/.claude/settings.json`, never the repo's `.claude/settings.json`. Commit explicit paths and push; the `leo-core-plugin` plugin repo takes direct pushes, no PR.
+Apply approved edits: playbook and agent text under `plugins/leo-constitution/`, user-level allowlist and env in `~/.claude/settings.json`, never the repo's `.claude/settings.json`. Commit explicit paths and push; the `leo-constitution` plugin repo takes direct pushes, no PR.
 
 ## Ranking criteria
 

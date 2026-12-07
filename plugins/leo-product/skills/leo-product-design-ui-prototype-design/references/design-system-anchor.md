@@ -1,8 +1,8 @@
-# 4. Anchor on the real design system
+# 4. Anchor on the real leo-design system
 
-**Before writing markup**, check whether a design system Artifact exists
+**Before writing markup**, check whether a leo-design system Artifact exists
 (`action: "list"`, `type: "Design System"`). If not, extract the real tokens from the
-codebase with one scoped agent, and offer to create the design-system Artifact so the
+codebase with one scoped agent, and offer to create the leo-design-system Artifact so the
 next prototype starts anchored.
 
 Ask the agent for **values, not component names**: hexes per ramp stop, the type

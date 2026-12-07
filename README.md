@@ -1,18 +1,18 @@
-# leo-shared-core
+# leo-constitution
 
 Leo's infrastructure plugin: hooks, rules, agents, bin scripts, settings, prerequisites, and shared cross-role skills.
 
-Plugins in one marketplace (`leo-local`): `leo-shared-core` (generic, `plugins/leo-shared-core/`). Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-shared-core-repo-concepts`. Slash names: `/leo-shared-core:<skill>`.
+Plugins in one marketplace (`leo-local`): `leo-constitution` (generic, `plugins/leo-constitution/`). Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-soft-skills-repo-concepts`. Slash names: `/leo-constitution:<skill>`.
 
 ## Install from the local checkout
 ```
 claude plugin marketplace add <path-to-this-repo>
-claude plugin install leo-shared-core@leo-local --scope user
+claude plugin install leo-constitution@leo-local --scope user
 ```
 A local-path marketplace serves the working tree, so uncommitted edits go live; do not combine it with `--plugin-dir` for the same plugin.
 
 ## Try it
-`claude --plugin-dir /path/to/leo-shared-core`
+`claude --plugin-dir /path/to/leo-constitution`
 
 ## Docs
 - [Architecture](ARCHITECTURE.md): why the plugin is shaped this way (the policy/mechanism split, one payload for two harnesses)

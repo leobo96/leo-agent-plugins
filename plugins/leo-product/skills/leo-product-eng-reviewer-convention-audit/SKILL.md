@@ -14,7 +14,7 @@ Audits the current git diff against this repo's committed conventions (`CLAUDE.m
 
 - Before opening a PR, or before marking a draft PR ready.
 - When asked to "review my diff", "check conventions", "audit the branch against CLAUDE.md".
-- NOT for design/UX review, NOT for finding logic bugs — scope is convention-conformance only.
+- NOT for leo-design/UX review, NOT for finding logic bugs — scope is convention-conformance only.
 
 ## Procedure
 

@@ -1,13 +1,13 @@
 ---
 name: leo-product-design-reviewer-critique-review
-description: Use when asked for a design review, critique, UI review, design QA, a score or "is this ready" for a screen, flow or prototype, or when checking a design is complete before handoff (designing on a canvas starts in `leo-product-design-ui-prototype-design`).
+description: Use when asked for a leo-design review, critique, UI review, leo-design QA, a score or "is this ready" for a screen, flow or prototype, or when checking a leo-design is complete before handoff (designing on a canvas starts in `leo-product-design-ui-prototype-design`).
 ---
 
 # Design review
 
 Designer-review sub-skill of the designer "hand" (same layer as product-engineer, `Layer 3 — Product, Designer, Coder`). Audited by the reviewer sidecar (`leo-reviewer-skills`), not downstream of hands.
 
-One review, three lenses, one score. You are a senior product designer and a design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; a canvas review showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
+One review, three lenses, one score. You are a senior product designer and a leo-design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; a canvas review showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
 
 
 ## Modes
@@ -15,7 +15,7 @@ One review, three lenses, one score. You are a senior product designer and a des
 | Mode | Use for | Read | Score |
 |---|---|---|---|
 | Generic (default) | any page, URL or diff | this file | `references/scoring.md` |
-| Canvas | still screens on a design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-canvas.md` |
+| Canvas | still screens on a leo-design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-canvas.md` |
 | Built UI | the implemented page with real data, against the canvas | `references/built-ui-mode.md` | `references/scoring-built-ui.md` |
 | Completeness | is every screen, state, click target and PRD requirement present (no taste, no score); run before the review | `references/completeness-mode.md` | three ledgers, no score |
 | Designer | designing canvas screens: plan, reference pass, conflicts, drawing | `references/designer-mode.md` | never scores; an independent review does |
@@ -58,7 +58,7 @@ Then: the cognitive-load checklist (8 items; 0–1 fails low, 2–3 moderate, 4+
 
 ## 6. Code lens (is it built right)
 
-Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in references/code-review.md on sight. When a fix needs a precise value, cite the rule that owns it (WCAG, `leo-product-design-ui-motion-rules`, `leo-product-design-ux-rules` or the design system) instead of inventing one.
+Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in references/code-review.md on sight. When a fix needs a precise value, cite the rule that owns it (WCAG, `leo-product-design-ui-motion-rules`, `leo-product-design-ux-rules` or the leo-design system) instead of inventing one.
 
 State findings in implementation terms (selector, property, value, line). For a prototype, note prototype mechanics (placeholder payment steps, `href="#"` on out-of-scope links, runtime files) without flagging them, and turn behaviour the prototype can't express (focus traps, Escape on a sheet the canvas can't script) into acceptance criteria for the build, graded P2.
 
@@ -75,9 +75,9 @@ Show the arithmetic in the report so a reader can audit it. Never round a score 
 
 ## 8. Report
 
-Write `design-audit-<slug>.md` and `design-baseline.json` (schema in references/scoring.md) in the report directory, then give the user, in chat, in this order:
+Write `leo-design-audit-<slug>.md` and `leo-design-baseline.json` (schema in references/scoring.md) in the report directory, then give the user, in chat, in this order:
 1. **Header:** lenses run, driver, independent or not, what was not rendered or not reachable.
-2. **Verdict and score:** verdict, design score /100 with U and C, AI slop grade, one-line reason.
+2. **Verdict and score:** verdict, leo-design score /100 with U and C, AI slop grade, one-line reason.
 3. **Floor:** each floor check pass/fail.
 4. **Findings**, P0 first, merged across lenses; 5–10 well-evidenced beat 20 vague. Phrase as observation → why it matters → fix.
 5. **Quick wins:** 3–5 highest-impact fixes under 30 minutes each.
@@ -88,7 +88,7 @@ Write `design-audit-<slug>.md` and `design-baseline.json` (schema in references/
 
 ## 9. Feedback capture (feeds the evals)
 
-After the user acts on the report, append one line per finding to `evals/leo-product-design-reviewer-critique-review/feedback.jsonl` in the plugin's source checkout (an installed plugin's cache is lost on update; with no checkout use `~/.claude/leo-design-critique-review-feedback.jsonl`): `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; references/evals.md says how the data is used.
+After the user acts on the report, append one line per finding to `evals/leo-product-design-reviewer-critique-review/feedback.jsonl` in the plugin's source checkout (an installed plugin's cache is lost on update; with no checkout use `~/.claude/leo-leo-design-critique-review-feedback.jsonl`): `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; references/evals.md says how the data is used.
 
 ## 10. Fix loop (only with `--fix` or when the user asks after the report)
 

@@ -56,7 +56,7 @@ Adapter for a vendor (SDK, HTTP API, webhook): read `references/third-party-inte
 - **Never log in the application layer (handlers, flows), above all not once per loop item.** A sweep collects its failures as data and throws one error carrying the ids and error names (no person data); the wiring layer logs once. Logger port, levels and aggregate log: `leo-product-eng-serverless-backend` (Lambda handlers).
 
 ## Before wiring or designing
-Grep a repo's writers and other consumers before wiring it into a new read, trace data provenance before reusing another module's read model, and design from what the frontend caller sends: `references/design-evidence.md`.
+Grep a repo's writers and other consumers before wiring it into a new read, trace data provenance before reusing another module's read model, and leo-design from what the frontend caller sends: `references/design-evidence.md`.
 
 ## Schemas
 - Zod conventions (Base/Read pair, nullable vs optional, command derivation): see the `leo-product-eng-zod-schema-rules` skill. Enum and constant naming: `leo-product-eng-typescript-rules`.

@@ -1,6 +1,6 @@
 ---
 name: leo-extract-components
-description: Use when extracting reusable components or design tokens from an app codebase — alias for the `leo-product-eng-extract-components` skill; see that skill for full rules, steps and output.
+description: Use when extracting reusable components or leo-design tokens from an app codebase — alias for the `leo-product-eng-extract-components` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 ---
 

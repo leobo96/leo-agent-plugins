@@ -1,4 +1,4 @@
-# Screen composition and design pages
+# Screen composition and leo-design pages
 
 ## Minimal screens
 - **A screen holds only what the user needs to take the action**: inputs, the decision data, the primary CTA. No intro copy, decorative marks, summaries, charts or explainers by default.

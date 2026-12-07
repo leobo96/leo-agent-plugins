@@ -13,7 +13,7 @@ Adapted from impeccable's critique reference.
 | 5 | Error prevention | Confirmation before destructive actions, constraints, smart defaults, clear labels | Errors nearly impossible |
 | 6 | Recognition over recall | Visible options, contextual hints, labels on icons, nothing to remember between screens | Nothing to memorize |
 | 7 | Flexibility and efficiency | Shortcuts, bulk actions, smart defaults, alternative paths | Multiple paths, power features that don't burden novices |
-| 8 | Aesthetic and minimalist design | Only what's needed, clear hierarchy, purposeful color | Every element earns its place |
+| 8 | Aesthetic and minimalist leo-design | Only what's needed, clear hierarchy, purposeful color | Every element earns its place |
 | 9 | Error recovery | Plain-language errors near the source, the fix included, work preserved | Pinpoints issue, suggests fix, keeps work |
 | 10 | Help and documentation | Contextual help at decision points, task-focused | Right info at the right moment |
 

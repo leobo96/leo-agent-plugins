@@ -6,7 +6,7 @@ argument-hint: '[integration | merged]   (default: base to release)'
 
 # Promotion PR
 
-Roles come from the repo's `## Orchestrator` section (`leo-shared-core-repo-concepts`). `$ARGUMENTS` empty: **Open/update** with `BASE=<Release branch>`, `HEAD=<Base branch>`. `integration`: **Open/update** with `BASE=<Base branch>`, `HEAD=<Integration branch>`. `merged`: **After merge** (release promotions only). Anything else, or a missing role: ask which is meant.
+Roles come from the repo's `## Orchestrator` section (`leo-soft-skills-repo-concepts`). `$ARGUMENTS` empty: **Open/update** with `BASE=<Release branch>`, `HEAD=<Base branch>`. `integration`: **Open/update** with `BASE=<Base branch>`, `HEAD=<Integration branch>`. `merged`: **After merge** (release promotions only). Anything else, or a missing role: ask which is meant.
 
 Hard limits, whichever mode runs:
 - Never `gh pr ready`, never watch the promotion's checks, and never merge it. A release merge triggers a deploy, and its timing is the developer's call (the same holds for integration to base).

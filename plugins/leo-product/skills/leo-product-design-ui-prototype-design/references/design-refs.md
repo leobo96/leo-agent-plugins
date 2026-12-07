@@ -1,9 +1,9 @@
 # Design references
 
-Input: what to design (the argument).
+Input: what to leo-design (the argument).
 
 ## Steps
-1. Read the repo's product and design docs (`Product knowledge` and `Design system doc`, when set) so the search matches the product.
+1. Read the repo's product and leo-design docs (`Product knowledge` and `Design system doc`, when set) so the search matches the product.
 2. Run all searches in one message, both tools, with the same `task_intent` (`output_destination: code`):
    - For example Mobbin: `search_screens` with `platform: ios`, and `search_sections` for website parts (footers, headers). One screen or pattern per query, no style words like "modern" or "clean".
    - For example Refero: `refero_search_screens` for `ios` and for `web`. Use `refero_search_styles` only when the question is visual direction.
@@ -14,7 +14,7 @@ Input: what to design (the argument).
 Show every reference tool's `ai_usage_notice` (for example Mobbin's) word for word when one is returned.
 
 - **Show options before building, with the reference screens beside them,** then prototype early and visually: people react to something on screen better than to a description.
-- **Short fragments mid-conversation ("minimal", "just the link") are design preferences first.** Save them to the repo's `Product knowledge` doc; ask only when the scope is truly unclear.
+- **Short fragments mid-conversation ("minimal", "just the link") are leo-design preferences first.** Save them to the repo's `Product knowledge` doc; ask only when the scope is truly unclear.
 
 ## References
 - the `research-method` reference: the reference-first method (layers, rules, flow) for new screens, redesigns and landing pages.

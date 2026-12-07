@@ -25,7 +25,7 @@ Nielsen's 10 heuristics, each 0–4 (guide in usability). U = total / applicable
 - A finding lowers the heuristic it violates: a P0 or P1 caps that heuristic at 2, a P2 at 3.
 - Anchors: 4 = genuinely excellent, nothing to add; 3 = good, minor gaps; 2 = partial, real gaps; 1 = mostly failing; 0 = absent. Most real interfaces land at 50–80%.
 
-## 3. Craft C (from gstack design-review)
+## 3. Craft C (from gstack leo-design-review)
 
 Ten categories, each starts at A. Each P0 or P1 in the category drops one letter, each P2 half a letter, P3 nothing; floor F.
 
@@ -43,7 +43,7 @@ Letter → points: A 100 · A− 95 · B+ 90 · B 85 · B− 80 · C+ 75 · C 70
 | Content & microcopy | 10% |
 | AI slop | 5% |
 | Motion | 5% |
-| Performance as design | 5% |
+| Performance as leo-design | 5% |
 
 C = Σ weight × points. A category with nothing to judge (no motion at all and none needed) scores A, not n/a; missing motion that IS needed is a finding.
 
@@ -69,7 +69,7 @@ Prototype ceiling: a clickable prototype rarely exceeds ~90 because some heurist
 
 ## 5. Baseline file
 
-`design-baseline.json`, written each run, read for regression:
+`leo-design-baseline.json`, written each run, read for regression:
 
 ```json
 {

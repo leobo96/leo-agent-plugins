@@ -7,7 +7,7 @@ description: Use when creating a new web app that the main app sends users to (i
 
 A satellite app is a separate deployment the main app hands users to. Everything below is about making that hand-off correct in **every stage**, not just the first one you test.
 
-## The rule that decides the design
+## The rule that decides the leo-design
 
 **The satellite learns its stage from its own env, never from the visitor.** A hand-off link carries no stage, and the two apps are different origins, so no session crosses. If one satellite deployment serves every stage, it talks to one backend, so prod users end up on staging data. Each stage therefore needs its own satellite address with its own backend env.
 

@@ -1,5 +1,5 @@
 ## Setup
-- Stage = `$ARGUMENTS`. Keys come from the repo's `## Orchestrator` section (`leo-shared-core-repo-concepts`): `Infra build command` (for example `sst build --stage <stage>`), `Cloud region`, `Cloud account check`; a missing key means ask once.
+- Stage = `$ARGUMENTS`. Keys come from the repo's `## Orchestrator` section (`leo-soft-skills-repo-concepts`): `Infra build command` (for example `sst build --stage <stage>`), `Cloud region`, `Cloud account check`; a missing key means ask once.
 - Report each gate PASS/FAIL with the command and output; stop at the first FAIL.
 
 ## Gates

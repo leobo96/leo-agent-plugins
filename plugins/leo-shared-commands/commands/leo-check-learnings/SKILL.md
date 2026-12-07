@@ -14,7 +14,7 @@ Scan the session for, in this order:
 1. **Corrections.** Every redirect, revert, rejected approach, "no, I meant", repeated re-ask.
    Each is the highest-signal learning. State the why.
 2. **Short or ambiguous user messages** ("minimal", "just X", a one-word reply). Did I read
-   the scope right? A fragment is usually a preference about the whole product or design,
+   the scope right? A fragment is usually a preference about the whole product or leo-design,
    not only the last thing I wrote. If I guessed the scope, say so and record the real one.
 3. **Confirmed approaches** the developer approved without pushback.
 4. **Surprises**: a command, tool or site that behaved unexpectedly, and the fix.

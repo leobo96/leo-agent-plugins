@@ -1,11 +1,11 @@
 ---
 name: leo-product-design-user-journey-flow-design
-description: Use when asked to design an interaction flow (user journey with states, transitions and edge cases) before any implementation. Outputs a flow spec that leo-coder-skills:leo-product-eng-app-routing-rules can build from.
+description: Use when asked to leo-design an interaction flow (user journey with states, transitions and edge cases) before any implementation. Outputs a flow spec that leo-product:leo-product-eng-app-routing-rules can build from.
 ---
 
-# Interaction flow design
+# Interaction flow leo-design
 
-Produce an **interaction flow spec** — the states, transitions and edge cases of a user journey — that `leo-coder-skills:leo-product-eng-app-routing-rules` (navigation) and `leo-orchestrator-skills:leo-product-eng-coder-spec-driven` (behavior) can implement.
+Produce an **interaction flow spec** — the states, transitions and edge cases of a user journey — that `leo-product:leo-product-eng-app-routing-rules` (navigation) and `leo-ctpo:leo-product-eng-coder-spec-driven` (behavior) can implement.
 
 ## Output shape
 
@@ -20,7 +20,7 @@ Deliver a flow document with these sections:
 
 ## Consent boundary
 
-This skill writes flow specifications only. It never edits application code. If the user wants the flow turned into routes, hand it to `leo-coder-skills:leo-product-eng-app-routing-rules`. Never do both in the same turn unless the user asks.
+This skill writes flow specifications only. It never edits application code. If the user wants the flow turned into routes, hand it to `leo-product:leo-product-eng-app-routing-rules`. Never do both in the same turn unless the user asks.
 
 ## References
 

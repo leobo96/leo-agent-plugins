@@ -1,6 +1,6 @@
-# Reference-first design method
+# Reference-first leo-design method
 
-Use when a design task goes beyond a reference lookup: new screens, redesigns, landing pages.
+Use when a leo-design task goes beyond a reference lookup: new screens, redesigns, landing pages.
 
 ## Layers
 - **Styles:** visual direction and taste.
@@ -9,7 +9,7 @@ Use when a design task goes beyond a reference lookup: new screens, redesigns, l
 Combine them: direction from styles, patterns from screens, order from flows.
 
 ## Rules
-- Research before design. Ground every major visual, layout, content and interaction decision in a reference, the brief, or a craft rule; never in vibe memory.
+- Research before leo-design. Ground every major visual, layout, content and interaction decision in a reference, the brief, or a craft rule; never in vibe memory.
 - Study several references and synthesize a new direction. Never copy one.
 - When references conflict, pick one dominant direction and keep its sharp traits. Do not average into a safe middle; secondary references add narrow details only.
 - Keep token meanings: a colour, font, radius or shadow used for one role in a reference is used only for that role, or omitted.
@@ -20,7 +20,7 @@ Combine them: direction from styles, patterns from screens, order from flows.
 1. **Brief** in one line: designing X for Y on platform Z; ask only for what would change the result (audience, goal, feeling, constraints, whether to go straight to code).
 2. **Research** with the layers above, then drop off-target results.
 3. **Synthesize** into a concept, token direction and a decision ledger (decision, source, adaptation).
-4. **Lock a target** before building: a provided visual, an existing design-system target, a chosen mockup, or an approved reference-locked direction. A brief alone is not a build target.
+4. **Lock a target** before building: a provided visual, an existing leo-design-system target, a chosen mockup, or an approved reference-locked direction. A brief alone is not a build target.
 5. **Build, then compare** the rendered result to the locked target and fix actionable drift before handoff.
 
 Generate images only when it changes the outcome (exploration, difficult assets), not for small fixes or code-native UI.

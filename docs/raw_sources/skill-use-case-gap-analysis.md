@@ -54,7 +54,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `leo-dev-ex-add-rule` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
-| Set context | Shape what agents know | `leo-shared-core-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
+| Set context | Shape what agents know | `leo-soft-skills-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
 | Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the platform. |
 
 **Gaps:** 2 (Improve skills, Change model mix)
@@ -135,7 +135,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 ### All Partials (4 steps with partial coverage)
 
-1. **Set context** (Factory · Improve Factory) — `leo-shared-core-agent-behavior-rules` partially covers
+1. **Set context** (Factory · Improve Factory) — `leo-soft-skills-agent-behavior-rules` partially covers
 2. **DORA cycle time** (Factory · Watch Productivity) — `leo-product-eng-ci-failure-fixer` partially covers
 3. **Agent PRs** (Factory · Self-Improvement) — `leo-dev-ex-add-rule` partially covers
 4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `leo-platform-sst-stage-ops` partially covers
@@ -156,7 +156,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Extend | For partial | How |
 |---|---|---|
-| `leo-shared-core-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
+| `leo-soft-skills-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
 | `leo-product-eng-ci-failure-fixer` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
 | `leo-dev-ex-add-rule` | Agent PRs | Frame as factory self-improvement PR generation |
 | `leo-platform-sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |

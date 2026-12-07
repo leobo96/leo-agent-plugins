@@ -107,6 +107,13 @@ skill	retarget-branch	leo-retarget-branch	word
 
 plugin	leo-core	leo-shared-core	word
 plugin	leo-commands	leo-shared-commands	word
+plugin	leo-shared-core	leo-constitution	word
+skill	leo-shared-core-agent-behavior-rules	leo-soft-skills-agent-behavior-rules	word
+skill	leo-shared-core-engineer-roles	leo-soft-skills-engineer-roles	word
+skill	leo-shared-core-repo-concepts	leo-soft-skills-repo-concepts	word
+skill	leo-shared-core-superpowers-stand-ins	leo-soft-skills-superpowers-stand-ins	word
+skill	leo-ctpo-orchestrator-sync-personal	leo-manager-onboard	word
+skill	leo-ctpo-orchestrator-playbook-steps	leo-manager-playbook	word
 plugin	leo-orchestrator	leo-orchestrator-plan	word
 plugin	leo-coder	leo-coder-build	word
 plugin	leo-maintainer	leo-maintainer-operate	word

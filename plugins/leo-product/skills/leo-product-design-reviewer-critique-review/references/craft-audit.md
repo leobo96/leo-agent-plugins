@@ -1,6 +1,6 @@
 # Craft audit: Persuade pages and redesigns
 
-Mirror of gstack design-review `sections/craft-audit.md` (MIT; gstack adapted it from Elaya's redesign-skill and ai-design-skills, MIT, © 2026 Elaya). Run it on every Persuade page, or when the user asked for a redesign or craft audit. gstack's `gstack-design-lint` is not available: judge these by eye and say so.
+Mirror of gstack leo-design-review `sections/craft-audit.md` (MIT; gstack adapted it from Elaya's redesign-skill and ai-leo-design-skills, MIT, © 2026 Elaya). Run it on every Persuade page, or when the user asked for a redesign or craft audit. gstack's `gstack-leo-design-lint` is not available: judge these by eye and say so.
 
 ## What to check
 

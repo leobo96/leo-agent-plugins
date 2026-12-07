@@ -9,11 +9,11 @@ disable-model-invocation: true
 
 Add this rule: $ARGUMENTS
 
-`SCRIPT` = `scripts/leo-dev-ex-add-rule.py` when the plugin is installed, else `.agents/plugins/leo-core-plugin/commands/leo-dev-ex-add-rule/scripts/leo-dev-ex-add-rule.py` (the vendored copy in this repo).
+`SCRIPT` = `scripts/leo-dev-ex-add-rule.py` when the plugin is installed, else `.agents/plugins/leo-constitution/commands/leo-dev-ex-add-rule/scripts/leo-dev-ex-add-rule.py` (the vendored copy in this repo).
 
 ## Steps
 
-1. Pick the target. List the skills (`find skills -name SKILL.md`, or `.agents/plugins/leo-core-plugin/skills` and `.agents/skills`) and the `##` headings of the best match.
+1. Pick the target. List the skills (`find skills -name SKILL.md`, or `.agents/plugins/leo-constitution/skills` and `.agents/skills`) and the `##` headings of the best match.
    - A rule of the user's general preference goes to a `leo-*` skill. The script edits the plugin source (set `LEO_PLUGIN_DIR` to the plugin checkout when running from the vendored copy) and the repo's vendored copy, so they stay identical.
    - A rule specific to this repo goes to a repo-only skill under `.agents/skills/` (for example `<repo>-conventions`), never to a `leo-*` skill.
    The rule is one imperative bullet in the skill's voice: bold lead phrase, then the why in one clause, no history, at most 2 lines.

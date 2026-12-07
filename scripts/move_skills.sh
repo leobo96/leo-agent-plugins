@@ -2,20 +2,20 @@
 set -e
 cd /Users/leobo/Desktop/Repos/leo-agent-plugins
 
-echo "=== Moving skills from leo-core-plugin/skills/ → leo-shared-core/skills/ ==="
-git mv plugins/leo-core-plugin/skills/leo-shared-core-repo-concepts plugins/leo-shared-core/skills/
-git mv plugins/leo-core-plugin/skills/leo-product-eng-typescript-rules plugins/leo-shared-core/skills/
-git mv plugins/leo-core-plugin/skills/leo-shared-core-agent-behavior-rules plugins/leo-shared-core/skills/
-git mv plugins/leo-core-plugin/skills/leo-skill-discovery-installer plugins/leo-shared-core/skills/
-git mv plugins/leo-core-plugin/skills/leo-shared-core-engineer-roles plugins/leo-shared-core/skills/
+echo "=== Moving skills from leo-core-plugin/skills/ → leo-constitution/skills/ ==="
+git mv plugins/leo-core-plugin/skills/leo-soft-skills-repo-concepts plugins/leo-constitution/skills/
+git mv plugins/leo-core-plugin/skills/leo-product-eng-typescript-rules plugins/leo-constitution/skills/
+git mv plugins/leo-core-plugin/skills/leo-soft-skills-agent-behavior-rules plugins/leo-constitution/skills/
+git mv plugins/leo-core-plugin/skills/leo-skill-discovery-installer plugins/leo-constitution/skills/
+git mv plugins/leo-core-plugin/skills/leo-soft-skills-engineer-roles plugins/leo-constitution/skills/
 
 echo "=== Moving skills from leo-orchestrator-skills/skills/ ==="
 git mv plugins/leo-orchestrator-skills/skills/leo-product-pm-idea-to-prd plugins/leo-product/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-product-pm-prd-to-tracker-work plugins/leo-product/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-product-eng-coder-spec-driven plugins/leo-product/skills/
-git mv plugins/leo-orchestrator-skills/skills/leo-tech-lead-orchestrator-playbook-steps plugins/leo-tech-lead/skills/
-git mv plugins/leo-orchestrator-skills/skills/leo-tech-lead-orchestrator-sync-personal plugins/leo-tech-lead/skills/
-git mv plugins/leo-orchestrator-skills/skills/leo-tech-lead-skill-policy-exec-refactor plugins/leo-tech-lead/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-manager-playbook plugins/leo-ctpo/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-manager-onboard plugins/leo-ctpo/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-dev-ex-skill-policy-exec-refactor plugins/leo-ctpo/skills/
 
 echo "=== Moving skills from leo-designer-skills/skills/ → leo-designer/skills/ ==="
 git mv plugins/leo-designer-skills/skills/leo-product-design-canvas-spec plugins/leo-designer/skills/
@@ -47,7 +47,7 @@ git mv plugins/leo-coder-skills/skills/leo-product-eng-coding-principles plugins
 git mv plugins/leo-coder-skills/skills/leo-platform-git-flow-release plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-platform-retarget-branch plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-shell-command-safety plugins/leo-shared-commands/commands/
-git mv plugins/leo-coder-skills/skills/leo-shared-core-superpowers-stand-ins plugins/leo-shared-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-soft-skills-superpowers-stand-ins plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-write-team-messages plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-product-eng-zod-schema-rules plugins/leo-shared-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-product-eng-satellite-app-handoff plugins/leo-shared-commands/commands/

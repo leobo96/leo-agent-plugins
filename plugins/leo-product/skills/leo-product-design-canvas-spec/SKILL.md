@@ -1,13 +1,13 @@
 ---
 name: leo-product-design-canvas-spec
-description: Use when asked to design a canvas component before any implementation - specify slots, props, responsive behavior, variants and edge cases as a consumable canvas spec. Outputs a design document, never source code.
+description: Use when asked to leo-design a canvas component before any implementation - specify slots, props, responsive behavior, variants and edge cases as a consumable canvas spec. Outputs a leo-design document, never source code.
 ---
 
-# Canvas component design
+# Canvas component leo-design
 
 Same layer as product-engineer (`Layer 3 — Product, Designer, Coder`). Part of the designer "hand" that product-engineer feeds; its review sub-skill `leo-product-design-reviewer-critique-review` is audited by the reviewer sidecar.
 
-Produce a **canvas spec** that an implementation skill (`leo-coder-skills:leo-product-eng-react-component-rules`, `leo-coder-skills:leo-product-eng-app-routing-rules`) can build from.
+Produce a **canvas spec** that an implementation skill (`leo-product:leo-product-eng-react-component-rules`, `leo-product:leo-product-eng-app-routing-rules`) can build from.
 
 ## Output shape
 
@@ -22,9 +22,9 @@ Deliver a canvas document with these sections, in order:
 
 ## Consent boundary
 
-This skill writes design documents only. It never edits application code. If the user wants the canvas spec turned into components, hand it to `leo-coder-skills:leo-product-eng-react-component-rules` (for React) or `leo-coder-skills:leo-product-eng-app-routing-rules` (for navigation). Never do both in the same turn unless the user asks.
+This skill writes leo-design documents only. It never edits application code. If the user wants the canvas spec turned into components, hand it to `leo-product:leo-product-eng-react-component-rules` (for React) or `leo-product:leo-product-eng-app-routing-rules` (for navigation). Never do both in the same turn unless the user asks.
 
 ## References
 
 - `references/canvas-spec-template.md` — the fill-in template
-- `references/component-token-conventions.md` — token naming rules shared with `leo-core-plugin:leo-product-eng-typescript-rules`
+- `references/component-token-conventions.md` — token naming rules shared with `leo-product:leo-product-eng-typescript-rules`

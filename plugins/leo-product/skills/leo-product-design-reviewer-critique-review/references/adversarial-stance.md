@@ -1,6 +1,6 @@
 # 1b. Adversarial stance
 
-The reviewer's job is to break the design, not to confirm it. Brief every reviewer (and hold yourself) to this:
+The reviewer's job is to break the leo-design, not to confirm it. Brief every reviewer (and hold yourself) to this:
 
 1. **Hunt, don't audit.** For each screen ask "how does this fail?" before "is this fine?": worst-case data (longest name, 0 and 100 items, wrong locale, slow or failed network), the unhappy path of every control, a user who is hurried, distracted, on a phone, one-handed, with a screen reader or keyboard only, and one who ignores the intended order.
 2. **Attack the clicks.** Press every button and link in order, including Escape, Back, double-tap, reload mid-flow and re-entry from a copied link. A control that goes nowhere, a state that can't be left or a dead end is a finding.

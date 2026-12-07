@@ -1,8 +1,8 @@
 # Rendered lens checklist (10 craft categories, ~80 items)
 
-From gstack design-review's methodology and hard rules (MIT, © 2026 Garry Tan). Apply on every screen in scope. Each finding: severity P0–P3 (SKILL.md section 3) + one of the 10 categories below, which are the craft categories scored in scoring.
+From gstack leo-design-review's methodology and hard rules (MIT, © 2026 Garry Tan). Apply on every screen in scope. Each finding: severity P0–P3 (SKILL.md section 3) + one of the 10 categories below, which are the craft categories scored in scoring.
 
-## Rendered design-system probe
+## Rendered leo-design-system probe
 
 Run in the page (Chrome `javascript_tool`, Playwright `browser_evaluate`; inside the artboard frame when reachable, else read its CSS):
 
@@ -22,7 +22,7 @@ Start at 70/100. Drains: hidden info the user wants −15; interstitials or forc
 ## Classify first
 
 Name the mode before judging a pixel. The mode is what the visitor's win looks like on THIS surface, not what the product is.
-- **PERSUADE** (landing, marketing, pricing, campaigns): they decide and act; design is the product. Apply Landing page rules.
+- **PERSUADE** (landing, marketing, pricing, campaigns): they decide and act; leo-design is the product. Apply Landing page rules.
 - **OPERATE** (app UI: dashboards, settings, editors, tools): they finish a task; scanability and native expectations beat expression. Apply App UI rules.
 - **READ** (docs, articles, guides, changelogs): they understand something. Apply Read rules.
 - **EXPERIENCE** (portfolios, galleries): they are inside the work. Apply Experience rules.
@@ -48,7 +48,7 @@ Name the mode before judging a pixel. The mode is what the visitor's win looks l
 - No banned fonts (Papyrus, Comic Sans, Lobster, Impact, Jokerman, Bleeding Cowboys, Permanent Marker, Bradley Hand, Brush Script, Hobo, Trajan, Raleway, Clash Display, Courier New)
 - Overused display face (Inter, Roboto, Arial, Helvetica, Open Sans, Lato…) → `[overused-font]`; as body/UI on Operate or Read it passes when DESIGN.md says so
 - Curly quotes, `…` not `...`
-- Body ≥16px (app UI at 14px passes when the design system sets it); captions/labels ≥12px
+- Body ≥16px (app UI at 14px passes when the leo-design system sets it); captions/labels ≥12px
 
 ## 3. Color & contrast
 _Token contrast, focus rings, states, spacing/radius scales, motion timing and touch sizes come from the component library; see the `setup` reference item 6. Judge only what composition adds._
@@ -75,7 +75,7 @@ _Token contrast, focus rings, states, spacing/radius scales, motion timing and t
 - **Mindless choice audit:** every decision point is an obvious click; one that needs thought is HIGH
 
 ## 6. Responsive
-- Mobile layout makes design sense, not stacked desktop columns
+- Mobile layout makes leo-design sense, not stacked desktop columns
 - No horizontal scroll at any width
 - Images responsive (srcset/sizes/containment)
 - Navigation collapses appropriately
@@ -94,7 +94,7 @@ _Token contrast, focus rings, states, spacing/radius scales, motion timing and t
 - Loading text ends in `…`
 - Destructive actions confirm or offer undo
 - Happy talk: flag it and report "This page has X words. Y (Z%) are happy talk."
-- Instructions longer than one sentence mean the design failed: flag both
+- Instructions longer than one sentence mean the leo-design failed: flag both
 
 ## 9. AI slop
 The test: would a human designer at a respected studio ship this?
@@ -104,7 +104,7 @@ The test: would a human designer at a respected studio ship this?
 - Everything centered
 - One bubbly radius on everything
 - Decorative blobs, floating circles, wavy dividers
-- Emoji as design elements
+- Emoji as leo-design elements
 - Colored left border on cards
 - Generic hero copy ("Welcome to…", "Unlock the power of…")
 - Cookie-cutter section rhythm (hero → 3 features → testimonials → pricing → CTA)
@@ -113,7 +113,7 @@ The test: would a human designer at a respected studio ship this?
 - Judgment tells: gradient primary buttons; stock or gray-box hero; stacked rounded shadow cards as the whole layout; fake testimonials; headline-left/screenshot-right hero; only "Get started"/"Learn more" CTAs; three big round numbers under the hero; equal boxes for unequal content; frosted glass everywhere; generated doodles/mascots; every secondary action in a modal; sparklines/rings/fake avatars as filler; light/dark chosen by category; only the happy path designed
 - Polish-level (note, don't grade): monotonous spacing, bounce easing, pulsing dot, numbered section labels, em-dash overuse, extreme negative tracking, thin border + wide shadow, stripe/grid backgrounds, image hover zoom, monospace as costume, unthemed browser surfaces
 
-## 10. Performance as design
+## 10. Performance as leo-design
 - LCP <2.0 s (apps), <1.5 s (informational)
 - CLS <0.1
 - Skeletons match content

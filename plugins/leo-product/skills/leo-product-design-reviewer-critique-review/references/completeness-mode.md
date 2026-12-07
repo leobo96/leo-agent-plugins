@@ -1,6 +1,6 @@
 # Completeness mode
 
-Answers one question: **does every screen, state and interaction the product needs exist, and does every control lead somewhere defined?** It does not judge taste, polish or craft; that is the review modes of this skill (score, heuristics, craft). Run this first, then the review: a polished design with missing states still fails at build time, where the developer invents them.
+Answers one question: **does every screen, state and interaction the product needs exist, and does every control lead somewhere defined?** It does not judge taste, polish or craft; that is the review modes of this skill (score, heuristics, craft). Run this first, then the review: a polished leo-design with missing states still fails at build time, where the developer invents them.
 
 Three ledgers make the answer auditable. Every finding points to a row in one of them.
 
@@ -13,14 +13,14 @@ Three ledgers make the answer auditable. Every finding points to a row in one of
 ## 1. Setup
 
 1. **Target.** URL, claude.ai Design canvas page, Figma file, folder, or diff. For a canvas: read `project/canvas.json`, keep only the boards of the requested page (`page` key; no key = the first page). If the user's `#page-…` anchor matches no page id, say so in the header and evaluate the page they named in words.
-2. **Sources of truth, in this order:** the PRD or spec (the requirements), its recorded decisions (decision tab, vote pages, canvas notes, ADRs), the design system (DESIGN.md, tokens). A decision tab that loads from a database is not in the HTML: read the database (`ArtifactData list`). No PRD: build ledger A from the flows and copy the design itself implies, and say the evaluation is PRD-less.
-3. **Recorded decisions win.** A gap that a decision deliberately accepted ("out of scope", "after launch", "copy from Marketing") is reported under *Decided, not a gap* and costs nothing. A mismatch between two sources (canvas note says "open", PRD says decided; PRD path differs from the decision) is reported as **drift**, not as a design gap.
+2. **Sources of truth, in this order:** the PRD or spec (the requirements), its recorded decisions (decision tab, vote pages, canvas notes, ADRs), the leo-design system (DESIGN.md, tokens). A decision tab that loads from a database is not in the HTML: read the database (`ArtifactData list`). No PRD: build ledger A from the flows and copy the leo-design itself implies, and say the evaluation is PRD-less.
+3. **Recorded decisions win.** A gap that a decision deliberately accepted ("out of scope", "after launch", "copy from Marketing") is reported under *Decided, not a gap* and costs nothing. A mismatch between two sources (canvas note says "open", PRD says decided; PRD path differs from the decision) is reported as **drift**, not as a leo-design gap.
 4. **Read the whole target from source** (every artboard file, every state branch, every Tweak/prop). A rendered pass (Claude in Chrome, Playwright) is optional; say which you used. Never write to the target.
-5. **Report directory:** `~/.claude/design-reviews/<project-slug>/completeness-<slug>-<YYYYMMDD-HHMM>/`.
+5. **Report directory:** `~/.claude/leo-design-reviews/<project-slug>/completeness-<slug>-<YYYYMMDD-HHMM>/`.
 
 ## 2. Ledger A: requirement traceability
 
-Follow `references/completeness/prd-traceability`. One row per requirement ID (R1…), per listed status (each value of a status enum is its own row), per edge-case rule, per message (email, toast, push), per actor journey. Columns: source ID · what the user must see or be able to do · board/state that shows it (with the Tweak or click path that reveals it) · **covered / partial / missing / n/a (not a UI concern) / decided**. Trace **from the source down**, never from the screens up: that is how requirements that never reached the design get found.
+Follow `references/completeness/prd-traceability`. One row per requirement ID (R1…), per listed status (each value of a status enum is its own row), per edge-case rule, per message (email, toast, push), per actor journey. Columns: source ID · what the user must see or be able to do · board/state that shows it (with the Tweak or click path that reveals it) · **covered / partial / missing / n/a (not a UI concern) / decided**. Trace **from the source down**, never from the screens up: that is how requirements that never reached the leo-design get found.
 
 ## 3. Ledger B: what happens when it is clicked
 
@@ -34,7 +34,7 @@ Then check the promise chain: the label says what the destination does ("Reinvia
 
 ## 4. Ledger C: state matrix
 
-For each screen, mark each state from `references/completeness/checklist` §1 as drawn / missing / n/a, with a one-line reason for n/a. Use `references/completeness/worst-case-data` to judge the *edge content* and *many / one / zero* rows: the design's demo data must include the realistic worst case or the row is "missing". For prototypes, loading and network-failure states may be marked **build acceptance criterion** instead of missing when the prototype medium cannot show them; list them so the build ticket carries them.
+For each screen, mark each state from `references/completeness/checklist` §1 as drawn / missing / n/a, with a one-line reason for n/a. Use `references/completeness/worst-case-data` to judge the *edge content* and *many / one / zero* rows: the leo-design's demo data must include the realistic worst case or the row is "missing". For prototypes, loading and network-failure states may be marked **build acceptance criterion** instead of missing when the prototype medium cannot show them; list them so the build ticket carries them.
 
 ## 5. Severity
 
@@ -60,10 +60,10 @@ Write `completeness-<slug>.md` (all three ledgers in full, then findings) in the
 
 1. Missing beats ugly: report what is absent, not how present things look. Craft goes to `leo-product-design-reviewer-critique-review`.
 2. Evidence: every "missing" names what you searched (board, Tweak values, click path). A state reached only through a Tweak still counts as drawn.
-3. Before calling a state "missing" on a decided page, search the exploration and other pages of the same canvas or file for it. A state drawn there and dropped when the decided screen was assembled is a **regression**: report it as "port from <board>", which is cheaper than "design it".
+3. Before calling a state "missing" on a decided page, search the exploration and other pages of the same canvas or file for it. A state drawn there and dropped when the decided screen was assembled is a **regression**: report it as "port from <board>", which is cheaper than "leo-design it".
 4. Count, don't estimate: the coverage numbers in the verdict come from counting the ledger rows (a short script over the table), after splitting every status enum into one row per value.
 5. Don't invent requirements. A state the PRD and the industry checklist both don't call for is not a gap; propose it as a question.
-6. A gap that needs a product choice is a **decision for the PM** (with 2-3 options), not a design defect.
+6. A gap that needs a product choice is a **decision for the PM** (with 2-3 options), not a leo-design defect.
 7. Interaction rules that decide *which* pattern to use come from the repo's UX skill (for example `leo-product-design-ux-rules`: destructive actions, empty lists, validation on submit); cite it instead of restating.
 8. **State boards carry their own minimal data.** In Ledger C, each state board is marked «focused» (shows only the element of its use case plus minimal context) or «overview copy» (repeats the full fixture). Overview copies on state boards make the state hard to review: P2, fix per `leo-product-design-reviewer-critique-review` rule 9. Only the populated branch board may show the full list.
 9. **Overlays and over-overlay items.** For every overlay state drawn (panel, dialog, menu, toast), Ledger C records which layer it sits on and which items open over it (menu, picker, tooltip, error); an over-overlay item with no drawn state (a select list open inside a panel, a toast over a dialog) is a P2 gap. The stacking correctness itself (shared z-scale, no shared values, clipping, outside-click close) is checked in `leo-product-design-reviewer-critique-review` rule 10.
