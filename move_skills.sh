@@ -6,8 +6,8 @@ echo "=== Moving skills from leo-core-plugin/skills/ → leo-core/skills/ ==="
 git mv plugins/leo-core-plugin/skills/leo-repo-concepts plugins/leo-core/skills/
 git mv plugins/leo-core-plugin/skills/leo-typescript-rules plugins/leo-core/skills/
 git mv plugins/leo-core-plugin/skills/leo-agent-behavior-rules plugins/leo-core/skills/
-git mv plugins/leo-core-plugin/skills/leo-skill-discovery-installer plugins/leo-core/skills/
 git mv plugins/leo-core-plugin/skills/leo-engineer-roles plugins/leo-core/skills/
+# leo-skill-discovery-installer moved to leo-personal-life-plugin repository
 
 echo "=== Moving skills from leo-orchestrator-skills/skills/ ==="
 git mv plugins/leo-orchestrator-skills/skills/leo-product-idea-to-prd plugins/leo-ideation/skills/

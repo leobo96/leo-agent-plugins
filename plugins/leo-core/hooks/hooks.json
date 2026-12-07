@@ -7,11 +7,6 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-load-core.sh\"",
             "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-prereqs.py\" session",
-            "timeout": 8
           }
         ]
       },
@@ -165,11 +160,6 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-ts-core.sh\"",
             "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-prereqs.py\" gate",
-            "timeout": 15
           }
         ]
       },

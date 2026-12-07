@@ -13,11 +13,11 @@ Agents (preloaded skills per agent are in `plugins/leo-core/agents/`): `leo-revi
 - **Shell and environment:** `leo-shell-command-safety` (destructive and background commands, env files, hook scripts, zsh and BSD quirks)
 - **Working style:** `leo-coding-principles`, `leo-debug-bug-fix-verification`, `leo-git-flow-release`, `leo-agent-behavior-rules`, `leo-monorepo-health-check`, `leo-engineer-roles` (product vs factory engineer roles)
 - **Session:** `leo-capture-session-learnings` (capture learnings; also triages the /insights report)
-- **Skill discovery:** `leo-skill-discovery-installer` (vendored from vercel-labs/skills, MIT: search and install skills from the open ecosystem with `npx skills`)
+- **Skill discovery:** `leo-skill-discovery-installer` (vendored from vercel-labs/skills, MIT: search and install skills from the open ecosystem with `npx skills`; now in the separate `leo-personal-life-plugin` repository)
 - **Feature work:** `leo-ui-prototype-design` (after `leo-product-idea-to-prd`, before `leo-prd-to-tracker-work`)
 - **Orchestration and review:** `leo-orchestrator-playbook-steps` (long-form steps of the orchestrator agent), `leo-add-coding-rule` (add a rule to a skill; also turns PR review comments into rules and applies them)
 - **Test corpus and strategy:** `leo-test-suite-audit` (strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges)
-- **Setup:** `leo-install-prerequisites` (installs missing prerequisites)
+- **Setup:** `leo-install-prerequisites` (installs missing repo prerequisites — removed with the prereq system)
 - **Superpowers fallback:** `leo-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent)
 - **Generalized from Plannix workflows (values in `leo-working-with-plannix`):** `leo-convention-audit` (also the frontend diff audit), `leo-repo-declutter-cleanup` (also prunes landed branches and worktrees), `leo-write-team-messages`, `leo-ui-prototype-design`, `leo-ddd-cqrs-backend`, `leo-agent-behavior-rules`, `leo-rebase-pr-stack`
 - **Coders:** `leo-coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent)
@@ -29,7 +29,7 @@ Agents (preloaded skills per agent are in `plugins/leo-core/agents/`): `leo-revi
 - **Design motion and method:** `leo-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion) is written from the same ideas as the third-party apple-design and emil-design-eng skills; the reference-first method lives in `leo-ui-prototype-design`.
 - **Generalized from repo rules (concepts in `leo-repo-concepts`):** `leo-frontend-load-speed` (perceived speed; server data flow in `references/data-flow.md`: persisted cache allowlist, no navigation in effects, save-then-close, fault and slow-response e2e), `leo-react-component-rules` → `references/loading-states.md` (one loading state, the `Loading` story) and `leo-test-writing-conventions` → `references/test-value.md` (classify a red, weakening a test, catch log, critical journeys). Plannix values are in `leo-working-with-plannix` → `references/plannix-keys.md`.
 - **Stack skills from repo style guides:** `leo-app-routing-rules` (code-based routes, layout guards, typed navigation, the link wrapper); the link-wrapper and dynamic-string rules are also in `leo-react-component-rules` and `leo-ui-copy-storybook`, and the `Formatter settings` key is in `leo-repo-concepts`.
-- **Vendored third-party skills (with licences):** `find-skills` (vercel-labs/skills, MIT) is vendored as `leo-skill-discovery-installer` in the main `leo-core-plugin` plugin (`plugins/leo-core/THIRD-PARTY.md`). The resume/cover-letter skills moved to the separate `leo-personal-life-plugin` repository (`/Users/leobo/Desktop/Repos/leo-personal-life-plugin/`). Each keeps its upstream `LICENSE`. The old `third-party/` folder is gone.
+- **Vendored third-party skills (with licences):** `find-skills` (vercel-labs/skills, MIT) is vendored as `leo-skill-discovery-installer` in the separate `leo-personal-life-plugin` repository (`/Users/leobo/Desktop/Repos/leo-personal-life-plugin/`). The resume/cover-letter skills also live there. Each keeps its upstream `LICENSE`. The old `third-party/` folder is gone.
 
 ## Skills by phase
 The skill folders are flat (`skills/<name>/`); the spec-driven development phase of each is listed here.

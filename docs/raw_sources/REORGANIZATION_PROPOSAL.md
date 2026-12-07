@@ -23,9 +23,9 @@ Role: infrastructure. Lives at `plugins/leo-core-plugin/skills/`
 | `leo-repo-concepts` | `leo-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
 | `leo-typescript-rules` | `leo-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
 | `leo-agent-behavior-rules` | `leo-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
-| `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |
+| `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`; in `leo-personal-life-plugin` repository). |
 
-Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`, `settings/`, `prereqs/`, `biome-plugins/`, `evals/`.
+Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`, `settings/`, `biome-plugins/`, `evals/`.
 
 ---
 

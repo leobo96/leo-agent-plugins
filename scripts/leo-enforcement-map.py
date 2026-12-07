@@ -75,7 +75,6 @@ GRIT = {
 }
 # hook script -> (source skill or "core", key phrase)
 HOOKS = {
-    'leo-prereqs.py': ('leo-install-prerequisites', 'prerequisite'),
     'leo-guard-git-footguns.sh': ('leo-git-flow-release', 'git add -A'),
     'leo-guard-pr-create.sh': ('leo-git-flow-release', 'Check the PR base before opening it'),
     'leo-guard-force-push.sh': ('leo-git-flow-release', 'Never force-push a shared long-lived branch'),
@@ -97,6 +96,7 @@ NO_SOURCE = {
     'leo-no-link-onclick-without-href',
     'leo-no-returntype-of-module-factory',
     'leo-load-core.sh',
+    'leo-prereqs.py',
     'leo-check-worktree-clean.sh',
     'leo-check-worktree-deps.sh',
     'leo-check-base-behind.sh',

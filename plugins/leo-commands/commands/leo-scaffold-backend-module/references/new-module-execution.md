@@ -4,13 +4,7 @@ Command mechanics behind the `leo-scaffold-backend-module` policy. `SKILL.md` ca
 
 ## Step 0 — Generator present
 
-Look for a `gen:module` script in the root `package.json` and `scripts/gen-module.ts`. If missing:
-
-```bash
-python3 <skill dir>/scripts/leo-install.py install module-generator
-```
-
-then add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root scripts. It never overwrites existing files. The templates target the Pattern B layout (`modules/<name>/internal/{core,implementations}`); adapt the import roots in `scripts/gen-module/templates.ts` once, before the first run.
+Look for a `gen:module` script in the root `package.json` and `scripts/gen-module.ts`. If missing, copy the generator templates from `skills/leo-ddd-cqrs-backend/references/` into `scripts/` and add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root scripts. It never overwrites existing files. The templates target the Pattern B layout (`modules/<name>/internal/{core,implementations}`); adapt the import roots in `scripts/gen-module/templates.ts` once, before the first run.
 
 ## Step 1 — Run the generator with --help
 
