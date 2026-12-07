@@ -1,4 +1,4 @@
-# Fold corpus rules — execution
+# Fold prereq rules — execution
 
 Command mechanics behind `leo-fold-corpus-rules`. `SKILL.md` carries the policy; this file carries the exact steps.
 

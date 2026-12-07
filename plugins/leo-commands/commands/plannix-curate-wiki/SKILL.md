@@ -1,5 +1,5 @@
 ---
-name: leo-curate-knowledge-wiki
+name: plannix-curate-wiki
 description: Use when asked to curate or refresh a repo's LLM wiki from its raw sources, proposing each article change for approval and never auto-writing. Optional domain or page argument, else the most stale page. Paths come from the repo's wiki keys.
 disable-model-invocation: true
 ---

@@ -1,5 +1,5 @@
 ---
-name: leo-add-coding-rule
+name: add-rule
 description: Use when adding a coding rule as one bullet to a skill (picks the target skill and section, dry run, edits the plugin source and the repo copy, never commits), or when a PR has new review comments to turn into rules and apply to the code.
 argument-hint: <the rule, in one sentence>
 disable-model-invocation: true

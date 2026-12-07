@@ -1,5 +1,5 @@
 ---
-name: leo-rebase-pr-stack
+name: retarget-branch
 description: Use when a PR is CONFLICTING and must be rebased (rebasing the lower branch of a stack silently closes the upper PR), or when a feature branch and its PR must move to another base (rebase --onto, retarget). Safe order, recovery and verification.
 ---
 
