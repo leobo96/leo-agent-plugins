@@ -40,6 +40,10 @@ Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file 
 ## Polling and background jobs
 Read `references/polling-and-ci-waits.md` before waiting on CI or a background job. The rule that matters most: block on one command (`gh run watch <id> --exit-status`), never poll.
 
+## PR keys and parent links
+
+- **One Linear key per PR** (`leo-guard-pr-parent-key`): a PR title, body or branch naming 2+ distinct `<TEAM>-NNNN` keys, or a "part of/parent" + key, is denied. A bare key links the PR and can cascade Linear status to all sub-issues. Name only the issue this PR closes; refer to the parent by URL in a code span. Append `# allow-keys` to the command if several keys are intended.
+
 ## Deeper references
 - `references/branches-and-merges.md`: merge shape per branch type, hotfix flow, back-port by merge, landed-branch checks, divergent bases, umbrella PRs, direct pushes of test/CI fixes.
 - `references/rebase-and-force-push.md`: rebase autonomy, lease pushes, rerere, Dependabot, rule changes.
