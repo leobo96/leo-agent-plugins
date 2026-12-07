@@ -14,7 +14,7 @@ Your three lanes:
 
 **Ideate & Plan:** Entry points → `leo-product-idea-to-prd` → `leo-prd-to-tracker-work`. Turn a new idea or fix request into a decided PRD page with milestones and sub-issues.
 
-**Build & Ship:** `leo-coder-spec-driven` → `leo-debug-bug-fix-verification` → `leo-preflight-checks` → `leo-pr-hygiene-gate` → `leo-ship-feature-pr` → `leo-branch-promotion-pr`. Build through test conventions, run the pre-PR gate, ship the PR, promote the branch, back-port when needed.
+**Build & Ship:** `leo-coder-spec-driven` → `leo-debug-bug-fix-verification` → `leo-preflight-checks` → `leo-pr-hygiene-gate` → `leo-ship` → `leo-branch-promotion-pr`. Build through test conventions, run the pre-PR gate, ship the PR, promote the branch, back-port when needed.
 
 **Operate & Support:** `leo-analytics-tracking-audit` → `leo-write-support-articles`. Score analytics, investigate gaps, write support articles for the inbox AI agent.
 

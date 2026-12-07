@@ -35,19 +35,19 @@ Role: commands. Lives at `plugins/leo-commands/commands/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-add-coding-rule` | `leo-add-coding-rule` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
-| `leo-merge-base-to-integration` | `leo-merge-base-to-integration` | Back-port base branch into integration branch (real merge commit, temp worktree). |
-| `leo-curate-knowledge-wiki` | `leo-curate-knowledge-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
+| `leo-add-rule` | `leo-add-rule` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
+| `leo-backport` | `leo-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
+| `leo-curate-wiki` | `leo-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-find-enforcement-opportunities` | `leo-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
-| `leo-write-handoff-note` | `leo-write-handoff-note` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
-| `leo-production-hotfix` | `leo-production-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
+| `leo-handoff` | `leo-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
+| `leo-hotfix` | `leo-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-scaffold-backend-module` | `leo-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `leo-pr-hygiene-gate` | `leo-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `leo-ship-feature-pr-feature-pr` | `leo-ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
 | `leo-sst-stage-ops` | `leo-sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
-| `leo-capture-session-learnings` | `leo-capture-session-learnings` | Reflect on session, update notes/memory, route items to home (CLAUDE.md, personal memory, product doc). |
-| `leo-rank-next-actions` | `leo-rank-next-actions` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
+| `leo-check-learnings` | `leo-check-learnings` | Reflect on session, update notes/memory, route items to home (CLAUDE.md, personal memory, product doc). |
+| `leo-whats-next` | `leo-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
 
 ---
 
@@ -79,13 +79,13 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
 | `leo-install-prerequisites` | `leo-install-prerequisites` | Install missing repo prerequisites from templates; list first, never overwrite. |
-| `leo-extract-shared-ui-components` | `leo-extract-shared-ui-components` | Extract reusable components/design tokens from app; setup new library or audit existing. |
+| `leo-extract-components` | `leo-extract-components` | Extract reusable components/design tokens from app; setup new library or audit existing. |
 | `leo-create-tracker-issue` | `leo-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
 | `leo-start-dev-servers` | `leo-start-dev-servers` | Start dev servers and Storybook for a worktree; env files, preflight, port management. |
 | `leo-coding-principles` | `leo-coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
 | `leo-git-flow-release` | `leo-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
-| `leo-rebase-pr-stack` | `leo-rebase-pr-stack` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
+| `leo-retarget-branch` | `leo-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 | `leo-shell-command-safety` | `leo-shell-command-safety` | Shell safety: destructive/background commands, builds, hook scripts, env/secret files, bulk rewrites. |
 | `leo-superpowers-stand-ins` | `leo-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `leo-write-support-articles` | `leo-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |

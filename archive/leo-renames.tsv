@@ -81,7 +81,6 @@ skill	leo-storybook-run	leo-start-dev-servers	word
 skill	leo-e2e-spec-drift	leo-test-suite-audit	word
 skill	leo-triage-errors	leo-prod-error-triage	word
 skill	leo-frontend-diff-audit	leo-convention-audit	word
-skill	leo-backport	leo-branch-promotion-pr	word
 skill	leo-cfn-export-removal	leo-sst-stage-ops	word
 skill	leo-fix-secret-issue	leo-sst-stage-ops	word
 skill	leo-full-wipe-stage	leo-sst-stage-ops	word
@@ -89,5 +88,31 @@ skill	leo-prune-landed-branches	leo-repo-declutter-cleanup	word
 skill	leo-release-sequencing	leo-persisted-schema-migration	word
 skill	leo-frontend-checklist	leo-convention-audit	word
 skill	leo-plan-fixes	leo-prod-error-triage	word
-skill	leo-check-learnings	leo-capture-session-learnings	word
 plugin	leo-coding-harness	leo-core-plugin	word
+
+command	leo-capture-session-learnings	leo-check-learnings	word
+command	leo-curate-knowledge-wiki	leo-curate-wiki	word
+command	leo-extract-shared-ui-components	leo-extract-components	word
+command	leo-merge-base-to-integration	leo-backport-to-staging	word
+command	leo-production-hotfix	leo-hotfix	word
+command	leo-rank-next-actions	leo-whats-next	word
+command	leo-ship-feature-pr	leo-ship	word
+command	leo-write-handoff-note	leo-handoff	word
+
+skill	add-rule	leo-add-rule	word
+
+command	leo-backport-to-staging	leo-backport	word
+
+skill	retarget-branch	leo-retarget-branch	word
+
+plugin	leo-core	leo-shared-core	word
+plugin	leo-commands	leo-shared-commands	word
+plugin	leo-orchestrator	leo-orchestrator-plan	word
+plugin	leo-coder	leo-coder-build	word
+plugin	leo-maintainer	leo-maintainer-operate	word
+plugin	leo-ideation	leo-product-ideate	word
+plugin	leo-implementation	leo-product-build	word
+plugin	leo-deployment	leo-product-operate	word
+plugin	leo-verification	leo-shared-verify	word
+plugin	leo-factory	leo-factory-infra	word
+plugin	leo-orchestration-helpers	leo-orchestrator-helpers	word

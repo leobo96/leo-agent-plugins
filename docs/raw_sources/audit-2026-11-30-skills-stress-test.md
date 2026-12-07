@@ -5,7 +5,7 @@ Report only. No skill was edited. Plugin version 0.2.3, 48 skills, 6 agents, 26 
 ## Coverage (what was and was not read)
 
 - **Read in full:** `rules/leo-core.md`, `rules/leo-personal-claude.md`, `leo-coding-principles`, `leo-agent-behavior-rules`.
-- **Read in part:** `leo-typescript-rules` (comments), `leo-git-flow-release`, `leo-orchestrator`, `leo-superpowers-stand-ins`, `leo-test-writing-conventions`, `leo-zod-schema-rules`, `leo-ship-feature-pr`.
+- **Read in part:** `leo-typescript-rules` (comments), `leo-git-flow-release`, `leo-orchestrator`, `leo-superpowers-stand-ins`, `leo-test-writing-conventions`, `leo-zod-schema-rules`, `leo-ship`.
 - **Mechanical only (script or grep, no semantic read):** the other ~38 skills, the commands and the biome plugins.
 - A no-fan-out budget was chosen, so the semantic pass is a sample, not a full audit. The 38 unread skills may hold more conflicts.
 
@@ -24,27 +24,27 @@ Report only. No skill was edited. Plugin version 0.2.3, 48 skills, 6 agents, 26 
 
 1. **The plugin is BEHIND the unscoped copies (the `~/.claude` copies are newer).** `~/.claude/skills/leo-design-critique-review/SKILL.md` (Nov 28 17:50) has rules 9, 10 and 11 (canvas lanes, overlay stacking, one state one fixture) that the plugin copy (Nov 27) lacks; `leo-design-critique-review` has the matching extra rules 9-11 in `~/.claude`. Everything else in both skill folders is identical (`diff -rq` shows only SKILL.md differs, one hunk each). Do NOT delete the `~/.claude` copies first: port the hunks into the plugin, then remove them. The session lists both `X` and `leo:X`, so until then the two versions give different reviews.
 2. `~/.claude/commands/leo-prod-error-triage.md` is the old Plannix-hardcoded version (`staging`, `Connection 3`); the plugin version is the generic one. Here the `~/.claude` copy is the stale one. Delete it.
-3. **The plannix repo's vendored plugin copy is drifted too.** `/Users/leobo/Desktop/Repos/plannix/.agents/plugins/leo-coding-harness/skills` lacks about 20 skills (all design skills, `leo-agent-behavior-rules`, `leo-install-prerequisites`, `leo-repo-declutter-cleanup` and others) and differs in `leo-serverless-backend`, `leo-ddd-cqrs-backend`, `leo-coding-principles`, `leo-git-flow-release` (+ `references/branches-and-merges.md`), `leo-ship-feature-pr`, `leo-ui-copy-storybook` and `leo-test-writing-conventions`. Plannix `.claude/skills/*` symlinks point into it, so Plannix sessions read the older rules. Not diffed line by line.
+3. **The plannix repo's vendored plugin copy is drifted too.** `/Users/leobo/Desktop/Repos/plannix/.agents/plugins/leo-core-plugin/skills` lacks about 20 skills (all design skills, `leo-agent-behavior-rules`, `leo-install-prerequisites`, `leo-repo-declutter-cleanup` and others) and differs in `leo-serverless-backend`, `leo-ddd-cqrs-backend`, `leo-coding-principles`, `leo-git-flow-release` (+ `references/branches-and-merges.md`), `leo-ship`, `leo-ui-copy-storybook` and `leo-test-writing-conventions`. Plannix `.claude/skills/*` symlinks point into it, so Plannix sessions read the older rules. Not diffed line by line.
 3. `/guidelines-opportunity` is recommended in `leo-coding-principles` L94 and exists nowhere in this repo or `~/.claude`. Remove the bullet or ship the command.
 4. `leo-test-suite-audit` cites `leo-test-writing-conventions references/layers-and-e2e.md` (exists, OK) but its own `references/classifier-brief.md` is not linked from SKILL.md.
 5. `leo-test-writing-conventions` L80 points at `leo-debug-bug-fix-verification references/verify-before-asserting.md` (exists). The dead-link script flagged it only because it looked in the wrong folder; no action.
 6. `leo-design-ui-review` still says "keep running `leo-reviewer`, `leo-px-fe-audit` and `px-ui-done`" until a mapping is done. `leo-px-fe-audit` and `px-ui-done` live in the plannix repo; the migration is unfinished.
 7. `leo-agent-behavior-rules` names skills `parallel-agent-dispatch` and `unattended-workflows` without the `leo-` prefix (L40, L41). The prefix-based dead-ref scan cannot see them.
-8. `leo-ship-feature-pr` reads `/Users/leobo/Desktop/Repos/plannix/.agents/skills/linear-planning/references/team-conventions.md` (absolute personal path) at L344.
+8. `leo-ship` reads `/Users/leobo/Desktop/Repos/plannix/.agents/skills/linear-planning/references/team-conventions.md` (absolute personal path) at L344.
 9. `leo-ddd-cqrs-backend` points at `.claude/plans/leo-pillar-entities-spec.md`, a plan file that is not in this repo.
 10. The README still lists pre-0.2.0 names in the migration notes (intentional, tagged renames-skip).
 
 ## C. Inefficiencies
 
-1. **Blank descriptions in the session skill list (cause unconfirmed).** All 48 SKILL.md descriptions are present, single-line and under 600 characters, yet about 25 leo skills from `leo-prd-to-tracker-work` onward show with a name and no description in the session list. Length is not the cause: `leo-zod-schema-rules` (217 chars) is blank while `leo-design-critique-review` (568) and `leo-design-critique-review` (430) display fully, and `leo-capture-session-learnings` shows its text in the middle of the blank run. A blank entry may trigger on name only. Next step: run `/skill-doctor` or ask the claude-code-guide agent. Three commands (`leo-ci-wait`, `leo-pr-hygiene-gate`, `leo-cfn-export-removal`) are absent from the list because they set `disable-model-invocation: true`, which is expected.
+1. **Blank descriptions in the session skill list (cause unconfirmed).** All 48 SKILL.md descriptions are present, single-line and under 600 characters, yet about 25 leo skills from `leo-prd-to-tracker-work` onward show with a name and no description in the session list. Length is not the cause: `leo-zod-schema-rules` (217 chars) is blank while `leo-design-critique-review` (568) and `leo-design-critique-review` (430) display fully, and `leo-check-learnings` shows its text in the middle of the blank run. A blank entry may trigger on name only. Next step: run `/skill-doctor` or ask the claude-code-guide agent. Three commands (`leo-ci-wait`, `leo-pr-hygiene-gate`, `leo-sst-stage-ops`) are absent from the list because they set `disable-model-invocation: true`, which is expected.
 2. **Verbatim duplication of the same rule in 3 to 6 files.**
    - "Plan before code / 5 bullets / small = one module, at most 3 files": `rules/leo-core.md`, `rules/leo-personal-claude.md`, `leo-coding-principles`, `leo-orchestrator`, `leo-agent-behavior-rules`, `leo-superpowers-stand-ins`.
-   - Git safety block (absolute paths, no `git add -A`, no `git stash`): `leo-core`, `leo-personal-claude`, `leo-git-flow-release`, `leo-ship-feature-pr`, `leo-repo-declutter-cleanup`.
+   - Git safety block (absolute paths, no `git add -A`, no `git stash`): `leo-core`, `leo-personal-claude`, `leo-git-flow-release`, `leo-ship`, `leo-repo-declutter-cleanup`.
    - "No feature flags": `leo-core`, `leo-personal-claude`, `leo-coding-principles`, `leo-coder-spec-driven`.
    - "Ask with AskUserQuestion": 7 times inside `leo-coding-principles` alone, plus `leo-core` and your global CLAUDE.md.
    Fix: one home per rule (the always-loaded core), skills point to it. Drift risk is already real (C2, C5).
 3. **Agent preload cost.** `leo-backend-coder` loads about 62 KB of skills before its first token, `leo-frontend-coder` about 43 KB, `leo-fullstack-coder` about 39 KB, `leo-reviewer` about 30 KB. `leo-test-writing-conventions` (16 KB) is preloaded by three coders and `leo-typescript-rules` by four agents. Fix: preload `leo-coder-spec-driven` plus the matching stack skill only, load `leo-test-writing-conventions` when the brief includes tests.
-4. **Oversized bodies that should split into `references/`:** `leo-ship-feature-pr` 26 KB, `leo-test-suite-audit` 24 KB (has its own references but still 24 KB), `leo-test-writing-conventions` 16 KB, `leo-coding-principles` 13.6 KB (also has references), `leo-git-flow-release` 13.3 KB. `leo-orchestrator` agent is 16.7 KB and is read in full on every dispatch.
+4. **Oversized bodies that should split into `references/`:** `leo-ship` 26 KB, `leo-test-suite-audit` 24 KB (has its own references but still 24 KB), `leo-test-writing-conventions` 16 KB, `leo-coding-principles` 13.6 KB (also has references), `leo-git-flow-release` 13.3 KB. `leo-orchestrator` agent is 16.7 KB and is read in full on every dispatch.
 5. **Always-on cost.** `leo-core` (2.6 KB) ends with "Load skills `leo-coding-principles`, `leo-debug-bug-fix-verification`, `leo-git-flow-release`", which together are about 33 KB. If the model follows it every session, the always-loaded layer is 12x larger than its stated 1.8 KB. The README says "~1.8KB" but the file is 2,655 bytes: stale number.
 6. **Engineering principles is a catch-all.** It holds worktree setup, tracker bulk-change rules, logging levels, npm export barrels and umbrella-PR policy under "Working agreement". Several belong in `leo-git-flow-release` or `leo-monorepo-health-check`, which cuts a skill that triggers on "planning a feature" down to what that trigger needs.
 
@@ -52,9 +52,9 @@ Report only. No skill was edited. Plugin version 0.2.3, 48 skills, 6 agents, 26 
 
 1. Review: `leo-design-critique-review`, `leo-design-canvas-review`, `leo-design-ui-review`, `leo-design-critique-review`, `leo-convention-audit`, `leo-convention-audit` (command) and the `leo-reviewer` agent all fire on "review the UI/diff".
 2. Debug and verify: `leo-debug-bug-fix-verification` vs `superpowers:systematic-debugging` vs `superpowers:verification-before-completion`; the fallback skill says to prefer superpowers, the core says to load the leo one.
-3. Git: `leo-git-flow-release` vs `leo-ship-feature-pr` vs `leo-rebase-pr-stack` vs `leo-persisted-schema-migration` vs `superpowers:finishing-a-development-branch` vs `superpowers:using-git-worktrees`.
+3. Git: `leo-git-flow-release` vs `leo-ship` vs `leo-retarget-branch` vs `leo-persisted-schema-migration` vs `superpowers:finishing-a-development-branch` vs `superpowers:using-git-worktrees`.
 4. Testing: `leo-test-writing-conventions`, `leo-test-suite-audit` (`tests/run.sh` allow-lists a "v2 test-strategy variant" description prefix, a leftover that suggests a v1/v2 pair once existed), `leo-test-suite-audit`, `leo-test-suite-audit`.
-5. Triage: `leo-capture-session-learnings`, `leo-capture-session-learnings`, `leo-repo-declutter-cleanup`.
+5. Triage: `leo-check-learnings`, `leo-check-learnings`, `leo-repo-declutter-cleanup`.
 
 ## E. Eval exploration
 
@@ -72,7 +72,7 @@ Report only. No skill was edited. Plugin version 0.2.3, 48 skills, 6 agents, 26 
 | 2. Behavior on fixture | Give a bad file, grade the fix. Reuse `biome-plugins/__fixtures__/*/bad.ts` as inputs | `leo-typescript-rules`, `leo-zod-schema-rules`, `leo-react-component-rules`, `leo-frontend-api-layer`, `leo-ddd-cqrs-backend`, `leo-serverless-backend`, `leo-test-writing-conventions`, `leo-ui-copy-storybook` | 2 to 3 per skill. 40 fixtures already exist. |
 | 3. Seeded defect plus clean control | Copy the `leo-design-critique-review` pattern: known defects (recall, severity) and a clean input (precision) | `leo-design-critique-review`, `leo-design-ui-review`, `leo-design-canvas-review`, `leo-design-critique-review`, `leo-convention-audit`, `leo-test-suite-audit`, `leo-reviewer` agent, `leo-codemod-reviewer` agent | 2 per skill. |
 | 4. Conflict probes | One prompt that sits on a known conflict from section A and a grader for each side | C1, C2, C4, C5 | 4 cases. Proves a fix removed the conflict. |
-| Skip or mock | Side effects (AWS, Sentry, Linear, git push, stage wipe) | `leo-ship-feature-pr`, `leo-branch-promotion-pr`, `leo-full-wipe-stage`, `leo-production-hotfix`, `leo-px-sentry-*`, `leo-prd-to-tracker-work`, `leo-write-support-articles` | Trigger case only; run the rest against a dry-run fixture repo if ever. |
+| Skip or mock | Side effects (AWS, Sentry, Linear, git push, stage wipe) | `leo-ship`, `leo-branch-promotion-pr`, `leo-sst-stage-ops`, `leo-hotfix`, `leo-px-sentry-*`, `leo-prd-to-tracker-work`, `leo-write-support-articles` | Trigger case only; run the rest against a dry-run fixture repo if ever. |
 
 ### Metrics to record per run
 Trigger rate on positives, false-trigger rate on near-misses, ablation delta (with vs without plugin), fixture pass rate, recall, precision on the clean control, score spread over 3 runs (target 6 points or less), cost per case.
@@ -117,7 +117,7 @@ Six reviewers fire on "review this diff or UI": `leo-reviewer` (agent), `leo-con
 - Six design skills total 45 KB of SKILL.md. The three small ones (`designer` 2.3 KB, `canvas-review` 2.4 KB, `ui-review` 2.0 KB) are thin wrappers over `leo-design-corpus` and `leo-design-critique-review`.
 
 ### F7. Tiny skills that could fold in (low value, each costs a listing line every turn)
-`leo-agent-behavior-rules` (0.8 KB), `leo-parallel-agent-dispatch` (1.5 KB) into `leo-agent-behavior-rules` `references/` (it already points to both); `leo-persisted-schema-migration` (1.5 KB) into `leo-git-flow-release`; `leo-preflight-checks` and `leo-e2e-spec-drift` into `leo-ship-feature-pr` `references/`; `leo-app-routing-rules` (1.3 KB) into `leo-react-component-rules`; `leo-agent-behavior-rules` (1.6 KB) into `leo-capture-session-learnings`. Saves 7 listing lines, about 500 tokens a turn, but breaks every reference that names them, so do it last.
+`leo-agent-behavior-rules` (0.8 KB), `leo-parallel-agent-dispatch` (1.5 KB) into `leo-agent-behavior-rules` `references/` (it already points to both); `leo-persisted-schema-migration` (1.5 KB) into `leo-git-flow-release`; `leo-preflight-checks` and `leo-test-suite-audit` into `leo-ship` `references/`; `leo-app-routing-rules` (1.3 KB) into `leo-react-component-rules`; `leo-agent-behavior-rules` (1.6 KB) into `leo-check-learnings`. Saves 7 listing lines, about 500 tokens a turn, but breaks every reference that names them, so do it last.
 
 ### F8. Recommendation, in order
 1. Fix F1 (conflict). About 15 minutes.

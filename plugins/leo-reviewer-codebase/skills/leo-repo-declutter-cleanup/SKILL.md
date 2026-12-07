@@ -27,7 +27,7 @@ see `references/declutter-execution.md`.
 
 see `references/declutter-execution.md`.
 
-Open one draft PR with deliberately-skipped items listed; land via the user-invoked `leo-ship-feature-pr` (read its `SKILL.md`, it cannot be loaded as a skill).
+Open one draft PR with deliberately-skipped items listed; land via the user-invoked `leo-ship` (read its `SKILL.md`, it cannot be loaded as a skill).
 
 ## 4. Setup + memory — propose, then apply on approval
 

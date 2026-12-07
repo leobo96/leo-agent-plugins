@@ -58,14 +58,14 @@
 ### Task 6: Generic vs Plannix git skills (item 4)
 **Files:** Read first: `leo-{promote,hotfix,backport,preflight}` vs `leo-px-{promote,hotfix-to-staging,backport-staging-dev,preflight}`
 - [ ] Report per pair: shared steps, Plannix-only values. Wait for Leo's go on the result.
-- [ ] If overlap: keep the generic skill; make the `px` skill a short override that names the generic one and only lists Plannix values. Update evals (`leo-production-hotfix`).
+- [ ] If overlap: keep the generic skill; make the `px` skill a short override that names the generic one and only lists Plannix values. Update evals (`leo-hotfix`).
 - [ ] `bash tests/run.sh && bash tests/eval-plannix.sh` Expected: PASS.
 
 ### Task 7: Skill merges (item 5)
 **Files:** Create `leo-design/`, `leo-test-suite-audit/`, extend `leo-git-flow-release/` with `references/`; delete merged dirs; Modify agents' `skills:` lists, `leo-superpowers-stand-ins`, `docs/enforcement.md`
 - [ ] Design: merge `leo-design-critique-review`, `leo-design-critique-review`, `leo-design-critique-review`; description must keep every old trigger phrase.
 - [ ] Test audit: merge `leo-test-suite-audit`, `leo-test-suite-audit`, `leo-test-suite-audit`.
-- [ ] Git: fold `leo-rebase-pr-stack`, `leo-rebase-pr-stack`, `leo-repo-declutter-cleanup` as `references/` procedures. Keep user-invoked slash names working through thin stubs if needed.
+- [ ] Git: fold `leo-retarget-branch`, `leo-retarget-branch`, `leo-repo-declutter-cleanup` as `references/` procedures. Keep user-invoked slash names working through thin stubs if needed.
 - [ ] Add rename rows; run `python3 plugins/leo/bin/leo-apply-renames.py <repo> --dry-run`.
 - [ ] `bash tests/run.sh` Expected: PASS; frontmatter size limits from `docs/contributing/skill-skeletons.md` hold.
 

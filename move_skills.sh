@@ -40,12 +40,12 @@ git mv plugins/leo-coder-skills/skills/leo-preflight-checks plugins/leo-verifica
 git mv plugins/leo-coder-skills/skills/leo-write-support-articles plugins/leo-deployment/skills/
 # → leo-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-install-prerequisites plugins/leo-commands/commands/
-git mv plugins/leo-coder-skills/skills/leo-extract-shared-ui-components plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-extract-components plugins/leo-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-create-tracker-issue plugins/leo-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-start-dev-servers plugins/leo-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-coding-principles plugins/leo-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-git-flow-release plugins/leo-commands/commands/
-git mv plugins/leo-coder-skills/skills/leo-rebase-pr-stack plugins/leo-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-retarget-branch plugins/leo-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-shell-command-safety plugins/leo-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-superpowers-stand-ins plugins/leo-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-write-team-messages plugins/leo-commands/commands/
@@ -69,11 +69,11 @@ git mv plugins/leo-reviewer-skills/skills/leo-analytics-tracking-audit plugins/l
 
 echo "=== Moving commands from leo-commands/commands/ → stays in leo-commands/commands/ ==="
 # These already in the right place, no move needed
-# leo-add-coding-rule, leo-branch-promotion-pr, leo-capture-session-learnings,
-# leo-curate-knowledge-wiki, leo-find-enforcement-opportunities,
-# leo-merge-base-to-integration, leo-production-hotfix, leo-rank-next-actions,
-# leo-scaffold-backend-module, leo-ship-feature-pr, leo-sst-stage-ops,
-# leo-write-handoff-note, leo-write-team-messages
+# leo-add-rule, leo-branch-promotion-pr, leo-check-learnings,
+# leo-curate-wiki, leo-find-enforcement-opportunities,
+# leo-backport, leo-hotfix, leo-whats-next,
+# leo-scaffold-backend-module, leo-ship, leo-sst-stage-ops,
+# leo-handoff, leo-write-team-messages
 
 # → leo-verification/skills/ (from commands)
 git mv plugins/leo-commands/commands/leo-pr-hygiene-gate plugins/leo-verification/skills/

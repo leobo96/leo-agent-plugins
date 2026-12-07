@@ -36,7 +36,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-debug-bug-fix-verification | leo-implementation | Product · Build & Ship |
 | leo-test-writing-conventions | leo-verification | Shared · Verify |
 | leo-pr-hygiene-gate | leo-verification | Shared · Pre-PR gate |
-| leo-ship-feature-pr | leo-deployment | Product · Ship PR |
+| leo-ship | leo-deployment | Product · Ship PR |
 | leo-branch-promotion-pr | leo-deployment | Product · Promote |
 | leo-analytics-tracking-audit | leo-deployment | Product · Operate · Analytics |
 | leo-write-support-articles | leo-deployment | Product · Operate · Support |
@@ -71,17 +71,17 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-orchestrator-playbook-steps | leo-orchestrator | Orchestrator · Playbook |
 | leo-orchestrator-sync-personal | leo-orchestrator | Orchestrator · Sync personal |
 | leo-skill-policy-exec-refactor | leo-orchestrator | Orchestrator · Policy/exec refactor |
-| leo-add-coding-rule | leo-commands | Commands · Add rule |
-| leo-merge-base-to-integration | leo-commands | Commands · Merge base |
-| leo-curate-knowledge-wiki | leo-commands | Commands · Curate wiki |
+| leo-add-rule | leo-commands | Commands · Add rule |
+| leo-backport | leo-commands | Commands · Merge base |
+| leo-curate-wiki | leo-commands | Commands · Curate wiki |
 | leo-find-enforcement-opportunities | leo-commands | Commands · Find enforcement |
-| leo-write-handoff-note | leo-commands | Commands · Handoff note |
-| leo-production-hotfix | leo-commands | Commands · Production hotfix |
+| leo-handoff | leo-commands | Commands · Handoff note |
+| leo-hotfix | leo-commands | Commands · Production hotfix |
 | leo-scaffold-backend-module | leo-commands | Commands · Scaffold backend |
-| leo-rebase-pr-stack | leo-commands | Commands · Rebase PR stack |
+| leo-retarget-branch | leo-commands | Commands · Rebase PR stack |
 | leo-sst-stage-ops | leo-commands | Commands · SST stage ops |
-| leo-capture-session-learnings | leo-commands | Commands · Capture learnings |
-| leo-rank-next-actions | leo-commands | Commands · Rank next actions |
+| leo-check-learnings | leo-commands | Commands · Capture learnings |
+| leo-whats-next | leo-commands | Commands · Rank next actions |
 | leo-write-team-messages | leo-commands | Commands · Team messages |
 | leo-shell-command-safety | leo-commands | Commands · Shell safety |
 | leo-start-dev-servers | leo-commands | Commands · Start dev servers |
@@ -89,7 +89,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 | leo-ui-copy-storybook | leo-commands | Commands · UI copy/storybook |
 | leo-zod-schema-rules | leo-commands | Commands · Zod schemas |
 | leo-create-tracker-issue | leo-commands | Commands · Create tracker issue |
-| leo-extract-shared-ui-components | leo-commands | Commands · Extract shared UI |
+| leo-extract-components | leo-commands | Commands · Extract shared UI |
 | leo-git-flow-release | leo-commands | Commands · Git flow release |
 | leo-install-prerequisites | leo-commands | Commands · Install prerequisites |
 | leo-persisted-schema-migration | leo-commands | Commands · Persisted schema migration |
@@ -108,7 +108,7 @@ Factory (independent): Improve Factory → Watch Productivity → Self-Improveme
 |---|---|---|
 | `leo-shell-command-safety` | Destructive/background shell commands — workflow-adjacent, not product/factory core | `references/shell-safety.md` in leo-commands |
 | `leo-superpowers-stand-ins` | Stand-ins for missing superpowers — utility, not workflow step | `references/superpowers-stand-ins.md` in leo-commands |
-| `leo-extract-shared-ui-components` | Extraction utility — not a workflow step | `references/extract-shared-ui.md` in leo-commands |
+| `leo-extract-components` | Extraction utility — not a workflow step | `references/extract-shared-ui.md` in leo-commands |
 
 ## Implementation Steps
 

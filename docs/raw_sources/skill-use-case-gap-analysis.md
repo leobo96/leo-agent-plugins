@@ -31,7 +31,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Build | Build → Test conventions | `leo-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
 | Test conventions | Build → Test conventions | `leo-test-writing-conventions` | COVERED | Layer rules, result assertions (static → unit → UI) |
 | Hygiene gate | Hygiene gate → Ship | `leo-pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
-| Ship PR | Ship PR | `leo-ship-feature-pr` | COVERED | Ship a PR end to end (open → merge → tracker) |
+| Ship PR | Ship PR | `leo-ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
 | Promote | Promote | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches, verify deploy |
 
 **Gap:** None in Build & Ship.
@@ -53,7 +53,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `leo-add-coding-rule` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
+| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `leo-add-rule` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
 | Set context | Shape what agents know | `leo-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the factory. |
 | Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the factory. |
 
@@ -77,7 +77,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Agent PRs | Propose changes | `leo-add-coding-rule` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as factory self-improvement PRs specifically. |
+| Agent PRs | Propose changes | `leo-add-rule` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as factory self-improvement PRs specifically. |
 | Factory definition | Stored in code | — | GAP | No skill for managing the factory definition stored in code. |
 
 **Gaps:** 1 (Factory definition); 1 partial (Agent PRs)
@@ -102,7 +102,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Spec-driven build | Brief → research → red | `leo-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
 | Write tests | Layer rules, asserts | `leo-test-writing-conventions` | COVERED | Static → unit → UI layer placement |
 | Pre-PR gate | Typecheck, lint, review | `leo-pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
-| Ship PR | Squash, cleanup, tracker | `leo-ship-feature-pr` | COVERED | Ship a PR end to end |
+| Ship PR | Squash, cleanup, tracker | `leo-ship` | COVERED | Ship a PR end to end |
 | Promote | Draft PR, verify deploy | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches |
 
 **Gap:** None in Shared.
@@ -137,7 +137,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 1. **Set context** (Factory · Improve Factory) — `leo-agent-behavior-rules` partially covers
 2. **DORA cycle time** (Factory · Watch Productivity) — `leo-ci-failure-fixer` partially covers
-3. **Agent PRs** (Factory · Self-Improvement) — `leo-add-coding-rule` partially covers
+3. **Agent PRs** (Factory · Self-Improvement) — `leo-add-rule` partially covers
 4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `leo-sst-stage-ops` partially covers
 
 ---
@@ -158,7 +158,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 |---|---|---|
 | `leo-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
 | `leo-ci-failure-fixer` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
-| `leo-add-coding-rule` | Agent PRs | Frame as factory self-improvement PR generation |
+| `leo-add-rule` | Agent PRs | Frame as factory self-improvement PR generation |
 | `leo-sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
 
 ---

@@ -23,7 +23,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-enabled-on-is-valid` | `enabled` gated on isValid alone lags useWatch; gate on a predicate derived from the watched values. | `../leo-coder/skills/leo-react-component-rules/references/react19-and-traps.md` |
 | `leo-no-enum-type-from-z-infer` | Enum types come from the const array: `(typeof X)[number]`, not z.infer of a z.enum schema. | `../leo-coder/skills/leo-typescript-rules/SKILL.md` |
 | `leo-no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `../leo-coder/skills/leo-ddd-cqrs-backend/references/cqrs-and-fcis.md` |
-| `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../leo-commands/commands/leo-ui-copy-storybook/SKILL.md` |
+| `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../leo-coder/skills/leo-ui-copy-storybook/SKILL.md` |
 | `leo-no-fields-update` | No useFieldArray fields.update(); it remounts the row. Use setValue on the item path. | lint-only |
 | `leo-no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `../leo-coder/skills/leo-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `leo-no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `../leo-coder/skills/leo-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
@@ -37,7 +37,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-module-level-let` | No module-level mutable state; own it in a Provider ref/state. | `../leo-coder/skills/leo-react-component-rules/references/page-architecture.md` |
 | `leo-no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `../leo-coder/skills/leo-app-routing-rules/references/nextjs.md` |
 | `leo-no-original-display-wrapper` | No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`. | `../leo-coder/skills/leo-typescript-rules/SKILL.md` |
-| `leo-no-partial-on-nullable-schema` | .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape). | `../leo-commands/commands/leo-zod-schema-rules/SKILL.md` |
+| `leo-no-partial-on-nullable-schema` | .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape). | `../leo-coder/skills/leo-zod-schema-rules/SKILL.md` |
 | `leo-no-process-env-in-core` | No process.env in core/: take the value in through the module factory arguments. | `../leo-coder/skills/leo-ddd-cqrs-backend/SKILL.md` |
 | `leo-no-randomness-in-mutator` | A mutator never mints randomness: generate the id or token in the handler and pass it in; only static create mints its own id. | `../leo-coder/skills/leo-ddd-cqrs-backend/SKILL.md` |
 | `leo-no-raw-form-elements` | No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides). | `../leo-coder/skills/leo-react-component-rules/references/components.md` |
@@ -72,18 +72,18 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | SessionStart | `-` | `leo-check-worktree-clean.sh` | SessionStart hook: report worktrees with uncommitted changes. | hook-only |
 | SessionStart | `-` | `leo-check-worktree-deps.sh` | SessionStart hook: nudge to install deps in a fresh worktree missing node_modules. | hook-only |
 | SessionStart | `-` | `leo-check-base-behind.sh` | SessionStart: warn when the repo's base branch (Orchestrator key `Base branch`) is behind its remote (already-fetched refs, no network). | hook-only |
-| PreToolUse | `Bash` | `leo-guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). | `../leo-commands/commands/leo-git-flow-release/SKILL.md` |
+| PreToolUse | `Bash` | `leo-guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). | `../leo-implementation/skills/leo-git-flow-release/SKILL.md` |
 | PreToolUse | `Bash` | `leo-guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form. | hook-only |
 | PreToolUse | `Bash` | `leo-pre-push-typecheck.sh` | PreToolUse hook on Bash: blocks git push if there are type errors. | hook-only |
 | PreToolUse | `Edit\|Write\|MultiEdit` | `leo-guard-lockfiles.sh` | Asks before Write/Edit touches a lockfile (regenerate via the package manager) or a tracked migration file. | hook-only |
-| PreToolUse | `Bash` | `leo-guard-pr-create.sh` | Blocks `gh pr create` without --draft and an allowed --base: the repo's base branch (Orchestrator `Base branch`, else origin/HEAD), one of i | `../leo-commands/commands/leo-git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `leo-guard-pr-create.sh` | Blocks `gh pr create` without --draft and an allowed --base: the repo's base branch (Orchestrator `Base branch`, else origin/HEAD), one of i | `../leo-implementation/skills/leo-git-flow-release/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `leo-guard-pr-parent-key.sh` | Asks before gh pr create/edit when title/body/branch name 2+ distinct <TEAM>-NNNN Linear keys or "part of/parent" + a key (a parent key link | hook-only |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `leo-guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
-| PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `../leo-commands/commands/leo-git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `../leo-implementation/skills/leo-git-flow-release/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `leo-guard-aws-stripe-destructive.sh` | Asks before destructive aws verbs and Stripe live-mode/write calls (settings allow aws:* and stripe:* wholesale). | hook-only |
 | PreToolUse | `Bash` | `leo-check-merge-preconditions.sh` | Warns (never blocks) when a merge/branch-delete runs from a dirty tree or from | hook-only |
-| PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../leo-commands/commands/leo-git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../leo-implementation/skills/leo-git-flow-release/references/branches-and-merges.md` |
 | PreToolUse | `mcp__.*__(save_issue\|update_issue\|update_issues\|create_issue)` | `leo-guard-tracker-status.sh` | PreToolUse on tracker issue writes: blocks moving an issue to a human-only status (Orchestrator keys `Tracker`, `Human-only statuses`); asks | hook-only |
 | PreToolUse | `Task\|Agent` | `leo-guard-subagent-model.py` |  | hook-only |
 | PreToolUse | `mcp__.*__save_issue` | `leo-guard-linear-issue-body.sh` | PreToolUse on a tracker save_issue: a NEW issue (no id) is denied until its description has the TL;DR, the --- separator, the collapsible ag | hook-only |
