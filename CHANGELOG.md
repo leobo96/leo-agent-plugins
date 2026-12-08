@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1: constitution asks for short replies
+`leo-constitution-agent-behavior-rules` gains a "keep replies short" rule under Output and documents, pointing at `leo-dev-ex-cut-text` for trimming existing text.
+
 ## Unreleased: leo-qa-journey-walk
 New skill `leo-qa-journey-walk` (adapted from the SFIAMMER `journey-walk`, credited in `NOTICE.md`): persona by entry-point matrix walked on a deployed stage, plus a launch checklist (emails, reminders, tracking, dates). Report-only; a broken row feeds `leo-platform-merge-gate`. Separate from `leo-qa-pre-launch-sweep`, which sweeps UI quality lanes.
 

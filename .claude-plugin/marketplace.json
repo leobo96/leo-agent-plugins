@@ -14,7 +14,7 @@
       "name": "leo-constitution",
       "source": "./plugins/leo-constitution",
       "description": "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "name": "leo-librarian",
