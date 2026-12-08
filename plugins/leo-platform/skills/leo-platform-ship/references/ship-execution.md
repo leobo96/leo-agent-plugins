@@ -15,6 +15,7 @@ Report every dirty tree with its exact files. Stop only when the PR's own worktr
 ## Local gates (step 3)
 - **Typecheck command:** run the repo's `Typecheck command` from the repo root (never a per-package variant that would miss cross-package breakage) — with `gates` or `every change`. With `pre-push hook`, skip it (the hook runs it on push).
 - **Related-test command:** run it in the foreground with a long timeout.
+- **Security sign-off:** when the diff touches auth or sessions, an id-loaded record, stored or sent personal data, headers or CORS, a vendor integration or webhook, or a dependency, and `leo-security-sign-off` is installed, check the PR carries its PASS or PASS WITH OPEN ITEMS verdict. No verdict or a BLOCK: stop before the merge and report it. Plugin not installed: say the gate was not available and continue.
 - Never start a full production build or a long local e2e run to reproduce a CI failure: push and let CI verify.
 
 ## Resolve PR state (step 4)
