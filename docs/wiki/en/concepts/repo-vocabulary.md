@@ -24,7 +24,7 @@ flowchart TD
 
 Values live in two places. The few keys every session needs sit as `- **Key:** value` lines under `## Orchestrator` in the repo's instructions file. The rest go in `.claude/repo-values.json`, which is not loaded into context. When both define a key the instructions file wins, and the files are read in the order `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`.
 
-The concept table in leo-constitution lists every key with an example and the skills that read it. Adding a key means adding its row in the same change; a test fails on a cited key with no row. Personal values, such as an AWS profile, personal stage names or the production host pattern, live in personal settings and never in a repo. A few optional keys rename the harness capability words for one repo, described in [Harness portability](harness-portability.md).
+The concept table in leo-constitution lists every key with an example and the skills that read it. Adding a key means adding its row in the same change; a test fails on a cited key with no row. Personal values, such as an AWS profile, personal stage names or the production host pattern, live in personal settings and never in a repo. A few optional keys rename the harness capability words for one repo.
 
 ## Flows
 

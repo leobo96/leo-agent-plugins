@@ -30,7 +30,7 @@ Before an edit, the lockfile guard asks before changing a lockfile or a tracked 
 ### After a push, and at the end of a turn
 After a push, a hook prints the commit and the right CI lookup for it. When a turn ends on a question, the stop hook requires the question to go through the ask-user tool.
 
-Each guard reads one JSON payload on standard input and answers with exit 0 to allow, exit 2 and a reason to block, or a small JSON decision to ask, deny or add context ([Harness portability](../concepts/harness-portability.md)). A shared library parses the input and reads vocabulary values, counting `n/a` as unset. When a repo carries a vendored copy of the plugin and the plugin is also installed, the copy steps aside so a hook never fires twice.
+Each guard reads one JSON payload on standard input and answers with exit 0 to allow, exit 2 and a reason to block, or a small JSON decision to ask, deny or add context. A shared library parses the input and reads vocabulary values, counting `n/a` as unset. When a repo carries a vendored copy of the plugin and the plugin is also installed, the copy steps aside so a hook never fires twice.
 
 ## Flows
 

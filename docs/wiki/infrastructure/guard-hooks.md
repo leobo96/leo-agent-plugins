@@ -30,7 +30,7 @@ Prima di una modifica, la guardia dei lockfile chiede conferma prima di cambiare
 ### Dopo un push, e alla fine di un turno
 Dopo un push, un hook stampa il commit e il modo giusto per cercarne la CI. Quando un turno finisce con una domanda, l’hook di stop richiede che la domanda passi dallo strumento per chiedere all’utente.
 
-Ogni guardia legge un payload JSON dallo standard input e risponde con uscita 0 per consentire, uscita 2 e una motivazione per bloccare, oppure una piccola decisione JSON per chiedere, negare o aggiungere contesto ([Portabilità tra harness](../concepts/harness-portability.md)). Una libreria condivisa interpreta l’input e legge i valori del vocabolario, trattando `n/a` come non impostato. Quando un repo contiene una copia del plugin e il plugin è anche installato, la copia si fa da parte così un hook non scatta mai due volte.
+Ogni guardia legge un payload JSON dallo standard input e risponde con uscita 0 per consentire, uscita 2 e una motivazione per bloccare, oppure una piccola decisione JSON per chiedere, negare o aggiungere contesto. Una libreria condivisa interpreta l’input e legge i valori del vocabolario, trattando `n/a` come non impostato. Quando un repo contiene una copia del plugin e il plugin è anche installato, la copia si fa da parte così un hook non scatta mai due volte.
 
 ## Flussi
 

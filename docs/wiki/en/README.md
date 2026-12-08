@@ -12,8 +12,7 @@ If you read only three pages, read these. [Org model](concepts/org-model.md) exp
 1. [Org model](concepts/org-model.md)
 2. [Policy and mechanism](concepts/policy-and-mechanism.md)
 3. [Repo vocabulary](concepts/repo-vocabulary.md)
-4. [Harness portability](concepts/harness-portability.md)
-5. [How the repo evolved](concepts/how-the-repo-evolved.md)
+4. [How the repo evolved](concepts/how-the-repo-evolved.md)
 
 ## Domains
 1. [Tech lead and routing](domains/tech-lead-and-routing.md)

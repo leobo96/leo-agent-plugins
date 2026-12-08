@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: wiki drops the harness-portability page
+The harness-portability page is removed from the wiki in both languages (`docs/wiki/concepts/` and `docs/wiki/en/concepts/`), with its index entries and the links to it. The raw sources it summarised are unchanged.
+
 ## Unreleased: wiki language toggle, English copy of the wiki
 `leo-librarian` 0.2.4: the viewer template has a language toggle. A translated copy of the wiki in `<Wiki directory>/<code>/` (same tree and index file) is detected by `leo-build-wiki-viewer.py`; the sidebar then shows a button that opens the same page in the next language, swaps the viewer labels and `<html lang>`, and remembers the choice (first visit follows the browser language). No translation folder, no button. `references/wiki-spa.md` and `page-style.md` describe the convention. This repo's wiki is Italian at `docs/wiki/` with the English pages in `docs/wiki/en/`.
 
