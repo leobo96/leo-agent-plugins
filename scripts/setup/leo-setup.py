@@ -751,7 +751,9 @@ class LeoSetupApp(App):
 # ---------------------------------------------------------------------------
 
 def feature_map_status(root: Path, values: dict[str, str]) -> dict[str, Any]:
-    rel = values.get("Feature map") or ".docs/agents/feature-map.md"
+    raw = values.get("Feature map") or ".docs/agents/feature-map.md"
+    quoted = re.search(r"`([^`]+)`", raw)
+    rel = quoted.group(1) if quoted else raw.split(",")[0].strip()
     if rel.lower().startswith("n/a"):
         return {"path": None, "state": "n/a", "entries": 0}
     path = root / rel

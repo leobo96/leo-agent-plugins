@@ -73,3 +73,5 @@ python3 "$SETUP" apply --root "$R" --set "Feature map=.docs/agents/feature-map.m
 check "scan reports a missing feature map" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.state')" "missing"
 mkdir -p "$R/.docs/agents"; printf '# Feature map\n\n## Billing\n\n## Settings\n' > "$R/.docs/agents/feature-map.md"
 check "scan counts the feature map entries" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.entries')" "2"
+python3 "$SETUP" apply --root "$R" --set "Feature map=\`.docs/agents/feature-map.md\`, built with the feature-map skill." >/dev/null
+check "a feature map value with prose resolves to its backticked path" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.path')" ".docs/agents/feature-map.md"
