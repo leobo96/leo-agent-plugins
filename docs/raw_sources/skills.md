@@ -123,7 +123,7 @@ Commands that stay as commands (user-invoked, no skill counterpart): `leo-instal
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `leo-soft-skills-handoff`, `leo-superpowers-stand-ins`, `leo-soft-skills-write-team-messages`, `leo-constitution-repo-concepts`, `leo-soft-skills-whats-next`
+- **0-core:** `leo-soft-skills-create-slides-artifact`, `leo-soft-skills-handoff`, `leo-superpowers-stand-ins`, `leo-soft-skills-write-team-messages`, `leo-constitution-repo-concepts`, `leo-soft-skills-whats-next`
 - **1-specify:** `leo-product-pm-idea-to-prd`, `leo-product-design-ui-prototype-design`, `leo-prodops-write-support-articles`, `leo-product-design-ux-rules`
 - **2-plan:** `leo-product-pm-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-pm-prd-to-tracker-work`, `leo-prodops-prod-error-triage`, `leo-prodops-nonprod-error-triage`, `leo-platform-preflight-checks`, `leo-platform-persisted-schema-migration` (platform)
 - **3-implement:** `leo-product-eng-serverless-backend`, `leo-product-eng-coder-spec-driven`, `leo-product-eng-ddd-cqrs-backend`, `leo-product-design-ui-motion-rules`, `leo-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-app-routing-rules`, `leo-product-eng-storybook-rules`, `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`
