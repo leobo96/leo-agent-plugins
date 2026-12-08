@@ -66,6 +66,14 @@ How the repo wants a behavior to run. Each has a default, so an undefined policy
 | Where the feature map lives | `Feature map` | `.docs/agents/feature-map.md` | `leo-soft-skills-feature-map`, `leo-ctpo` |
 | How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-ctpo` |
 | UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-ctpo` |
+| Persistence store | `Database` | `DynamoDB` | `leo-dev-ex-fold-corpus-rules` |
+| Infrastructure-as-code tool | `IaC tool` | `SST` | `leo-dev-ex-fold-corpus-rules` |
+| Unit and integration test runner | `Test runner` | `vitest` | `leo-dev-ex-fold-corpus-rules` |
+| Browser end-to-end test runner | `E2E test runner` | `Playwright` | `leo-dev-ex-fold-corpus-rules` |
+| Runtime schema library | `Schema library` | `zod` | `leo-dev-ex-fold-corpus-rules` |
+| Linter and formatter | `Linter` | `Biome` | `leo-dev-ex-fold-corpus-rules` |
+| UI framework | `UI framework` | `React` | `leo-dev-ex-fold-corpus-rules` |
+| Web framework | `Web framework` | `Next.js` | `leo-dev-ex-fold-corpus-rules` |
 
 
 ## Optional keys (harness names)
