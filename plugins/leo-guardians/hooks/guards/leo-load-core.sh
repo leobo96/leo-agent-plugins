@@ -7,9 +7,11 @@ MAP="$(dirname "$CORE")/leo-harness-mapping.md"
 MAP_TEXT=""
 if [[ -f "$MAP" ]]; then
   MAP_TEXT=$(cat "$MAP")
-  value=$(leo_repo_command "Ask-user tool") && MAP_TEXT=${MAP_TEXT//AskUserQuestion/$value}
-  value=$(leo_repo_command "Cheap model") && MAP_TEXT=${MAP_TEXT//haiku/$value}
-  value=$(leo_repo_command "Standard model") && MAP_TEXT=${MAP_TEXT//sonnet/$value}
-  value=$(leo_repo_command "Strong model") && MAP_TEXT=${MAP_TEXT//opus/$value}
+  shopt -u patsub_replacement 2>/dev/null # bash 5.2 would expand an & in a value to the matched text
+  # Each default is matched with its capability word, so a value that contains another default is never rewritten.
+  value=$(leo_repo_command "Ask-user tool") && MAP_TEXT=${MAP_TEXT//"is the AskUserQuestion tool"/"is the $value tool"}
+  value=$(leo_repo_command "Cheap model") && MAP_TEXT=${MAP_TEXT//'`cheap` is haiku'/"\`cheap\` is $value"}
+  value=$(leo_repo_command "Standard model") && MAP_TEXT=${MAP_TEXT//'`standard` is sonnet'/"\`standard\` is $value"}
+  value=$(leo_repo_command "Strong model") && MAP_TEXT=${MAP_TEXT//'`strong` is opus'/"\`strong\` is $value"}
 fi
 { cat "$CORE"; [[ -n "$MAP_TEXT" ]] && printf '\n%s\n' "$MAP_TEXT"; } | jq -Rs '{hookSpecificOutput:{hookEventName:"SessionStart",additionalContext:.}}'

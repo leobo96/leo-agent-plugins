@@ -31,3 +31,13 @@ printf '# Repo\n\n## Orchestrator\n- **Ask-user tool:** AskMe\n- **Cheap model:*
 custom_core="$(core_in "$R")"
 check "a repo's ask-user key replaces the tool name in the mapping" "$(grep -c 'ask-user. is the AskMe tool' <<<"$custom_core")" "1"
 check "model keys replace the tier names in the mapping" "$(grep -c 'cheap. is tiny, .standard. is mid, .strong. is big' <<<"$custom_core")" "1"
+
+printf '# Repo\n\n## Orchestrator\n- **Ask-user tool:** `opus_ask`\n- **Strong model:** `big`\n' > "$R/AGENTS.md"
+clash_core="$(core_in "$R")"
+check "a tool name containing another default is not rewritten by a later key" "$(grep -c 'ask-user. is the opus_ask tool' <<<"$clash_core")" "1"
+check "the strong key still applies beside it" "$(grep -c 'strong. is big' <<<"$clash_core")" "1"
+printf '# Repo\n\n## Orchestrator\n- **Cheap model:** `sonnet-mini`\n- **Standard model:** `gpt-std`\n' > "$R/AGENTS.md"
+clash_models="$(core_in "$R")"
+check "a model value containing another default is not rewritten by a later key" "$(grep -c 'cheap. is sonnet-mini, .standard. is gpt-std' <<<"$clash_models")" "1"
+printf '# Repo\n\n## Orchestrator\n- **Cheap model:** `a&b`\n' > "$R/AGENTS.md"
+check "an ampersand in a value is kept literally" "$(grep -c 'cheap. is a&b,' <<<"$(core_in "$R")")" "1"
