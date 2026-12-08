@@ -19,7 +19,7 @@ see `references/whats-next-execution.md`.
 - Each action is concrete, starts in under two minutes, and carries a time estimate.
 - **Propose any action (merge, ready, back-port, review, clean up) only on PRs, branches and worktrees tied to this session**: opened here, named by the user, or touched in the conversation. Everything else is not an action: at most one line ("N other open PRs, not from this session") and no per-PR list.
 - Execute none of them while reporting.
-- End with `AskUserQuestion` asking which task to do next: the top 4 actions as options (the 5th stays in the list only), the recommended first action first and marked "(Recommended)", each description carrying its time estimate. Start the chosen task only after the answer.
+- End with `ask-user` asking which task to do next: the top 4 actions as options (the 5th stays in the list only), the recommended first action first and marked "(Recommended)", each description carrying its time estimate. Start the chosen task only after the answer.
 
 ## Also covers
 - **Progress bar:** When asked for a progress bar or "pb": read `references/progress-bar.md`.

@@ -78,7 +78,7 @@ HOOKS = {
     'leo-guard-git-footguns.sh': ('leo-platform-git-flow-release', 'git add -A'),
     'leo-guard-force-push.sh': ('leo-platform-git-flow-release', 'Never force-push a shared long-lived branch'),
     'leo-merge-ci-gate.sh': ('leo-platform-git-flow-release', 'Wait for CI to finish before merging'),
-    'leo-require-ask-user-question.sh': ('leo-constitution-agent-behavior-rules', 'AskUserQuestion'),
+    'leo-require-ask-user-question.sh': ('leo-constitution-agent-behavior-rules', 'ask-user'),
 }
 # not stated in any skill on purpose; shown as lint-only or hook-only
 NO_SOURCE = {

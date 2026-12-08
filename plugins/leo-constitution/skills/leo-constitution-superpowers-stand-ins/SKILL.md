@@ -52,7 +52,7 @@ Read `references/implement.md` before working on this topic.
 
 ## 4. Request a review (after the last task, before opening the PR)
 
-1. One whole-branch `leo-eng-reviewer` pass on opus over the whole diff against the spec: it applies the backend, copy and secrets checklists the diff needs.
+1. One whole-branch `leo-eng-reviewer` pass on the strong model over the whole diff against the spec: it applies the backend, copy and secrets checklists the diff needs.
 2. Give it the diff and the stated requirement (and the plan/spec path), not your conclusion, so the read is not anchored on yours.
 3. Fix or answer every finding before opening the PR; list what you skipped and why.
 
