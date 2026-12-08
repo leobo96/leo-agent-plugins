@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
-# Sourced by hook scripts. Repo values come from the CLAUDE.md "## Orchestrator" section (`- **Key:** value` lines), then .claude/repo-values.json, then git, so the hooks carry no repo names.
+# Sourced by hook scripts. Repo values come from the instructions file's (AGENTS.md, else CLAUDE.md) "## Orchestrator" section (`- **Key:** value` lines), then .claude/repo-values.json, then git, so the hooks carry no repo names.
 # Keys: Base branch, Integration branch, Release branch, Tracker, Tracker key, Human-only statuses, Error monitoring, Analytics,
 #       Support inbox, Deploy host, Environments, Package manager, Typecheck command, Related-test command, Lint command,
 #       Dead-code command, Issue language, Copy language. An unset key means "that category is not used here": scripts stay inert.
-leo_claude_md() { for f in "$1/CLAUDE.md" "$1/.claude/CLAUDE.md"; do [ -f "$f" ] && printf '%s\n' "$f"; done; }
+leo_instruction_files() {
+  local f seen=""
+  for f in "$1/AGENTS.md" "$1/CLAUDE.md" "$1/.claude/CLAUDE.md"; do
+    [ -f "$f" ] || continue
+    [ -n "$seen" ] && [ "$f" -ef "$seen" ] && continue
+    printf '%s\n' "$f"; seen="$f"
+  done
+}
+leo_claude_md() { leo_instruction_files "$@"; }
 # Default root: the git toplevel of the cwd (a worktree carries its own CLAUDE.md), else $CLAUDE_PROJECT_DIR.
 leo_root() { git rev-parse --show-toplevel 2>/dev/null || printf '%s' "${CLAUDE_PROJECT_DIR:-$PWD}"; }
 # leo_repo_value "<Key>" [root]: value of the `- **Key:** value` line in the "## Orchestrator" section (a trailing "(note)" on the key is ignored). A value starting with `n/a` counts as unset.
