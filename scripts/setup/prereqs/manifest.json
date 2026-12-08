@@ -833,7 +833,7 @@
       "kind": "generator",
       "mode": "ASK",
       "skills": [
-        "leo-product-eng-ddd-cqrs-backend"
+        "leo-product-eng-scaffold-backend-module"
       ],
       "rule": "New backend modules come from the generator, never hand-written",
       "path": "scripts/",
@@ -861,7 +861,7 @@
       "kind": "generator",
       "mode": "ASK",
       "skills": [
-        "leo-product-eng-ddd-cqrs-backend"
+        "leo-product-eng-scaffold-backend-module"
       ],
       "rule": "New event-sourced subdomains come from the generator, never hand-written",
       "requires": [

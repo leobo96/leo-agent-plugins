@@ -71,5 +71,4 @@ Read `references/refactor-module.md` (order, gates, scope per PR) and `reference
 - **Module cycle guard** (`references/guard-module-cycles.md`): detection, where to place, how to implement the DAG cycle guard test.
 - **Repository naming guard** (`references/guard-repository-naming.md`): detection, where to place, how to implement the naming guard test.
 - **Cross-module query guard** (`references/guard-cross-module-queries.md`): detection, where to place, how to implement the composed-views guard test.
-- **Module generator** (`references/module-generator.md`): where to place, how to install and run `gen:module`.
-- **Event-sourced subdomain generator** (`references/es-module-generator.md`): where to place, how to install and run `gen:es-module` (requires `module-generator`).
+- **Module and event-sourced subdomain generators**: use `leo-product:leo-product-eng-scaffold-backend-module`.

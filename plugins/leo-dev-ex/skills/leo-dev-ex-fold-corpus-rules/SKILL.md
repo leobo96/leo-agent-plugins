@@ -1,13 +1,11 @@
 ---
 name: leo-dev-ex-fold-corpus-rules
 description: Use when folding a corpus of rules from any source into their owning skill's references/ as generic, vocabulary-based rule docs; writes references/<id>.md per rule and links each source file to its skill reference.
-model: inherit
-tools: Read, Grep, Glob, Write, Patch, Bash, Agent, AskUserQuestion, Skill, TodoWrite, ToolSearch, Artifact, ArtifactData, ArtifactComments
 ---
 
 # Fold corpus rules into skill references
 
-This command folds rules from any corpus into their owning skill's `references/` as generic rule docs, using the **vocabulary technique** (concepts, not products — see `leo-constitution-repo-concepts`). It follows the **policy/exec refactor** pattern: `SKILL.md` carries policy, `references/` carries the exec steps.
+This skill folds rules from any corpus into their owning skill's `references/` as generic rule docs, using the **vocabulary technique** (concepts, not products — see `leo-constitution-repo-concepts`). It follows the **policy/exec refactor** pattern: `SKILL.md` carries policy, `references/` carries the exec steps.
 
 ## What it does
 
@@ -28,25 +26,6 @@ For each source file in the corpus:
 | `plugins/*/agents/*.md` | agent's own frontmatter | `agents/<name>.md` | agent name |
 | `plugins/leo-guardians/hooks/*.sh` | `plugins/leo-guardians/hooks/hooks.json` | `hooks/*.sh` | hook's mapped skill |
 
-## Vocabulary technique applied
+## Vocabulary
 
-Each folded reference uses **concept keys**, not product names:
-
-| Instead of | Use |
-|---|---|
-| Sentry | `Error monitoring` |
-| DynamoDB | `Database` |
-| SST/CDK/serverless | `IaC tool` |
-| Playwright | `E2E test runner` |
-| vitest | `Test runner` |
-| Bruno/Hurl/Postman | `API client` |
-| zod | `Schema library` |
-| Biome | `Linter` |
-| React | `UI framework` |
-| Next.js | `Web framework` |
-
-Do not mention Plannix or any repo-specific product.
-
-## Platform skill pattern
-
-This command itself is a **platform skill**: it produces rule docs rather than executing the rules directly. The platform engineer's DevEx agent (`leo-dev-ex`) can impersonate or spawn it to regenerate all rule docs from any corpus at any time.
+Write concept keys, not product names (`Error monitoring`, `Database`, `Linter`, `Test runner`). The key list lives in `leo-constitution-repo-concepts` (`references/concepts.md`); add a missing key there, not here. Do not mention Plannix or any repo-specific product.
