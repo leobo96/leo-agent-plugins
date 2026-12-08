@@ -21,20 +21,25 @@ The result is found by the product owner after launch: a buyer who is not a subs
 | Result | `ok`, `confused`, `broken`, `not walked` (with the reason and what is needed to walk it) |
 | Capture | path or link, 390 first |
 
-## 3. What every walk includes
-- Each hop out of the app and back: payment page, OAuth, the email with a code, the email with a link. The return is where personas diverge.
-- A reload in the middle, a second device or a private window, and the same link opened twice.
-- The wrong account: already signed in as someone else, and the owner opening their own link.
-- Stop halfway and come back hours later from the original link.
-- The link as real clients deliver it: upper case, a trailing dot or bracket, tracking parameters added.
+## 3. Automatable cases: check a spec exists, do not walk them
+These are mechanical, so a spec runs them, never a person. For each row, look for the spec that covers it. No spec means the report lists `NO AUTOMATED TEST: <case> (<row>)` and asks for one; the case is not walked by hand.
+- Each hop out of the app and back (provider test mode, test OAuth), the reload in the middle, the same link opened twice.
+- The wrong account: signed in as someone else, the owner opening their own link.
+- The link as clients deliver it: upper case, a trailing dot or bracket, tracking parameters.
 - Each refusal the backend can give: the message says why and what to do next, and the page re-reads its state.
+- Email links read from a mail catcher and clicked, one persona each.
+- Each persona has at least one spec that runs as it.
+
+## 3b. What only a person walks
+- Stop halfway and come back hours later from the original link, on a second device.
 - What the other side is told: when a recipient cannot use it, the giver learns it.
+- Whether the row is `confused`: the steps and copy make sense to that persona.
 
 ## 4. How to walk
 - A deployed stage (the `Environments` key), a real session per persona, the payment provider in test mode. One browser, one reused page.
 - Never touch delivered customer data, and never buy on production. List the test accounts created so they can be deleted.
 - When a row cannot be walked (no session, no inbox, no test payment), write `not walked`, the reason, and the one thing that unblocks it. Ask for it once.
-- Count before and after: screens, fields typed, pages that lose the context of the journey. The count goes in the report.
+- Count screens, fields typed and pages that lose the context of the journey. The count goes in the report.
 
 ## 5. Report
-The matrix, then the broken and confused rows ranked by how many personas they hit, each with file and line when known. Then `not walked`. Then what works and must not change.
+The matrix, then the broken and confused rows ranked by how many personas they hit, each with file and line when known. Then `not walked`, then every `NO AUTOMATED TEST` line. Then what works and must not change.
