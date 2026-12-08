@@ -22,7 +22,7 @@ Invoking this skill **is** the merge consent. It is equally the consent to commi
 - **2. No open PR yet? Commit and open one first** — see `references/open-pr.md` and `references/ship-execution.md`.
 - **3. Local gates, including the QA sign-off verdict (tier M/L) and the security sign-off verdict for a security-relevant diff** — see `references/ship-execution.md`.
 - **4. Resolve the PR and read its state** — see `references/ship-execution.md`.
-- **5. Wait for checks, then merge** — see `references/wait-and-merge.md`.
+- **5. Wait for checks, then merge** — see `references/wait-and-merge.md`. The merge needs a verdict from `leo-platform-merge-gate` first: `STOP` or `HUMAN-REVIEW` (a domain owner, a missing green run on the head SHA, missing PR-body evidence) ends the run, and invoking this skill never overrides them.
 - **6. Clean up branch and worktree** — see `references/cleanup.md`.
 - **6b. Rebase the umbrella's other sub-PRs** (umbrella sub-PR only) — see `references/ship-execution.md`.
 - **7. Back-port if the base owes one** — see `references/ship-execution.md`.

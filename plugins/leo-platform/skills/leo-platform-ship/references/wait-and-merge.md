@@ -1,5 +1,7 @@
 # 5. Wait for checks, then merge
 
+First get the `leo-platform-merge-gate` verdict for this PR. Only `AUTO-MERGE` continues; report a `STOP` or `HUMAN-REVIEW` line as the run's result and end the run.
+
 ```
 python3 scripts/wait-and-merge.py wait-and-check <n>
 ```

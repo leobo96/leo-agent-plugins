@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: ship asks the merge gate first
+`leo-platform-ship` step 5 now needs a `leo-platform-merge-gate` verdict before it merges; `STOP` and `HUMAN-REVIEW` end the run and invoking `ship` does not override them.
+
 ## Unreleased: leo-platform-merge-gate
 New skill `leo-platform-merge-gate` (adapted from the SFIAMMER `merge-gate`, credited in `NOTICE.md`): one verdict per PR, `AUTO-MERGE`, `HUMAN-REVIEW` or `STOP`, from the repo's vocabulary keys. `references/verdict.md` holds the ordered checks (green run on the head SHA, domain owners, evidence in the PR body), `references/merge-steps.md` the merge, landing proof and hand-off.
 
