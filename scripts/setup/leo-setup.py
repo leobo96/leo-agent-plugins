@@ -466,14 +466,22 @@ class KeysScreen(Screen):
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)
-        yield Static("Step 2: Orchestrator keys", id="title")
-        yield ScrollableContainer(
-            *[self._key_row(k) for k in self.app.vocab],
+        yield Static("Step 2: Vocabulary keys", id="title")
+        yield Horizontal(
             Button("Continue →", id="continue", variant="primary"),
             Button("← Back", id="back", variant="default"),
-            id="keys-container",
+            Label("", id="lbl-keys-progress"),
+            id="keys-buttons",
         )
+        yield ScrollableContainer(*[self._key_row(k) for k in self.app.vocab], id="keys-container")
         yield Footer()
+
+    def _update_progress(self) -> None:
+        filled = sum(1 for key in self.app.vocab if self.query_one(f"#{_input_id(key.name)}", Input).value.strip())
+        self.query_one("#lbl-keys-progress", Label).update(f"{filled} of {len(self.app.vocab)} keys have a value")
+
+    def on_input_changed(self, event: Input.Changed) -> None:
+        self._update_progress()
 
     def _key_row(self, key: VocabKey) -> Horizontal:
         val = self.app.existing_keys.get(key.name, "")
@@ -485,6 +493,7 @@ class KeysScreen(Screen):
         self._root = self.app.root_path
         self._claude_md = self.app.claude_md
         self._existing_keys = dict(self.app.existing_keys)
+        self._update_progress()
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "continue":
@@ -621,6 +630,9 @@ class LeoSetupApp(App):
     #detect-container, #keys-container, #prereqs-container, #summary-container {
         padding: 1;
     }
+    #keys-buttons { height: 3; padding: 0 1; }
+    #keys-buttons Button { margin-right: 2; }
+    #lbl-keys-progress { margin-top: 1; }
     .key-row { height: 3; align: center middle; }
     .key-label { width: 30; }
     #prereqs-buttons, #summary-container Button { margin: 1; }
