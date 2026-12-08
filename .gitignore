@@ -1,12 +1,7 @@
 pilot/
 docs/*
-!docs/contributing/
-!docs/enforcement.md
-.DS_Store
-!docs/layout.md
-!docs/skills.md
-!docs/repo-values.md
-!docs/settings.md
-!docs/companions.md
 !docs/raw_sources/
+!docs/wiki/
+.DS_Store
 plugins/*/evals/results/
+*.bak-*

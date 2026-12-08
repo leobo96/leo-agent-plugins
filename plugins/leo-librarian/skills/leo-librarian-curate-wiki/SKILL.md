@@ -18,7 +18,7 @@ Humans are the primary readers, agents secondary. Write for a new engineer or PM
 - Never read personal memory or raw source code (trust the graph for code facts). Never move or write the `Wiki protected paths`.
 
 ## Page contract
-- Every article opens with a one-line TL;DR.
+- Every article opens with a standfirst: one or two full sentences under the title, with no label. The writing rules (no bold-label lists, code font only for literals, sentence case, no em dashes) are in `references/page-style.md`.
 - A domain article puts product and engineering together, in this order: what it does (product context, no code), how it is built (narration, plus a diagram when it clarifies the flow), flows (name, entry point, purpose, steps with source paths), where the code lives (the few paths that matter, with a "verify against the live tree; may be stale" disclaimer).
 - Concept articles are cross-cutting mental models; infrastructure articles are cross-cutting technical concerns.
 - The exact headings and folder names are in the `Wiki layout` reference.
@@ -29,6 +29,7 @@ Humans are the primary readers, agents secondary. Write for a new engineer or PM
 3. **Diff.** Find what is new, changed, contradicted or now stale. Distill and dedupe rather than copy: the wiki is high-signal, not a mirror.
 4. **Propose.** Show the article edits (which sections change, with before and after) and any index-file path update.
 5. **Approve, then write.** Only after explicit approval write the article and update the index file.
+6. **Viewer.** After every write, rebuild `<Wiki directory>/index.html` with `scripts/leo-build-wiki-viewer.py` (steps in `references/wiki-spa.md`): it embeds the pages so the file opens from disk. Tell the user to open that file. Never hand-edit the generated file.
 
 ## Guardrails
 - Never invent facts; every claim traces to a raw or external source.

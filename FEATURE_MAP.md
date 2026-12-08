@@ -4,12 +4,12 @@ Verified at 61ff795d on 2026-12-08. Built and updated with the feature-map skill
 Each entry is verified at its own commit. An entry whose paths changed since then is stale.
 
 ## Repo facts
-- This repo is the source of the `leo-local` plugin marketplace, not an app. A "feature" is a capability a plugin gives an agent or the user.
-- Every plugin lives in `plugins/<name>/` with a manifest in `.claude-plugin/plugin.json`; the marketplace list is `.claude-plugin/marketplace.json`.
+- This repo is the source of the `leo-agent-plugins` plugin marketplace, not an app. A "feature" is a capability a plugin gives an agent or the user.
+- Every plugin lives in `plugins/<name>/` with two manifests: `.claude-plugin/plugin.json` (Claude Code) and `plugin.json` at the plugin root (Hermes); the marketplace (`leo-agent-plugins`) list is `.claude-plugin/marketplace.json`.
 - Policy lives in `skills/<name>/SKILL.md`; commands, flags and queries live in that skill's `references/` or `scripts/` (see `ARCHITECTURE.md`).
 - Agents are `plugins/<name>/agents/*.md`; user-only commands are `plugins/leo-admin-commands/commands/*`.
 - No CI workflows exist. The checks are local: `bash tests/run.sh`.
-- Repo vocabulary values live in `.claude/repo-values.json` (all `n/a` here).
+- Repo vocabulary values live in `.claude/repo-values.json` (mostly `n/a` here; the `Wiki ...` keys and `Feature map` are set).
 - Default owner: Leo.
 
 ## Contents
@@ -61,16 +61,16 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Specs:** `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/eval`.
 - **Terms:** tier S/M/L: change size that decides how much planning and review it gets.
 - **Entry points:** `plugins/leo-ctpo/agents/leo-ctpo.md`, `plugins/leo-soft-skills/skills/leo-soft-skills-manager-playbook/SKILL.md`.
-- **Verified:** 61ff795d · 2026-12-08 · confidence medium
+- **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Product team
 
-- **What:** PM, design and engineering roles: idea to PRD to tracker issues, canvas specs, prototypes, frontend and backend code, and their reviewers.
+- **What:** PM, design and engineering roles: idea to PRD to tracker issues, canvas specs, prototypes, frontend and backend code, and their reviewers. `leo-head-of-product` is the hub: product roles report to it and never hand work to each other directly.
 - **Backend:** `plugins/leo-product/agents/*` (leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer, leo-head-of-product), `plugins/leo-product/skills/*` (35 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
 - **Specs:** `plugins/leo-product/evals`.
 - **Terms:** hand: a role bot; sidecar review: review that oversees work without being downstream of it.
 - **Entry points:** `plugins/leo-product/agents/leo-head-of-product.md`, `plugins/leo-product/skills/leo-product-eng-coder-spec-driven/SKILL.md`.
-- **Verified:** 61ff795d · 2026-12-08 · confidence medium
+- **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Platform and release
 
@@ -107,11 +107,14 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Docs governance
 
-- **What:** every produced doc is saved under `docs/raw_sources/` as the source of truth; the wiki is curated from it.
-- **Backend:** `plugins/leo-librarian/skills/leo-librarian-docs-governance`, `plugins/leo-librarian/skills/leo-librarian-curate-wiki`.
-- **Data:** `docs/raw_sources/*`.
-- **Entry points:** `plugins/leo-librarian/skills/leo-librarian-docs-governance/SKILL.md`.
-- **Verified:** 61ff795d · 2026-12-08 · confidence medium
+- **What:** every produced doc is saved under `docs/raw_sources/` as the source of truth; the wiki in `docs/wiki/` is curated from it, one approved page at a time, with a browser viewer.
+- **Surfaces:** `docs/wiki/index.html`, opened straight from disk; generated with the pages embedded.
+- **Backend:** `plugins/leo-librarian/skills/leo-librarian-docs-governance`, `plugins/leo-librarian/skills/leo-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py`, steps in `references/wiki-spa.md`).
+- **Data:** `docs/raw_sources/*`, `docs/wiki/*`, the `Wiki ...` keys in `.claude/repo-values.json`.
+- **Specs:** `plugins/leo-librarian/skills/leo-librarian-curate-wiki/eval`.
+- **Terms:** raw source: an append-only human doc the wiki reads; curated page: a wiki article written only after approval.
+- **Entry points:** `plugins/leo-librarian/skills/leo-librarian-docs-governance/SKILL.md`, `plugins/leo-librarian/skills/leo-librarian-curate-wiki/SKILL.md`.
+- **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence high
 
 ## Soft skills
 
@@ -125,8 +128,8 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Rename tooling:** `scripts/leo-apply-renames.py`, `scripts/leo-renames.tsv`, `scripts/create_manifests.py`, `scripts/move_skills.sh`.
 - **Enforcement map:** `scripts/leo-enforcement-map.py`.
 - **Test suite:** `tests/run.sh`, `tests/lib.sh`, `tests/cases/*` (27 case files).
-- **Docs:** `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/raw_sources/*`.
+- **Docs:** `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `FEATURE_MAP.md` (this file), `docs/raw_sources/*`, `docs/wiki/*`.
 - **Marketplace manifest:** `.claude-plugin/marketplace.json`.
 
 ## Unmapped
-- `plugins/leo-dev-ex/evals`, `plugins/leo-platform/evals`, `plugins/leo-product/evals`: untracked eval fixtures, referenced from entries but not part of any feature.
+- `plugins/*/evals`: per-skill trigger and no-trigger eval cases (`<skill>-fires`, `<skill>-skips`), referenced from entries but not part of any feature.

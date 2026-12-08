@@ -75,18 +75,18 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-dev-ex-repo-declutter-cleanup` | leo-dev-ex | DevEx |
 | `leo-dev-ex-session-prompt-audit` | leo-dev-ex | DevEx |
 | `leo-soft-skills-manager-playbook` | leo-soft-skills | Soft skills |
-|| `leo-soft-skills-manager-onboard` | leo-soft-skills | Soft skills |
-|| `leo-constitution-agent-behavior-rules` | leo-constitution | Soft skills |
-|| `leo-constitution-engineer-roles` | leo-constitution | Soft skills |
-|| `leo-constitution-repo-concepts` | leo-constitution | Soft skills |
-|| `leo-constitution-superpowers-stand-ins` | leo-constitution | Soft skills |
-||| `leo-soft-skills-dev-servers` | leo-soft-skills | Soft skills |
-||| `leo-soft-skills-feature-map` | leo-soft-skills | Soft skills |
-||| `leo-dev-ex-skill-policy-exec-refactor` | leo-dev-ex | DevEx (meta) |
-|| `leo-dev-ex-command-to-skill-alias` | leo-dev-ex | DevEx (meta) |
-||| `leo-librarian-curate-wiki` | leo-librarian | Librarian (wiki curation) |
-||| `leo-ctpo-assign-issue` | leo-ctpo | Tech Lead / EM |
-|| `leo-librarian-docs-governance` | leo-librarian | Librarian (docs governance) |
+| `leo-soft-skills-manager-onboard` | leo-soft-skills | Soft skills |
+| `leo-constitution-agent-behavior-rules` | leo-constitution | Soft skills |
+| `leo-constitution-engineer-roles` | leo-constitution | Soft skills |
+| `leo-constitution-repo-concepts` | leo-constitution | Soft skills |
+| `leo-constitution-superpowers-stand-ins` | leo-constitution | Soft skills |
+| `leo-soft-skills-dev-servers` | leo-soft-skills | Soft skills |
+| `leo-soft-skills-feature-map` | leo-soft-skills | Soft skills |
+| `leo-dev-ex-skill-policy-exec-refactor` | leo-dev-ex | DevEx (meta) |
+| `leo-dev-ex-command-to-skill-alias` | leo-dev-ex | DevEx (meta) |
+| `leo-librarian-curate-wiki` | leo-librarian | Librarian (wiki curation) |
+| `leo-ctpo-assign-issue` | leo-ctpo | Tech Lead / EM |
+| `leo-librarian-docs-governance` | leo-librarian | Librarian (docs governance) |
 
 Every command in `plugins/leo-admin-commands/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-prodops-nonprod-error-triage` and `leo-prodops-prod-error-triage`, and `leo-add-skill-to-organization` aliases `leo-dev-ex-add-skill-to-organization`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`.
 
@@ -109,7 +109,6 @@ Every command in `plugins/leo-admin-commands/commands/` is a thin alias of a ski
 - **Setup:** `scripts/setup/leo-setup.py` (vocabulary keys, prerequisites and plugins; a tool, not a plugin skill).
 - **Superpowers fallback:** `leo-constitution-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
 - **Coders:** `leo-product-eng-coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
-- **Feature work:** `leo-product-design-ui-prototype-design` (after `leo-product-pm-idea-to-prd`, before `leo-product-pm-prd-to-tracker-work`).
 - **Craft rules (vendored from the emil-* skills, Emil Kowalski's design-engineering practice):** `leo-product-eng-frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `leo-product-design-visual-foundations-rules` (hierarchy, spacing, states, surfaces, polish, marketing pages), `leo-product-design-color-rules`, `leo-product-design-typography-rules`, `leo-qa-pre-launch-sweep` (QA). Merged into existing skills as references: component API into `leo-product-eng-react-component-rules`, animation guide into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules`, live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`.
 - **Design references:** `leo-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
 - **Wiki curation:** `leo-librarian-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `leo-curate-wiki`; governed by `leo-librarian-docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
@@ -118,19 +117,19 @@ Every command in `plugins/leo-admin-commands/commands/` is a thin alias of a ski
 - **Design motion and method:** `leo-product-design-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion).
 - **Generalized from repo rules:** `leo-product-eng-reviewer-frontend-load-speed` (perceived speed), `leo-product-eng-react-component-rules` → `references/loading-states.md`, `leo-qa-test-architecture-rules` → `references/test-value.md`.
 - **Stack skills from repo style guides:** `leo-product-eng-app-routing-rules` (code-based routes, layout guards, typed navigation, the link wrapper); the `Formatter settings` key is in `leo-constitution-repo-concepts`.
-- **Vendored third-party skills (with licences):** `find-skills` (vercel-labs/skills, MIT) is vendored as `leo-skill-discovery-installer`; the resume/cover-letter skills moved to the separate `leo-personal-life-plugin` repository.
+- **Moved out:** the resume/cover-letter skills live in the separate `leo-personal-life-plugin` repository.
 
 ## Skills by phase
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `leo-soft-skills-create-slides-artifact`, `leo-soft-skills-handoff`, `leo-superpowers-stand-ins`, `leo-soft-skills-write-team-messages`, `leo-constitution-repo-concepts`, `leo-soft-skills-whats-next`
+- **0-core:** `leo-soft-skills-create-slides-artifact`, `leo-soft-skills-handoff`, `leo-constitution-superpowers-stand-ins`, `leo-soft-skills-write-team-messages`, `leo-constitution-repo-concepts`, `leo-soft-skills-whats-next`
 - **1-specify:** `leo-product-pm-idea-to-prd`, `leo-product-design-ui-prototype-design`, `leo-prodops-write-support-articles`, `leo-product-design-ux-rules`
 - **2-plan:** `leo-product-pm-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-pm-prd-to-tracker-work`, `leo-prodops-prod-error-triage`, `leo-prodops-nonprod-error-triage`, `leo-platform-preflight-checks`, `leo-platform-persisted-schema-migration` (platform)
 - **3-implement:** `leo-product-eng-serverless-backend`, `leo-product-eng-coder-spec-driven`, `leo-product-eng-ddd-cqrs-backend`, `leo-product-design-ui-motion-rules`, `leo-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-app-routing-rules`, `leo-product-eng-storybook-rules`, `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`
 - **4-verify:** `leo-product-eng-reviewer-convention-audit` (leo-eng-reviewer), `leo-qa-debug-bug-fix-verification` (QA), `leo-product-design-reviewer-critique-review` (leo-design-reviewer), `leo-platform-pr-hygiene-gate`, `leo-qa-test-architecture-rules` (QA) `leo-qa-pre-launch-sweep` (QA; whole-app ship check before a launch), `leo-product-eng-frontend-craft-rules` (leo-eng-reviewer; UI diff standards).
 - **5-ship:** `leo-platform-git-flow-release` (platform), `leo-platform-backport` (platform), `leo-platform-retarget-branch` (platform); `leo-platform-ship`, `leo-platform-promote` (platform — release manager); `leo-qa-sign-off` (QA — independent sign-off before ship)
-- **6-maintain:** `leo-librarian-curate-wiki`, `leo-prodops-hotfix` (product-operate); `leo-qa-ci-failure-fixer`, `leo-platform-sst-stage-ops` (platform)
+- **6-maintain:** `leo-librarian-curate-wiki`, `leo-prodops-hotfix` (prodops); `leo-qa-ci-failure-fixer`, `leo-platform-sst-stage-ops` (platform)
 - **7-analysis:** `leo-product-eng-extract-components`, `leo-dev-ex-repo-declutter-cleanup` (dev-ex), `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-qa-test-suite-audit`, `leo-dev-ex-analytics-tracking-audit`, `leo-librarian-docs-governance` (librarian)
 - **8-agent-improvement:** `leo-dev-ex-add-rule` (dev-ex), `leo-constitution-agent-behavior-rules`, `leo-dev-ex-session-prompt-audit` (dev-ex), `leo-dev-ex-find-enforcement-opportunities` (dev-ex)
 

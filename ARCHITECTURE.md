@@ -60,8 +60,8 @@ loudly and is checked by a test.
 A skill that needs code puts it in `skills/<name>/scripts/`, not in the plugin's `bin/`.
 
 **Why.** The script then travels with the skill, so its path is relative to the skill
-folder — `scripts/<name>.py` — and resolves the same way in every harness. The plugin's
-Shared setup scripts live in `scripts/setup/` (`leo-install-settings.py`, `leo-link-team-skills.sh`); a skill's own script goes in `skills/<name>/scripts/`.
+folder — `scripts/<name>.py` — and resolves the same way in every harness. Repo-wide
+setup scripts live in `scripts/setup/` (`leo-setup.py`, `leo-install-settings.py`, `leo-link-team-skills.sh`); plugins have no `bin/`.
 
 This is what keeps the payload portable across harnesses. A path built from a
 harness-specific variable would have to be written twice.
@@ -79,7 +79,7 @@ The same plugin directory serves Claude Code and Hermes. Two manifests, one payl
 | `agents/*.md` | subagents | read by the orchestrator, which dispatches them |
 
 Both manifests carry the same `name` and `version`; `tests/cases/07-marketplace-manifest.sh`
-keeps them in step.
+fails when a plugin lacks the root manifest or the two disagree.
 
 **The invariants that keep one payload working in both:**
 
@@ -104,16 +104,16 @@ the plugin. Two maintained copies would be a third, worse one.
 
 ## Layers
 
-The plugin is layered by *when* a thing is loaded, and each layer has one home. The full
-The full table is in [docs/raw_sources/layout.md](docs/raw_sources/layout.md); the shape is:
+Each plugin is layered by *when* a thing is loaded, and each layer has one home. The full
+table is in [docs/raw_sources/layout.md](docs/raw_sources/layout.md); the shape is:
 
 | Layer | When | Where |
 |---|---|---|
-| Always loaded | every session | none (rules live in skills: `leo-constitution-agent-behavior-rules`, `leo-product-eng-typescript-rules`) |
+| Always loaded | every session | `plugins/leo-guardians/rules/leo-constitution.md`, injected by the `leo-load-core.sh` SessionStart hook; longer rules live in skills |
 | On demand | a skill is invoked | `skills/<name>/SKILL.md` |
 | Mechanic | the skill needs it | `skills/<name>/references/`, `skills/<name>/scripts/` |
 | Event-driven | SessionStart, PreToolUse, PostToolUse, Stop, UserPromptSubmit | `hooks/` |
-| Enforced | on lint, typecheck or test | `hooks/guards/`, `hooks/checks/`, `biome-plugins/` |
+| Enforced | on a tool call, lint or test | `plugins/leo-guardians/hooks/guards/`, `plugins/leo-guardians/biome-plugins/` |
 
 A rule has exactly one home (`tests/cases/21`). When two places seem to need the same
 rule, one of them is wrong: it is a reference, not a second copy.
@@ -138,7 +138,7 @@ skills/leo-qa-ci-failure-fixer/
 - **Renaming the plugin is not a manifest edit.** It also touches the marketplace entry,
   `tests/lib.sh` (the suite points at the plugin folder), the vendored-copy detection in
   `scripts/setup/leo-prereqs.py` and `plugins/leo-guardians/hooks/leo-lib.sh`, and any plugin that depends on it. The
-  row in `archive/leo-renames.tsv` makes the vendored copies in other repos update with
+  row in `scripts/leo-renames.tsv` makes the vendored copies in other repos update with
   one script run.
 - **The frontmatter constraint is a real constraint.** A colon in a description is not a
   cosmetic problem: it breaks the YAML parse in one harness or fails the repo's own test
@@ -158,31 +158,36 @@ directs all Tier 3 pillars.
 | Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Depends only on `leo-constitution`; no role depends on it. |
 | Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonates each. Directs Tier 3 pillars. |
 | Tier 3 | `leo-head-of-product` | Sub-tier 1. Sole communication hub for the product team. |
-| Tier 3 | `product-qa` | Independent verification, sign-off gate. |
+| Tier 3 | `leo-qa` | Independent verification, sign-off gate. |
 | Tier 3 | `leo-security` | Independent security verification, sign-off gate after QA. Outside `leo-product`, like QA. |
-| Tier 3 | `product-platform` | CI/CD, git flow, SST ops, release & infra. |
-| Tier 3 | `product-operate` | Triage, Dependabot, Sentry, live product ops. |
+| Tier 3 | `leo-platform` | CI/CD, git flow, SST ops, release & infra. |
+| Tier 3 | `leo-prodops` | Triage, Dependabot, Sentry, live product ops (`leo-product-maintain` agent). |
 
 ### Product team sub-hierarchy (under leo-head-of-product)
 
 | Sub-tier | Sub-team | Roles | Edge to hub |
 |----------|----------|-------|-------------|
 | Sub-tier 1 | — | `leo-head-of-product` | — |
-| Sub-tier 2 | PM | `product-leo-pm`, `product-leo-pm-reviewer` | `reports when done` |
-| Sub-tier 2 | Design | `product-leo-design`, `product-leo-design-reviewer` | `reports when done` |
-| Sub-tier 2 | Eng | `product-leo-eng`, `product-leo-eng-reviewer` | `reports when done` |
+| Sub-tier 2 | PM | `leo-pm`, PM review (`leo-product-pm-reviewer` skill) | `reports when done` |
+| Sub-tier 2 | Design | `leo-design`, `leo-design-reviewer` | `reports when done` |
+| Sub-tier 2 | Eng | `leo-eng`, `leo-eng-reviewer` | `reports when done` |
 
 `leo-head-of-product` directs each sub-tier 2 member (`directs`). Each sub-tier 2 member
 reports to `leo-head-of-product` (`reports when done`). **Zero direct peer-to-peer edges**
 exist among sub-tier 2 members — leo-pm never talks directly to leo-design, leo-eng never talks
 directly to leo-design-reviewer, etc. All internal product-team communication routes through
-`leo-head-of-product`.
+`leo-head-of-product`. `leo-ctpo` never dispatches a product role directly either: every product-role
+step, including its tier M `leo-eng` → `leo-eng-reviewer` loop, goes to the hub acting as that role. The
+hub impersonates the role and loads its skills, because a subagent cannot spawn another subagent.
+
+Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-soft-skills`
+(helpers every role uses) and `leo-admin-commands` (user-only command aliases).
 
 ### Sidecar reviewers
 
-- `product-leo-pm-reviewer` — sidecar PRD quality review. Shares no skills with PM.
-- `product-leo-design-reviewer` — leo-design critique. Shares leo-design skills with designer.
-- `product-leo-eng-reviewer` — convention audit. Shares leo-eng skills with leo-eng.
+- `leo-product-pm-reviewer` (skill) — sidecar PRD quality review. Shares no skills with PM.
+- `leo-design-reviewer` — design critique. Shares design skills with the designer.
+- `leo-eng-reviewer` — convention audit. Shares eng skills with `leo-eng`.
 
 Reviewers never write code or merge. Output is audit reports + fix recommendations,
 consumed by the doer. Report verdict to `leo-head-of-product` when review is complete.
@@ -190,7 +195,7 @@ consumed by the doer. Report verdict to `leo-head-of-product` when review is com
 ### Diagram sources
 
 - `docs/raw_sources/dependency-map/dependency-map.html` — plugin dependency map, generated from `dependency-map.architecture.json` with Archify (`finalize architecture <spec> <html> --quality showcase`). Edit the JSON and re-run; do not hand-edit the HTML.
-- `docs/raw_sources/use-case-flowchart.html` — workflow routes through `leo-head-of-product`.
+- `docs/raw_sources/use-case-flowchart/use-case-flowchart.html` — workflow routes through `leo-head-of-product`.
 - `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md` — tier model + dependency mismatches (M1–M7).
 - `docs/raw_sources/ORGANOGRAM_CHART.html` — standalone render of the organigram.
 

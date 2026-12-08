@@ -6,11 +6,9 @@ How to work in this repo. For *why* it is shaped the way it is, see
 
 ## The repo
 
-One marketplace (`leo-local`) of Claude Code plugins, plus the same plugins packaged for
-Hermes.
-
-- `plugins/leo-constitution/` — the generic coding plugin: 59 skills, 6 agents, hooks,
-  rules, prerequisites and scripts.
+One marketplace (`leo-agent-plugins`) of twelve Claude Code plugins under `plugins/<name>/`,
+each also packaged for Hermes (a second `plugin.json` at the plugin root). What each plugin
+holds is in [FEATURE_MAP.md](FEATURE_MAP.md); repo-wide tooling is in `scripts/` and `tests/`.
 
 ## Before you start
 
@@ -32,7 +30,8 @@ explains why.
 3. Name concepts, not products, and keep the generic skills free of repo-specific values
    (`tests/cases/24` scans for product names; `tests/cases/26` checks the vocabulary).
 4. Add the skill to `docs/raw_sources/skills.md` (`tests/cases/20`).
-5. Run `bash tests/run.sh`. All 436 checks must pass.
+5. Add `evals/<skill>-fires/` and `evals/<skill>-skips/` trigger cases in the plugin (see [Evals](#evals)).
+6. Run `bash tests/run.sh`. Every check must pass.
 
 ## Changing a rule
 
@@ -58,19 +57,19 @@ optional:
 ## Adding a hook or a script
 
 - A **hook** is a shell script under `hooks/` wired in `hooks/hooks.json`. The scripts
-  read a JSON payload on stdin and print a JSON decision; see `hooks/leo-lib.sh` for the
-  shared helpers.
+  read a JSON payload on stdin and print a JSON decision; see
+  `plugins/leo-guardians/hooks/leo-lib.sh` for the shared helpers.
 - A **script** a skill calls lives in that skill's `scripts/` folder, so its path is
-  relative to the skill folder and resolves the same way in every harness. A script
-  shared by several skills lives in the plugin's `bin/`.
+  relative to the skill folder and resolves the same way in every harness. Repo-wide tooling
+  lives in `scripts/`; plugins have no `bin/`.
 - Both are covered by `tests/cases/` checks; add one for a new behaviour.
 
 ## Renaming things
 
-Every rename gets a row in `archive/leo-renames.tsv` (`kind`, `old`, `new`, `mode`), then:
+Every rename gets a row in `scripts/leo-renames.tsv` (`kind`, `old`, `new`, `mode`), then:
 
 ```bash
-python3 archive/leo-apply-renames.py <path>... [--dry-run]
+python3 scripts/leo-apply-renames.py <path>... [--dry-run]
 ```
 
 Run it on this repo and on every repo that vendors the plugin. `tests/cases/03` fails if
@@ -102,17 +101,22 @@ cwd) that checks SKILL.md frontmatter, that every `references/` link resolves, a
 every file in `scripts/` passes a syntax check (`py_compile` for Python, `bash -n` for
 shell, `node --check` for mjs). Skills with executable mechanics add a behavioral smoke
 test — e.g. `leo-dev-ex-add-rule` asserts dry-run writes nothing, the real run applies,
-and a re-run is idempotent; `conventions-review` asserts it surfaces an added line from a
+and a re-run is idempotent; `leo-product-eng-reviewer-convention-audit` asserts it surfaces an added line from a
 diff.
 
 Case `tests/cases/27-skill-evals.sh` runs every `eval/*-eval.sh` and fails the suite on
 any non-zero exit, so add an eval for every new skill and keep it in step with the skill's
 mechanics.
 
+Separately, each plugin's `evals/` folder holds behavior cases for `claude plugin eval`:
+`<skill>-fires/` (a prompt that must load the skill) and `<skill>-skips/` (one that must not),
+each with a `prompt.md` and graders.
+
 ## Releasing
 
 1. Bump the version in both manifests (`plugins/<plugin>/.claude-plugin/plugin.json` and
-   `plugins/<plugin>/plugin.json`); `tests/cases/07` checks the marketplace against it.
+   `plugins/<plugin>/plugin.json`) and in `.claude-plugin/marketplace.json`; `tests/cases/07`
+   checks all three agree.
 2. Add a `CHANGELOG.md` entry. A line that names an old name carries
    `<!-- renames-skip -->` so the rename script leaves it alone.
 3. Commit and push; the plugin's own repo takes direct pushes, no PR.

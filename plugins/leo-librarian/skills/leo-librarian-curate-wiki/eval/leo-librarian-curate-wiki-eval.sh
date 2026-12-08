@@ -59,6 +59,28 @@ else
   ok "no scripts/"
 fi
 
+# --- viewer template: present, never overwrites, reads INDEX_FILE, renders mermaid ---
+SPA="$SKILL_DIR/assets/wiki-spa.html"
+[[ -s "$SPA" ]] && ok "viewer template present" || bad "assets/wiki-spa.html missing"
+grep -q 'const INDEX_FILE = ' "$SPA" 2>/dev/null && ok "viewer has INDEX_FILE" || bad "viewer lacks INDEX_FILE"
+grep -q 'language-mermaid' "$SPA" 2>/dev/null && ok "viewer renders mermaid" || bad "viewer does not render mermaid"
+grep -q 'id="wiki-pages">{}</script>' "$SPA" 2>/dev/null && ok "viewer has the embedded-pages slot" || bad "viewer lacks the embedded-pages slot"
+grep -q '/\* wiki-fonts \*/' "$SPA" 2>/dev/null && ok "viewer has the fonts slot" || bad "viewer lacks the fonts slot"
+for f in source-serif-4-latin-opsz-normal.woff2 source-serif-4-latin-opsz-italic.woff2 OFL.txt; do
+  [[ -s "$SKILL_DIR/assets/fonts/$f" ]] && ok "font asset present: $f" || bad "font asset missing: $f"
+done
+grep -q 'TL;DR' "$SKILL_MD" && bad "SKILL.md still asks for a TL;DR label" || ok "page contract uses a standfirst"
+TMP_WIKI="$(mktemp -d)"; mkdir -p "$TMP_WIKI/concepts"
+printf '# Wiki\n\n## Concepts\n1. [A](concepts/a.md)\n' > "$TMP_WIKI/README.md"
+printf '# A\n\nHas </script> text.\n' > "$TMP_WIKI/concepts/a.md"
+if python3 "$SKILL_DIR/scripts/leo-build-wiki-viewer.py" "$TMP_WIKI" >/dev/null; then
+  grep -q '"concepts/a.md"' "$TMP_WIKI/index.html" && ok "build embeds nested pages" || bad "build did not embed concepts/a.md"
+  [[ "$(grep -c '</script>' "$TMP_WIKI/index.html")" == "$(grep -c '</script>' "$SPA")" ]] && ok "embedded </script> is escaped" || bad "embedded </script> breaks out of the JSON slot"
+  [[ "$(grep -o '@font-face' "$TMP_WIKI/index.html" | wc -l | tr -d ' ')" == "2" ]] && ok "build embeds both font faces" || bad "build did not embed the font faces"
+  grep -q 'wiki-fonts \*/' "$TMP_WIKI/index.html" && bad "fonts slot left unfilled" || ok "fonts slot filled"
+else bad "build script failed on a sample wiki"; fi
+python3 "$SKILL_DIR/scripts/leo-build-wiki-viewer.py" "$TMP_WIKI" --index-file MISSING.md >/dev/null 2>&1 && bad "build accepts a missing index file" || ok "build refuses a missing index file"
+rm -rf "$TMP_WIKI"
 
 echo "$SKILL eval: pass=$PASS fail=$FAIL"
 exit $FAIL

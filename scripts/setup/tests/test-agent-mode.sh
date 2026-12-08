@@ -44,15 +44,15 @@ P="$WORK/partial-repo"; rm -rf "$P"; mkdir -p "$P"; git -C "$P" init -q -b main
 printf '# Repo\n\n## Orchestrator\n\n- **Base branch:** staging\n' > "$P/CLAUDE.md"
 check "session start warns about undefined keys" "$(session_text "$P" | grep -c 'vocabulary key(s) have no value')" "1"
 check "the warning names a missing key" "$(session_text "$P" | grep -c 'Integration branch')" "1"
-FAKE="$WORK/fake-claude"; printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-guardians@leo-local\\"}]"; else echo "$@" >> "%s/claude-calls"; fi\n' "$WORK" > "$FAKE"; chmod +x "$FAKE"
+FAKE="$WORK/fake-claude"; printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-guardians@leo-agent-plugins\\"}]"; else echo "$@" >> "%s/claude-calls"; fi\n' "$WORK" > "$FAKE"; chmod +x "$FAKE"
 pscan="$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R")"
 check "scan lists the marketplace plugins not yet installed" "$(jq -r '.missingPlugins | index("leo-constitution") != null and index("leo-guardians") == null' <<<"$pscan")" "true"
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --dry-run --install-plugin all | jq -e '.pluginLog | length > 5' >/dev/null
 check "a dry run installs no plugin" "$(test -f "$WORK/claude-calls" && echo yes || echo no)" "no"
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >/dev/null
 check "apply installs each missing plugin and skips installed ones" "$(grep -c 'plugin install' "$WORK/claude-calls")" "$(jq '.missingPlugins | length' <<<"$pscan")"
-check "an installed plugin is not reinstalled" "$(grep -c 'leo-guardians@leo-local' "$WORK/claude-calls")" "0"
-printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-guardians@leo-local\\",\\"enabled\\":true}]"; fi\n' > "$FAKE"
+check "an installed plugin is not reinstalled" "$(grep -c 'leo-guardians@leo-agent-plugins' "$WORK/claude-calls")" "0"
+printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-guardians@leo-agent-plugins\\",\\"enabled\\":true}]"; fi\n' > "$FAKE"
 check "hooks are wired when leo-guardians is enabled and no entry is duplicated" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.wired')" "true"
 mkdir -p "$R/.claude"; echo '{"hooks":{"PreToolUse":[{"hooks":[{"command":"bash x/leo-guard-git-footguns.sh"}]}]}}' > "$R/.claude/settings.local.json"
 check "a duplicate hook entry in settings.local.json is reported" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.duplicateHookEntries[0]')" ".claude/settings.local.json"
@@ -65,7 +65,7 @@ check "scan lists plugins not enabled in settings.local.json" "$(LEO_CLAUDE_BIN=
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --dry-run --install-plugin all >/dev/null
 check "a dry run enables nothing locally" "$(jq -r '.enabledPlugins | length' "$R/.claude/settings.local.json")" "1"
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >/dev/null
-check "apply enables every leo-local plugin in settings.local.json" "$(jq -r '.enabledPlugins["leo-guardians@leo-local"]' "$R/.claude/settings.local.json")" "true"
+check "apply enables every leo-agent-plugins plugin in settings.local.json" "$(jq -r '.enabledPlugins["leo-guardians@leo-agent-plugins"]' "$R/.claude/settings.local.json")" "true"
 check "apply keeps other settings.local.json content" "$(jq -r '.theme + (.enabledPlugins["other@x"]|tostring)' "$R/.claude/settings.local.json")" "xtrue"
 GH="$WORK/global-home"; mkdir -p "$GH/.claude"; UB="$(python3 -m site --user-base)"; echo '{"model":"opus","keep":1}' > "$GH/.claude/settings.json"
 HOME="$GH" PYTHONUSERBASE="$UB" python3 "$SETUP" apply --root "$R" --dry-run --global-settings | jq -e '.globalSettingsLog | map(test("CHANGE")) | any' >/dev/null
@@ -78,9 +78,9 @@ HOME="$GH" PYTHONUSERBASE="$UB" python3 "$SETUP" apply --root "$R" >/dev/null
 check "apply without the flag never creates global settings" "$(test -f "$GH/.claude/settings.json" && echo yes || echo no)" "no"
 check "a rescan has nothing left to enable" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.pluginsNotEnabledLocally | length')" "0"
 check "a feature map marked n/a is not reported missing" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.state')" "n/a"
-python3 "$SETUP" apply --root "$R" --set "Feature map=.docs/agents/feature-map.md" >/dev/null
+python3 "$SETUP" apply --root "$R" --set "Feature map=FEATURE_MAP.md" >/dev/null
 check "scan reports a missing feature map" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.state')" "missing"
-mkdir -p "$R/.docs/agents"; printf '# Feature map\n\n## Billing\n\n## Settings\n' > "$R/.docs/agents/feature-map.md"
+printf '# Feature map\n\n## Billing\n\n## Settings\n' > "$R/FEATURE_MAP.md"
 check "scan counts the feature map entries" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.entries')" "2"
-python3 "$SETUP" apply --root "$R" --set "Feature map=\`.docs/agents/feature-map.md\`, built with the feature-map skill." >/dev/null
-check "a feature map value with prose resolves to its backticked path" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.path')" ".docs/agents/feature-map.md"
+python3 "$SETUP" apply --root "$R" --set "Feature map=\`FEATURE_MAP.md\`, built with the feature-map skill." >/dev/null
+check "a feature map value with prose resolves to its backticked path" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.path')" "FEATURE_MAP.md"
