@@ -11,7 +11,7 @@ This flow applies unless the repo's CLAUDE.md specifies its own flow, or the use
 - **Integration branch (optional):** a long-lived branch that must receive every base-branch merge.
 - **Release branch (optional):** where production ships from.
 
-The concepts and keys the git-flow skills read (`leo-branch-promotion-pr`, `leo-platform-backport`, `leo-prodops-hotfix`, `leo-platform-ship`, `leo-product-eng-preflight-checks`) are defined in `leo-constitution-repo-concepts`.
+The concepts and keys the git-flow skills read (`leo-branch-promotion-pr`, `leo-platform-backport`, `leo-prodops-hotfix`, `leo-platform-ship`, `leo-platform-preflight-checks`) are defined in `leo-constitution-repo-concepts`.
 
 If `Base branch` has no value, ask the user once via AskUserQuestion and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
 

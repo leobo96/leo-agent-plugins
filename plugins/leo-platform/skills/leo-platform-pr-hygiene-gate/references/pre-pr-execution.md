@@ -1,6 +1,6 @@
 # Pre-PR execution
 
-Command mechanics behind the `leo-product-eng-pr-hygiene-gate` policy. `SKILL.md` carries the guard rails and checks; this file carries the exact shell invocations.
+Command mechanics behind the `leo-platform-pr-hygiene-gate` policy. `SKILL.md` carries the guard rails and checks; this file carries the exact shell invocations.
 
 ## Steps (run one at a time, bare, in the foreground, long timeout)
 

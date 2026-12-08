@@ -146,3 +146,7 @@ command	leo-dependabot-pr-triage	leo-triage-dependabot	word
 
 
 
+skill	leo-product-eng-satellite-app-handoff	leo-platform-satellite-app-handoff	word
+skill	leo-product-eng-preflight-checks	leo-platform-preflight-checks	word
+skill	leo-product-eng-pr-hygiene-gate	leo-platform-pr-hygiene-gate	word
+skill	leo-product-eng-ci-failure-fixer	leo-qa-ci-failure-fixer	word

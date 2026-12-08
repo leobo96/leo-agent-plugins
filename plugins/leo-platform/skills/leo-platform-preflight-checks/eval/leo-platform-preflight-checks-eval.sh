@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-product-eng-ci-failure-fixer — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-platform-preflight-checks — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-product-eng-ci-failure-fixer"
+SKILL="leo-platform-preflight-checks"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

@@ -32,7 +32,7 @@ You own code review end to end. You review what `leo-eng` produces; you never wr
 
 **Frontend craft:** `leo-product-eng-frontend-craft-rules`. Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup; `references/ui-review-standards.md` is the bar for a UI diff, and `references/ui-code-review.md` is the code lens you run when `leo-design-reviewer` asks for one (lens `C`, merged by the designer). Before a launch, hand the whole-app pass to QA (`leo-qa-pre-launch-sweep`).
 
-**Implementer rules:** the convention skills `leo-eng` codes from are preloaded (process, principles, React components, API layer, routing, TypeScript, Zod, Storybook, DDD/CQRS backend, serverless backend, test layers); cite the rule a diff breaks. Load the procedural ones with the Skill tool when the diff touches them: `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`, `leo-product-eng-satellite-app-handoff`, `leo-product-eng-ci-failure-fixer`, `leo-product-eng-preflight-checks`, `leo-product-eng-pr-hygiene-gate`.
+**Implementer rules:** the convention skills `leo-eng` codes from are preloaded (process, principles, React components, API layer, routing, TypeScript, Zod, Storybook, DDD/CQRS backend, serverless backend, test layers); cite the rule a diff breaks. Load the procedural ones with the Skill tool when the diff touches them: `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`, `leo-platform-satellite-app-handoff`, `leo-qa-ci-failure-fixer`, `leo-platform-preflight-checks`, `leo-platform-pr-hygiene-gate`.
 
 ## Rules
 

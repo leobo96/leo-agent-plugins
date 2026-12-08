@@ -11,6 +11,9 @@ skills:
   - leo-platform-retarget-branch
   - leo-platform-persisted-schema-migration
   - leo-platform-sst-stage-ops
+  - leo-platform-preflight-checks
+  - leo-platform-pr-hygiene-gate
+  - leo-platform-satellite-app-handoff
 ---
 
 # Platform / DevOps agent (leo-platform)
@@ -32,6 +35,12 @@ You own release infrastructure end to end. You are the release manager: promotio
 **Persisted schema migration:** `leo-platform-persisted-schema-migration`. Multi-PR migration with deploy-safe gates when a persisted row's stored shape changes.
 
 **SST stage ops:** `leo-platform-sst-stage-ops`. CloudFormation export removal, secret fixes, full stage wipes.
+
+**Preflight:** `leo-platform-preflight-checks`. Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.
+
+**PR hygiene gate:** `leo-platform-pr-hygiene-gate`. Pre-PR gate and PR body lint, report only.
+
+**Satellite apps:** `leo-platform-satellite-app-handoff`. A new app the main app sends users to: per-stage address, env, sign-in redirect, backend origin.
 
 ## Rules
 

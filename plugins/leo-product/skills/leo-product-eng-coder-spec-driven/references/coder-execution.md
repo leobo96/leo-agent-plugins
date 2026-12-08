@@ -44,7 +44,7 @@ Also load `leo-qa-debug-bug-fix-verification` for overrides. Without superpowers
 git show --stat HEAD
 ```
 
-**Post-push:** failures CI finds after the push are fixed in a second pass (`leo-product-eng-ci-failure-fixer`).
+**Post-push:** failures CI finds after the push are fixed in a second pass (`leo-qa-ci-failure-fixer`).
 
 ## Simplify
 

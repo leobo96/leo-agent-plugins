@@ -12,6 +12,7 @@ skills:
   - leo-product-design-ui-prototype-design
   - leo-product-design-user-journey-flow-design
   - leo-product-design-ux-rules
+  - leo-product-design-ui-copy-rules
 ---
 
 # Designer hand (leo-design)

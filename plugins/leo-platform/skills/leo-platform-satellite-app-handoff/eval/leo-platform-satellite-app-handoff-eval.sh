@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-product-eng-pr-hygiene-gate — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-platform-satellite-app-handoff — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-product-eng-pr-hygiene-gate"
+SKILL="leo-platform-satellite-app-handoff"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

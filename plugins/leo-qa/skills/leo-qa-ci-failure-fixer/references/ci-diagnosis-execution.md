@@ -1,6 +1,6 @@
 # CI diagnosis execution
 
-The mechanics behind the `leo-product-eng-ci-failure-fixer` policy. `SKILL.md` says what must be true; this file
+The mechanics behind the `leo-qa-ci-failure-fixer` policy. `SKILL.md` says what must be true; this file
 says how to get there. Every command runs from the repo root.
 
 The script lives next to this reference, so its path is `scripts/leo-ci-failures.py`

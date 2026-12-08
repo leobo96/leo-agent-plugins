@@ -96,3 +96,5 @@ The slash modifier composes transparently with oklch tokens: `text-berry-600/75`
 2. Chase down `theme()` calls and component-level hardcoded hex that duplicated those tokens, and point them at the converted values.
 3. Re-run your contrast checks and eyeball dark mode: exact conversion preserves each color, but colors that were *approximated* by eye in hex often turn out slightly off once measured perceptually.
 4. Where the brand wants more punch than sRGB allows, add the `@media (color-gamut: p3)` layer from above rather than raising the base token's chroma.
+
+Consumer: `leo-eng` writing Tailwind v4 theme tokens; the design rules stay in this skill.

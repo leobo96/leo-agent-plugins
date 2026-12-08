@@ -7,8 +7,8 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Where feature PRs land | `Base branch` | `staging` | every git flow skill |
 | Receives every base merge | `Integration branch` | `dev` | `leo-branch-promotion-pr`, `leo-platform-backport`, `leo-prodops-hotfix` |
 | Production ships from | `Release branch` | `master` | `leo-branch-promotion-pr` |
-| Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-branch-promotion-pr`, `leo-product-eng-preflight-checks` |
-| Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-branch-promotion-pr`, `leo-product-pm-prd-to-tracker-work`, `leo-product-pm-create-tracker-issue`, `leo-product-eng-preflight-checks` |
+| Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-branch-promotion-pr`, `leo-platform-preflight-checks` |
+| Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-branch-promotion-pr`, `leo-product-pm-prd-to-tracker-work`, `leo-product-pm-create-tracker-issue`, `leo-platform-preflight-checks` |
 | Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-branch-promotion-pr`, `leo-prodops-prod-error-triage`, `leo-platform-ship`, `leo-platform-sst-stage-ops` |
 | Paths whose change triggers a backend deploy | `Backend paths` | `apps/api/**, infra/**` | `leo-branch-promotion-pr` |
 | Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-prodops-prod-error-triage`, `leo-prodops-nonprod-error-triage` |
@@ -21,7 +21,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Where infra commands run, the infra build command and the cloud region | `Infra directory`, `Infra build command`, `Cloud region` | `infra`, `sst build --stage <stage>`, `eu-central-1` | `leo-platform-sst-stage-ops`, `leo-platform-sst-stage-ops` |
 | Language of issues and product pages | `Issue language` | `Italian` | `leo-product-pm-prd-to-tracker-work`, `leo-product-pm-idea-to-prd` |
 | How to confirm a release deployed | `Release deploy checks` | `workflow deploy-prod.yml; deployment Production` | `leo-branch-promotion-pr` |
-| Which cloud account a task needs | `Cloud account check` | `aws sts get-caller-identity --query Account --output text` | `leo-product-eng-preflight-checks` |
+| Which cloud account a task needs | `Cloud account check` | `aws sts get-caller-identity --query Account --output text` | `leo-platform-preflight-checks` |
 | API client that holds the endpoint requests, and the folder it keeps them in (Bruno, Hurl, Postman or plain `.http`) | `API client`, `API client path` | `Bruno`, `bruno` | `leo-product-eng-serverless-backend`, `leo-dev-ex-fold-corpus-rules` |
 | Web source directory | `Web source path` | `apps/web/src` | `leo-qa-test-suite-audit` |
 | E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-qa-test-suite-audit` |
@@ -37,10 +37,10 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Where worktrees live (default `<repo root>/.claude/worktrees`) and what a new one needs | `Worktrees folder` | `.claude/worktrees` | `leo-platform-git-flow-release`, `leo-soft-skills-manager-playbook` |
 | Catch-all tracker project for CI, tooling and housekeeping PRs | `Housekeeping project` | `Chores` | `leo-platform-ship` |
 | Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-prodops-prod-error-triage`, `leo-constitution-superpowers-stand-ins`, `leo-product-eng-coding-principles`, `leo-dev-ex-repo-declutter-cleanup` |
-| Lint and dead-code commands, the package manager and its directory flag | `Lint command`, `Dead-code command`, `Package manager` | `pnpm lint`, `pnpm knip` and `pnpm sherif`, `pnpm -C <dir>` | `leo-product-eng-pr-hygiene-gate`, `leo-dev-ex-repo-declutter-cleanup`, `leo-prodops-hotfix`, `leo-product-eng-scaffold-backend-module` |
+| Lint and dead-code commands, the package manager and its directory flag | `Lint command`, `Dead-code command`, `Package manager` | `pnpm lint`, `pnpm knip` and `pnpm sherif`, `pnpm -C <dir>` | `leo-platform-pr-hygiene-gate`, `leo-dev-ex-repo-declutter-cleanup`, `leo-prodops-hotfix`, `leo-product-eng-scaffold-backend-module` |
 | Frontend source roots and the language of user-facing copy | `Frontend paths`, `Copy language` | `apps/web`, `Italian (curly ’)` | `leo-product-eng-reviewer-convention-audit` |
 | E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-qa-test-architecture-rules`, `leo-product-eng-coder-spec-driven` |
-| Whether CI skips draft PRs, and the host that builds and deploys | `CI skips drafts`, `Deploy host` | `yes`, `Vercel` | `leo-product-eng-ci-failure-fixer`, `leo-platform-git-flow-release`, `leo-qa-debug-bug-fix-verification` |
+| Whether CI skips draft PRs, and the host that builds and deploys | `CI skips drafts`, `Deploy host` | `yes`, `Vercel` | `leo-qa-ci-failure-fixer`, `leo-platform-git-flow-release`, `leo-qa-debug-bug-fix-verification` |
 | Repositories searched for leo-design references and the repo's own conventions skill | `Design repositories`, `Conventions skill` | `a list of repos`, `leo-working-with-<repo>` | `leo-product-design-reviewer-critique-review`, `leo-product-eng-coding-principles` |
 | Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-product-eng-coder-spec-driven` |
 | Team chat tool and the format of a thread title | `Team chat`, `Thread title format` | `Slack`, `🧵 <topic> e <request> @person` | `leo-soft-skills-write-team-messages` |
@@ -61,8 +61,8 @@ How the repo wants a behavior to run. Each has a default, so an undefined policy
 
 | Concept | Key | Values (default first) | Used by |
 |---|---|---|---|
-| When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | every skill that runs a root typecheck (`leo-product-eng-coder-spec-driven`, `leo-platform-ship`, `leo-product-eng-pr-hygiene-gate`, `leo-prodops-hotfix`, `leo-dev-ex-repo-declutter-cleanup`, `leo-platform-git-flow-release` and others) |
-| Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-ctpo`, `leo-product-eng-ci-failure-fixer`, `leo-platform-git-flow-release` |
+| When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | every skill that runs a root typecheck (`leo-product-eng-coder-spec-driven`, `leo-platform-ship`, `leo-platform-pr-hygiene-gate`, `leo-prodops-hotfix`, `leo-dev-ex-repo-declutter-cleanup`, `leo-platform-git-flow-release` and others) |
+| Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-ctpo`, `leo-qa-ci-failure-fixer`, `leo-platform-git-flow-release` |
 | How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-ctpo` |
 | UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-ctpo` |
 

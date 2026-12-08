@@ -118,7 +118,7 @@ Commit all changes together.
 | `leo-triage-sentry-prod` | `leo-prodops` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-prodops` | `leo-triage-sentry-nonprod` |
 
-Skills that are agent-only (no command alias): `leo-product-eng-preflight-checks`, `leo-product-eng-pr-hygiene-gate`, `leo-qa-test-architecture-rules`.
+Skills that are agent-only (no command alias): `leo-platform-preflight-checks`, `leo-platform-pr-hygiene-gate`, `leo-qa-test-architecture-rules`.
 
 ## Commands that stay as commands (no skill)
 

@@ -240,3 +240,5 @@ Feedback components (errors, confirmations, status) must be visible directly on 
 - **Focus lost when a dialog closes** — focus falls back to `<body>`, forcing keyboard users to re-tab from the top.
 - **Tooltips with no delay** — flicker on across the page as the cursor passes; or with a delay on every tooltip in a row, making toolbars feel sluggish (use the warm state).
 - **Submenus that close mid-flight** — no diagonal safe area.
+
+Design twin: `leo-product-design-visual-foundations-rules` → `references/interface-polish.md` (finishing details).

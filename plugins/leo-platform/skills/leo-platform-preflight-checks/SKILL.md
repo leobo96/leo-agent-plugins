@@ -1,5 +1,5 @@
 ---
-name: leo-product-eng-preflight-checks
+name: leo-platform-preflight-checks
 description: Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix, checking overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership and issue status. Report-only.
 disallowed-tools: Edit Write NotebookEdit
 ---

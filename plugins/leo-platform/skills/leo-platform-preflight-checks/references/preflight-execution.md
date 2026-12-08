@@ -1,6 +1,6 @@
 # Preflight execution
 
-Command mechanics behind the `leo-product-eng-preflight-checks` policy. `SKILL.md` carries the guard rails and checks; this file carries the exact shell invocations.
+Command mechanics behind the `leo-platform-preflight-checks` policy. `SKILL.md` carries the guard rails and checks; this file carries the exact shell invocations.
 
 ## 1. Overlap
 ```bash

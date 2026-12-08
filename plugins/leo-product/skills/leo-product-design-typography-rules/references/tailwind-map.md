@@ -75,3 +75,5 @@ Every CSS declaration this skill mentions, translated into Tailwind (v4) so fixe
 | Outlined letters | `-webkit-text-stroke: 1px currentColor` | `[-webkit-text-stroke:1px_currentColor]` |
 | Letterform shadow | `text-shadow: …` | `text-shadow-*` |
 | Drop-cap sizing | `initial-letter: 3` | `[initial-letter:3]` |
+
+Consumer: `leo-eng` writing Tailwind; the design rules stay in this skill.

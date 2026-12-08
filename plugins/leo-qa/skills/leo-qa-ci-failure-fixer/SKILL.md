@@ -1,12 +1,12 @@
 ---
-name: leo-product-eng-ci-failure-fixer
+name: leo-qa-ci-failure-fixer
 description: Use when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit, diagnosing each failing shard in parallel, fixing only new failures and verifying on CI only. Argument `watch` only watches the running CI.
 argument-hint: '[watch]'
 ---
 
 # Fix CI (autonomous, parallel, second pass)
 
-Diagnose and fix red CI in this repo without supervision. Root-cause every failure; never paper over it. Announce: "Using leo-product-eng-ci-failure-fixer to diagnose and fix the failing checks."
+Diagnose and fix red CI in this repo without supervision. Root-cause every failure; never paper over it. Announce: "Using leo-qa-ci-failure-fixer to diagnose and fix the failing checks."
 
 This file is the policy: what must be true when the run ends. The mechanics live in `references/`.
 
