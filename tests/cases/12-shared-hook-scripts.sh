@@ -20,6 +20,10 @@ check "force-push guard allows commit -am" "$(rc leo-guard-force-push.sh 'git co
 git -C "$FPREPO" checkout -q -b feat/x
 check "force-push guard allows a refspec-less force-push on a feature branch" "$(rcd leo-guard-force-push.sh 'git push --force' "$FPREPO")" "0"
 check "force-push guard allows a dry-run push of staging" "$(rc leo-guard-force-push.sh 'git push -n origin staging')" "0"
+mkdir -p "$FPREPO/.claude"; printf '{"Base branch":"n/a - not used","Integration branch":"N/A","Release branch":"n/a"}\n' > "$FPREPO/.claude/repo-values.json"
+check "force-push guard keeps the fallback when branch keys are n/a in repo-values.json" "$(rcd leo-guard-force-push.sh 'git push --force origin staging' "$FPREPO")" "2"
+printf '# Repo\n\n## Orchestrator\n- **Base branch:** n/a - not used\n' > "$FPREPO/CLAUDE.md"
+check "force-push guard keeps the fallback when a branch key is n/a in CLAUDE.md" "$(rcd leo-guard-force-push.sh 'git push --force origin staging' "$FPREPO")" "2"
 rm -rf "$FPREPO"
 pw="playwright"
 check "test-invocation guard blocks watch-mode test-ct" "$(rc leo-guard-test-invocation.sh 'pnpm test-ct')" "2"

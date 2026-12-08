@@ -6,7 +6,7 @@
 leo_claude_md() { for f in "$1/CLAUDE.md" "$1/.claude/CLAUDE.md"; do [ -f "$f" ] && printf '%s\n' "$f"; done; }
 # Default root: the git toplevel of the cwd (a worktree carries its own CLAUDE.md), else $CLAUDE_PROJECT_DIR.
 leo_root() { git rev-parse --show-toplevel 2>/dev/null || printf '%s' "${CLAUDE_PROJECT_DIR:-$PWD}"; }
-# leo_repo_value "<Key>" [root]: value of the `- **Key:** value` line in the "## Orchestrator" section (a trailing "(note)" on the key is ignored).
+# leo_repo_value "<Key>" [root]: value of the `- **Key:** value` line in the "## Orchestrator" section (a trailing "(note)" on the key is ignored). A value starting with `n/a` counts as unset.
 leo_repo_value() {
   local key root f v
   key=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]'); root="${2:-$(leo_root)}"
@@ -18,12 +18,12 @@ leo_repo_value() {
         name=tolower(substr(line, 1, i-1)); sub(/ *\(.*\)$/, "", name)
         if (name == k) { val=substr(line, i+3); sub(/^ +/, "", val); print val; exit }
       }' "$f")
-    [ -n "$v" ] && { printf '%s' "$v"; return 0; }
+    [ -n "$v" ] && { printf '%s' "$v" | grep -Eiq '^n/a( |$|[-:,;.])' && return 1; printf '%s' "$v"; return 0; }
   done
   # Cold keys live in .claude/repo-values.json, a flat {"Key": "value"} map that is not loaded into every session.
   if [ -f "$root/.claude/repo-values.json" ] && command -v jq >/dev/null 2>&1; then
     v=$(jq -r --arg k "$key" 'to_entries[] | select((.key | ascii_downcase) == $k) | .value' "$root/.claude/repo-values.json" 2>/dev/null | head -1)
-    [ -n "$v" ] && { printf '%s' "$v"; return 0; }
+    [ -n "$v" ] && { printf '%s' "$v" | grep -Eiq '^n/a( |$|[-:,;.])' && return 1; printf '%s' "$v"; return 0; }
   fi
   return 1
 }
