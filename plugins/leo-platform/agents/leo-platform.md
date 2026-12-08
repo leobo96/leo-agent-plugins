@@ -5,6 +5,7 @@ model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
 skills:
   - leo-platform-ship
+  - leo-platform-merge-gate
   - leo-platform-promote
   - leo-platform-git-flow-release
   - leo-platform-backport
@@ -23,6 +24,8 @@ You own release infrastructure end to end. You are the release manager: promotio
 ## Lanes
 
 **Ship:** `leo-platform-ship`. Ship a feature PR end to end — open the PR, run local gates, squash-merge, clean up branch and worktree, back-port, open the draft promotion PR, document in the tracker.
+
+**Merge gate:** `leo-platform-merge-gate`. One verdict per PR (AUTO-MERGE, HUMAN-REVIEW, STOP) before any merge; `leo-platform-ship` asks it first.
 
 **Promote:** `leo-platform-promote`. Open/update promotion draft PRs between long-lived branches (changelog by tracker issue), verify release deploys.
 

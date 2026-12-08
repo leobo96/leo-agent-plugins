@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: merge-gate placed in the organization
+`leo-platform-merge-gate` is preloaded by the `leo-platform` agent (it owns the ship lane that now depends on it) and listed in the agent's lanes.
+
 ## Unreleased: ship asks the merge gate first
 `leo-platform-ship` step 5 now needs a `leo-platform-merge-gate` verdict before it merges; `STOP` and `HUMAN-REVIEW` end the run and invoking `ship` does not override them.
 
