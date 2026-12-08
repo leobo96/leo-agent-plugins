@@ -11,7 +11,7 @@ Run before the promotion PR that first takes a journey feature to customers, and
 - Every transactional and reminder template is sent on a stage to a real inbox and opened in one phone and one desktop client. Unit tests on the template are not this check.
 - Every link is clicked as the persona who receives it and lands where the button label says.
 - Every sentence is true for every persona who can receive it (a line about "a long-time customer" is false for a first-time buyer). A false sentence in approved copy is flagged to its owner and blocks the launch.
-- Subject, preheader, sender and sign-off follow the email rules of the repo's design reference. The first action is visible without scrolling on a phone.
+- Subject, preheader, sender and sign-off follow the email rules in the `Design system doc` key. The first action is visible without scrolling on a phone.
 
 ## 3. Scheduled sends and reminders
 - Every send the spec promises is wired, not only written. For each: the trigger, the audience query, the idempotency key per variant, and one observed delivery on a stage.
@@ -29,9 +29,9 @@ Run before the promotion PR that first takes a journey feature to customers, and
 - No sentence goes stale on a known date ("from 1 December").
 
 ## 6. The sales surface
-- The page shows the thing being sold (the repo's product illustration or cover), not only text and ticks, and the reference picks are recorded in the repo's design decision record.
+- The page shows the thing being sold (the repo's product illustration or cover), not only text and ticks, and the reference picks are recorded in the `UI decisions folder`.
 - The value for each side is stated with its number where the persona decides.
-- Copy went through the copy owner. A message file that calls itself a placeholder is a FAIL.
+- Copy went through the owner of the `Domains` key's copy area, or the user when none is named. A message file that calls itself a placeholder is a FAIL.
 
 ## 7. After the deploy
 - One real walk of the cheapest row on the release environment, without buying when buying costs money.
