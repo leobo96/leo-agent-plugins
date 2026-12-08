@@ -74,7 +74,7 @@ The same plugin directory serves Claude Code and Hermes. Two manifests, one payl
 |---|---|---|
 | `.claude-plugin/plugin.json` | the manifest | ignored (Hermes skips `.claude-plugin` as a foreign harness dir) |
 | `plugin.json` (plugin root) | ignored | Agent Plugins v1 manifest |
-| `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `leo-core-plugin:<name>` |
+| `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `leo-qa:<name>` |
 | `hooks/hooks.json` | the hooks | the same hooks; Claude's event names are translated |
 | `agents/*.md` | subagents | read by the orchestrator, which dispatches them |
 
