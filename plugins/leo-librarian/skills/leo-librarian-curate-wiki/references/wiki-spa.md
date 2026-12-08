@@ -1,24 +1,18 @@
 # Wiki viewer (single-page app)
 
-The template is `assets/wiki-spa.html`: one static file that reads the index file and the pages over HTTP, renders Markdown and Mermaid, and builds the sidebar from the index file's headings and links. Libraries load from jsDelivr at pinned versions; nothing is built.
+The template is `assets/wiki-spa.html`. `scripts/leo-build-wiki-viewer.py` copies it to `<Wiki directory>/index.html` with every `.md` page under the wiki embedded as JSON, so the file opens straight from disk (`file://`). The viewer renders Markdown and Mermaid and builds the sidebar from the index file's headings and links. Libraries load from jsDelivr at pinned versions, so the first open needs a network connection.
 
-## Create it (only when missing)
+## Build it (after every approved write)
 
 ```bash
-WIKI="<Wiki directory>"
-test -e "$WIKI/index.html" || cp "<skill dir>/assets/wiki-spa.html" "$WIKI/index.html"
+python3 "<skill dir>/scripts/leo-build-wiki-viewer.py" "<Wiki directory>" [--index-file <path relative to the wiki directory>]
 ```
 
-If the `Wiki index file` is not `<Wiki directory>/README.md`, set `INDEX_FILE` in the copied `index.html` to its path relative to the `Wiki directory`. Never overwrite an existing `index.html`: the repo may have customized it.
+`--index-file` defaults to `README.md`. The output is generated: do not hand-edit `index.html`; change the template instead. A page missing from the embedded set (added after the last build) is fetched over HTTP when the folder is served, and shows a rebuild hint on `file://`.
 
 ## Open it
 
-`fetch` is blocked on `file://`, so serve the folder:
-
-```bash
-python3 -m http.server 8000 --directory "<Wiki directory>"
-# then open http://localhost:8000/
-```
+Open `<Wiki directory>/index.html` in a browser.
 
 ## How links resolve
 

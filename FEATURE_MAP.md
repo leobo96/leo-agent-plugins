@@ -108,8 +108,8 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Docs governance
 
 - **What:** every produced doc is saved under `docs/raw_sources/` as the source of truth; the wiki in `docs/wiki/` is curated from it, one approved page at a time, with a browser viewer.
-- **Surfaces:** `docs/wiki/index.html` (serve with `python3 -m http.server --directory docs/wiki`).
-- **Backend:** `plugins/leo-librarian/skills/leo-librarian-docs-governance`, `plugins/leo-librarian/skills/leo-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, steps in `references/wiki-spa.md`).
+- **Surfaces:** `docs/wiki/index.html`, opened straight from disk; generated with the pages embedded.
+- **Backend:** `plugins/leo-librarian/skills/leo-librarian-docs-governance`, `plugins/leo-librarian/skills/leo-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py`, steps in `references/wiki-spa.md`).
 - **Data:** `docs/raw_sources/*`, `docs/wiki/*`, the `Wiki ...` keys in `.claude/repo-values.json`.
 - **Specs:** `plugins/leo-librarian/skills/leo-librarian-curate-wiki/eval`.
 - **Terms:** raw source: an append-only human doc the wiki reads; curated page: a wiki article written only after approval.
