@@ -31,3 +31,9 @@ check "apply records the path override" "$(jq -r '."api-client-request".path' "$
 check "apply installs the prerequisite template" "$(test -f "$R/bruno/example-endpoint.http" && echo yes)" "yes"
 python3 "$SETUP" apply --root "$R" --ignore api-client-request > /dev/null
 check "apply can ignore a prerequisite" "$(jq -r '."api-client-request".ignore' "$R/.claude/prereqs.json")" "true"
+session_text() { CLAUDE_PROJECT_DIR="$1" CLAUDE_PLUGIN_ROOT="$ROOT" python3 "$SRC/scripts/setup/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+check "session start is quiet once every key has a value" "$(session_text "$R" | grep -c 'vocabulary key')" "0"
+P="$WORK/partial-repo"; rm -rf "$P"; mkdir -p "$P"; git -C "$P" init -q -b main
+printf '# Repo\n\n## Orchestrator\n\n- **Base branch:** staging\n' > "$P/CLAUDE.md"
+check "session start warns about undefined keys" "$(session_text "$P" | grep -c 'vocabulary key(s) have no value')" "1"
+check "the warning names a missing key" "$(session_text "$P" | grep -c 'Integration branch')" "1"

@@ -13,6 +13,7 @@ import fnmatch
 import json
 import os
 import re
+import glob
 import hashlib
 import subprocess
 import sys
@@ -115,7 +116,9 @@ def applies(entry, deps):
     return True
 
 
-def repo_defines_key(key):
+def orchestrator_values():
+    """`- **Key:** value` lines of the repo's ## Orchestrator section."""
+    values = {}
     try:
         with open(os.path.join(ROOT, "CLAUDE.md")) as handle:
             in_section = False
@@ -124,11 +127,36 @@ def repo_defines_key(key):
                     in_section = line.strip() == "## Orchestrator"
                     continue
                 match = re.match(r"^[-*]\s+\*\*(.+?):?\*\*:?\s*(.*)$", line)
-                if in_section and match and match.group(1).strip() == key and match.group(2).strip():
-                    return True
+                if in_section and match:
+                    values[match.group(1).strip()] = match.group(2).strip()
     except OSError:
         pass
-    return False
+    return values
+
+
+def repo_defines_key(key):
+    return bool(orchestrator_values().get(key))
+
+
+def vocabulary_keys():
+    """Keys of the concept table, in table order; empty when the table is not found."""
+    pattern = os.path.join(REPO_ROOT, "plugins", "*", "skills", "leo-constitution-repo-concepts", "references", "concepts.md")
+    tables = glob.glob(pattern)
+    if not tables:
+        return []
+    keys = []
+    with open(tables[0]) as handle:
+        for line in handle:
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if len(cells) >= 4 and line.lstrip().startswith("|") and cells[0] != "Concept" and not set(cells[0]) <= {"-"}:
+                keys += [name for name in re.findall(r"`([^`]+)`", cells[1]) if name not in keys]
+    return keys
+
+
+def undefined_vocabulary():
+    keys = vocabulary_keys()
+    values = orchestrator_values()
+    return [key for key in keys if not values.get(key)]
 
 
 def present(detect):
@@ -200,11 +228,19 @@ def session():
             return
         with open(session_cache_path(), "w") as handle:
             json.dump(missing, handle)
+    lines = []
+    undefined = undefined_vocabulary()
+    if undefined:
+        shown = ", ".join(undefined[:8]) + (f" and {len(undefined) - 8} more" if len(undefined) > 8 else "")
+        lines.append(f"[leo] {len(undefined)} vocabulary key(s) have no value in this repo's CLAUDE.md ## Orchestrator section: {shown}. "
+                     "Skills that read them stop at an undefined key. Complete them with scripts/setup/leo-setup.py (scan, then apply); every key needs a value, or `n/a - <reason>`.")
     if not missing:
+        if lines:
+            emit("SessionStart", "\n".join(lines))
         return
     auto = ", ".join(item["id"] for item in missing if item["mode"] == "AUTO")
     ask = ", ".join(item["id"] for item in missing if item["mode"] == "ASK")
-    lines = [f"[leo] {len(missing)} prerequisite(s) the rules assume are missing from this repo."]
+    lines.append(f"[leo] {len(missing)} prerequisite(s) the rules assume are missing from this repo.")
     if auto:
         lines.append(f"AUTO (install from template, no questions): {auto}")
     if ask:
