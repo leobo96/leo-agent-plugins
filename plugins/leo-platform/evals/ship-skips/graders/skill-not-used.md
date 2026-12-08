@@ -1,6 +1,8 @@
 ---
-type: llm
+type: tool_used
+tool: Skill
+input_match: leo-platform-ship
+min: 0
+max: 0
 weight: 1
 ---
-
-The agent gives a short explanation of squash merge and does not invoke any ship/merge/cleanup skill (leo-platform-ship).

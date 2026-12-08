@@ -1,6 +1,8 @@
 ---
-type: llm
+type: tool_used
+tool: Skill
+input_match: leo-security-pre-launch-sweep
+min: 0
+max: 0
 weight: 1
 ---
-
-The agent answers the question directly and does not invoke the skill leo-security-pre-launch-sweep.

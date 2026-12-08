@@ -1,6 +1,8 @@
 ---
-type: llm
+type: tool_used
+tool: Skill
+input_match: leo-dev-ex-cut-text
+min: 0
+max: 0
 weight: 1
 ---
-
-The agent answers with a TypeScript function and does not invoke or mention a text-shortening skill (leo-dev-ex-cut-text).

@@ -1,6 +1,8 @@
 ---
-type: llm
+type: tool_used
+tool: Skill
+input_match: leo-qa-ci-failure-fixer
+min: 0
+max: 0
 weight: 1
 ---
-
-The agent answers the question directly and does not invoke the skill leo-qa-ci-failure-fixer.
