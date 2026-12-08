@@ -1,0 +1,24 @@
+# sourced by tests/run.sh; uses its helpers and variables.
+# Run directly: bash scripts/setup/tests/test-agent-mode.sh
+[[ -n "${SRC:-}" ]] || source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/tests/lib.sh"
+echo "== setup agent mode"
+SETUP="$SRC/scripts/setup/leo-setup.py"
+R="$WORK/agent-repo"; rm -rf "$R"; mkdir -p "$R"; git -C "$R" init -q -b main
+printf '# Repo\n\n## Orchestrator\n\n- **Base branch:** `staging`. (note)\n- **Custom thing:** keep\n\n<!-- marker -->\n\n## Next\n' > "$R/CLAUDE.md"
+echo '{"dependencies":{"hono":"4"}}' > "$R/package.json"; echo '{}' > "$R/pnpm-lock.yaml"
+scan="$(python3 "$SETUP" scan --root "$R")"
+check "scan lists the vocabulary" "$(jq '.keys | length > 50' <<<"$scan")" "true"
+check "scan marks a defined key" "$(jq -r '.keys[] | select(.name=="Base branch") | .defined' <<<"$scan")" "true"
+check "scan keeps a repo-only key" "$(jq -r '[.keys[].name] | index("Custom thing") != null' <<<"$scan")" "true"
+check "scan reports the missing prerequisite" "$(jq -r '[.missingPrereqs[].id] | index("api-client-request") != null' <<<"$scan")" "true"
+before="$(cat "$R/CLAUDE.md")"
+dry="$(python3 "$SETUP" apply --root "$R" --dry-run --set "Tracker=Linear" --set "API client=Bruno")"
+check "dry run writes nothing" "$(cat "$R/CLAUDE.md")" "$before"
+check "dry run reports the diff" "$(jq -r '.claudeMdDiff | contains("+- **Tracker:** Linear")' <<<"$dry")" "true"
+python3 "$SETUP" apply --root "$R" --set "Tracker=Linear" --set "API client=Bruno" --path "api-client-request=bruno" --install api-client-request > "$WORK/agent-apply.json"
+check "apply sets the key before the marker" "$(awk '/Tracker/{t=NR} /marker/{m=NR} END{print (t>0 && t<m)}' "$R/CLAUDE.md")" "1"
+check "apply keeps existing lines as written" "$(grep -c 'staging`. (note)' "$R/CLAUDE.md")" "1"
+check "apply records the path override" "$(jq -r '."api-client-request".path' "$R/.claude/prereqs.json")" "bruno"
+check "apply installs the prerequisite template" "$(test -f "$R/bruno/example-endpoint.http" && echo yes)" "yes"
+python3 "$SETUP" apply --root "$R" --ignore api-client-request >/dev/null
+check "apply can ignore a prerequisite" "$(jq -r '."api-client-request".ignore' "$R/.claude/prereqs.json")" "true"

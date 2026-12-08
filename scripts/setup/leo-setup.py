@@ -53,6 +53,13 @@ MANIFEST_PATH = PLUGIN / "prereqs" / "manifest.json"
 TEMPLATES_DIR = PLUGIN / "prereqs" / "templates"
 
 
+def detect_package_manager(root: Path) -> str:
+    for lock in ("pnpm-lock.yaml", "yarn.lock", "bun.lockb", "bun.lock", "package-lock.json"):
+        if (root / lock).is_file():
+            return lock
+    return "unknown"
+
+
 def find_repo_root() -> Path:
     """Git toplevel, else CLAUDE_PROJECT_DIR, else cwd."""
     try:
@@ -196,9 +203,8 @@ def upsert_orchestrator(text: str, keys: dict[str, str], original: dict[str, str
         else:
             pending.append(entry)
     if pending:
-        insert_at = end
-        while insert_at > start + 1 and not lines[insert_at - 1].strip():
-            insert_at -= 1
+        bullets = [i for i in range(start + 1, end) if re.match(r"^[-*]\s+\*\*", lines[i])]
+        insert_at = bullets[-1] + 1 if bullets else start + 1
         lines[insert_at:insert_at] = pending
     return "\n".join(lines) + "\n"
 
@@ -346,7 +352,10 @@ def install_prereq(plugin_root: Path, root: Path, prereq_id: str, dry_run: bool 
         print(f"{prereq_id}: path '{path}' has a placeholder; set a real path in .claude/prereqs.json first")
         return 0
     dest_dir = path.rstrip("/") if not os.path.splitext(path)[1] else os.path.dirname(path)
-    source_dir = plugin_root / entry["template"]
+    source_dir = plugin_root / "prereqs" / entry["template"]
+    if not source_dir.is_dir():
+        print(f"{prereq_id}: template folder not found: {source_dir}")
+        return 0
     created = 0
     if source_dir.is_dir():
         for base, _, names in os.walk(source_dir):
@@ -362,7 +371,7 @@ def install_prereq(plugin_root: Path, root: Path, prereq_id: str, dry_run: bool 
                 print(f"{'WOULD CREATE' if dry_run else 'CREATE'} {dest}")
                 if not dry_run:
                     dest_full.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(source_dir / name, dest_full)
+                    shutil.copyfile(source_dir / relative, dest_full)
                 created += 1
     print(f"{prereq_id}: {created} file(s) created.")
     return created
@@ -406,11 +415,7 @@ class DetectScreen(Screen):
             self._claude_md = None
             self._existing_keys = {}
         # package manager
-        leo_pm = "unknown"
-        for lock in ("pnpm-lock.yaml", "yarn.lock", "bun.lockb", "bun.lock", "package-lock.json"):
-            if (root / lock).is_file():
-                leo_pm = lock
-                break
+        leo_pm = detect_package_manager(root)
         self.query_one("#lbl-pkg-mgr", Label).update(f"package manager: {leo_pm}")
         self._root = root
         self._pkg_mgr = leo_pm
@@ -593,7 +598,110 @@ class LeoSetupApp(App):
         self.push_screen(DetectScreen())
 
 
+# ---------------------------------------------------------------------------
+# Agent mode: the same setup without the TUI. `scan` reports, `apply` writes.
+# ---------------------------------------------------------------------------
+
+def scan_repo(root: Path) -> dict[str, Any]:
+    claude_md = find_claude_md(root)
+    existing = parse_orchestrator_keys(claude_md.read_text()) if claude_md and claude_md.is_file() else {}
+    overrides = load_json(root / ".claude" / "prereqs.json", {})
+    return {
+        "root": str(root),
+        "claudeMd": str(claude_md) if claude_md else None,
+        "packageManager": detect_package_manager(root),
+        "keys": [
+            {"name": key.name, "concept": key.concept, "example": key.example,
+             "value": existing.get(key.name, ""), "defined": bool(existing.get(key.name))}
+            for key in discover_vocabulary(existing)
+        ],
+        "missingPrereqs": [
+            {"id": entry["id"], "mode": entry.get("mode"), "rule": entry.get("rule"),
+             "path": entry["path"], "needsPath": "<" in entry["path"] or "+" in entry["path"],
+             "ignored": False}
+            for entry in missing_prereqs(PLUGIN, root)
+        ],
+        "ignoredPrereqs": sorted(k for k, v in overrides.items() if v.get("ignore")),
+    }
+
+
+def split_pairs(items: list[str], flag: str) -> dict[str, str]:
+    pairs: dict[str, str] = {}
+    for item in items:
+        name, separator, value = item.partition("=")
+        if not separator or not name.strip():
+            raise SystemExit(f"{flag} expects NAME=VALUE, got: {item!r}")
+        pairs[name.strip()] = value.strip()
+    return pairs
+
+
+def apply_setup(root: Path, sets: dict[str, str], installs: list[str], ignores: list[str],
+                paths: dict[str, str], dry_run: bool) -> dict[str, Any]:
+    import contextlib
+    import difflib
+    import io
+
+    claude_md = find_claude_md(root) or root / "CLAUDE.md"
+    text = claude_md.read_text() if claude_md.is_file() else "# Repo\n\n"
+    original = parse_orchestrator_keys(text)
+    new_text = upsert_orchestrator(text, {**original, **sets}, original)
+    vocabulary = {key.name for key in discover_vocabulary(original)}
+    result: dict[str, Any] = {
+        "dryRun": dry_run,
+        "claudeMd": str(claude_md),
+        "keysChanged": sorted(name for name, value in sets.items() if value and value != original.get(name)),
+        "keysOutsideVocabulary": sorted(name for name in sets if name not in vocabulary),
+        "claudeMdDiff": "".join(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), "CLAUDE.md", "CLAUDE.md")),
+    }
+    overrides_path = root / ".claude" / "prereqs.json"
+    overrides = load_json(overrides_path, {})
+    for prereq_id in ignores:
+        overrides.setdefault(prereq_id, {})["ignore"] = True
+    for prereq_id, path in paths.items():
+        overrides.setdefault(prereq_id, {})["path"] = path
+    result["prereqOverrides"] = {key: overrides[key] for key in [*ignores, *paths]}
+    log = io.StringIO()
+    if not dry_run:
+        if new_text != text or not claude_md.is_file():
+            claude_md.write_text(new_text)
+        if ignores or paths:
+            overrides_path.parent.mkdir(parents=True, exist_ok=True)
+            overrides_path.write_text(json.dumps(overrides, indent=2) + "\n")
+    with contextlib.redirect_stdout(log):
+        for prereq_id in installs:
+            install_prereq(PLUGIN, root, prereq_id, dry_run)
+    result["installLog"] = log.getvalue().splitlines()
+    return result
+
+
+def run_agent_mode(argv: list[str]) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(prog="leo-setup.py", description="Leo plugin setup. No arguments opens the TUI.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    scan = sub.add_parser("scan", help="print the vocabulary, current values and missing prerequisites as JSON")
+    scan.add_argument("--root", type=Path, default=None)
+    apply = sub.add_parser("apply", help="write keys and install prerequisites; prints a JSON result")
+    apply.add_argument("--root", type=Path, default=None)
+    apply.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="Orchestrator key to set (repeatable)")
+    apply.add_argument("--install", action="append", default=[], metavar="ID", help="prerequisite to install (repeatable)")
+    apply.add_argument("--ignore", action="append", default=[], metavar="ID", help="opt a prerequisite out in .claude/prereqs.json")
+    apply.add_argument("--path", action="append", default=[], metavar="ID=PATH", help="real path for a prerequisite with a placeholder path")
+    apply.add_argument("--dry-run", action="store_true", help="report the diff and files without writing")
+    args = parser.parse_args(argv)
+    root = (args.root or find_repo_root()).resolve()
+    if args.command == "scan":
+        print(json.dumps(scan_repo(root), indent=2))
+        return 0
+    result = apply_setup(root, split_pairs(args.set, "--set"), args.install, args.ignore,
+                         split_pairs(args.path, "--path"), args.dry_run)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] != "tui":
+        raise SystemExit(run_agent_mode(sys.argv[1:]))
     app = LeoSetupApp()
     result = app.run()
     if result == "applied":
