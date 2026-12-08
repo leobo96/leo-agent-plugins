@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1: ship checks QA sign-off
+`leo-platform` (0.2.1): `leo-platform-ship` stops before the merge when a tier M or L change has no QA sign-off verdict, like the security gate.
+
 ## 0.3.0: security rules move to leo-product
 `leo-security-rules` is now `leo-product-eng-security-rules` in `leo-product` (0.3.0), because coders write against it. `leo-security` (0.1.1) keeps the independent pre-launch sweep and sign-off gate.
 

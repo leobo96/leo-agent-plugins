@@ -20,7 +20,7 @@ Invoking this skill **is** the merge consent. It is equally the consent to commi
 ## Steps
 - **1. Sweep every worktree** — see `references/ship-execution.md`.
 - **2. No open PR yet? Commit and open one first** — see `references/open-pr.md` and `references/ship-execution.md`.
-- **3. Local gates, including the security sign-off verdict for a security-relevant diff** — see `references/ship-execution.md`.
+- **3. Local gates, including the QA sign-off verdict (tier M/L) and the security sign-off verdict for a security-relevant diff** — see `references/ship-execution.md`.
 - **4. Resolve the PR and read its state** — see `references/ship-execution.md`.
 - **5. Wait for checks, then merge** — see `references/wait-and-merge.md`.
 - **6. Clean up branch and worktree** — see `references/cleanup.md`.
