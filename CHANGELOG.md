@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-qa-journey-walk
+New skill `leo-qa-journey-walk` (adapted from the SFIAMMER `journey-walk`, credited in `NOTICE.md`): persona by entry-point matrix walked on a deployed stage, plus a launch checklist (emails, reminders, tracking, dates). Report-only; a broken row feeds `leo-platform-merge-gate`. Separate from `leo-qa-pre-launch-sweep`, which sweeps UI quality lanes.
+
 ## 0.2.0: leo-dev-ex-cut-text
 New `leo-dev-ex` skill `leo-dev-ex-cut-text`: shorten a skill, prompt, doc or reply without losing a fact (limits, cut and keep lists, moves, measure-diff-measure method). Preloaded by the `leo-dev-ex` agent. Idea from the cstfu plugin.
 
