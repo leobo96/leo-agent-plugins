@@ -4,7 +4,7 @@
 ```bash
 git log --oneline <entry's verified SHA>..HEAD -- <the entry's paths>
 ```
-Git does not expand brace lists: a quoted `apps/web/pages/{a,b}.tsx` matches nothing, and the entry looks current when it is not. Expand every `{a,b}` into one path per item, quote each path, pass them all after `--`. Keep `**` globs quoted.
+Git does not expand brace lists: a quoted `src/pages/{a,b}.tsx` matches nothing, and the entry looks current when it is not. Expand every `{a,b}` into one path per item, quote each path, pass them all after `--`. Keep `**` globs quoted.
 
 No output means current. Any commit means stale: open its entry points, fix the paths and fields that changed, and set **Verified** to the current short SHA and date.
 
