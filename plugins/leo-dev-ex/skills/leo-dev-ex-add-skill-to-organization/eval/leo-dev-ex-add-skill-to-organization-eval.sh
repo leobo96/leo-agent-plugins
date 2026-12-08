@@ -60,5 +60,13 @@ else
 fi
 
 
+# --- behavioral: the generic check is wired in and covers both techniques ---
+GEN="$SKILL_DIR/references/generic-check.md"
+grep -q 'references/generic-check.md' "$SKILL_MD" && ok "SKILL.md points to the generic check" || bad "SKILL.md does not point to references/generic-check.md"
+grep -qi 'vocabulary technique' "$GEN" 2>/dev/null && ok "generic check covers the vocabulary technique" || bad "generic check lacks the vocabulary technique"
+grep -qi 'policy/exec' "$GEN" 2>/dev/null && ok "generic check covers the policy/exec refactor" || bad "generic check lacks the policy/exec refactor"
+grep -qi 'repo-specific' "$GEN" 2>/dev/null && ok "generic check names the repo-specific outcome" || bad "generic check lacks the repo-specific outcome"
+[[ -f "$SKILL_DIR/../leo-dev-ex-skill-policy-exec-refactor/SKILL.md" ]] && ok "policy/exec refactor skill exists" || bad "policy/exec refactor skill missing"
+
 echo "$SKILL eval: pass=$PASS fail=$FAIL"
 exit $FAIL
