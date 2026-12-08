@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate behavior-eval cases (plugins/<plugin>/evals/<skill>-{fires,skips}) from cases.tsv.
 
+Skills with disable-model-invocation get no fires case: the model cannot trigger them.
 Run: python3 -I scripts/evals/generate-cases.py
 Run the cases: cd plugins/<plugin> && claude plugin eval . --runs 3 --no-publish --trust-plugin --max-cost-usd 10
 """
@@ -20,10 +21,14 @@ NOT_USED = (
 for line in (HERE / "cases.tsv").read_text().splitlines():
     plugin, skill, fires, skips = line.split("\t")
     root = PLUGINS / plugin / "evals"
+    skill_md = (PLUGINS / plugin / "skills" / skill / "SKILL.md").read_text()
+    user_invoked_only = "disable-model-invocation: true" in skill_md.split("\n---", 2)[0].splitlines()
     for suffix, prompt_tpl, prompt, grader_name, grader in (
         ("fires", FIRES, fires, "skill-used.md", SKILL_USED),
         ("skips", SKIPS, skips, "skill-not-used.md", NOT_USED.format(skill=skill)),
     ):
+        if suffix == "fires" and user_invoked_only:
+            continue
         case = root / f"{skill}-{suffix}"
         (case / "graders").mkdir(parents=True, exist_ok=True)
         (case / "prompt.md").write_text(prompt_tpl.format(prompt=prompt))
