@@ -74,6 +74,26 @@ def installed_plugins() -> set[str]:
         return set()
 
 
+def guardians_hook_status(root: Path) -> dict[str, Any]:
+    import subprocess
+
+    state = "missing"
+    try:
+        out = subprocess.run([claude_bin(), "plugin", "list", "--json"], capture_output=True, text=True, timeout=60).stdout
+        for item in json.loads(out):
+            if item.get("id") == f"leo-guardians@{MARKETPLACE}":
+                state = "enabled" if item.get("enabled") else "disabled"
+    except (OSError, ValueError, subprocess.SubprocessError):
+        state = "unknown"
+    duplicates = []
+    for name in ("settings.json", "settings.local.json"):
+        path = root / ".claude" / name
+        text = path.read_text() if path.is_file() else ""
+        if '"hooks"' in text and re.search(r"leo-guard-|leo-report-push-sha|leo-load-core|leo-prereqs\.py|\.agent-catalog/plugins/leo/", text):
+            duplicates.append(f".claude/{name}")
+    return {"leoGuardians": state, "duplicateHookEntries": duplicates, "wired": state == "enabled" and not duplicates}
+
+
 def missing_plugins() -> list[str]:
     have = installed_plugins()
     return [name for name in marketplace_plugins() if name not in have]
@@ -726,6 +746,7 @@ def scan_repo(root: Path) -> dict[str, Any]:
             for entry in missing_prereqs(PLUGIN, root)
         ],
         "missingPlugins": missing_plugins(),
+        "hooks": guardians_hook_status(root),
         "ignoredPrereqs": sorted(k for k, v in overrides.items() if v.get("ignore")),
     }
 

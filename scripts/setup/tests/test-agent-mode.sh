@@ -52,3 +52,10 @@ check "a dry run installs no plugin" "$(test -f "$WORK/claude-calls" && echo yes
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >/dev/null
 check "apply installs each missing plugin and skips installed ones" "$(grep -c 'plugin install' "$WORK/claude-calls")" "$(jq '.missingPlugins | length' <<<"$pscan")"
 check "an installed plugin is not reinstalled" "$(grep -c 'leo-guardians@leo-local' "$WORK/claude-calls")" "0"
+printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-guardians@leo-local\\",\\"enabled\\":true}]"; fi\n' > "$FAKE"
+check "hooks are wired when leo-guardians is enabled and no entry is duplicated" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.wired')" "true"
+mkdir -p "$R/.claude"; echo '{"hooks":{"PreToolUse":[{"hooks":[{"command":"bash x/leo-guard-git-footguns.sh"}]}]}}' > "$R/.claude/settings.local.json"
+check "a duplicate hook entry in settings.local.json is reported" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.duplicateHookEntries[0]')" ".claude/settings.local.json"
+rm "$R/.claude/settings.local.json"
+printf '#!/bin/bash\necho "[]"\n' > "$FAKE"
+check "a missing leo-guardians is reported" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.leoGuardians')" "missing"

@@ -9,7 +9,7 @@ One-time setup for Leo plugin tooling in a target repo:
 
 1. **Configure the vocabulary keys**: base branch, tracker, package manager, typecheck command, etc. Keys already in `CLAUDE.md` (`## Orchestrator`) stay there and are updated in place; every new key is written to `.claude/repo-values.json`, so CLAUDE.md does not grow by 100 lines loaded into every session.
 2. **Install missing prerequisites** from `plugins/leo-guardians/prereqs/templates/<id>/` into the target repo.
-3. **Install missing plugins** of the `leo-local` marketplace (`claude plugin install <name>@leo-local`): the TUI lists them on the Apply screen, agent mode uses `apply --install-plugin <name>` or `--install-plugin all`; `scan` reports `missingPlugins`.
+3. **Install missing plugins** of the `leo-local` marketplace (`claude plugin install <name>@leo-local`): the TUI lists them on the Apply screen, agent mode uses `apply --install-plugin <name>` or `--install-plugin all`; `scan` reports `missingPlugins` and `hooks` (`leo-guardians` enabled, no duplicate hook entries in the repo's `settings.json` or `settings.local.json`; the plugin's own `hooks.json` is the one wiring, setup writes no hook entries).
 
 Run the TUI:
 

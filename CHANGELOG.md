@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: setup verifies the hook wiring
+`leo-setup.py scan` reports `hooks`: whether `leo-guardians` is installed and enabled, and any hook entry in the repo's `.claude/settings.json` or `settings.local.json` that duplicates the plugin's hooks (it would fire twice). Setup writes no hook entries; the plugin's `hooks.json` is the single wiring.
+
 ## Unreleased: setup installs the leo-local plugins
 `leo-setup.py` reports `missingPlugins` in `scan`, installs them with `apply --install-plugin <name|all>` (dry-run lists them) and lists them on the TUI Apply screen, so the vocabulary table (`leo-constitution`) and the other plugins come with the guardians prerequisites.
 
