@@ -214,9 +214,39 @@ def upsert_orchestrator(text: str, keys: dict[str, str], original: dict[str, str
     return "\n".join(lines) + "\n"
 
 
-def write_orchestrator_keys(claude_md: Path, keys: dict[str, str], original: dict[str, str]) -> None:
-    text = claude_md.read_text() if claude_md.exists() else ""
-    claude_md.write_text(upsert_orchestrator(text, keys, original))
+REPO_VALUES_FILE = Path(".claude") / "repo-values.json"
+
+
+def load_repo_values(root: Path) -> dict[str, str]:
+    """The cold keys: a flat {key: value} map the repo owns, not loaded into every session."""
+    data = load_json(root / REPO_VALUES_FILE, {})
+    return {str(k): str(v) for k, v in data.items()} if isinstance(data, dict) else {}
+
+
+def load_all_values(root: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """(CLAUDE.md keys, repo-values keys). CLAUDE.md wins when both define a key."""
+    claude_md = find_claude_md(root)
+    in_md = parse_orchestrator_keys(claude_md.read_text()) if claude_md and claude_md.is_file() else {}
+    return in_md, load_repo_values(root)
+
+
+def write_values(root: Path, claude_md: Path, keys: dict[str, str], original: dict[str, str],
+                 in_md: dict[str, str], dry_run: bool = False) -> dict[str, list[str]]:
+    """Changed keys go where they already live; new keys go to the repo-values file."""
+    changed = {k: v.strip() for k, v in keys.items() if v.strip() and v.strip() != original.get(k)}
+    to_md = {k: v for k, v in changed.items() if k in in_md}
+    to_file = {k: v for k, v in changed.items() if k not in in_md}
+    if not dry_run:
+        if to_md:
+            text = claude_md.read_text() if claude_md.exists() else ""
+            claude_md.write_text(upsert_orchestrator(text, {**in_md, **to_md}, in_md))
+        if to_file:
+            values = load_repo_values(root)
+            values.update(to_file)
+            target = root / REPO_VALUES_FILE
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(values, indent=2, ensure_ascii=False) + "\n")
+    return {"claudeMd": sorted(to_md), "repoValues": sorted(to_file)}
 
 
 # ---------------------------------------------------------------------------
@@ -409,9 +439,10 @@ class DetectScreen(Screen):
         cm = find_claude_md(root)
         if cm:
             self.query_one("#lbl-claude-md", Label).update(f"CLAUDE.md: {cm}")
-            keys = parse_orchestrator_keys(cm.read_text())
+            in_md, in_file = load_all_values(root)
+            keys = {**in_file, **in_md}
             self.query_one("#lbl-existing", Label).update(
-                f"existing Orchestrator keys: {len(keys)} found"
+                f"existing keys: {len(in_md)} in CLAUDE.md, {len(in_file)} in {REPO_VALUES_FILE}"
             )
             self._claude_md = cm
             self._existing_keys = keys
@@ -563,7 +594,7 @@ class SummaryScreen(Screen):
                 cm = root / "CLAUDE.md"
                 cm.write_text("# Repo\n\n")
                 self.app.claude_md = cm
-            write_orchestrator_keys(cm, self.app.existing_keys, self.app.original_keys)
+            write_values(root, cm, self.app.existing_keys, self.app.original_keys, self.app.in_md)
             for pid in self.app.selected_prereqs:
                 install_prereq(self.app.plugin_root, root, pid)
             self.app.exit(result="applied")
@@ -600,9 +631,8 @@ class LeoSetupApp(App):
         self.root_path: Path = find_repo_root()
         self.plugin_root: Path = PLUGIN
         self.claude_md: Path | None = find_claude_md(self.root_path)
-        self.existing_keys: dict[str, str] = parse_orchestrator_keys(
-            self.claude_md.read_text()
-        ) if self.claude_md and self.claude_md.is_file() else {}
+        self.in_md, in_file = load_all_values(self.root_path)
+        self.existing_keys: dict[str, str] = {**in_file, **self.in_md}
         self.original_keys: dict[str, str] = dict(self.existing_keys)
         self.vocab: list[VocabKey] = discover_vocabulary(self.existing_keys)
         self.selected_prereqs: list[str] = []
@@ -617,7 +647,8 @@ class LeoSetupApp(App):
 
 def scan_repo(root: Path) -> dict[str, Any]:
     claude_md = find_claude_md(root)
-    existing = parse_orchestrator_keys(claude_md.read_text()) if claude_md and claude_md.is_file() else {}
+    in_md, in_file = load_all_values(root)
+    existing = {**in_file, **in_md}
     overrides = load_json(root / ".claude" / "prereqs.json", {})
     vocab = discover_vocabulary(existing)
     return {
@@ -628,7 +659,8 @@ def scan_repo(root: Path) -> dict[str, Any]:
         "packageManager": detect_package_manager(root),
         "keys": [
             {"name": key.name, "concept": key.concept, "example": key.example,
-             "value": existing.get(key.name, ""), "defined": bool(existing.get(key.name))}
+             "value": existing.get(key.name, ""), "defined": bool(existing.get(key.name)),
+             "home": "CLAUDE.md" if key.name in in_md else ("repo-values.json" if key.name in in_file else None)}
             for key in vocab
         ],
         "missingPrereqs": [
@@ -659,17 +691,21 @@ def apply_setup(root: Path, sets: dict[str, str], installs: list[str], ignores: 
 
     claude_md = find_claude_md(root) or root / "CLAUDE.md"
     text = claude_md.read_text() if claude_md.is_file() else "# Repo\n\n"
-    original = parse_orchestrator_keys(text)
-    new_text = upsert_orchestrator(text, {**original, **sets}, original)
+    in_md, in_file = load_all_values(root)
+    original = {**in_file, **in_md}
     vocab = discover_vocabulary(original)
     vocabulary = {key.name for key in vocab}
     missing = undefined_keys(vocab, {**original, **sets})
+    merged = {**original, **sets}
+    routed = write_values(root, claude_md, merged, original, in_md, dry_run=True)
+    new_text = upsert_orchestrator(text, {**in_md, **{k: merged[k] for k in routed["claudeMd"]}}, in_md)
     result: dict[str, Any] = {
         "dryRun": dry_run,
         "complete": not missing,
         "missingKeys": missing,
         "claudeMd": str(claude_md),
-        "keysChanged": sorted(name for name, value in sets.items() if value and value != original.get(name)),
+        "keysChanged": sorted(routed["claudeMd"] + routed["repoValues"]),
+        "writtenTo": routed,
         "keysOutsideVocabulary": sorted(name for name in sets if name not in vocabulary),
         "claudeMdDiff": "".join(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), "CLAUDE.md", "CLAUDE.md")),
     }
@@ -685,7 +721,8 @@ def apply_setup(root: Path, sets: dict[str, str], installs: list[str], ignores: 
     result["prereqOverrides"] = {key: overrides[key] for key in [*ignores, *paths]}
     log = io.StringIO()
     if not dry_run:
-        if new_text != text or not claude_md.is_file():
+        write_values(root, claude_md, merged, original, in_md)
+        if not claude_md.is_file():
             claude_md.write_text(new_text)
         if ignores or paths:
             overrides_path.parent.mkdir(parents=True, exist_ok=True)

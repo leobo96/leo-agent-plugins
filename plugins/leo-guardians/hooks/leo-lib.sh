@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sourced by hook scripts. Repo values come from the CLAUDE.md "## Orchestrator" section (`- **Key:** value` lines), then git, so the hooks carry no repo names.
+# Sourced by hook scripts. Repo values come from the CLAUDE.md "## Orchestrator" section (`- **Key:** value` lines), then .claude/repo-values.json, then git, so the hooks carry no repo names.
 # Keys: Base branch, Integration branch, Release branch, Tracker, Tracker key, Human-only statuses, Error monitoring, Analytics,
 #       Support inbox, Deploy host, Environments, Package manager, Typecheck command, Related-test command, Lint command,
 #       Dead-code command, Issue language, Copy language. An unset key means "that category is not used here": scripts stay inert.
@@ -20,6 +20,11 @@ leo_repo_value() {
       }' "$f")
     [ -n "$v" ] && { printf '%s' "$v"; return 0; }
   done
+  # Cold keys live in .claude/repo-values.json, a flat {"Key": "value"} map that is not loaded into every session.
+  if [ -f "$root/.claude/repo-values.json" ] && command -v jq >/dev/null 2>&1; then
+    v=$(jq -r --arg k "$key" 'to_entries[] | select((.key | ascii_downcase) == $k) | .value' "$root/.claude/repo-values.json" 2>/dev/null | head -1)
+    [ -n "$v" ] && { printf '%s' "$v"; return 0; }
+  fi
   return 1
 }
 # leo_repo_token "<Key>" [root]: first `backticked` token of the value, else its first word.

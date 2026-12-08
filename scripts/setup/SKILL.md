@@ -7,7 +7,7 @@ description: Use when setting up Leo plugin tooling in a target repo — configu
 
 One-time setup for Leo plugin tooling in a target repo:
 
-1. **Configure Orchestrator keys** in `CLAUDE.md` (`## Orchestrator` section): base branch, tracker, package manager, typecheck command, etc.
+1. **Configure the vocabulary keys**: base branch, tracker, package manager, typecheck command, etc. Keys already in `CLAUDE.md` (`## Orchestrator`) stay there and are updated in place; every new key is written to `.claude/repo-values.json`, so CLAUDE.md does not grow by 100 lines loaded into every session.
 2. **Install missing prerequisites** from `scripts/setup/prereqs/templates/<id>/` into the target repo.
 
 Run the TUI:
@@ -31,4 +31,4 @@ python3 scripts/setup/leo-setup.py apply [--root <repo>] [--dry-run] \
 1. `scan` returns the vocabulary (`keys`: name, concept, example, current value, `defined`), the detected package manager, `missingPrereqs` (each with `needsPath` when its path is a placeholder) and `ignoredPrereqs`. Keys come from the concept table plus any key the repo already defines.
 2. Decide values from the repo itself (files, scripts, workflows), never invent one. Every key must end up with a value: `apply` refuses to write (exit 1, `error` and `missingKeys` in the JSON) while any vocabulary key is empty, and the TUI will not leave the keys screen. When a concept truly does not apply, or the value needs the user, set `n/a - <reason>` and say so in the report. `scan` returns `complete` and `undefinedKeys`.
 3. `apply --dry-run` with the chosen flags returns `claudeMdDiff` and what would be installed; review it, then run the same command without `--dry-run`.
-4. `apply` only changes keys you `--set`, appends new keys after the last key line, and leaves every other line of `CLAUDE.md` as written. `--path` and `--ignore` write `.claude/prereqs.json`; `--install` copies the template files and skips existing ones.
+4. `apply` only changes keys you `--set`: a key already in `CLAUDE.md` is updated there in place, every other key goes to `.claude/repo-values.json`, and every other line of `CLAUDE.md` stays as written. `scan` shows each key's `home`. `--path` and `--ignore` write `.claude/prereqs.json`; `--install` copies the template files and skips existing ones.

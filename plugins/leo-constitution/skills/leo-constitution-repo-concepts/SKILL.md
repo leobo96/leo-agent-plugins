@@ -8,7 +8,7 @@ description: Use when a skill or agent names a repo-specific concept such as the
 Skills in this plugin name concepts (`Base branch`, `Tracker`, `Typecheck command`), never products (Linear, Sentry, pnpm, `staging`). The repo binds each concept to its own tool or value once, so the same skill works in any repo. `references/concepts.md` lists every concept, its key, an example and who reads it.
 
 ## Where a value comes from
-1. The `## Orchestrator` section of the repo's CLAUDE.md, as `- **Key:** value` lines. `hooks/leo-lib.sh` reads them (`leo_repo_value`, `leo_repo_token`, `leo_repo_list`).
+1. The `## Orchestrator` section of the repo's CLAUDE.md, as `- **Key:** value` lines, for the few keys every session needs. Then `.claude/repo-values.json`, a flat `{"Key": "value"}` map for the rest, read on demand and not loaded into context. CLAUDE.md wins when both define a key. `hooks/leo-lib.sh` reads both (`leo_repo_value`, `leo_repo_token`, `leo_repo_list`); `scripts/setup/leo-setup.py` writes both.
 2. A personal preference (saved memory or the personal CLAUDE.md) for personal values such as a read-only cloud profile or the base branch. It wins over the repo for those.
 3. Nothing: the protocol below.
 
@@ -22,6 +22,6 @@ Never guess a tool, a branch or a command from habit.
 ## Writing a skill against the vocabulary
 - Name the concept by its key in backticks. Put examples in the concept table, not in the skill.
 - Open the skill with the keys it needs in one line, so the protocol above can run before any work.
-- A repo-specific skill or reference only holds values and rules the vocabulary cannot express. Values go in the repo's `## Orchestrator` section or in its overlay skill; a rule that two repos would share goes in the generic skill.
+- A repo-specific skill or reference only holds values and rules the vocabulary cannot express. Values go in the repo's `## Orchestrator` section, in `.claude/repo-values.json` or in its overlay skill; a rule that two repos would share goes in the generic skill.
 - A skill that needs a concept not in the table adds its row in the same change. Add a concept when a second skill needs it.
 - Generic skills name no product. The regression suite scans every generic skill for product names.

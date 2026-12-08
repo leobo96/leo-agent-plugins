@@ -117,7 +117,7 @@ def applies(entry, deps):
 
 
 def orchestrator_values():
-    """`- **Key:** value` lines of the repo's ## Orchestrator section."""
+    """Keys of the repo's ## Orchestrator section, then of .claude/repo-values.json (CLAUDE.md wins)."""
     values = {}
     try:
         with open(os.path.join(ROOT, "CLAUDE.md")) as handle:
@@ -131,6 +131,10 @@ def orchestrator_values():
                     values[match.group(1).strip()] = match.group(2).strip()
     except OSError:
         pass
+    cold = load_json(os.path.join(ROOT, ".claude", "repo-values.json"), {})
+    if isinstance(cold, dict):
+        for name, value in cold.items():
+            values.setdefault(str(name), str(value).strip())
     return values
 
 
