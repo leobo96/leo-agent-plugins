@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: wiki language toggle, English copy of the wiki
+`leo-librarian` 0.2.4: the viewer template has a language toggle. A translated copy of the wiki in `<Wiki directory>/<code>/` (same tree and index file) is detected by `leo-build-wiki-viewer.py`; the sidebar then shows a button that opens the same page in the next language, swaps the viewer labels and `<html lang>`, and remembers the choice (first visit follows the browser language). No translation folder, no button. `references/wiki-spa.md` and `page-style.md` describe the convention. This repo's wiki is Italian at `docs/wiki/` with the English pages in `docs/wiki/en/`.
+
 ## Unreleased: localized wiki viewer, Italian wiki
 `leo-librarian` 0.2.3: `leo-build-wiki-viewer.py --language "<Wiki language>"` writes the viewer's labels (contents, copy, theme, previous and next, loading and error text) and `<html lang>` in the wiki's language; English and Italian are built in, others fall back to English with a warning. The curate-wiki step 6 passes the key, and `references/page-style.md` says pages, headings and diagram labels follow it. This repo's wiki is now Italian.
 

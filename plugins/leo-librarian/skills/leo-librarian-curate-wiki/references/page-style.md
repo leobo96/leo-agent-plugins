@@ -23,6 +23,7 @@ The viewer template is designed for long-form reading: a serif body at a 38rem m
 ## Language
 - Write every page in the `Wiki language`, headings and diagram labels included; paths, commands and skill names stay as they are. Follow that language's copy conventions (for Italian, a curly apostrophe in prose).
 - Pass the same language to the build script so the viewer's own labels match.
+- A translation is a mirrored copy under `<Wiki directory>/<code>/` (see `references/wiki-spa.md`); the viewer then offers a language toggle. Translate a page only when asked, and keep both copies in step: a change to one is proposed for the other.
 
 ## Changing the template
 The rules come from the unslop writing rules in `leo-product-design-ui-copy-rules` and the unslop design rules and craft floor in `leo-product-design-reviewer-critique-review`. A change to `assets/wiki-spa.html` passes a design review in that skill before it lands: no P0 and an AI slop grade of B or better. Keep the reading face (Source Serif 4, OFL-1.1, embedded by the build script), the 38rem measure, the 2rem link targets (2.75rem on touch and narrow screens), and the lazy Mermaid load.

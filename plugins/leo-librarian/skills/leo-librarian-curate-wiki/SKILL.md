@@ -29,7 +29,7 @@ Humans are the primary readers, agents secondary. Write for a new engineer or PM
 3. **Diff.** Find what is new, changed, contradicted or now stale. Distill and dedupe rather than copy: the wiki is high-signal, not a mirror.
 4. **Propose.** Show the article edits (which sections change, with before and after) and any index-file path update.
 5. **Approve, then write.** Only after explicit approval write the article and update the index file.
-6. **Viewer.** After every write, rebuild `<Wiki directory>/index.html` with `scripts/leo-build-wiki-viewer.py --language "<Wiki language>"` (steps in `references/wiki-spa.md`): it embeds the pages so the file opens from disk, and sets the viewer's labels and `lang` tag to the wiki's language. Tell the user to open that file. Never hand-edit the generated file.
+6. **Viewer.** After every write, rebuild `<Wiki directory>/index.html` with `scripts/leo-build-wiki-viewer.py --language "<Wiki language>"` (steps in `references/wiki-spa.md`): it embeds the pages so the file opens from disk, and sets the viewer's labels and `lang` tag to the wiki's language. A translated copy under `<Wiki directory>/<code>/` adds a language toggle (see `references/wiki-spa.md`). Tell the user to open that file. Never hand-edit the generated file.
 
 ## Guardrails
 - Never invent facts; every claim traces to a raw or external source.

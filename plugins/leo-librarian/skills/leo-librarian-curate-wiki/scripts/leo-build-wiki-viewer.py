@@ -8,19 +8,19 @@ import sys
 
 SLOT = '<script type="application/json" id="wiki-pages">{}</script>'
 FONT_SLOT = "/* wiki-fonts */"
-LABELS_PREFIX = "const LABELS = "
+CONFIG_PREFIX = "const LANG_CONFIG = "
 # Viewer chrome per language. Keys must match the template's LABELS object; add a language by adding a block.
 LANGUAGES = {
-    "en": {"aliases": ("en", "english", "inglese"), "labels": {
+    "en": {"name": "English", "aliases": ("en", "english", "inglese"), "labels": {
         "contents": "Contents", "navLabel": "Wiki contents", "pagerLabel": "Previous and next page",
         "loading": "Loading…", "loadingDiagram": "Loading diagram…", "copy": "Copy", "copied": "Copied",
-        "selectToCopy": "Select to copy", "darkTheme": "Dark theme", "lightTheme": "Light theme",
+        "selectToCopy": "Select to copy", "darkTheme": "Dark theme", "lightTheme": "Light theme", "language": "Language",
         "previous": "Previous", "next": "Next", "couldNotLoad": "Could not load",
         "rebuildHint": "Rebuild the viewer with scripts/leo-build-wiki-viewer.py."}},
-    "it": {"aliases": ("it", "italian", "italiano"), "labels": {
+    "it": {"name": "Italiano", "aliases": ("it", "italian", "italiano"), "labels": {
         "contents": "Indice", "navLabel": "Indice del wiki", "pagerLabel": "Pagina precedente e successiva",
         "loading": "Caricamento…", "loadingDiagram": "Caricamento del diagramma…", "copy": "Copia", "copied": "Copiato",
-        "selectToCopy": "Seleziona per copiare", "darkTheme": "Tema scuro", "lightTheme": "Tema chiaro",
+        "selectToCopy": "Seleziona per copiare", "darkTheme": "Tema scuro", "lightTheme": "Tema chiaro", "language": "Lingua",
         "previous": "Precedente", "next": "Successiva", "couldNotLoad": "Impossibile caricare",
         "rebuildHint": "Ricostruisci il visualizzatore con scripts/leo-build-wiki-viewer.py."}},
 }
@@ -68,17 +68,21 @@ def main() -> int:
     pages = {path.relative_to(wiki_dir).as_posix(): path.read_text() for path in sorted(wiki_dir.rglob("*.md"))}
     payload = json.dumps(pages, ensure_ascii=False).replace("</", "<\\/")
     code = language_code(args.language)
+    # A translated copy of the wiki lives in <wiki dir>/<code>/ (same tree and index file); each one adds a viewer language.
+    alternates = [other for other in LANGUAGES if other != code and (wiki_dir / other / args.index_file).is_file()]
+    shown = [code, *alternates]
+    config = {"default": code, "alternates": alternates, "names": {c: LANGUAGES[c]["name"] for c in shown}, "labels": {c: LANGUAGES[c]["labels"] for c in shown}}
     lines = template.split("\n")
-    labels_at = [i for i, line in enumerate(lines) if line.startswith(LABELS_PREFIX)]
-    if len(labels_at) != 1:
-        print(f"error: template {args.template} lacks the LABELS line", file=sys.stderr)
+    config_at = [i for i, line in enumerate(lines) if line.startswith(CONFIG_PREFIX)]
+    if len(config_at) != 1:
+        print(f"error: template {args.template} lacks the LANG_CONFIG line", file=sys.stderr)
         return 1
-    lines[labels_at[0]] = LABELS_PREFIX + json.dumps(LANGUAGES[code]["labels"], ensure_ascii=False) + ";"
+    lines[config_at[0]] = CONFIG_PREFIX + json.dumps(config, ensure_ascii=False) + ";"
     template = "\n".join(lines).replace('<html lang="en">', f'<html lang="{code}">', 1)
     template = template.replace(FONT_SLOT, font_faces(args.template.resolve().parent / "fonts"))
     html = template.replace(SLOT, SLOT.replace("{}", payload)).replace('const INDEX_FILE = "README.md";', f"const INDEX_FILE = {json.dumps(args.index_file)};")
     (wiki_dir / "index.html").write_text(html)
-    print(f"wrote {wiki_dir / 'index.html'} with {len(pages)} page(s), labels in {code}")
+    print(f"wrote {wiki_dir / 'index.html'} with {len(pages)} page(s), labels in {code}" + (f", translations: {', '.join(alternates)}" if alternates else ""))
     return 0
 
 
