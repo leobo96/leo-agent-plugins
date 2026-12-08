@@ -1,4 +1,4 @@
-> Vendored from the `resend` third-party skill; upstream author and license apply.
+> Vendored from the `resend` third-party skill ([resend/resend-skills](https://github.com/resend/resend-skills), MIT); upstream author and license apply.
 
 # Send Email with Resend
 

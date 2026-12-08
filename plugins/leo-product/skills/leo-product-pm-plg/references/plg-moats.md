@@ -1,4 +1,4 @@
-> Vendored from the `plg` third-party skill; upstream author and license apply.
+> Vendored from the `plg` third-party skill (upstream repo not identified, licence unverified); upstream author and license apply.
 
 # Competitive Moats
 

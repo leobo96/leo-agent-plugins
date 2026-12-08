@@ -1,4 +1,4 @@
-> Vendored from the `two-factor-authentication-best-practices` third-party skill; upstream author and license apply.
+> Vendored from the `two-factor-authentication-best-practices` third-party skill ([better-auth/skills](https://github.com/better-auth/skills), no licence file; better-auth/better-auth is MIT); upstream author and license apply.
 
 ## Setting Up Two-Factor Authentication
 

@@ -1,4 +1,4 @@
-> Vendored from the `storybook-upgrade` third-party skill; upstream author and license apply.
+> Vendored from the `storybook-upgrade` third-party skill ([storybookjs/storybook](https://github.com/storybookjs/storybook), MIT); upstream author and license apply.
 
 Storybook must end up at 11.0 or later. An 11.0 prerelease (`11.0.0-alpha.x`, `-beta.x` or `-rc.x`) or a canary build (`0.0.0-pr-*`) also counts.
 

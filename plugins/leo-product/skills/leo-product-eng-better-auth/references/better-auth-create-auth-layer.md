@@ -1,4 +1,4 @@
-> Vendored from the `create-auth-skill` third-party skill; upstream author and license apply.
+> Vendored from the `create-auth-skill` third-party skill ([better-auth/skills](https://github.com/better-auth/skills), no licence file; better-auth/better-auth is MIT); upstream author and license apply.
 
 # Create Auth Skill
 

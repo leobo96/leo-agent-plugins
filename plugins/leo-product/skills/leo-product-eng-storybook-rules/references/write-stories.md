@@ -1,4 +1,4 @@
-> Vendored from the `write-stories` third-party skill; upstream author and license apply.
+> Vendored from the `write-stories` third-party skill ([storybookjs/storybook](https://github.com/storybookjs/storybook), MIT); upstream author and license apply.
 
 Prerequisites:
 

@@ -1,4 +1,4 @@
-> Vendored from the `email-best-practices` third-party skill; upstream author and license apply.
+> Vendored from the `email-best-practices` third-party skill ([resend/email-best-practices](https://github.com/resend/email-best-practices), no licence file, MIT per its SKILL.md frontmatter); upstream author and license apply.
 
 # List Management
 

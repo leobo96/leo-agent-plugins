@@ -1,4 +1,4 @@
-> Vendored from the `react-email` third-party skill; upstream author and license apply.
+> Vendored from the `react-email` third-party skill ([resend/react-email](https://github.com/resend/react-email), MIT); upstream author and license apply.
 
 Below are general guidelines for sending emails with React Email.
 

@@ -1,4 +1,4 @@
-> Vendored from the `storybook-init` third-party skill; upstream author and license apply.
+> Vendored from the `storybook-init` third-party skill ([storybookjs/storybook](https://github.com/storybookjs/storybook), MIT); upstream author and license apply.
 
 If Storybook is already installed (a `storybook` dependency in `package.json`, or a `.storybook/` directory), do not install it again: switch to `/storybook-setup`.
 
