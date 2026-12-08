@@ -4,7 +4,7 @@ Command mechanics behind the `leo-product-eng-scaffold-backend-module` policy. `
 
 ## Step 0 — Generator present
 
-Look for a `gen:module` script in the root `package.json` and `scripts/gen-module.ts`. If missing, copy the generator templates from `skills/leo-product-eng-ddd-cqrs-backend/references/` into `scripts/` and add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root scripts. It never overwrites existing files. The templates target the Pattern B layout (`modules/<name>/internal/{core,implementations}`); adapt the import roots in `scripts/gen-module/templates.ts` once, before the first run.
+Look for a `gen:module` script in the root `package.json` and `scripts/gen-module.ts`. If missing, install the `module-generator` prerequisite with this skill's `scripts/leo-install.py` (it copies the generator into `scripts/`) and add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root scripts. It never overwrites existing files. The templates target the Pattern B layout (`modules/<name>/internal/{core,implementations}`); adapt the import roots in `scripts/gen-module/templates.ts` once, before the first run.
 
 ## Step 1 — Run the generator with --help
 

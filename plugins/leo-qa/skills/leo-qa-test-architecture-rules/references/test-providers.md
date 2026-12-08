@@ -10,7 +10,7 @@
 
 **Questions:** which app-wide providers exist (i18n, auth, router, tracking, currency, query); the i18n library; Storybook framework.
 
-**Template:** `plugins/leo-guardians/prereqs/templates/test-providers/test-providers.tsx` (query provider plus slots).
+**Template:** `scripts/setup/prereqs/templates/test-providers/test-providers.tsx` (query provider plus slots).
 
 **Adapt:** add each provider at the `TODO(ask)`, nesting in production order.
 

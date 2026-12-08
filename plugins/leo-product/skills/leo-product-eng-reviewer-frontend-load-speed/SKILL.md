@@ -23,7 +23,7 @@ Target: the app feels like a native desktop app from the first minute, not only 
 
 ## Verify
 - Measure before claiming a gain: a throttled profile or the repo's performance check, not a feeling.
-- Loading states keep the loaded layout (`leo-product-eng-react-component-rules` → `references/loading-states.md`).
+- Loading states keep the loaded layout (`leo-product-eng-react-component-rules`).
 
 ## Also covers
 - **Server data flow:** When code fetches, caches, persists, saves or redirects on server data: read `references/data-flow.md`.

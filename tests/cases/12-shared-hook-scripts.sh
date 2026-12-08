@@ -53,7 +53,7 @@ cat > "$ORCH/CLAUDE.md" <<'MD'
 MD
 FAKEBIN="$WORK/fakebin"; mkdir -p "$FAKEBIN"
 printf '#!/usr/bin/env bash\necho "build fail 1m"\nexit 1\n' > "$FAKEBIN/gh"; chmod +x "$FAKEBIN/gh"
-gate_pr() { cmdin "$1" | PATH="$FAKEBIN:$PATH" bash "$ROOT/hooks/guards/leo-merge-ci-gate.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
+gate_pr() { cmdin "$1" | PATH="$FAKEBIN:$PATH" bash "$HOOKS/guards/leo-merge-ci-gate.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
 check "merge gate denies a merge with failing checks" "$(gate_pr 'gh pr merge 1 --squash')" "deny"
 check "merge gate honours skip-ci-gate" "$(gate_pr 'gh pr merge 1 --squash # skip-ci-gate')" ""
 check "merge gate ignores other commands" "$(gate_pr 'gh pr view 1')" ""
@@ -68,14 +68,14 @@ check "merge gate stops the selector at a chained command" "$(gate_args 'gh pr m
 printf '#!/usr/bin/env bash\nexit 0\n' > "$FAKEBIN/gh"
 check "merge gate allows a merge with green checks" "$(gate_pr 'gh pr merge 1 --squash')" ""
 for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-prod-curl-pkill leo-guard-test-invocation leo-merge-ci-gate; do
-  grep -q "$hook\." "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
+  grep -q "$hook\." "$HOOKS/hooks.settings.json" && ok || bad "hooks.settings.json should register $hook"
 done
 for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-prod-curl-pkill leo-guard-test-invocation; do
   [[ -f "$(hp "$hook.sh")" ]] && ok || bad "$hook.sh should ship in the plugin"
-  grep -q "$hook" "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
+  grep -q "$hook" "$HOOKS/hooks.settings.json" && ok || bad "hooks.settings.json should register $hook"
 done
-jq -e '.hooks.SessionStart' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register session hooks"
+jq -e '.hooks.SessionStart' "$HOOKS/hooks.settings.json" >/dev/null && ok || bad "hooks.settings.json should register session hooks"
 while read -r hookcmd; do
-  hookfile="$(printf '%s' "$hookcmd" | sed -nE 's|.*CLAUDE_PLUGIN_ROOT}/([^" ]+).*|\1|p')"
-  [[ -n "$hookfile" && -f "$ROOT/$hookfile" ]] && ok || bad "hooks.json command does not resolve to a script: $hookcmd"
-done < <(jq -r '.. | .command? // empty' "$ROOT/hooks/hooks.json")
+  hookfile="$(printf '%s' "$hookcmd" | sed -nE 's|.*LEO_HOOKS_DIR}/([^" ]+).*|'"$HOOKS"'/\1|p; s|.*LEO_SETUP_DIR}/([^" ]+).*|'"$SRC"'/scripts/setup/\1|p')"
+  [[ -n "$hookfile" && -f "$hookfile" ]] && ok || bad "hooks.settings.json command does not resolve to a script: $hookcmd"
+done < <(jq -r '.. | .command? // empty' "$HOOKS/hooks.settings.json")

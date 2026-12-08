@@ -8,10 +8,10 @@ description: Use when writing or reviewing code that takes untrusted input, load
 Adapted from addyosmani/agent-skills `security-and-hardening` (MIT), cut to what this repo does not already enforce. Project rules override these wherever they conflict.
 
 ## Already owned elsewhere (do not restate)
-- **Vendor webhooks, retries, idempotency keys, secrets and PII in logs:** the repo's `INTEGRATIONS_GUIDE.md` and `INTEGRATIONS_REVIEW_CHECKLIST.md` (`leo-product-eng-ddd-cqrs-backend` → `references/third-party-integrations.md`). Handler-side idempotency: `references/idempotency.md` in the same skill.
-- **Sessions, CSRF, trusted origins, auth rate limits:** `leo-product-eng-better-auth` → `references/better-auth-security.md`.
-- **Secrets at runtime:** `leo-product-eng-serverless-backend` → `references/lazy-secret.md`.
-- **Plan-time threat lens:** `leo-product-eng-coding-principles` → `references/plan-review-lenses.md`. This skill is the same thinking at code time.
+- **Vendor webhooks, retries, idempotency keys, secrets and PII in logs:** the repo's `INTEGRATIONS_GUIDE.md` and `INTEGRATIONS_REVIEW_CHECKLIST.md` (`leo-product-eng-ddd-cqrs-backend`). Handler-side idempotency: the same skill.
+- **Sessions, CSRF, trusted origins, auth rate limits:** `leo-product-eng-better-auth`.
+- **Secrets at runtime:** `leo-product-eng-serverless-backend`.
+- **Plan-time threat lens:** `leo-product-eng-coding-principles`. This skill is the same thinking at code time.
 - **Schema parsing at the boundary:** `leo-product-eng-zod-schema-rules`.
 
 ## Threat model before the code
@@ -44,7 +44,7 @@ Read `references/data-and-headers.md` when a change stores, exports, deletes or 
 - **Run the package manager's audit against the committed lockfile before a release;** triage by reachability, never apply forced fixes automatically. Dependabot work: `leo-prodops-triage-dependabot`.
 
 ## Model output
-Model-generated text is untrusted input: never into a query, shell, path or HTML without validation. Model-output trust boundary and prompt-injection review: `leo-product-eng-reviewer-convention-audit` → `references/risk-categories.md`.
+Model-generated text is untrusted input: never into a query, shell, path or HTML without validation. Model-output trust boundary and prompt-injection review: `leo-product-eng-reviewer-convention-audit`.
 
 ## Review and sign-off
-Before ship, `leo-security-pre-launch-sweep` and `leo-security-sign-off` verify these rules independently. The reviewer applies the ownership category in `leo-product-eng-reviewer-convention-audit` → `references/risk-categories.md`; a missing denied test is a finding.
+Before ship, `leo-security-pre-launch-sweep` and `leo-security-sign-off` verify these rules independently. The reviewer applies the ownership category in `leo-product-eng-reviewer-convention-audit`; a missing denied test is a finding.

@@ -5,12 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-load-core.sh\"",
-            "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-prereqs.py\" session",
+            "command": "python3 \"${LEO_SETUP_DIR}/leo-prereqs.py\" session",
             "timeout": 15
           }
         ]
@@ -22,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-worktree-rm.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-guard-worktree-rm.sh\"",
             "timeout": 5
           }
         ]
@@ -32,32 +27,32 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-git-footguns.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-guard-git-footguns.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-prod-curl-pkill.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-guard-prod-curl-pkill.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-test-invocation.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-guard-test-invocation.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-force-push.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-guard-force-push.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-aws-stripe-destructive.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-guard-aws-stripe-destructive.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-merge-ci-gate.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-merge-ci-gate.sh\"",
             "timeout": 20,
             "statusMessage": "Checking PR CI status before merge..."
           }
@@ -68,7 +63,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-lockfiles.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-guard-lockfiles.sh\"",
             "timeout": 5
           }
         ]
@@ -80,12 +75,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-prereqs.py\" gate",
+            "command": "python3 \"${LEO_SETUP_DIR}/leo-prereqs.py\" gate",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-new-suppression.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-guard-new-suppression.sh\"",
             "timeout": 5
           }
         ]
@@ -95,7 +90,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-report-push-sha.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-report-push-sha.sh\"",
             "timeout": 5
           }
         ]
@@ -106,7 +101,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-require-ask-user-question.sh\"",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/leo-require-ask-user-question.sh\"",
             "timeout": 10
           }
         ]

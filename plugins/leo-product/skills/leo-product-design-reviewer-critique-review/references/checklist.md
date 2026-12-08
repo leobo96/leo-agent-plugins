@@ -69,7 +69,7 @@ _Token contrast, focus rings, states, spacing/radius scales, motion timing and t
 
 ## 5. Interaction states
 - Loading skeletons match real layout
-- Empty states: warm message + primary action (not "No items."); an empty action-queue section disappears instead (`leo-product-design-ui-prototype-design` → `references/action-queue-page.md`)
+- Empty states: warm message + primary action (not "No items."); an empty action-queue section disappears instead (`leo-product-design-ui-prototype-design`)
 - Errors: specific + the fix/next step
 - Success confirmed, auto-dismissed
 - **Mindless choice audit:** every decision point is an obvious click; one that needs thought is HIGH

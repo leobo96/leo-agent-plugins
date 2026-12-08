@@ -12,7 +12,7 @@
 
 ## Links
 - Navigation is a real link, never `onClick={() => navigate(...)}`.
-- Wrap the router's `Link` in one app-level link component with variants (the repo's values: names and styles), and never pass `className` at call sites (`leo-product-eng-react-component-rules` → `references/components.md`).
+- Wrap the router's `Link` in one app-level link component with variants (the repo's values: names and styles), and never pass `className` at call sites (`leo-product-eng-react-component-rules`).
 
 ## Related
 - the `start-server-functions` reference: TanStack Start server functions, the module boundary and the client-bundle rule.

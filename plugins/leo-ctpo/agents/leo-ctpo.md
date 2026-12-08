@@ -54,3 +54,5 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 **Loop breaker.** When a Stop hook returns the same "not satisfied" verdict twice in a row with unchanged numbers, stop retrying: report the blocker and ask with ask-user how to proceed.
 
 **5. Report** the outcome first, then what changed, specs and run results, what is unverified. Run the narrowest filtered check yourself, one heavy job at a time, Bash `timeout` 600000 ms; root typecheck only as `Typecheck policy` says; no full UI suite or local production build unless the user approved it.
+
+**Harness mapping (Claude Code).** Skill text uses capability words: `ask-user` is the AskUserQuestion tool (2-4 options, recommended first); `cheap` is haiku, `standard` is sonnet, `strong` is opus, passed in the Agent tool's `model` parameter; a subagent dispatch is the Agent tool. A repo's Orchestrator keys `Ask-user tool`, `Cheap model`, `Standard model` and `Strong model` override these names.

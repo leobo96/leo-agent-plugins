@@ -5,7 +5,7 @@ Command mechanics behind the prerequisite installer in `scripts/setup/leo-setup.
 ## Prereqs list
 
 ```bash
-python3 plugins/leo-guardians/hooks/leo-prereqs.py list
+python3 scripts/setup/leo-prereqs.py list
 ```
 
 Returns JSON: id, mode, path, template, rule. If the user named an id, work on that one only.

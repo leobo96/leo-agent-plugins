@@ -154,4 +154,4 @@ const reduce = useReducedMotion();
 
 Don't ship an animation in the same sitting you wrote it. Come back with fresh eyes — the best motion is refined over days, not hours. And use your own product daily: the animations that become annoying through repetition are the ones to remove. Details that go unnoticed are the goal; users should finish their task, not admire the transition.
 
-Runtime and effects toolkit (View Transitions, scroll-driven, WebGL, workers, fallbacks): `leo-product-eng-frontend-craft-rules` → `references/motion-and-effects-runtime.md`. This file keeps the curves, springs and debugging.
+Runtime and effects toolkit (View Transitions, scroll-driven, WebGL, workers, fallbacks): `leo-product-eng-frontend-craft-rules`. This file keeps the curves, springs and debugging.

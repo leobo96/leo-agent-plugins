@@ -23,7 +23,7 @@ Apply the rules of the loaded skills (`leo-product-eng-ddd-cqrs-backend`, `leo-p
 5. An API key used outside the scope the repo's CLAUDE.md or docs give it. Quote names only, never values.
 
 ## E2E scoring (any diff that adds or changes an e2e test)
-Load `leo-qa-test-architecture-rules` and read `references/layers-and-e2e.md` -> Planning and scoring e2e. For every added or changed test (read the page objects and fixtures it calls):
+Load `leo-qa-test-architecture-rules` -> Planning and scoring e2e. For every added or changed test (read the page objects and fixtures it calls):
 1. Classify it: core, extra or other (cosmetic, analytics, to-unit, to-component, harness). Flag HIGH a core goal with no core test, a core test that is really a variant, and a to-unit or to-component test written as e2e.
 2. Score it 0-10 as five criteria, 0-2 each (C1 outcome on screen, C2 one claim, C3 hermetic, C4 deterministic, C5 right layer), and name the points lost with the smallest fix.
 3. Flag HIGH any core test under 10 and any extra test under 7; list extra tests of 7-9 as LOW with their fix.

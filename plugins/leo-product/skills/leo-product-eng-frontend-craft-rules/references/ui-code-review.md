@@ -32,4 +32,4 @@ Cite the owning skill instead of inventing a number: `leo-product-eng-frontend-c
 
 Lens letter `C` on every finding. Each finding: severity (P0–P3, same scale as the design review; the F1-F7 gate in its `scoring.md` stays the only P0 source), `file:line`, the exact value, why it hurts, the fix with the value, and the skill that owns the rule. Prototype mechanics are listed separately and not flagged.
 
-The design reviewer merges these findings with its own, mapping each to a craft category and the C1-C8 IDs of `leo-product-design-reviewer-critique-review` → `references/craft-floor.md`. Run this lens in a fresh `leo-eng-reviewer` that has not seen the rendered findings, and never let either lens see the other before merging.
+The design reviewer merges these findings with its own, mapping each to a craft category and the C1-C8 IDs of `leo-product-design-reviewer-critique-review`. Run this lens in a fresh `leo-eng-reviewer` that has not seen the rendered findings, and never let either lens see the other before merging.

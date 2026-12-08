@@ -6,7 +6,7 @@ argument-hint: "[window in days (default 7), or stage names to keep]"
 
 # Triage non-prod error-monitoring issues
 
-Run `leo-prodops-prod-error-triage`'s `references/triage-errors.md` with the **non-prod** scope: the `Non-prod environments` keys, minus `Excluded projects`. Ask which stages matter before ranking, because personal sandboxes are mostly noise. `$ARGUMENTS`: a number = the window in days (default 7); stage names = the stages to keep. Tool specifics: `leo-prodops-prod-error-triage` → `references/sentry.md`.
+Run `leo-prodops-prod-error-triage` with the **non-prod** scope: the `Non-prod environments` keys, minus `Excluded projects`. Ask which stages matter before ranking, because personal sandboxes are mostly noise. `$ARGUMENTS`: a number = the window in days (default 7); stage names = the stages to keep. Tool specifics: `leo-prodops-prod-error-triage`.
 
 1. **Run it.** When the repo sets a `Triage script`, run it for the non-prod scope and relay its table; otherwise follow `triage-errors.md` "Run it" steps 2 to 4.
 2. **Rank per its "Non-prod" rule:** group by stage, then category. Say loudly any staging error that is absent from prod, because it is a likely pre-promotion regression. Test-data crashes, half-finished features and other people's personal stages are low.

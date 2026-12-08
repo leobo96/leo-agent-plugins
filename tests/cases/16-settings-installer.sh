@@ -15,7 +15,7 @@ check "install sets the nested leaf" "$(jq -r '.permissions.defaultMode' "$STARG
 check "install keeps the permissions sibling" "$(jq -c '.permissions.allow' "$STARGET")" '["Bash(ls:*)"]'
 check "install keeps unrelated keys" "$(jq -c '[.env.K, .extra]' "$STARGET")" '["v",[1,2]]'
 check "install overwrites a template key" "$(jq -r '.model' "$STARGET")" "sonnet"
-check "install sets leo-ctpo as the default agent" "$(jq -r '.agent' "$STARGET")" "leo-ctpo"
+check "install sets leo-ctpo as the default agent" "$(jq -r '.agent' "$STARGET")" "leo-ctpo:leo-ctpo"
 check "install keeps booleans typed" "$(jq -r '.verbose | type' "$STARGET")" "boolean"
 check "install backs up once" "$(baks)" "1"
 cmp -s "$WORK/settings-before.json" "$(ls "$(dirname "$STARGET")"/settings.json.bak-* | head -1)" && ok || bad "backup should hold the original bytes"

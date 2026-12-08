@@ -6,8 +6,8 @@ found=$(grep -rnE "$TERMS" "$SRC/plugins" "$SRC/scripts" 2>/dev/null | grep -vE 
 allowed=$(grep -vE '^(#|$)' "$ALLOW" 2>/dev/null | sort -u)
 check "no file outside the allowlist names a Claude-only tool or model" "$(comm -23 <(printf '%s\n' "$found") <(printf '%s\n' "$allowed") | grep -v '^$' | tr '\n' ' ')" ""
 check "every allowlist entry still needs its exception" "$(comm -13 <(printf '%s\n' "$found") <(printf '%s\n' "$allowed") | grep -v '^$' | tr '\n' ' ')" ""
-core=$(bash "$ROOT/hooks/guards/leo-load-core.sh" </dev/null | jq -r '.hookSpecificOutput.additionalContext')
+core=$(cat "$SRC/plugins/leo-ctpo/agents/leo-ctpo.md")
 for term in AskUserQuestion haiku sonnet opus; do
-  check "SessionStart context maps the capability words to $term" "$(grep -c "$term" <<<"$core" | awk '{print ($1>0) ? "yes" : "no"}')" "yes"
+  check "the leo-ctpo prompt maps the capability words to $term" "$(grep -c "$term" <<<"$core" | awk '{print ($1>0) ? "yes" : "no"}')" "yes"
 done
 check "the mapping doc has a Claude Code column" "$(grep -c 'Claude Code' "$SRC/docs/raw_sources/harness-mapping.md" 2>/dev/null | awk '{print ($1>0) ? "yes" : "no"}')" "yes"

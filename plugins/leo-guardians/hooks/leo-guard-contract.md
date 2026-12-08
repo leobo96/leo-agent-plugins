@@ -17,7 +17,6 @@ Each guard reads one JSON object on stdin. Parsing is isolated in `leo-lib.sh`: 
 
 | Guard | Event | Matcher | Input fields read | Decision |
 |---|---|---|---|---|
-| `leo-load-core.sh` | SessionStart | none | none | context: injects the core rules and the harness mapping |
 | `leo-guard-worktree-rm.sh` | PreToolUse | Bash | `tool_input.command` | block foreground `rm -rf` on a worktree path |
 | `leo-guard-git-footguns.sh` | PreToolUse | Bash | `tool_input.command` | block blanket staging and stash |
 | `leo-guard-prod-curl-pkill.sh` | PreToolUse | Bash | `tool_input.command` | ask for prod writes, deny `pkill` and `killall` |

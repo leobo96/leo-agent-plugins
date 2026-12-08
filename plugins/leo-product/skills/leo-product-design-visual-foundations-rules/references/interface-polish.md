@@ -191,4 +191,4 @@ Grow a small control's touchable region with a pseudo-element that bleeds past i
 
 Shadows, borders, gradients, elevation, and dark-mode surface treatment live in the `leo-product-design-visual-foundations-rules` skill — use it alongside this one for visual depth work.
 
-Implementation twin: `leo-product-eng-frontend-craft-rules` → `references/touch-and-accessibility.md` (hit areas, touch, keyboard). Keep one rule per fact; the value lives where it is first defined.
+Implementation twin: `leo-product-eng-frontend-craft-rules` (hit areas, touch, keyboard). Keep one rule per fact; the value lives where it is first defined.

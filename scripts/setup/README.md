@@ -5,7 +5,7 @@ One-time setup of a repo for the Leo plugins. It does five jobs, then reports wh
 | Job | What it does | Where it writes |
 |---|---|---|
 | Vocabulary | Gives every repo concept (`Base branch`, `Tracker`, `Typecheck command`, ...) a value. All keys must be defined. | `AGENTS.md` (else `CLAUDE.md`) `## Orchestrator` for keys already there, `.claude/repo-values.json` for the rest |
-| Prerequisites | Copies the utils, guard tests, test doubles and configs the skills assume exist, from `plugins/leo-guardians/prereqs/templates/<id>/`. Existing files are skipped. | The repo, plus `.claude/prereqs.json` for `--path` and `--ignore` choices |
+| Prerequisites | Copies the utils, guard tests, test doubles and configs the skills assume exist, from `scripts/setup/prereqs/templates/<id>/`. Existing files are skipped. | The repo, plus `.claude/prereqs.json` for `--path` and `--ignore` choices |
 | Plugins | Installs every missing plugin of the `leo-local` marketplace (`claude plugin install <name>@leo-local`) and enables each one. | User scope, plus `enabledPlugins` in the repo's gitignored `.claude/settings.local.json` (other content kept) |
 | Feature map | Reports whether the feature map (`Feature map` key, fallback `.docs/agents/feature-map.md`) exists. Setup never builds it: an agent does, with `leo-soft-skills-feature-map`. | Nothing |
 | Hook check | Verifies `leo-guardians` is installed and enabled, and flags hook entries in `.claude/settings.json` or `settings.local.json` that duplicate the plugin's hooks. | Nothing. Setup writes no hook entries: the plugin's `hooks.json` is the only wiring |
@@ -36,4 +36,4 @@ Agent flags for `apply`: `--root <repo>`, `--set "Key=value"`, `--install <prere
 - `leo-install-settings.py`: merges the user-level settings template into `~/.claude/settings.json`.
 - `leo-link-team-skills.sh`, `orchestrator/`, `install-prerequisites/`: helpers.
 - `tests/`: run with `bash tests/run.sh` from the repo root.
-- Prerequisites and the session and gate hooks live in `plugins/leo-guardians/` (`prereqs/`, `hooks/leo-prereqs.py`).
+- The session and gate hooks live in `scripts/setup/leo-prereqs.py`; the prerequisites they read live in `scripts/setup/prereqs/`.

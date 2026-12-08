@@ -10,11 +10,11 @@ Skill, agent and rule text names capabilities, not one vendor's tools. Each harn
 | `standard` model | Integration work, per-task review | `sonnet` | unmapped |
 | `strong` model | Architecture, whole-branch review | `opus` | unmapped |
 
-The Claude Code column is injected at session start by `plugins/leo-guardians/hooks/guards/leo-load-core.sh` from `plugins/leo-guardians/rules/leo-harness-mapping.md`, so Claude still sees the explicit tool and model names.
+The Claude Code column is carried in the `leo-ctpo` agent prompt (always loaded when it is the default agent) and in `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/harness-mapping.md`, so Claude still sees the explicit tool and model names.
 
 ## Overriding the names per repo
 
-The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `Standard model`, `Strong model`, listed under "Optional keys" in the concept table). Define one in the repo's `AGENTS.md` `## Orchestrator` and `leo-load-core.sh` writes it into the mapping injected at session start. Unset, the Claude Code names above apply. Setup and the session warning never require them.
+The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `Standard model`, `Strong model`, listed under "Optional keys" in the concept table). Define one in the repo's `AGENTS.md` `## Orchestrator` and the `leo-ctpo` agent uses it in place of the default name. Unset, the Claude Code names above apply. Setup and the session warning never require them.
 
 ## Adding a harness
 

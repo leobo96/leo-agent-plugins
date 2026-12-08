@@ -30,7 +30,7 @@ Work in a fresh worktree off `origin/<Base branch>` (the Integration branch only
    ```
    shows no code. A hit that is a code line with a trailing comment passes only if the code part is identical.
 
-Open one draft PR with deliberately-skipped items listed; land via the user-invoked `leo-platform-ship` (read its `SKILL.md`, it cannot be loaded as a skill).
+Open one draft PR with deliberately-skipped items listed; land via the user-invoked `leo-platform-ship` (it cannot be loaded as a skill).
 
 ## Setup + memory — propose, then apply on approval
 

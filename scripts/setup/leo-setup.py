@@ -46,10 +46,11 @@ PLUGIN = Path(
     os.environ.get("CLAUDE_PLUGIN_ROOT")
     or Path(__file__).resolve().parents[2] / "plugins" / "leo-guardians"
 )
-# Prerequisites (manifest + templates) live in plugins/leo-guardians/prereqs/.
+# Prerequisites (manifest + templates) live in scripts/setup/prereqs/.
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
-MANIFEST_PATH = PLUGIN / "prereqs" / "manifest.json"
-TEMPLATES_DIR = PLUGIN / "prereqs" / "templates"
+PREREQS_DIR = Path(__file__).resolve().parent / "prereqs"
+MANIFEST_PATH = PREREQS_DIR / "manifest.json"
+TEMPLATES_DIR = PREREQS_DIR / "templates"
 
 
 MARKETPLACE = "leo-local"
@@ -134,7 +135,7 @@ def install_plugins(names: list[str], dry_run: bool) -> list[str]:
 def install_global_settings(dry_run: bool) -> list[str]:
     import subprocess
 
-    command = [sys.executable, str(Path(__file__).resolve().parent / "leo-install-settings.py"), *(["--dry-run"] if dry_run else [])]
+    command = [sys.executable, str(Path(__file__).resolve().parent / "leo-install-settings.py"), "--hooks", *(["--dry-run"] if dry_run else [])]
     proc = subprocess.run(command, capture_output=True, text=True, timeout=60)
     lines = (proc.stdout + proc.stderr).strip().splitlines()
     return lines if proc.returncode == 0 else [f"FAILED: {line}" for line in lines]
@@ -452,7 +453,7 @@ def present(detect: dict[str, Any], root: Path) -> bool:
 
 
 def missing_prereqs(plugin_root: Path, root: Path) -> list[dict[str, Any]]:
-    manifest = load_json(plugin_root / "prereqs" / "manifest.json", {"prereqs": []})
+    manifest = load_json(PREREQS_DIR / "manifest.json", {"prereqs": []})
     overrides = load_json(root / ".claude" / "prereqs.json", {})
     deps = project_deps(root)
     result: list[dict[str, Any]] = []
@@ -467,7 +468,7 @@ def missing_prereqs(plugin_root: Path, root: Path) -> list[dict[str, Any]]:
 
 
 def install_prereq(plugin_root: Path, root: Path, prereq_id: str, dry_run: bool = False) -> int:
-    manifest = load_json(plugin_root / "prereqs" / "manifest.json", {"prereqs": []})
+    manifest = load_json(PREREQS_DIR / "manifest.json", {"prereqs": []})
     entry = next((item for item in manifest["prereqs"] if item["id"] == prereq_id), None)
     if entry is None:
         print(f"unknown prerequisite: {prereq_id}")
@@ -480,7 +481,7 @@ def install_prereq(plugin_root: Path, root: Path, prereq_id: str, dry_run: bool 
         print(f"{prereq_id}: path '{path}' has a placeholder; set a real path in .claude/prereqs.json first")
         return 0
     dest_dir = path.rstrip("/") if not os.path.splitext(path)[1] else os.path.dirname(path)
-    source_dir = plugin_root / "prereqs" / entry["template"]
+    source_dir = PREREQS_DIR / entry["template"]
     if not source_dir.is_dir():
         print(f"{prereq_id}: template folder not found: {source_dir}")
         return 0
@@ -889,7 +890,7 @@ def run_agent_mode(argv: list[str]) -> int:
     apply.add_argument("--ignore", action="append", default=[], metavar="ID", help="opt a prerequisite out in .claude/prereqs.json")
     apply.add_argument("--path", action="append", default=[], metavar="ID=PATH", help="real path for a prerequisite with a placeholder path")
     apply.add_argument("--install-plugin", action="append", default=[], metavar="NAME", help="leo-local plugin to install (repeatable); `all` installs every missing one")
-    apply.add_argument("--global-settings", action="store_true", help="also merge the settings template (default agent leo-ctpo, model, permissions) into ~/.claude/settings.json")
+    apply.add_argument("--global-settings", action="store_true", help="also merge the settings template (default agent leo-ctpo, model, permissions) and the guard hooks into ~/.claude/settings.json")
     apply.add_argument("--dry-run", action="store_true", help="report the diff and files without writing")
     args = parser.parse_args(argv)
     root = (args.root or find_repo_root()).resolve()

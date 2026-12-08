@@ -20,10 +20,12 @@ import sys
 import tempfile
 import time
 
-PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SETUP_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-PREREQS_DIR = os.path.join(PLUGIN, "prereqs")
-REPO_ROOT = os.path.dirname(os.path.dirname(PLUGIN))
+REPO_ROOT = os.path.dirname(os.path.dirname(SETUP_DIR))
+PREREQS_DIR = os.path.join(SETUP_DIR, "prereqs")
+
+
 def _vendored_duplicate():
     if "/.agent-catalog/plugins/leo-core-plugin/" not in os.path.abspath(__file__):
         return False
@@ -147,8 +149,6 @@ def vocabulary_keys():
     tail = os.path.join("skills", "leo-constitution-repo-concepts", "references", "concepts.md")
     tables = (
         glob.glob(os.path.join(REPO_ROOT, "plugins", "*", tail))
-        or glob.glob(os.path.join(os.path.dirname(os.path.dirname(PLUGIN)), "leo-constitution", "*", tail))
-        or glob.glob(os.path.join(os.path.dirname(PLUGIN), "leo-constitution", tail))
     )
     if not tables:
         return []
