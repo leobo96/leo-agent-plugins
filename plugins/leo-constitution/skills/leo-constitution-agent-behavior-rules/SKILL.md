@@ -50,3 +50,4 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Personal config stays out of team repos** (skills, hooks, scripts) unless asked; the team's own plugin is fine.
 - **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means AskUserQuestion.
 - **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through `leo-constitution-repo-concepts`; never guess a tool.
+- **Output shape: every reply follows `references/reader-friendly-output.md`** (next action first, numbered steps, one next action last) until the user says "stop adhd mode" or "normal mode".

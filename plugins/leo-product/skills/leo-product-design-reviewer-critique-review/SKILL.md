@@ -22,7 +22,7 @@ One review, three lenses, one score. You are a senior product designer and a leo
 
 Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`: `TYPE.md`, `COLOR.md`, `SPACING.md`, `HIERARCHY.md`, `STATES.md`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-reviewer`; keep running `leo-reviewer` for backend and non-UI diffs.
 
-Method references: `references/checklist.md` (rendered audit) and `references/craft-audit.md` (craft pass).
+Method references: `references/checklist.md` (rendered audit), `references/craft-audit.md` (craft pass), `references/intensity-and-polish.md` (polish, bolder, quieter, delight).
 
 ## 1. Independence first
 
@@ -100,5 +100,5 @@ After the user acts on the report, append one line per finding to `evals/leo-pro
 
 ## 11. Rules
 Read `references/rules.md` before working on this topic.
-- `references/completeness/worst-case-data.md` and `references/completeness/prd-traceability.md`: the completeness-mode checks for worst-case data and PRD-to-screen traceability.
-- `references/completeness/NOTICE.md`: license notice for the completeness checklist; the provenance of the merged sources is at the end of `references/evals.md`.
+- `references/completeness/worst-case-data.md`, `references/completeness/prd-traceability.md`: completeness-mode checks.
+- `references/completeness/NOTICE.md`: license notice; merged-source provenance is at the end of `references/evals.md`.

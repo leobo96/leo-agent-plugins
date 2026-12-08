@@ -33,3 +33,4 @@ Judgment for how an interface looks, as paired right and wrong decisions. This s
 - Implementation rules (performance, touch, forms): `leo-product-eng-frontend-craft-rules`.
 
 Use the project's own tokens and design system first; these references fill the gaps it does not decide. A choice the design system already made is not reopened here.
+- Fixing a screen's structure (reading order, grouping, rhythm, density, adaptation): `references/layout-method.md`.

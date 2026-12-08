@@ -58,3 +58,5 @@ description: Use when building or reviewing user-facing forms, entity add/edit/r
 
 ## Consistency test
 - **Before shipping a new surface, diff its interactions against the reference surface.** The same user action (add, edit, remove, resolve-empty, continue) must look and behave the same everywhere; divergence needs a written exception.
+## Adapting a screen to another context
+- Desktop to mobile, tablet, desktop, print or slow connections: read `references/adapt-contexts.md`.

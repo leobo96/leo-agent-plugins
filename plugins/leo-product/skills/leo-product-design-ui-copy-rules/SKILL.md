@@ -30,3 +30,4 @@ Run this pass over UI copy, release notes, docs and commit messages. Full word l
 - **No chatbot residue** ("Great question", "I hope this helps"), no decorative emojis, sentence-case headings.
 - **Then put a voice back:** vary rhythm, be specific, one real reaction where it fits. Clean-but-voiceless is its own tell.
 - Typography in rendered UI copy stays typographic (curly quotes, real dashes); straight quotes belong to source prose such as commit messages and docs source.
+- Rewriting unclear UI text (actions, forms, errors, empty and success states, localization): `references/clarify-copy.md`.

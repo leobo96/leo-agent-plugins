@@ -27,3 +27,4 @@ Target: the app feels like a native desktop app from the first minute, not only 
 
 ## Also covers
 - **Server data flow:** When code fetches, caches, persists, saves or redirects on server data: read `references/data-flow.md`.
+- **Measure-first performance method:** When reviewing or fixing a slow page or interaction: read `references/performance-method.md`.

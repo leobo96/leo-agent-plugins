@@ -48,3 +48,5 @@ If the diff is empty, report that instead of a findings list.
 ## Also covers
 
 - **Frontend diff audit:** When auditing the branch's frontend diff for reuse and extraction: read `references/frontend-diff-audit.md`.
+
+- **Technical UI audit (report only):** When asked to audit a built web UI across accessibility, performance, theming, responsive and integrity with P0-P3 severity: read `references/technical-audit.md`.

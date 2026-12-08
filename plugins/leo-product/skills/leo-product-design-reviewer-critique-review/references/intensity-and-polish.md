@@ -1,0 +1,10 @@
+# Polish, bolder, quieter, delight
+
+Distilled from impeccable (pbakaus/impeccable v4.0.3, Apache 2.0, (c) Paul Bakaus); a rewrite of the model-usable knowledge, not a copy.
+
+Use when reviewing a refinement request. Each stays inside the incumbent visual world and scope.
+
+- **Polish is refinement, never concealed redesign.** Classify each drift first: missing token, one-off implementation (use the shared component), conceptual mismatch with neighbouring flows, or local defect; fix at the narrowest level. Triage: blocked or misleading paths, then missing states (loading, empty, error, success, disabled, permission), then flow, hierarchy and system drift, then visual and motion, then code cleanup. Polish the whole path, not one corner; verify mouse, keyboard, touch, all viewports, zoom, contrast, console errors and layout shift; finish with a clean diff.
+- **Bolder is scoped amplification.** "Everything else stays" is literal: touch only the named target, add no new colors, fonts, radii or primitives. Turn up what the system already owns, make one decisive move and quiet the rest so it reads, give the target its own rhythm. Skeleton test: without the copy, does the structure alone say what matters?
+- **Quieter reduces intensity, not personality.** Operate/read surfaces: less color, flatter cards, less motion. Marketing: more restraint and air. Tools: desaturate to roughly 70-85%, neutrals do the work (color as about 10% accent), tinted grays, weights 900 to 600 and 700 to 500, thinner or removed borders, drop decorative gradients and glows, shorter motion (10-20 px, ease-out, no bounce). Never grayscale everything, never lose hierarchy or affordance.
+- **Delight is earned character.** One sentence on what the user should feel and why it belongs to this product; use it at meaningful moments (first use, completion, recovery), proportionate to frequency and consequence; never delay or block the task, fake progress, auto-play sound, or joke about loss, money or privacy. It must still feel good on the hundredth use and work muted, by keyboard and localized.

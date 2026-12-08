@@ -25,3 +25,4 @@ This skill writes flow specifications only. It never edits application code. If 
 ## References
 
 - `references/interaction-flow-template.md` — the fill-in template
+- `references/onboarding.md` — first-run, setup and feature-discovery flows that reach first value
