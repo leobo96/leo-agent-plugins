@@ -43,7 +43,7 @@ Things Leo's skills presuppose exist in a target repo. Each is detected by conte
 | env-name-list | config | ASK | `infra/config/env-names.ts` |
 | lazy-secret | code-helper | ASK | `src/shared/secrets/get-secret-lazy.ts` |
 | notifier | wrapper | ASK | `src/shared/notifier/notifier.ts` |
-| api-client-request | config | ASK | `api-client/<app>/<endpoint>.http` |
+| api-client-request | config | ASK | `<API client path>/<app>/<endpoint>` |
 | pre-push-typecheck | config | ASK | `.husky/pre-push` |
 
 Install order: `internal-error`, `logger-port`, then the rest (templates import those two by relative path; rewrite the import to the installed location).

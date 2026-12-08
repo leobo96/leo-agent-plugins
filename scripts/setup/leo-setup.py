@@ -259,7 +259,10 @@ def grep_any(regex: str, files: list[str], root: Path, exclude: tuple[str, ...] 
 
 
 def file_mentions(files: list[str], regex: str, root: Path) -> bool:
+    expanded: list[str] = []
     for rel in files:
+        expanded += [rel] if (root / rel).is_file() else list_files([rel], root)
+    for rel in expanded:
         p = root / rel
         if not p.is_file():
             continue
@@ -291,9 +294,18 @@ def applies(entry: dict[str, Any], deps: set[str], root: Path) -> bool:
     return True
 
 
+def repo_defines_key(key: str, root: Path) -> bool:
+    claude_md = find_claude_md(root)
+    return bool(claude_md and claude_md.is_file() and parse_orchestrator_keys(claude_md.read_text()).get(key))
+
+
 def present(detect: dict[str, Any], root: Path) -> bool:
     if "allOf" in detect:
         return all(present(part, root) for part in detect["allOf"])
+    if "anyOf" in detect:
+        return any(present(part, root) for part in detect["anyOf"])
+    if "orchestratorKey" in detect:
+        return repo_defines_key(detect["orchestratorKey"], root)
     if "grep" in detect:
         spec = detect["grep"]
         return grep_any(spec["re"], spec["files"], root, spec.get("exclude", ()))
@@ -301,7 +313,7 @@ def present(detect: dict[str, Any], root: Path) -> bool:
         spec = detect["configMentions"]
         return file_mentions(spec["files"], spec["re"], root)
     if "fileExists" in detect:
-        return any((root / pat).is_file() for pat in detect["fileExists"])
+        return bool(list_files(detect["fileExists"], root))
     return True
 
 

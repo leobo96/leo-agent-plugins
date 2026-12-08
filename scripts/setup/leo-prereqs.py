@@ -115,9 +115,29 @@ def applies(entry, deps):
     return True
 
 
+def repo_defines_key(key):
+    try:
+        with open(os.path.join(ROOT, "CLAUDE.md")) as handle:
+            in_section = False
+            for line in handle:
+                if line.startswith("## "):
+                    in_section = line.strip() == "## Orchestrator"
+                    continue
+                match = re.match(r"^[-*]\s+\*\*(.+?):?\*\*:?\s*(.*)$", line)
+                if in_section and match and match.group(1).strip() == key and match.group(2).strip():
+                    return True
+    except OSError:
+        pass
+    return False
+
+
 def present(detect):
     if "allOf" in detect:
         return all(present(part) for part in detect["allOf"])
+    if "anyOf" in detect:
+        return any(present(part) for part in detect["anyOf"])
+    if "orchestratorKey" in detect:
+        return repo_defines_key(detect["orchestratorKey"])
     if "grep" in detect:
         spec = detect["grep"]
         return grep_any(spec["re"], spec["files"], spec.get("exclude", ()))

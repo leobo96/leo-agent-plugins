@@ -267,7 +267,7 @@
     { id: 'env-name-list', mode: 'ASK', kind: 'config', path: 'infra/config/env-names.ts', rule: 'Env vars declared once' },
     { id: 'lazy-secret', mode: 'ASK', kind: 'code-helper', path: 'src/shared/secrets/get-secret-lazy.ts', rule: 'Bind secrets lazily' },
     { id: 'notifier', mode: 'ASK', kind: 'wrapper', path: 'src/shared/notifier/notifier.ts', rule: 'Shared toast helper over the toast library' },
-    { id: 'api-client-request', mode: 'ASK', kind: 'config', path: 'api-client/<app>/<endpoint>.http', rule: 'Endpoint ships with its API-client request' },
+    { id: 'api-client-request', mode: 'ASK', kind: 'config', path: '<API client path>/<app>/<endpoint>', rule: 'Endpoint ships with its API-client request' },
     { id: 'pre-push-typecheck', mode: 'ASK', kind: 'config', path: '.husky/pre-push', rule: 'Root typecheck before push' },
   ];
 

@@ -22,6 +22,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Language of issues and product pages | `Issue language` | `Italian` | `leo-product-pm-prd-to-tracker-work`, `leo-product-pm-idea-to-prd` |
 | How to confirm a release deployed | `Release deploy checks` | `workflow deploy-prod.yml; deployment Production` | `leo-branch-promotion-pr` |
 | Which cloud account a task needs | `Cloud account check` | `aws sts get-caller-identity --query Account --output text` | `leo-product-eng-preflight-checks` |
+| API client that holds the endpoint requests, and the folder it keeps them in (Bruno, Hurl, Postman or plain `.http`) | `API client`, `API client path` | `Bruno`, `bruno` | `leo-product-eng-serverless-backend`, `leo-dev-ex-fold-corpus-rules` |
 | Web source directory | `Web source path` | `apps/web/src` | `leo-qa-test-suite-audit` |
 | E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-qa-test-suite-audit` |
 | Persisted data store and its read-only access | `Data store` | `DynamoDB; read-only profile in personal memory` | `leo-platform-persisted-schema-migration` |

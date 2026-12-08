@@ -785,7 +785,7 @@
         "leo-product-eng-serverless-backend"
       ],
       "rule": "A new endpoint ships with its API-client request",
-      "path": "api-client/<app>/<endpoint>.http",
+      "path": "<API client path>/<app>/<endpoint>",
       "template": "templates/api-client-request",
       "applies": {
         "anyDep": [
@@ -793,10 +793,17 @@
         ]
       },
       "detect": {
-        "fileExists": [
-          "*.bru",
-          "*.http",
-          "*.hurl"
+        "anyOf": [
+          {
+            "orchestratorKey": "API client"
+          },
+          {
+            "fileExists": [
+              "*.bru",
+              "*.http",
+              "*.hurl"
+            ]
+          }
         ]
       }
     },
