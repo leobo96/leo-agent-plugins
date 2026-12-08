@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: localized wiki viewer, Italian wiki
+`leo-librarian` 0.2.3: `leo-build-wiki-viewer.py --language "<Wiki language>"` writes the viewer's labels (contents, copy, theme, previous and next, loading and error text) and `<html lang>` in the wiki's language; English and Italian are built in, others fall back to English with a warning. The curate-wiki step 6 passes the key, and `references/page-style.md` says pages, headings and diagram labels follow it. This repo's wiki is now Italian.
+
 ## Unreleased: setup hook check reads the settings registration
 Since the guard hooks moved from the plugin's `hooks.json` to settings, `leo-setup.py`'s hook check reported `wired` whenever `leo-guardians` was enabled, even with no guard registered, and flagged a repo-level registration as a duplicate. It now reads the guards from `hooks.settings.json` and looks for them in `~/.claude/settings.json` and the repo's settings files: `wired` means every guard is registered somewhere, `missingHooks` lists the rest, and a duplicate is a guard registered in two files.
 

@@ -5,10 +5,10 @@ The template is `assets/wiki-spa.html`. `scripts/leo-build-wiki-viewer.py` copie
 ## Build it (after every approved write)
 
 ```bash
-python3 "<skill dir>/scripts/leo-build-wiki-viewer.py" "<Wiki directory>" [--index-file <path relative to the wiki directory>]
+python3 "<skill dir>/scripts/leo-build-wiki-viewer.py" "<Wiki directory>" --language "<Wiki language>" [--index-file <path relative to the wiki directory>]
 ```
 
-`--index-file` defaults to `README.md`. The output is generated: do not hand-edit `index.html`; change the template instead. A page missing from the embedded set (added after the last build) is fetched over HTTP when the folder is served, and shows a rebuild hint on `file://`.
+`--language` takes the `Wiki language` key, as a name or a code (`Italian`, `it`); it fills the template's `LABELS` object and sets `<html lang>`. English and Italian are built in; another language falls back to English with a warning until a block is added to `LANGUAGES` in the script, with the same keys as the template's `LABELS`. `--index-file` defaults to `README.md`. The output is generated: do not hand-edit `index.html`; change the template instead. A page missing from the embedded set (added after the last build) is fetched over HTTP when the folder is served, and shows a rebuild hint on `file://`.
 
 ## Open it
 

@@ -79,6 +79,8 @@ if python3 "$SKILL_DIR/scripts/leo-build-wiki-viewer.py" "$TMP_WIKI" >/dev/null;
   [[ "$(grep -o '@font-face' "$TMP_WIKI/index.html" | wc -l | tr -d ' ')" == "2" ]] && ok "build embeds both font faces" || bad "build did not embed the font faces"
   grep -q 'wiki-fonts \*/' "$TMP_WIKI/index.html" && bad "fonts slot left unfilled" || ok "fonts slot filled"
 else bad "build script failed on a sample wiki"; fi
+python3 "$SKILL_DIR/scripts/leo-build-wiki-viewer.py" "$TMP_WIKI" --language Italian >/dev/null 2>&1
+grep -q '<html lang="it">' "$TMP_WIKI/index.html" && grep -q '"copy": "Copia"' "$TMP_WIKI/index.html" && ok "build localizes the viewer labels" || bad "build ignored --language Italian"
 python3 "$SKILL_DIR/scripts/leo-build-wiki-viewer.py" "$TMP_WIKI" --index-file MISSING.md >/dev/null 2>&1 && bad "build accepts a missing index file" || ok "build refuses a missing index file"
 rm -rf "$TMP_WIKI"
 
