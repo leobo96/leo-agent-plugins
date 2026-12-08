@@ -57,3 +57,6 @@ Answer a UI review with one markdown table, one row per issue:
 - `references/animation-patterns.md`: component-by-component patterns. `references/animation-techniques.md`: implementation techniques (CSS, WAAPI, Motion, clip-path, stagger).
 - Sibling: `leo-product-design-visual-foundations-rules` (finishing details such as hit areas and layout shift), `leo-product-eng-frontend-craft-rules` (animation performance in React renders).
 - `references/motion-thesis.md`: deciding whether and where a surface earns motion; timing table.
+
+
+Exporting a looped animation (GIF or video): `references/looped-export-checks.md`.

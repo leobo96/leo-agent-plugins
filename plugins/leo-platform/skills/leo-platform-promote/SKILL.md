@@ -21,3 +21,5 @@ Hard limits, whichever mode runs:
 see `references/promote-execution.md`.
 
 The back-port of the base into the integration branch is its own skill: `leo-platform-backport`.
+
+After merge: canary rules and reverting a landed merge: `references/canary-and-revert.md`.

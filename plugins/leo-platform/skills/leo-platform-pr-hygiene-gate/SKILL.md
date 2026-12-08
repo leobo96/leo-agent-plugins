@@ -22,3 +22,5 @@ Output a table: step | pass/fail | first failing line (`error TS…`, `Failed:`,
 Stale or someone else's PR: read `references/stale-pr-triage.md` first.
 
 Knowingly accepted shortcuts and the debt ledger: read `references/shortcut-debt.md`.
+
+Replying to reviewer or bot comments: `references/review-bot-comments.md`.

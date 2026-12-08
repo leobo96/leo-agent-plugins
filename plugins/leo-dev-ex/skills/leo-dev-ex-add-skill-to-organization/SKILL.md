@@ -38,3 +38,5 @@ A skill belongs to exactly one plugin (its home) and is preloaded or called by z
 
 
 Writing or slimming the skill itself: read `references/lean-skill-writing.md`.
+
+Proving a skill change helps: `references/eval-preregistration.md`.

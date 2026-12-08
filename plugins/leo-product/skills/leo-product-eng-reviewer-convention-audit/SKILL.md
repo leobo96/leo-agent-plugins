@@ -53,3 +53,5 @@ If the diff is empty, report that instead of a findings list.
 
 - **Gate integrity:** when the diff touches a test, threshold, timeout, lint rule, CI job or snapshot: read `references/gate-integrity.md`.
 - **Review method:** PR type, two passes, fix-first, sideways sweep: read `references/review-method.md`. Risk categories (enum completeness, trust boundaries, races, test-diff checks): `references/risk-categories.md`.
+
+- **What blocks a merge, merging several reviewers, confidence gates:** read `references/severity-calibration.md`.

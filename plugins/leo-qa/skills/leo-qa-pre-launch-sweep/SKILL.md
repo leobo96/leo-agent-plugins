@@ -44,3 +44,5 @@ Four parts, all required: **Verdict**, **Findings tables** (fixed and open), **N
 
 ## More references
 - Hard values for the content and states lanes: `references/worst-case-data.md`. Severity scale, categories and per-page checklist: `references/issue-taxonomy.md`.
+
+- Procedure for the worst-case pass (data safety, value map, states): `references/worst-case-method.md`.

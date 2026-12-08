@@ -30,3 +30,6 @@ This skill writes leo-design documents only. It never edits application code. If
 - `references/component-token-conventions.md` — token naming rules shared with `leo-product:leo-product-eng-typescript-rules`
 - `references/design-brief.md` — shaping a confirmed brief before drawing, when the request is sparse
 - `references/design-md.md` — capturing the current visual system as DESIGN.md
+
+
+Exploring directions or variants before a spec: `references/direction-variants.md`.
