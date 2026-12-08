@@ -11,6 +11,7 @@ No output means current. Any commit means stale: open its entry points, fix the 
 ## When to check
 - **Before planning or coding:** only the entries the task touches, not the whole map.
 - **In the PR that changes a mapped path:** a new page, module, table, event, spec folder or flag updates its entry; a moved or deleted path updates or removes it; a new feature gets a new entry.
+- **A renamed or new domain word** updates the entry's **Terms** in the same PR; a word used in code, copy or tracking under two names is fixed to the entry's term.
 - **During review:** a diff that adds or moves a mapped path without updating the map is a finding.
 
 ## Full rebuild

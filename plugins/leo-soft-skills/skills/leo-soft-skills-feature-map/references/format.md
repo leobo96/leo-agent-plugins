@@ -28,6 +28,7 @@ Right after the header, a short list of facts true for every entry: how routing 
 - **Integrations:** external services it calls or receives from.
 - **Specs:** e2e journey folders, critical-journey marks, key unit test folders.
 - **Flags:** feature flags that gate it.
+- **Terms:** the domain words agents must use for it, `term: meaning`, at most 5, one line each. Only words a newcomer would misname.
 - **Owner:** the owner of the domain it belongs to, when one applies.
 - **Entry points:** two to five files to read first.
 - **Verified:** <short SHA> · <YYYY-MM-DD> · confidence high | medium | low

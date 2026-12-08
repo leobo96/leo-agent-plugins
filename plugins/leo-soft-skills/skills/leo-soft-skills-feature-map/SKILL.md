@@ -5,7 +5,7 @@ description: Use when starting work in a repo and a feature map exists or is mis
 
 # Feature map
 
-One file maps each user-facing feature to its routes, backend modules, data, events, specs and owner. Planning and coding start from its entries instead of searching the whole repo. The file is at the path the `Feature map` key names (fallback `.docs/agents/feature-map.md`). Owners come from the `Domains` key.
+One file maps each user-facing feature to its routes, backend modules, data, events, specs, owner and domain terms. Planning and coding start from its entries instead of searching the whole repo. The file is at the path the `Feature map` key names (fallback `.docs/agents/feature-map.md`). Owners come from the `Domains` key.
 
 ## Rules
 - **Missing map:** tell the developer and offer to build it before any planning or code. Never build it silently inside another task. If they decline, search the repo as usual and do not ask again this session.

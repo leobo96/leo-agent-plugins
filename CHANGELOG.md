@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1: feature map carries domain terms
+`leo-soft-skills-feature-map` entries gain a **Terms** field (at most 5 `term: meaning` lines) and an update rule: a renamed or new domain word updates its entry in the same PR. Replaces a separate glossary skill. Idea from Pocock's skills.
+
 ## 0.2.1: constitution asks for short replies
 `leo-constitution-agent-behavior-rules` gains a "keep replies short" rule under Output and documents, pointing at `leo-dev-ex-cut-text` for trimming existing text.
 
