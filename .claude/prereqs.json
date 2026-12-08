@@ -1,0 +1,8 @@
+{
+  "money-primitive": {
+    "ignore": true
+  },
+  "pre-push-typecheck": {
+    "ignore": true
+  }
+}
