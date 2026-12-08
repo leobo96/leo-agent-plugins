@@ -287,6 +287,13 @@
    "to": "leo-constitution",
    "label": "depends on",
    "variant": "default"
+  },
+  {
+   "id": "e18-security-product",
+   "from": "leo-security",
+   "to": "leo-product",
+   "label": "reads rules from",
+   "variant": "default"
   }
  ],
  "cards": [
