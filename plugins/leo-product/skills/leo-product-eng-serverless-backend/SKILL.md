@@ -52,6 +52,10 @@ Details in `references/`; read the one matching the file you touch.
 - **Removing a route deletes its API-client request in the same PR**; zero frontend consumers is not proof it is unused.
 - **Grep every source tree**: server code and Lambda glue search and compile separately.
 
+## Observability and performance
+- **New feature with retries, queues or vendor calls:** `references/observability.md` (on-call questions, correlation id, alerts, verify telemetry).
+- **Measured slowness, DynamoDB reads, cold start:** `references/backend-performance.md`.
+
 ## Testing wiring (`references/testing-wiring.md`)
 - **Do not unit-test composition**: the DI registry, routers, event listeners, Lambda `main`.
 - **A file exporting both a pure function and `main` is mis-split**: move the pure part out and test that.
