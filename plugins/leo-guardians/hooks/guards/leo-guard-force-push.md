@@ -18,7 +18,7 @@ Fires on `PreToolUse` (Bash matcher). Registered in `hooks/hooks.json`.
 - `git push -n` (dry-run)
 
 ## Repo values
-- `Base branch`, `Integration branch`, `Release branch` — read from the repo's vocabulary (CLAUDE.md `## Orchestrator`, then `.claude/repo-values.json`) (via `plugins/leo-guardians/hooks/leo-lib.sh`)
+- `Base branch`, `Integration branch`, `Release branch` — read from the repo's vocabulary (instructions file `## Orchestrator`: `AGENTS.md`, else `CLAUDE.md`; then `.claude/repo-values.json`) (via `plugins/leo-guardians/hooks/leo-lib.sh`)
 - Falls back to `main|master` plus static `staging|dev|develop` when unset
 
 ## Where it lives

@@ -1,6 +1,6 @@
 # `leo-lib.sh`
 
-Shared library sourced by every guardian hook script. Reads repo values from CLAUDE.md's `## Orchestrator` section, then `.claude/repo-values.json`, so hooks carry no repo names — branches, tracker keys, hosts, package manager, and typecheck command all come from the repo or inert fallbacks.
+Shared library sourced by every guardian hook script. Reads repo values from the instructions file's (`AGENTS.md`, else `CLAUDE.md`) `## Orchestrator` section, then `.claude/repo-values.json`, so hooks carry no repo names — branches, tracker keys, hosts, package manager, and typecheck command all come from the repo or inert fallbacks.
 
 Fires on nothing directly; sourced by:
 - `leo-guard-worktree-rm.sh` (via `leo_skip_vendored_dup`)
@@ -25,7 +25,7 @@ Fires on nothing directly; sourced by:
 - `leo_typecheck_cmd [root]` — Typecheck command key, else `<pkg_mgr> run check` from root `check` script
 - `leo_skip_vendored_dup "$0"` — steps aside when the repo vendors the same hooks and the plugin is enabled in personal settings (avoids double-firing)
 
-## Repo values (CLAUDE.md `## Orchestrator`, then `.claude/repo-values.json`)
+## Repo values (instructions file `## Orchestrator`: `AGENTS.md`, else `CLAUDE.md`; then `.claude/repo-values.json`)
 
 Base branch, Integration branch, Release branch, Tracker, Tracker key, Human-only statuses, Error monitoring, Analytics, Support inbox, Deploy host, Environments, Package manager, Typecheck command, Related-test command, Lint command, Dead-code command, Issue language, Copy language. An unset key means that category is not used here — hooks stay inert.
 

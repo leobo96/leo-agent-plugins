@@ -238,7 +238,7 @@ def session():
     undefined = undefined_vocabulary()
     if undefined:
         shown = ", ".join(undefined[:8]) + (f" and {len(undefined) - 8} more" if len(undefined) > 8 else "")
-        lines.append(f"[leo] {len(undefined)} vocabulary key(s) have no value in this repo's CLAUDE.md ## Orchestrator section: {shown}. "
+        lines.append(f"[leo] {len(undefined)} vocabulary key(s) have no value in this repo's instructions file (AGENTS.md or CLAUDE.md) ## Orchestrator section: {shown}. "
                      "Skills that read them stop at an undefined key. Complete them with scripts/setup/leo-setup.py (scan, then apply); every key needs a value, or `n/a - <reason>`.")
     if not missing:
         if lines:

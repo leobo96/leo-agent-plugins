@@ -23,3 +23,7 @@ d=$(mkrepo symlink); orch '- **Environments:** `dev` `prod`' > "$d/AGENTS.md"; l
 check "symlinked CLAUDE.md lists each token once" "$(LK leo_repo_list Environments "$d" | tr '\n' ' ')" "dev prod "
 check "instruction files dedupe a symlink pair" "$(LK leo_instruction_files "$d" | wc -l | tr -d ' ')" "1"
 check "leo_claude_md alias still answers" "$(LK leo_claude_md "$d" | wc -l | tr -d ' ')" "1"
+
+echo "== docs name the instructions file, not only CLAUDE.md"
+stale=$(grep -rnE 'CLAUDE\.md.{0,4}## Orchestrator|## Orchestrator.{0,12}CLAUDE\.md' "$SRC/plugins" "$SRC/docs/raw_sources" "$SRC/scripts" "$SRC/tests" 2>/dev/null | grep -v 'AGENTS\.md' | grep -vE 'docs/raw_sources/superpowers/|CHANGELOG|tests/cases/28-' | cut -d: -f1 | sed "s|$SRC/||" | sort -u | tr '\n' ' ')
+check "every Orchestrator citation of CLAUDE.md also names AGENTS.md" "$stale" ""
