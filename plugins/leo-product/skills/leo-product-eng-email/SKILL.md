@@ -5,7 +5,7 @@ description: Use when building email features in code - React email templates, s
 
 # Email engineering
 
-Read only the reference that matches the task. Content, copy and compliance choices live in `leo-product-design-email-practices`.
+Read only the reference that matches the task. Content, copy and compliance choices live in `leo-product-pm-email-practices`.
 
 | Task | Reference |
 |---|---|

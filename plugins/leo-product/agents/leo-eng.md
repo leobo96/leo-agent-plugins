@@ -22,6 +22,8 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 **Frontend:** `leo-product-eng-react-component-rules` (React 19 + TypeScript), `leo-product-eng-frontend-api-layer` (TanStack Query, cache keys, mutations, forms), `leo-product-eng-frontend-craft-rules` (performance, forms and inputs, touch and keyboard, mobile-web, AI-code cleanup).
 
+**Email:** `leo-product-eng-email` (React Email templates, Resend, webhooks, retries, deliverability); what to send and compliance come from `leo-product-pm-email-practices`.
+
 **Schemas:** `leo-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-product-eng-typescript-rules` (naming, constants, enums, money).
 
 **Other:** `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`, `leo-platform-satellite-app-handoff`, `leo-qa-ci-failure-fixer`, `leo-platform-preflight-checks`, `leo-platform-pr-hygiene-gate`.
