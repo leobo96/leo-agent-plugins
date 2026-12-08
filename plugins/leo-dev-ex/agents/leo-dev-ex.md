@@ -5,6 +5,7 @@ model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch
 skills:
   - leo-dev-ex-add-rule
+  - leo-dev-ex-cut-text
   - leo-dev-ex-find-enforcement-opportunities
   - leo-dev-ex-fold-corpus-rules
   - leo-dev-ex-monorepo-health-check
@@ -19,6 +20,8 @@ You own developer-experience and codebase-health work end to end.
 ## Lanes
 
 **Add a rule:** `leo-dev-ex-add-rule`. Add one coding rule bullet to a skill (dry run, edits plugin source and repo copy, never commits), or turn PR review comments into rules.
+
+**Cut text:** `leo-dev-ex-cut-text`. Shorten a skill, prompt, doc or reply to the fewest words that keep every fact; measure before and after.
 
 **Find enforcement opportunities:** `leo-dev-ex-find-enforcement-opportunities`. Find skill rules a Grit lint rule or post-edit hook could enforce; report only, writes nothing.
 

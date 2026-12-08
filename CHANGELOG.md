@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.0: leo-dev-ex-cut-text
+New `leo-dev-ex` skill `leo-dev-ex-cut-text`: shorten a skill, prompt, doc or reply without losing a fact (limits, cut and keep lists, moves, measure-diff-measure method). Preloaded by the `leo-dev-ex` agent. Idea from the cstfu plugin.
+
 ## Unreleased: leo-soft-skills-feature-map
 New skill `leo-soft-skills-feature-map` (adapted from the SFIAMMER `feature-map`, credited in `NOTICE.md`): rules in `SKILL.md`, the build, entry format and stale-check procedures in `references/`. New `Feature map` concept key. `leo-setup scan` reports `featureMap` (missing or present, with the entry count) and the TUI Apply screen shows it; setup never builds the map.  It lives in `leo-soft-skills`: every agent (orchestrator, planner, coder, reviewer) uses the map.
 

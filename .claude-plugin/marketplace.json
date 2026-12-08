@@ -74,7 +74,7 @@
       "name": "leo-dev-ex",
       "source": "./plugins/leo-dev-ex",
       "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

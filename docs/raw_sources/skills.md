@@ -64,6 +64,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-platform-persisted-schema-migration` | leo-platform | platform |
 | `leo-platform-sst-stage-ops` | leo-platform | platform |
 | `leo-dev-ex-add-rule` | leo-dev-ex | DevEx |
+| `leo-dev-ex-cut-text` | leo-dev-ex | DevEx |
 | `leo-dev-ex-add-skill-to-organization` | leo-dev-ex | DevEx |
 | `leo-add-skill-to-organization` (alias command) | leo-admin-commands | DevEx |
 | `leo-dev-ex-find-enforcement-opportunities` | leo-dev-ex | DevEx |
