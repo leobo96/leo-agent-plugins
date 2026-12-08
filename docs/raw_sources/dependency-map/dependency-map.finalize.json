@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-08T14:23:41.239Z",
+  "startedAt": "2026-12-08T16:36:26.144Z",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
-    "sha256": "79263a1d725574afa9f6a778056010a075817d69e61ca5523e4b8639d8318515",
-    "bytes": 7484
+    "sha256": "17942e41113f8af5adb9ba283674f9ccacfcb6c3471930e5222e68c32358a4ea",
+    "bytes": 7634
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
-    "sha256": "7719d133a1b9b4755694cf3a8667df7fb357cd64ee2e58cfd5a503b589e6c44f",
-    "bytes": 964247
+    "sha256": "c910f004274c6d90f839a08469cfb4292a96ad8580385f988cd2cdba613f0ad3",
+    "bytes": 965663
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "79263a1d725574afa9f6a778056010a075817d69e61ca5523e4b8639d8318515",
-          "bytes": 7484
+          "sha256": "17942e41113f8af5adb9ba283674f9ccacfcb6c3471930e5222e68c32358a4ea",
+          "bytes": 7634
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 743,
+      "durationMs": 976,
       "command": [
         "/opt/homebrew/Cellar/node/25.9.0_2/bin/node",
         "/private/tmp/archify/archify/bin/archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "47c2ec93-a9c6-4653-9fc1-88dc3a3bf08f",
+        "receiptId": "d721384e-3168-447b-992d-5fd98b096df3",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
         "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
         "specification": {
-          "sha256": "79263a1d725574afa9f6a778056010a075817d69e61ca5523e4b8639d8318515",
-          "bytes": 7484
+          "sha256": "17942e41113f8af5adb9ba283674f9ccacfcb6c3471930e5222e68c32358a4ea",
+          "bytes": 7634
         },
         "artifact": {
-          "sha256": "7719d133a1b9b4755694cf3a8667df7fb357cd64ee2e58cfd5a503b589e6c44f",
-          "bytes": 964247
+          "sha256": "c910f004274c6d90f839a08469cfb4292a96ad8580385f988cd2cdba613f0ad3",
+          "bytes": 965663
         },
         "validation": {
           "checksPassed": 9,
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 230,
+      "durationMs": 249,
       "command": [
         "/opt/homebrew/Cellar/node/25.9.0_2/bin/node",
         "/private/tmp/archify/archify/bin/archify.mjs",
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
         "artifact": {
-          "sha256": "7719d133a1b9b4755694cf3a8667df7fb357cd64ee2e58cfd5a503b589e6c44f",
-          "bytes": 964247
+          "sha256": "c910f004274c6d90f839a08469cfb4292a96ad8580385f988cd2cdba613f0ad3",
+          "bytes": 965663
         },
         "checks": [
           {
@@ -180,7 +180,7 @@
           },
           "metrics": {
             "properCrossings": 0,
-            "resolvedCrossovers": 22,
+            "resolvedCrossovers": 23,
             "ambiguousCorridors": 0,
             "arrowheadCollisions": 0,
             "containerBorderRuns": 0,
@@ -191,9 +191,9 @@
             "viewportHeightIssues": 0,
             "minProjectedNodeTextPx": 7.500000000000001,
             "maxBends": 4,
-            "routesOverSuggestedBends": 4,
+            "routesOverSuggestedBends": 5,
             "maxStretch": 2.188,
-            "routesOverSuggestedStretch": 2,
+            "routesOverSuggestedStretch": 3,
             "minSegmentPx": 8,
             "minInteriorSegmentPx": 42,
             "shortSegmentCount": 1,
@@ -231,6 +231,28 @@
                   228
                 ],
                 "sharedNode": "leo-ctpo"
+              },
+              {
+                "left": {
+                  "id": "e1-ctpo-qa",
+                  "from": "leo-ctpo",
+                  "to": "leo-qa",
+                  "label": "directs",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "right": {
+                  "id": "e18-security-product",
+                  "from": "leo-security",
+                  "to": "leo-product",
+                  "label": "reads rules from",
+                  "collectionIndex": 18,
+                  "artifactIndex": 19
+                },
+                "point": [
+                  274,
+                  241
+                ]
               },
               {
                 "left": {
@@ -807,6 +829,30 @@
                     ]
                   }
                 ]
+              },
+              {
+                "relationship": {
+                  "id": "e18-security-product",
+                  "from": "leo-security",
+                  "to": "leo-product",
+                  "label": "reads rules from",
+                  "collectionIndex": 18,
+                  "artifactIndex": 19
+                },
+                "bends": 4,
+                "stretch": 1.675,
+                "directCorridorBlockers": [
+                  {
+                    "id": "leo-qa",
+                    "label": "leo-qa",
+                    "box": [
+                      214,
+                      288,
+                      120,
+                      60
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -839,7 +885,7 @@
             },
             "minimumSourceTextPx": 8.70967741935484,
             "minimumProjectedTextPx": 7.500000000000001,
-            "semanticTextCount": 47
+            "semanticTextCount": 48
           },
           "issues": [
             {
@@ -875,13 +921,13 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "47c2ec93-a9c6-4653-9fc1-88dc3a3bf08f"
+        "deliveryReceiptId": "d721384e-3168-447b-992d-5fd98b096df3"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1846,
+      "durationMs": 2583,
       "command": [
         "/opt/homebrew/Cellar/node/25.9.0_2/bin/node",
         "/private/tmp/archify/archify/bin/archify.mjs",
@@ -899,11 +945,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "47c2ec93-a9c6-4653-9fc1-88dc3a3bf08f",
+        "deliveryReceiptId": "d721384e-3168-447b-992d-5fd98b096df3",
         "artifact": {
           "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
-          "sha256": "7719d133a1b9b4755694cf3a8667df7fb357cd64ee2e58cfd5a503b589e6c44f",
-          "bytes": 964247
+          "sha256": "c910f004274c6d90f839a08469cfb4292a96ad8580385f988cd2cdba613f0ad3",
+          "bytes": 965663
         },
         "state": {
           "detail": "read",
@@ -1649,8 +1695,8 @@
     "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-08T14:23:44.219Z",
-  "durationMs": 2979,
+  "finishedAt": "2026-12-08T16:36:30.119Z",
+  "durationMs": 3974,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

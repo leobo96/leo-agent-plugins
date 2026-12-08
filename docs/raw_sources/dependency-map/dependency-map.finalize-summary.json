@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
-    "sha256": "79263a1d725574afa9f6a778056010a075817d69e61ca5523e4b8639d8318515",
-    "bytes": 7484
+    "sha256": "17942e41113f8af5adb9ba283674f9ccacfcb6c3471930e5222e68c32358a4ea",
+    "bytes": 7634
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
-    "sha256": "7719d133a1b9b4755694cf3a8667df7fb357cd64ee2e58cfd5a503b589e6c44f",
-    "bytes": 964247
+    "sha256": "c910f004274c6d90f839a08469cfb4292a96ad8580385f988cd2cdba613f0ad3",
+    "bytes": 965663
   },
   "gates": {
     "validate": "pass",
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 2979,
+  "durationMs": 3974,
   "browserCheck": {
     "requested": true,
     "ran": true
@@ -51,9 +51,9 @@
   "visualReviewRecommendation": {
     "action": "inspect-route-readability",
     "signals": {
-      "resolvedCrossovers": 22,
-      "routesOverSuggestedBends": 4,
-      "routesOverSuggestedStretch": 2
+      "resolvedCrossovers": 23,
+      "routesOverSuggestedBends": 5,
+      "routesOverSuggestedStretch": 3
     },
     "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
     "affectedRoutes": {
@@ -80,6 +80,28 @@
             228
           ],
           "sharedNode": "leo-ctpo"
+        },
+        {
+          "left": {
+            "id": "e1-ctpo-qa",
+            "from": "leo-ctpo",
+            "to": "leo-qa",
+            "label": "directs",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "id": "e18-security-product",
+            "from": "leo-security",
+            "to": "leo-product",
+            "label": "reads rules from",
+            "collectionIndex": 18,
+            "artifactIndex": 19
+          },
+          "point": [
+            274,
+            241
+          ]
         },
         {
           "left": {
@@ -216,28 +238,6 @@
             276
           ],
           "sharedNode": "leo-ctpo"
-        },
-        {
-          "left": {
-            "id": "e5-ctpo-dev-ex",
-            "from": "leo-ctpo",
-            "to": "leo-dev-ex",
-            "label": "directs",
-            "collectionIndex": 5,
-            "artifactIndex": 6
-          },
-          "right": {
-            "id": "e15-admin-commands-constitution",
-            "from": "leo-admin-commands",
-            "to": "leo-constitution",
-            "label": "depends on",
-            "collectionIndex": 15,
-            "artifactIndex": 16
-          },
-          "point": [
-            532,
-            276
-          ]
         }
       ],
       "detours": [
@@ -334,19 +334,43 @@
               ]
             }
           ]
+        },
+        {
+          "relationship": {
+            "id": "e18-security-product",
+            "from": "leo-security",
+            "to": "leo-product",
+            "label": "reads rules from",
+            "collectionIndex": 18,
+            "artifactIndex": 19
+          },
+          "bends": 4,
+          "stretch": 1.675,
+          "directCorridorBlockers": [
+            {
+              "id": "leo-qa",
+              "label": "leo-qa",
+              "box": [
+                214,
+                288,
+                120,
+                60
+              ]
+            }
+          ]
         }
       ],
       "truncated": true
     },
     "hints": [
       "leo-ctpo → leo-product and leo-ctpo → leo-qa cross next to leo-ctpo: move node leo-product or leo-qa so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
+      "leo-ctpo → leo-qa crosses leo-security → leo-product: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
       "leo-ctpo → leo-platform and leo-ctpo → leo-dev-ex cross next to leo-ctpo: move node leo-platform or leo-dev-ex so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
       "leo-ctpo → leo-platform crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
       "leo-ctpo → leo-prodops and leo-ctpo → leo-dev-ex cross next to leo-ctpo: move node leo-prodops or leo-dev-ex so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
       "leo-ctpo → leo-prodops and leo-ctpo → leo-constitution cross next to leo-ctpo: move node leo-prodops or leo-constitution so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
       "leo-ctpo → leo-prodops crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
-      "leo-ctpo → leo-dev-ex and leo-ctpo → leo-constitution cross next to leo-ctpo: move node leo-dev-ex or leo-constitution so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
-      "leo-ctpo → leo-dev-ex crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
+      "leo-ctpo → leo-dev-ex and leo-ctpo → leo-constitution cross next to leo-ctpo: move node leo-dev-ex or leo-constitution so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it)."
     ],
     "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
   }
