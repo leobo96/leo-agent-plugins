@@ -2,7 +2,7 @@
 
 | Parameter | Default | Override |
 |---|---|---|
-| Target | ask (AskUserQuestion) if none | URL, localhost route, claude.ai Design canvas page, file or folder, diff/PR |
+| Target | ask (ask-user) if none | URL, localhost route, claude.ai Design canvas page, file or folder, diff/PR |
 | Lenses | rendered and usability; code lens via `leo-eng-reviewer` when asked | `--rendered`, `--code` |
 | Depth | Full: 5–8 screens | `--quick` (main + 2), `--deep` (10–15, every flow) |
 | Mode | report only | `--fix`: also hand fixes to `leo-eng` (section 10) |

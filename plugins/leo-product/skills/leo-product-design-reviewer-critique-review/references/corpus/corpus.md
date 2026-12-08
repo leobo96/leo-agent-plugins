@@ -33,7 +33,7 @@ The ideal order (codebase, static checks, rules and docs, human prompt) is docum
 
 ## Conflicts
 - Found in the plan phase only. The plan lists each: request, rule ID, what each side implies.
-- Resolved with AskUserQuestion. Options, recommended first: follow DESIGN.md; build the request and open a decision; amend DESIGN.md.
+- Resolved with ask-user. Options, recommended first: follow DESIGN.md; build the request and open a decision; amend DESIGN.md.
 - The answer is recorded as a resolved-conflict decision and outranks DESIGN.md for that case.
 - After a deviation or amendment, the plan proposes the DESIGN.md update (abstracted pattern, proposed rule ID, scope, check). Once merged, the decision retires into DESIGN.md.
 - Reviewers never find conflicts. Two rules that seem to clash are a corpus defect: report `corpus-conflict` (rule IDs, subject), score neither for that element, never deduct leo-design points.
