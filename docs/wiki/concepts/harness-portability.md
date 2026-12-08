@@ -1,36 +1,36 @@
-# Harness portability
+# Portabilità tra harness
 
-Skill and agent text names capabilities rather than tools, one table maps them to each agent harness, and guard scripts follow a harness-neutral contract. Only Claude Code is wired today.
+Il testo di skill e agenti nomina capacità, non strumenti; una tabella le traduce per ogni harness di agenti, e gli script di guardia seguono un contratto neutrale rispetto all’harness. Oggi è collegato solo Claude Code.
 
-## What it does
+## Cosa fa
 
-The plugins were written for Claude Code. The owner wants a hedge against lock-in without picking a second harness yet. The goal is that adding one costs a mapping column and some hook wiring, not a rewrite. Claude Code behaves exactly as before.
+I plugin sono nati per Claude Code. Il proprietario vuole tutelarsi dal lock-in senza scegliere ancora un secondo harness. L’obiettivo è che aggiungerne uno costi una colonna di mappatura e un po’ di collegamento degli hook, non una riscrittura. Claude Code si comporta esattamente come prima.
 
-## How it is built
+## Come è fatto
 
-Text says "ask the user" or "a strong model", never a tool or model name. The mapping table in `docs/raw_sources/harness-mapping.md` turns each capability word into a harness's own name; for Claude Code, "ask the user" becomes `AskUserQuestion` and the cheap, standard and strong models become haiku, sonnet and opus. A repo can override a name with an optional vocabulary key.
+Il testo dice “chiedi all’utente” o “un modello forte”, mai il nome di uno strumento o di un modello. La tabella in `docs/raw_sources/harness-mapping.md` traduce ogni parola di capacità nel nome proprio di un harness: per Claude Code, “chiedi all’utente” diventa `AskUserQuestion` e i modelli economico, standard e forte diventano haiku, sonnet e opus. Un repo può sovrascrivere un nome con una chiave di vocabolario opzionale.
 
-Repo values are read from `AGENTS.md` first, then `CLAUDE.md`, `.claude/CLAUDE.md` and `.claude/repo-values.json`, so a harness that reads `AGENTS.md` sees the same facts. Every guard script reads one JSON object on standard input and answers with an exit code or a small JSON decision: allow, block, ask or add context. Parsing is isolated in one library, so another harness only needs to call the same scripts.
+I valori del repo si leggono prima da `AGENTS.md`, poi da `CLAUDE.md`, `.claude/CLAUDE.md` e `.claude/repo-values.json`, così un harness che legge `AGENTS.md` vede gli stessi dati. Ogni script di guardia legge un oggetto JSON dallo standard input e risponde con un codice di uscita o una piccola decisione JSON: consenti, blocca, chiedi o aggiungi contesto. Il parsing è isolato in una sola libreria, quindi a un altro harness basta chiamare gli stessi script.
 
-Each plugin ships two manifests: `.claude-plugin/plugin.json` for Claude Code and an Agent Plugins v1 `plugin.json` at its root for Hermes. A test keeps their name and version in step. Frontmatter stays plain YAML, with an unquoted description and comma-separated tool lists, so both parsers accept it.
+Ogni plugin ha due manifest: `.claude-plugin/plugin.json` per Claude Code e un `plugin.json` Agent Plugins v1 nella radice per Hermes. Un test tiene allineati nome e versione. Il frontmatter resta YAML semplice, con descrizione senza virgolette ed elenchi di strumenti separati da virgole, così entrambi i parser lo accettano.
 
-The superpowers plugin is optional. When it is absent, the leo-constitution-superpowers-stand-ins skill maps each of its skills to a leo stand-in. A few files must name Claude terms, such as the mapping itself, the Claude-only ask-user guard and the settings template; they are listed in `tests/allowlist-claude-terms.txt`.
+Il plugin superpowers è opzionale. Quando manca, la skill leo-constitution-superpowers-stand-ins associa ciascuna delle sue skill a un sostituto leo. Alcuni file devono nominare termini di Claude, come la mappatura stessa, la guardia per le domande all’utente valida solo per Claude e il modello delle impostazioni; sono elencati in `tests/allowlist-claude-terms.txt`.
 
-## Flows
+## Flussi
 
-### Adding a harness
-1. Add a column to the mapping table, writing `unmapped` where it has no equivalent.
-2. Give the agent the mapping the way that harness loads standing instructions, such as its instructions file or a session hook.
-3. Wire the guard scripts to its events according to the guard contract.
+### Aggiungere un harness
+1. Aggiungi una colonna alla tabella di mappatura, scrivendo `unmapped` dove non c’è un equivalente.
+2. Fornisci la mappatura all’agente nel modo in cui quell’harness carica le istruzioni permanenti, per esempio il suo file di istruzioni o un hook di sessione.
+3. Collega gli script di guardia ai suoi eventi secondo il contratto delle guardie.
 
-### Where it stands
-Of three approaches, the owner chose a neutral core with adapters later, over a data-only change or building two harnesses at once. No second harness has been installed or tested.
+### A che punto è
+Tra tre approcci, il proprietario ha scelto un nucleo neutrale con adattatori in seguito, invece di una modifica solo ai dati o di costruire due harness insieme. Nessun secondo harness è stato installato o testato.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `docs/raw_sources/harness-mapping.md`: the mapping and install paths
-- `plugins/leo-guardians/hooks/leo-guard-contract.md` and `plugins/leo-guardians/hooks/leo-lib.sh`: the guard contract and its parser
-- `plugins/*/plugin.json` and `tests/cases/07-marketplace-manifest.sh`: the second manifest and its check
-- `docs/raw_sources/superpowers/specs/2026-12-08-harness-portability-design.md`: the design, with its plan beside it in `plans/`
+- `docs/raw_sources/harness-mapping.md`: la mappatura e i percorsi di installazione
+- `plugins/leo-guardians/hooks/leo-guard-contract.md` e `plugins/leo-guardians/hooks/leo-lib.sh`: il contratto delle guardie e il suo parser
+- `plugins/*/plugin.json` e `tests/cases/07-marketplace-manifest.sh`: il secondo manifest e il suo controllo
+- `docs/raw_sources/superpowers/specs/2026-12-08-harness-portability-design.md`: il progetto, con il piano accanto in `plans/`

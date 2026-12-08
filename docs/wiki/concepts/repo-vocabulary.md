@@ -1,47 +1,47 @@
-# Repo vocabulary
+# Vocabolario del repo
 
-Skills never name a repo's branch, tracker or commands. They name a concept, such as the base branch or the typecheck command, and each repo states the value once.
+Le skill non nominano mai il branch, il tracker o i comandi di un repo. Nominano un concetto, come il branch base o il comando di typecheck, e ogni repo ne indica il valore una volta sola.
 
-## What it does
+## Cosa fa
 
-The same plugins serve several repos: an app with a staging branch, a small site with only `master`, and this plugin repo itself. A skill that said "merge into staging" would be wrong everywhere else. So skills speak in concepts, and each repo fills them in. When a skill needs a concept the repo has not defined, it stops, asks once and saves the answer, so the question is never asked twice.
+Gli stessi plugin servono più repo: un’app con un branch di staging, un piccolo sito con solo `master` e questo stesso repo di plugin. Una skill che dicesse “fai il merge in staging” sarebbe sbagliata ovunque altrove. Così le skill parlano per concetti, e ogni repo li riempie. Quando una skill ha bisogno di un concetto che il repo non ha definito, si ferma, chiede una volta e salva la risposta, così la domanda non viene mai ripetuta.
 
-A value of `n/a - <reason>` means the concept does not apply here; this plugin repo, for example, has no tracker or error monitoring. Hooks treat `n/a` as unset and fall back to safe defaults, such as protecting `main` and `master` from force-push.
+Il valore `n/a - <reason>` significa che il concetto qui non si applica; questo repo di plugin, per esempio, non ha un tracker né il monitoraggio degli errori. Gli hook trattano `n/a` come non impostato e ripiegano su impostazioni sicure, come proteggere `main` e `master` dal force-push.
 
-## How it is built
+## Come è fatto
 
 ```mermaid
 flowchart TD
-  table["Concept table (leo-constitution)"] -->|defines keys| repo
-  subgraph repo["One repo"]
-    hot["Instructions file, Orchestrator section"]
+  table["Tabella dei concetti (leo-constitution)"] -->|definisce le chiavi| repo
+  subgraph repo["Un repo"]
+    hot["File di istruzioni, sezione Orchestrator"]
     cold[".claude/repo-values.json"]
   end
-  setup["Setup script"] -->|fills and checks| repo
-  repo --> hooks["Hooks"]
-  repo --> skills["Skills and agents"]
+  setup["Script di setup"] -->|compila e verifica| repo
+  repo --> hooks["Hook"]
+  repo --> skills["Skill e agenti"]
 ```
 
-Values live in two places. The few keys every session needs sit as `- **Key:** value` lines under `## Orchestrator` in the repo's instructions file. The rest go in `.claude/repo-values.json`, which is not loaded into context. When both define a key the instructions file wins, and the files are read in the order `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`.
+I valori stanno in due posti. Le poche chiavi che servono a ogni sessione sono righe `- **Key:** value` sotto `## Orchestrator` nel file di istruzioni del repo. Il resto va in `.claude/repo-values.json`, che non viene caricato nel contesto. Quando entrambi definiscono una chiave vince il file di istruzioni, e i file si leggono nell’ordine `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`.
 
-The concept table in leo-constitution lists every key with an example and the skills that read it. Adding a key means adding its row in the same change; a test fails on a cited key with no row. Personal values, such as an AWS profile, personal stage names or the production host pattern, live in personal settings and never in a repo. A few optional keys rename the harness capability words for one repo, described in [Harness portability](harness-portability.md).
+La tabella dei concetti in leo-constitution elenca ogni chiave con un esempio e le skill che la leggono. Aggiungere una chiave significa aggiungere la sua riga nella stessa modifica; un test fallisce se una chiave citata non ha la riga. I valori personali, come un profilo AWS, i nomi degli stage personali o lo schema dell’host di produzione, stanno nelle impostazioni personali e mai in un repo. Alcune chiavi opzionali rinominano le parole di capacità dell’harness per un singolo repo, come descritto in [Portabilità tra harness](harness-portability.md).
 
-## Flows
+## Flussi
 
-### Setting up a new repo
-1. Run `python3 scripts/setup/leo-setup.py` for the interactive version, or its `scan` and `apply` subcommands from an agent.
-2. Setup refuses to write while any key is empty. A concept that does not apply gets `n/a - <reason>`.
-3. Hot keys stay in the instructions file; new keys go to the JSON file.
+### Preparare un nuovo repo
+1. Esegui `python3 scripts/setup/leo-setup.py` per la versione interattiva, oppure i suoi sottocomandi `scan` e `apply` da un agente.
+2. Il setup si rifiuta di scrivere finché una chiave è vuota. Un concetto che non si applica riceve `n/a - <reason>`.
+3. Le chiavi frequenti restano nel file di istruzioni; le nuove chiavi vanno nel file JSON.
 
-### A skill meets an undefined key
-It stops, asks the user once, saves the answer to the repo's values and carries on.
+### Una skill trova una chiave non definita
+Si ferma, chiede una volta all’utente, salva la risposta nei valori del repo e continua.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`: the concept table
-- `plugins/leo-guardians/hooks/leo-lib.sh`: the helpers hooks use to read values
-- `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup
-- `tests/cases/19-repo-values-orchestrator-keys.sh` and `tests/cases/26-vocabulary.sh`: the checks
-- `docs/raw_sources/repo-values.md`: the raw source
+- `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`: la tabella dei concetti
+- `plugins/leo-guardians/hooks/leo-lib.sh`: le funzioni con cui gli hook leggono i valori
+- `scripts/setup/leo-setup.py` e `scripts/setup/README.md`: il setup
+- `tests/cases/19-repo-values-orchestrator-keys.sh` e `tests/cases/26-vocabulary.sh`: i controlli
+- `docs/raw_sources/repo-values.md`: la fonte grezza

@@ -1,46 +1,46 @@
-# Tech lead and routing
+# Tech lead e smistamento
 
-The tech lead is the default agent of every session. It sizes each change as tier S, M or L, plans it, routes it to the right role, coordinates review and QA, and reports the outcome first.
+Il tech lead è l’agente predefinito di ogni sessione. Dimensiona ogni modifica come tier S, M o L, la pianifica, la smista al ruolo giusto, coordina revisione e QA, e riporta prima di tutto il risultato.
 
-## What it does
+## Cosa fa
 
-When you ask for a change, the tech lead decides how much ceremony it deserves before anyone writes code. A typo needs a one-line plan and a direct edit. A bounded change needs a short plan, one implementation and one review. A feature needs brainstorming, a written plan and your explicit go-ahead. The tech lead also asks how many helper agents you want to pay for before it spawns any, and never claims a change is done without running the repo's checks.
+Quando chiedi una modifica, il tech lead decide quanta cerimonia merita prima che qualcuno scriva codice. Un refuso richiede un piano di una riga e una modifica diretta. Una modifica circoscritta richiede un piano breve, un’implementazione e una revisione. Una funzionalità richiede un brainstorming, un piano scritto e il tuo via libera esplicito. Il tech lead chiede anche quanti agenti di supporto vuoi pagare prima di avviarne uno, e non dichiara mai conclusa una modifica senza aver eseguito i controlli del repo.
 
-## How it is built
+## Come è fatto
 
 ```mermaid
 flowchart TD
-  ask["Your request"] --> size{"Size it"}
-  size -->|S| direct["One-line plan, edit, narrow checks"]
-  size -->|M| m["Five-bullet plan, engineer, eng reviewer"]
-  size -->|L| l["Brainstorm, written plan, your go, umbrella PR"]
-  m --> qa["QA sign-off, plus security when relevant"]
+  ask["La tua richiesta"] --> size{"Dimensionala"}
+  size -->|S| direct["Piano di una riga, modifica, controlli mirati"]
+  size -->|M| m["Piano in cinque punti, ingegnere, revisore eng"]
+  size -->|L| l["Brainstorming, piano scritto, tuo via libera, PR ombrello"]
+  m --> qa["Approvazione QA, più sicurezza quando serve"]
   l --> qa
-  qa --> ship["Platform ships"]
+  qa --> ship["La piattaforma rilascia"]
 ```
 
-Tier S is at most three files in one module, with no new abstraction, dependency, schema or infrastructure change, and the exact edit known. Any backend logic, schema or handler change is at least tier M. Tier M is one module with a known approach. Tier L is a feature or an open design question, and ships as one umbrella PR with a sub-PR per task.
+Il tier S è al massimo tre file in un modulo, senza nuove astrazioni, dipendenze, schemi o modifiche all’infrastruttura, con la modifica esatta già nota. Qualsiasi modifica alla logica backend, a uno schema o a un handler è almeno tier M. Il tier M è un modulo con un approccio noto. Il tier L è una funzionalità o una questione di design aperta, e viene rilasciato come una PR ombrello con una sotto-PR per ogni attività.
 
-Tiers M and L start with a five-bullet plan: scope, the architecture plus one alternative, the behavior change, tests, and how the work splits into PRs. Before the first helper agent of any kind, research included, you pick a budget: best config, safe, full, or implement myself. A saved preference answers the question for you.
+I tier M e L iniziano con un piano in cinque punti: ambito, l’architettura più un’alternativa, il cambiamento di comportamento, i test e come il lavoro si divide in PR. Prima del primo agente di supporto di qualsiasi tipo, ricerca compresa, scegli un budget: configurazione migliore, prudente, completo, oppure faccio da solo. Una preferenza salvata risponde alla domanda al posto tuo.
 
-Product work goes to the head of product, which acts as whichever product role is needed. Release and infrastructure go to platform, triage to product ops, and sign-off to QA and security. Every brief names the goal, the exact files, the acceptance criteria and what must not change, and asks for the files changed, the checks run and any open risks. Hooks block the usual mistakes, such as a blanket `git add`, `pkill`, or merging while CI is pending, so the agent learns to get them right the first time.
+Il lavoro di prodotto va all’head of product, che agisce come il ruolo di prodotto necessario. Rilascio e infrastruttura vanno alla piattaforma, lo smistamento a product ops, le approvazioni a QA e sicurezza. Ogni brief indica l’obiettivo, i file esatti, i criteri di accettazione e ciò che non deve cambiare, e chiede i file modificati, i controlli eseguiti e i rischi aperti. Gli hook bloccano gli errori tipici, come un `git add` generico, `pkill` o un merge con la CI in corso, così l’agente impara a fare giusto al primo colpo.
 
-## Flows
+## Flussi
 
-### Issue assignment
-1. Size each owned issue.
-2. Name exactly one responsible role, and why.
-3. Load that role's skills before it acts.
-4. Brief it, then verify the work is complete before reporting.
+### Assegnazione delle issue
+1. Dimensiona ogni issue di competenza.
+2. Indica esattamente un ruolo responsabile, e perché.
+3. Carica le skill di quel ruolo prima che agisca.
+4. Scrivi il brief, poi verifica che il lavoro sia completo prima di riportare.
 
-### Onboarding a repo's own orchestrator
-Some repos have their own orchestrator rules. The leo-soft-skills-manager-onboard skill finds conflicts between those and the personal rules, asks how to resolve each one, and saves the answers in the repo's own skill.
+### Integrare l’orchestratore di un repo
+Alcuni repo hanno regole di orchestrazione proprie. La skill leo-soft-skills-manager-onboard trova i conflitti tra quelle e le regole personali, chiede come risolverli uno per uno e salva le risposte nella skill del repo.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-ctpo/agents/leo-ctpo.md`: tiers, routing, budget and report
-- `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: issue assignment
-- `plugins/leo-soft-skills/skills/leo-soft-skills-manager-playbook/references/`: one file per topic, from tiers to git
-- `scripts/setup/settings/leo-settings.template.json`: makes the tech lead the default agent
+- `plugins/leo-ctpo/agents/leo-ctpo.md`: tier, smistamento, budget e report
+- `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: assegnazione delle issue
+- `plugins/leo-soft-skills/skills/leo-soft-skills-manager-playbook/references/`: un file per argomento, dai tier a git
+- `scripts/setup/settings/leo-settings.template.json`: rende il tech lead l’agente predefinito

@@ -1,54 +1,54 @@
-# Policy and mechanism
+# Policy e meccanismo
 
-Every skill keeps its rules in one file and its commands, flags and scripts in others, so a change to the standard and a change to the tooling never share a diff.
+Ogni skill tiene le regole in un file e comandi, flag e script in altri, così una modifica allo standard e una modifica agli strumenti non finiscono mai nello stesso diff.
 
-## What it does
+## Cosa fa
 
-A skill is a set of instructions an agent loads when a situation matches its description. Over time two kinds of change hit the same file: the rule changed (a new standard), or the command changed (a new flag, a renamed tool). Mixing them made skills long, hard to review and easy to break silently. The repo answers with one rule: **a rule and the command that implements it never live in the same file.**
+Una skill è un insieme di istruzioni che un agente carica quando una situazione corrisponde alla sua descrizione. Col tempo due tipi di modifica colpivano lo stesso file: cambiava la regola (un nuovo standard) o cambiava il comando (un nuovo flag, uno strumento rinominato). Mescolarli rendeva le skill lunghe, difficili da rivedere e facili da rompere senza accorgersene. Il repo risponde con una regola: **una regola e il comando che la applica non stanno mai nello stesso file.**
 
-There are three kinds of skill, and each has a fixed skeleton:
+Esistono tre tipi di skill, ognuno con uno scheletro fisso:
 
-| Kind | Purpose | Shape |
+| Tipo | Scopo | Forma |
 |---|---|---|
-| Rules | Conventions that always apply, such as TypeScript or React | Topic, one-line scope, then rule, why and how to check |
-| Procedure | Doing something in order, such as shipping or fixing CI | Preconditions, guard rails, numbered steps, report format |
-| Audit | A read-only report, such as a convention or test-suite audit | Scope, numbered checks with evidence, report format; never edits |
+| Regole | Convenzioni sempre valide, come TypeScript o React | Argomento, ambito in una riga, poi regola, motivo e come verificarla |
+| Procedura | Fare qualcosa in ordine, come rilasciare o sistemare la CI | Precondizioni, protezioni, passaggi numerati, formato del report |
+| Audit | Un report in sola lettura, come un audit di convenzioni o della suite di test | Ambito, controlli numerati con evidenze, formato del report; non modifica mai |
 
-## How it is built
+## Come è fatto
 
 ```mermaid
 flowchart TD
-  skill["SKILL.md: rules, consent, output contract"]
-  skill -->|points to| refs["references/: commands in order"]
-  skill -->|points to| scripts["scripts/: testable code"]
-  scripts --> evals["eval/: syntax and behavior checks"]
+  skill["SKILL.md: regole, consenso, contratto di output"]
+  skill -->|rimanda a| refs["references/: comandi in ordine"]
+  skill -->|rimanda a| scripts["scripts/: codice testabile"]
+  scripts --> evals["eval/: controlli di sintassi e comportamento"]
 ```
 
-The split exists so that a policy edit cannot break tooling, and a tooling edit cannot quietly change what the agent may do. It also shrinks the part that is always loaded: the CI failure fixer went from 9.6 KB to 5.5 KB when its commands moved out. And a script fails loudly with an exit code, where a command pasted into prose fails silently.
+La divisione esiste perché una modifica alla policy non possa rompere gli strumenti, e una modifica agli strumenti non possa cambiare di nascosto ciò che l’agente può fare. Riduce anche la parte sempre caricata: il CI failure fixer è sceso da 9,6 KB a 5,5 KB quando i suoi comandi sono stati spostati fuori. E uno script fallisce in modo evidente con un codice di uscita, mentre un comando incollato nel testo fallisce in silenzio.
 
-The rule of thumb is simple. If you can write it as a rule, it goes in `SKILL.md`. If it is a command, flag, query or id, it goes in `references/` or `scripts/`. Scripts live in the skill's own `scripts/` folder rather than a shared `bin/`, so their paths are relative to the skill and work the same in every harness.
+La regola pratica è semplice. Se puoi scriverlo come regola, va in `SKILL.md`. Se è un comando, un flag, una query o un id, va in `references/` o `scripts/`. Gli script stanno nella cartella `scripts/` della skill, non in un `bin/` condiviso, così i loro percorsi sono relativi alla skill e funzionano allo stesso modo in ogni harness.
 
-A few constraints keep skills honest. When two files seem to need the same rule, one of them should be a pointer, and a test checks this for the core rules. The frontmatter is strict: `name` matches the folder, and `description` starts with "Use when" and is never quoted, so a colon in it gets reworded. A `SKILL.md` stays near 100 lines; long or conditional material moves to `references/`, one level deep.
+Alcuni vincoli tengono le skill oneste. Quando due file sembrano aver bisogno della stessa regola, uno dei due deve essere un rimando, e un test lo verifica per le regole principali. Il frontmatter è rigido: `name` coincide con la cartella, e `description` inizia con “Use when” e non è mai tra virgolette, quindi un due punti al suo interno va riformulato. Un `SKILL.md` resta intorno alle 100 righe; il materiale lungo o condizionale passa in `references/`, a un solo livello di profondità.
 
-## Flows
+## Flussi
 
-### Adding a skill
-1. Pick the kind and copy its skeleton from `docs/raw_sources/contributing/skill-skeletons.md`.
-2. Write `SKILL.md` and move commands to `references/` or `scripts/`.
-3. List the skill in `docs/raw_sources/skills.md`, and add an `eval/` script and trigger cases under `evals/`.
-4. Run `bash tests/run.sh`.
+### Aggiungere una skill
+1. Scegli il tipo e copia il suo scheletro da `docs/raw_sources/contributing/skill-skeletons.md`.
+2. Scrivi `SKILL.md` e sposta i comandi in `references/` o `scripts/`.
+3. Elenca la skill in `docs/raw_sources/skills.md`, e aggiungi uno script in `eval/` e i casi di attivazione in `evals/`.
+4. Esegui `bash tests/run.sh`.
 
-### Refactoring an old skill
-The leo-dev-ex-skill-policy-exec-refactor skill moves mechanics out of a skill without changing its rules.
+### Rifattorizzare una vecchia skill
+La skill leo-dev-ex-skill-policy-exec-refactor sposta i meccanismi fuori da una skill senza cambiarne le regole.
 
-### What a stress test found
-The audit of 30 November 2026 read the core skills and found rules stated twice and disagreeing: comment rules, abstraction thresholds and the plan-before-code wording. Those conflicts are why "one home per rule" became a test.
+### Cosa ha trovato uno stress test
+L’audit del 30 novembre 2026 ha letto le skill principali e ha trovato regole scritte due volte e in disaccordo: regole sui commenti, soglie di astrazione e la formulazione “piano prima del codice”. Quei conflitti sono il motivo per cui “una sola sede per regola” è diventato un test.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `ARCHITECTURE.md`, decisions 1 and 2: the reasoning in full
-- `plugins/leo-qa/skills/leo-qa-ci-failure-fixer/`: the reference example, with one policy file, three references and one script
-- `tests/cases/21-one-home-per-core-rule.sh` and `tests/cases/22-size-budgets.sh`: the checks named above
-- `docs/raw_sources/contributing/skill-skeletons.md` and `docs/raw_sources/audit-2026-11-30-skills-stress-test.md`: the raw sources
+- `ARCHITECTURE.md`, decisioni 1 e 2: il ragionamento completo
+- `plugins/leo-qa/skills/leo-qa-ci-failure-fixer/`: l’esempio di riferimento, con un file di policy, tre reference e uno script
+- `tests/cases/21-one-home-per-core-rule.sh` e `tests/cases/22-size-budgets.sh`: i controlli citati sopra
+- `docs/raw_sources/contributing/skill-skeletons.md` e `docs/raw_sources/audit-2026-11-30-skills-stress-test.md`: le fonti grezze

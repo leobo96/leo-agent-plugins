@@ -93,7 +93,7 @@
   "Wiki directory": "docs/wiki",
   "Wiki index file": "docs/wiki/README.md",
   "Wiki raw sources": "docs/raw_sources",
-  "Wiki language": "English",
+  "Wiki language": "Italian",
   "Wiki layout": "concepts/ (cross-cutting mental models), domains/ (one page per plugin), infrastructure/ (hooks, setup, tests, manifests); index README.md is the guided reading order",
   "Wiki external sources": "plugins/*/skills and plugins/*/agents (link rules, never restate); no code graph",
   "Wiki protected paths": "docs/raw_sources"

@@ -1,32 +1,32 @@
-# Tests, evals and releasing
+# Test, eval e rilasci
 
-One command is the only gate: it checks frontmatter, manifests, hooks, vocabulary, docs, lint rules and each skill's own eval. A release bumps the version in three places and adds a changelog entry.
+Un solo comando fa da unico controllo: verifica frontmatter, manifest, hook, vocabolario, documentazione, regole lint e l’eval di ogni skill. Un rilascio aggiorna la versione in tre punti e aggiunge una voce al changelog.
 
-## What it does
+## Cosa fa
 
-The plugins are text, so most bugs are text bugs: a description that never triggers, a reference that points nowhere, two files that disagree, a manifest out of step. The suite catches these in seconds, locally; there is no CI. Evals check the other half: that a skill loads when it should, and stays quiet when it should not.
+I plugin sono testo, quindi la maggior parte dei bug sono bug di testo: una descrizione che non si attiva mai, un riferimento che non punta a niente, due file in disaccordo, un manifest non allineato. La suite li trova in pochi secondi, in locale; non c’è CI. Le eval verificano l’altra metà: che una skill si carichi quando deve e resti in silenzio quando non deve.
 
-## How it is built
+## Come è fatto
 
-`bash tests/run.sh` runs one file per section from `tests/cases/`, with shared helpers in `tests/lib.sh`. It must pass before a push. Pass a Biome binary as the first argument to run the Grit checks too.
+`bash tests/run.sh` esegue un file per sezione da `tests/cases/`, con funzioni condivise in `tests/lib.sh`. Deve passare prima di un push. Passa un binario di Biome come primo argomento per eseguire anche i controlli Grit.
 
-The cases cover the skill frontmatter, renames being fully applied, the marketplace and both manifests staying in step, every skill being listed in the skills index, one home per core rule, size budgets, references that resolve, generic skills that name no product, vocabulary keys with concept rows, capability wording instead of Claude tool and model names, and the guard contract. One case runs every skill's eval.
+I casi coprono il frontmatter delle skill, le rinomine applicate del tutto, il marketplace ed entrambi i manifest allineati, ogni skill presente nell’indice delle skill, una sola sede per regola principale, i limiti di dimensione, i riferimenti che si risolvono, le skill generiche che non nominano prodotti, le chiavi del vocabolario con la riga del concetto, le parole di capacità al posto dei nomi di strumenti e modelli di Claude, e il contratto delle guardie. Un caso esegue l’eval di ogni skill.
 
-Every skill has its own eval script in its `eval/` folder. It checks frontmatter, references and script syntax, plus a behavior smoke test when the skill has scripts. Every plugin also has trigger evals for `claude plugin eval`: a prompt under `evals/<skill>-fires/` that must load the skill, and one under `evals/<skill>-skips/` that must not.
+Ogni skill ha il proprio script di eval nella cartella `eval/`. Controlla frontmatter, riferimenti e sintassi degli script, più un test di comportamento rapido quando la skill ha degli script. Ogni plugin ha anche eval di attivazione per `claude plugin eval`: un prompt in `evals/<skill>-fires/` che deve caricare la skill, e uno in `evals/<skill>-skips/` che non deve.
 
-## Flows
+## Flussi
 
-### Releasing a plugin
-1. Bump the version in the plugin's `.claude-plugin/plugin.json`, its root `plugin.json` and `.claude-plugin/marketplace.json`; a test checks all three agree.
-2. Add a `CHANGELOG.md` entry. A line that names an old name carries `<!-- renames-skip -->`.
-3. Run the suite, commit and push.
+### Rilasciare un plugin
+1. Aggiorna la versione in `.claude-plugin/plugin.json` del plugin, nel suo `plugin.json` nella radice e in `.claude-plugin/marketplace.json`; un test verifica che le tre coincidano.
+2. Aggiungi una voce a `CHANGELOG.md`. Una riga che nomina un vecchio nome porta `<!-- renames-skip -->`.
+3. Esegui la suite, fai il commit e il push.
 
-Installed copies refresh only on a new version, because a plugin with an unchanged version is not fetched again.
+Le copie installate si aggiornano solo con una nuova versione, perché un plugin con la versione invariata non viene scaricato di nuovo.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `tests/run.sh`, `tests/lib.sh` and `tests/cases/`: the suite
-- `plugins/*/skills/*/eval/` and `plugins/*/evals/`: skill and trigger evals
-- `.claude-plugin/marketplace.json`, `CONTRIBUTING.md` and `CHANGELOG.md`: the release files
+- `tests/run.sh`, `tests/lib.sh` e `tests/cases/`: la suite
+- `plugins/*/skills/*/eval/` e `plugins/*/evals/`: eval delle skill e di attivazione
+- `.claude-plugin/marketplace.json`, `CONTRIBUTING.md` e `CHANGELOG.md`: i file del rilascio

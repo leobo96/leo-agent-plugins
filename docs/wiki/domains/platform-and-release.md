@@ -1,54 +1,54 @@
-# Platform and release
+# Piattaforma e rilascio
 
-The release manager owns everything between "the code is reviewed" and "it runs in production": PR gates, merge verdicts, shipping, promotion between long-lived branches, back-ports, rebases and stage operations.
+Il release manager si occupa di tutto ciò che sta tra “il codice è stato rivisto” e “gira in produzione”: controlli sulle PR, verdetti di merge, rilascio, promozione tra branch di lunga durata, back-port, rebase e operazioni sugli stage.
 
-## What it does
+## Cosa fa
 
-Shipping is where small mistakes are expensive: merging on red CI, force-pushing a shared branch, forgetting a back-port. The platform role turns these steps into procedures with stop conditions. It reads the repo's branch model from the vocabulary (the base, integration and release branches), so the same skills serve a repo with a staging flow and one with only `master`.
+Il rilascio è il punto in cui i piccoli errori costano cari: fare merge con la CI rossa, fare force-push su un branch condiviso, dimenticare un back-port. Il ruolo di piattaforma trasforma questi passaggi in procedure con condizioni di arresto. Legge il modello dei branch del repo dal vocabolario (branch base, di integrazione e di rilascio), così le stesse skill servono un repo con un flusso di staging e uno con solo `master`.
 
-## How it is built
+## Come è fatto
 
 ```mermaid
 flowchart TD
-  pr["PR ready"] --> hygiene["Hygiene gate"]
+  pr["PR pronta"] --> hygiene["Controllo di igiene"]
   hygiene --> gate{"Merge gate"}
-  gate -->|auto-merge| ship["Ship: squash-merge, clean up"]
-  gate -->|human review or stop| human["Ask the named person"]
-  ship --> backport["Back-port to integration"]
-  ship --> promote["Draft promotion PR"]
+  gate -->|merge automatico| ship["Rilascio: squash-merge, pulizia"]
+  gate -->|revisione umana o stop| human["Chiedi alla persona indicata"]
+  ship --> backport["Back-port verso integrazione"]
+  ship --> promote["PR di promozione in bozza"]
 ```
 
-The platform plugin has eleven skills, each named `leo-platform-` plus the job:
+Il plugin di piattaforma ha undici skill, ognuna chiamata `leo-platform-` più il compito:
 
-| Job | Use it when |
+| Compito | Quando usarla |
 |---|---|
-| Preflight checks | Starting or shipping a ticket: overlapping work, a stale base, the cloud account, worktree ownership |
-| PR hygiene gate | Before opening or updating a PR; it reports and fixes nothing |
-| Merge gate | A PR needs one verdict: auto-merge, human review or stop |
-| Ship | Merging and cleaning up; tiers M and L need the merge-gate verdict and QA sign-off |
-| Promote | Opening the draft promotion PR between long-lived branches, with a changelog by tracker issue |
-| Backport | Merging the base back into the integration branch after a squash, hotfix or release |
-| Retarget branch | Rebasing a conflicting PR, or moving it to another base safely |
-| Git flow release | Any git operation: commits, branches, worktrees, destructive commands |
-| Persisted schema migration | Changing a stored shape, as a multi-PR migration with deploy-safe gates |
-| SST stage ops | Removing a CloudFormation export or an unbound secret, or wiping a throwaway stage |
-| Satellite app handoff | A new companion web app with its own address and sign-in per stage |
+| Preflight checks | Iniziare o rilasciare un ticket: lavoro sovrapposto, base non aggiornata, account cloud, proprietà del worktree |
+| PR hygiene gate | Prima di aprire o aggiornare una PR; segnala e non corregge nulla |
+| Merge gate | Una PR ha bisogno di un verdetto: merge automatico, revisione umana o stop |
+| Ship | Fare il merge e pulire; i tier M e L richiedono il verdetto del merge gate e l’approvazione QA |
+| Promote | Aprire la PR di promozione in bozza tra branch di lunga durata, con un changelog per issue del tracker |
+| Backport | Riportare la base nel branch di integrazione dopo uno squash, un hotfix o un rilascio |
+| Retarget branch | Fare il rebase di una PR in conflitto, o spostarla su un’altra base in sicurezza |
+| Git flow release | Qualsiasi operazione git: commit, branch, worktree, comandi distruttivi |
+| Persisted schema migration | Cambiare una forma salvata, con una migrazione in più PR e controlli sicuri per il deploy |
+| SST stage ops | Rimuovere un export CloudFormation o un secret non collegato, o cancellare uno stage temporaneo |
+| Satellite app handoff | Una nuova web app compagna con indirizzo e accesso propri per ogni stage |
 
-## Flows
+## Flussi
 
-### Shipping a PR
-1. Preflight checks, then the hygiene gate.
-2. QA sign-off, and security sign-off when relevant.
-3. The merge gate gives its verdict, and ship merges.
-4. Back-port, open the draft promotion PR, update the tracker.
+### Rilasciare una PR
+1. Controlli preliminari, poi il controllo di igiene.
+2. Approvazione QA, e approvazione di sicurezza quando serve.
+3. Il merge gate dà il suo verdetto, e la skill di rilascio fa il merge.
+4. Back-port, apertura della PR di promozione in bozza, aggiornamento del tracker.
 
-### Hotfixes
-Product ops owns hotfixes ([Product ops](product-ops.md)); each one ends with a back-port here.
+### Hotfix
+Gli hotfix sono di product ops ([Product ops](product-ops.md)); ognuno termina con un back-port qui.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-platform/agents/leo-platform.md` and `plugins/leo-platform/skills/`: the agent and its skills
-- `plugins/leo-admin-commands/commands/`: the ship, promote, backport and retarget slash commands
-- `plugins/leo-guardians/hooks/guards/leo-guard-force-push.sh` and `leo-merge-ci-gate.sh`: the hook backstops
+- `plugins/leo-platform/agents/leo-platform.md` e `plugins/leo-platform/skills/`: l’agente e le sue skill
+- `plugins/leo-admin-commands/commands/`: i comandi slash per rilascio, promozione, back-port e retarget
+- `plugins/leo-guardians/hooks/guards/leo-guard-force-push.sh` e `leo-merge-ci-gate.sh`: le protezioni degli hook

@@ -1,40 +1,40 @@
-# Docs, wiki and shared skills
+# Documentazione, wiki e skill condivise
 
-Three plugins every role leans on: the constitution holds the always-on behavior rules and the repo vocabulary, soft skills hold everyday helpers, and the librarian keeps the docs and this wiki.
+Tre plugin su cui si appoggia ogni ruolo: la costituzione contiene le regole di comportamento sempre attive e il vocabolario del repo, le soft skill contengono strumenti di tutti i giorni, e il bibliotecario cura la documentazione e questo wiki.
 
-## What it does
+## Cosa fa
 
-Some knowledge is not a role. How an agent should behave (ask before costly work, keep replies short, reflect at the end) applies to everyone. So do the repo's vocabulary, the feature map that tells an agent where things live, and the docs that explain the repo to people. These plugins hold that shared layer. Nothing depends on the librarian; it only reads.
+Alcune conoscenze non sono un ruolo. Come deve comportarsi un agente (chiedere prima di un lavoro costoso, rispondere in breve, riflettere alla fine) vale per tutti. Lo stesso vale per il vocabolario del repo, per la mappa delle funzionalità che dice a un agente dove stanno le cose, e per la documentazione che spiega il repo alle persone. Questi plugin contengono quello strato condiviso. Niente dipende dal bibliotecario; si limita a leggere.
 
-## How it is built
+## Come è fatto
 
-The constitution, leo-constitution, has four skills. The agent behavior rules cover ambiguity, chat replies, helper agents, cost, scheduled work, and when to add a rule. Repo concepts is the vocabulary described in [Repo vocabulary](../concepts/repo-vocabulary.md). Engineer roles explains product and platform engineers, and the superpowers stand-ins cover for that plugin when it is absent.
+La costituzione, leo-constitution, ha quattro skill. Le regole di comportamento dell’agente coprono ambiguità, risposte in chat, agenti di supporto, costi, lavoro pianificato e quando aggiungere una regola. Repo concepts è il vocabolario descritto in [Vocabolario del repo](../concepts/repo-vocabulary.md). Engineer roles spiega gli ingegneri di prodotto e di piattaforma, e i sostituti di superpowers prendono il posto di quel plugin quando manca.
 
-Soft skills, leo-soft-skills, has eight. The feature map skill maintains `FEATURE_MAP.md` at the repo root, listing each feature's routes, modules, data, specs and terms. The manager playbook and manager onboarding hold the tech lead's longer procedures. The rest are handoff, what's next, slide decks, dev servers and team messages.
+Le soft skill, leo-soft-skills, sono otto. La skill della mappa delle funzionalità mantiene `FEATURE_MAP.md` nella radice del repo, con route, moduli, dati, specifiche e termini di ogni funzionalità. Il manager playbook e il manager onboarding contengono le procedure più lunghe del tech lead. Le altre sono passaggio di consegne, prossimi passi, presentazioni, server di sviluppo e messaggi al team.
 
-The librarian, leo-librarian, has two skills, and they decide where every document lives:
+Il bibliotecario, leo-librarian, ha due skill, e decidono dove sta ogni documento:
 
 ```mermaid
 flowchart TD
-  produced["Any document"] --> raw["docs/raw_sources: committed, append-only"]
-  produced -.->|in progress| work[".docs: gitignored drafts"]
-  raw -->|curated, with approval| wiki["docs/wiki: curated pages"]
+  produced["Qualsiasi documento"] --> raw["docs/raw_sources: nel repo, solo aggiunte"]
+  produced -.->|in lavorazione| work[".docs: bozze ignorate da git"]
+  raw -->|curato, con approvazione| wiki["docs/wiki: pagine curate"]
   wiki --> viewer["docs/wiki/index.html"]
 ```
 
-Docs governance puts every document in `docs/raw_sources/`, which is committed, or `.docs/`, which holds work in progress and is ignored by git. It also checks whether a raw source changed after the wiki page built from it, by commit order. Curate wiki reads the raw sources and the skills, proposes page changes, writes only after approval, and rebuilds the viewer with every page embedded so it opens from disk.
+La governance della documentazione mette ogni documento in `docs/raw_sources/`, che sta nel repo, oppure in `.docs/`, che contiene il lavoro in corso ed è ignorata da git. Verifica anche, in base all’ordine dei commit, se una fonte grezza è cambiata dopo la pagina wiki costruita a partire da essa. Curate wiki legge le fonti grezze e le skill, propone modifiche alle pagine, scrive solo dopo l’approvazione e ricostruisce il visualizzatore con tutte le pagine incluse, così si apre direttamente dal disco.
 
-## Flows
+## Flussi
 
-### Curating the wiki
-1. Pick a page, then gather its raw sources and skills.
-2. Compare them with the page and propose the changes.
-3. After approval, write the page and rebuild `index.html`.
+### Curare il wiki
+1. Scegli una pagina, poi raccogli le sue fonti grezze e le skill.
+2. Confrontale con la pagina e proponi le modifiche.
+3. Dopo l’approvazione, scrivi la pagina e ricostruisci `index.html`.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-constitution/skills/`, `plugins/leo-soft-skills/skills/` and `plugins/leo-librarian/skills/`: the three plugins
-- `plugins/leo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build
-- `FEATURE_MAP.md`, `docs/raw_sources/` and `docs/wiki/`: what they maintain
+- `plugins/leo-constitution/skills/`, `plugins/leo-soft-skills/skills/` e `plugins/leo-librarian/skills/`: i tre plugin
+- `plugins/leo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: la build del visualizzatore
+- `FEATURE_MAP.md`, `docs/raw_sources/` e `docs/wiki/`: ciò che mantengono

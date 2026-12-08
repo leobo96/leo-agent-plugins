@@ -1,37 +1,37 @@
 # Product ops
 
-The maintainer keeps the live product healthy: it triages errors in production and elsewhere, gives Dependabot PRs a verdict, rushes hotfixes, and writes support-center articles.
+Il manutentore tiene in salute il prodotto in esercizio: smista gli errori in produzione e altrove, dà un verdetto alle PR di Dependabot, accelera gli hotfix e scrive articoli per il centro assistenza.
 
-## What it does
+## Cosa fa
 
-Once features ship, someone has to watch what breaks. Product ops ranks production errors by their impact on users and revenue, and catches regressions on staging and personal stages before promotion. It gives each dependency-update PR a clear verdict, rushes urgent fixes straight to production, and writes support articles so the support inbox's AI agent can answer recurring tickets. It also acts on codebase-health reports from DevEx.
+Una volta rilasciate le funzionalità, qualcuno deve osservare cosa si rompe. Product ops ordina gli errori di produzione per impatto su utenti e ricavi, e intercetta le regressioni su staging e sugli stage personali prima della promozione. Dà a ogni PR di aggiornamento delle dipendenze un verdetto chiaro, porta le correzioni urgenti direttamente in produzione e scrive articoli di assistenza perché l’agente AI della casella di supporto possa rispondere ai ticket ricorrenti. Agisce anche sui report di salute del codice di DevEx.
 
-## How it is built
+## Come è fatto
 
-The agent is leo-product-maintain, with five skills named `leo-prodops-` plus the job:
+L’agente è leo-product-maintain, con cinque skill chiamate `leo-prodops-` più il compito:
 
-| Job | What it does |
+| Compito | Cosa fa |
 |---|---|
-| Prod error triage | Ranks unresolved production issues; findings become one umbrella PR with a sub-PR per fix |
-| Non-prod error triage | Groups unresolved issues by stage; reports only |
-| Triage Dependabot | Gives each PR a verdict of ready, needs work or block, from the manifest diff and its CI |
-| Hotfix | Branches from the base, opens a draft PR into it, then back-ports |
-| Write support articles | Mines resolved conversations for evidence-based articles |
+| Prod error triage | Ordina le issue di produzione aperte; i risultati diventano una PR ombrello con una sotto-PR per correzione |
+| Non-prod error triage | Raggruppa le issue aperte per stage; produce solo un report |
+| Triage Dependabot | Dà a ogni PR un verdetto (pronta, da sistemare o bloccata) a partire dal diff del manifest e dalla sua CI |
+| Hotfix | Crea un branch dalla base, apre una PR in bozza verso di essa, poi fa il back-port |
+| Write support articles | Ricava articoli basati su evidenze dalle conversazioni risolte |
 
-The error monitor, support inbox and analytics tool come from vocabulary keys, so the skills name no vendor.
+Il monitor degli errori, la casella di supporto e lo strumento di analytics arrivano da chiavi del vocabolario, quindi le skill non nominano alcun fornitore.
 
-## Flows
+## Flussi
 
-### A production incident
-1. Triage, then find the root cause.
-2. Open an umbrella PR with one sub-PR per fix.
-3. QA signs off, then the fix ships.
+### Un incidente in produzione
+1. Smistamento, poi ricerca della causa.
+2. Apertura di una PR ombrello con una sotto-PR per correzione.
+3. QA approva, poi la correzione viene rilasciata.
 
-If it cannot wait for the next promotion, it goes out as a hotfix into the base branch and is back-ported afterwards.
+Se non può aspettare la promozione successiva, esce come hotfix nel branch base e viene riportata con un back-port dopo.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-prodops/agents/leo-product-maintain.md` and `plugins/leo-prodops/skills/`: the agent and its skills
-- `plugins/leo-admin-commands/commands/`: the hotfix, triage and Dependabot slash commands
+- `plugins/leo-prodops/agents/leo-product-maintain.md` e `plugins/leo-prodops/skills/`: l’agente e le sue skill
+- `plugins/leo-admin-commands/commands/`: i comandi slash per hotfix, smistamento e Dependabot

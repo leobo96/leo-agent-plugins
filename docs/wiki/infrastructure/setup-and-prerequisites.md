@@ -1,42 +1,42 @@
-# Setup, settings and prerequisites
+# Setup, impostazioni e prerequisiti
 
-One setup tool prepares a repo for the plugins. It fills in the vocabulary, installs the shared utilities the rules assume, installs and enables the plugins, reports on the feature map, and checks the hook wiring.
+Un unico strumento di setup prepara un repo per i plugin. Compila il vocabolario, installa le utility condivise che le regole presuppongono, installa e abilita i plugin, segnala lo stato della mappa delle funzionalità e controlla il collegamento degli hook.
 
-## What it does
+## Cosa fa
 
-A new repo needs a few things before the agents work well in it: the repo's facts, the small shared utilities the rules assume (a money type, a logger port, test providers), the plugins themselves and a working hook setup. Setup does all of it in one run. It refuses to write while a vocabulary key is empty, and it is safe to run again.
+Un nuovo repo ha bisogno di alcune cose prima che gli agenti ci lavorino bene: i dati del repo, le piccole utility condivise che le regole presuppongono (un tipo per gli importi, una porta per il logger, provider per i test), i plugin stessi e degli hook funzionanti. Il setup fa tutto in un’unica esecuzione. Si rifiuta di scrivere finché una chiave del vocabolario è vuota, e si può rieseguire senza rischi.
 
-## How it is built
+## Come è fatto
 
-Setup runs five jobs:
+Il setup svolge cinque compiti:
 
-| Job | What it writes |
+| Compito | Cosa scrive |
 |---|---|
-| Vocabulary | Hot keys in the instructions file, the rest in `.claude/repo-values.json` |
-| Prerequisites | Utilities, guard tests, test doubles and configs from templates, plus `.claude/prereqs.json` |
-| Plugins | A user-scope install of every plugin, enabled in `.claude/settings.local.json` |
-| Feature map | Nothing; it reports whether the map exists, and an agent builds it |
-| Hook check | Nothing; it confirms the plugin is enabled and no hook is wired twice |
+| Vocabolario | Le chiavi frequenti nel file di istruzioni, le altre in `.claude/repo-values.json` |
+| Prerequisiti | Utility, test delle guardie, test double e configurazioni da modelli, più `.claude/prereqs.json` |
+| Plugin | Un’installazione a livello utente di ogni plugin, abilitato in `.claude/settings.local.json` |
+| Mappa delle funzionalità | Niente; segnala se la mappa esiste, e la costruisce un agente |
+| Controllo degli hook | Niente; verifica che ogni guardia sia registrata e che nessuna lo sia due volte |
 
-People run `python3 scripts/setup/leo-setup.py` and get an interactive screen. Agents use its `scan` and `apply` subcommands with flags; `scan` writes nothing.
+Le persone eseguono `python3 scripts/setup/leo-setup.py` e ottengono una schermata interattiva. Gli agenti usano i sottocomandi `scan` e `apply` con i flag; `scan` non scrive nulla.
 
-Plugins cannot ship permissions, a default model or a theme, so a separate settings installer merges a template into the user's `~/.claude/settings.json`. It makes the tech lead the default agent, backs the file up first and writes atomically. With `--hooks` it also registers the guard hooks, which is how they get wired. Delete old backups, because they can contain secrets.
+I plugin non possono distribuire permessi, un modello predefinito o un tema, quindi un installatore separato delle impostazioni unisce un modello al file `~/.claude/settings.json` dell’utente. Rende il tech lead l’agente predefinito, fa prima una copia di backup del file e scrive in modo atomico. Con `--hooks` registra anche gli hook di guardia, ed è così che vengono collegati. Cancella i vecchi backup, perché possono contenere secret.
 
-At session start the plugin reports what the repo lacks. When an edit relies on a missing utility, a post-edit hook tells the agent to create it first. The superpowers plugin is recommended but not required; without it, the stand-ins take over.
+All’avvio di una sessione il plugin segnala cosa manca al repo. Quando una modifica si appoggia a un’utility mancante, un hook dopo la modifica dice all’agente di crearla prima. Il plugin superpowers è consigliato ma non obbligatorio; senza di esso subentrano i sostituti.
 
-## Flows
+## Flussi
 
-### A new repo
-1. Add the marketplace with `claude plugin marketplace add <path-to-this-repo>`.
-2. Run setup, answer each key and approve the prerequisite installs.
-3. Run `apply --install-plugin all`.
-4. Build the feature map with the feature map skill.
+### Un nuovo repo
+1. Aggiungi il marketplace con `claude plugin marketplace add <path-to-this-repo>`.
+2. Esegui il setup, rispondi a ogni chiave e approva l’installazione dei prerequisiti.
+3. Esegui `apply --install-plugin all`.
+4. Costruisci la mappa delle funzionalità con la skill apposita.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup and its guide
-- `scripts/setup/leo-install-settings.py` and `scripts/setup/settings/leo-settings.template.json`: the settings installer
-- `scripts/setup/prereqs/` and `scripts/setup/leo-prereqs.py`: prerequisite templates and the gate
-- `tests/cases/16-settings-installer.sh` and `scripts/setup/tests/`: the checks
+- `scripts/setup/leo-setup.py` e `scripts/setup/README.md`: il setup e la sua guida
+- `scripts/setup/leo-install-settings.py` e `scripts/setup/settings/leo-settings.template.json`: l’installatore delle impostazioni
+- `scripts/setup/prereqs/` e `scripts/setup/leo-prereqs.py`: i modelli dei prerequisiti e il controllo
+- `tests/cases/16-settings-installer.sh` e `scripts/setup/tests/`: i controlli

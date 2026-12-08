@@ -1,47 +1,47 @@
-# Product team
+# Team di prodotto
 
-Six agents and 35 skills turn an idea into a decided PRD, tracker issues, designs and code. Each output is checked by its own reviewer, and the head of product is the only channel between them.
+Sei agenti e 35 skill trasformano un’idea in un PRD deciso, issue del tracker, design e codice. Ogni risultato è controllato dal proprio revisore, e l’head of product è l’unico canale tra loro.
 
-## What it does
+## Cosa fa
 
-The product team is where features are decided and built. The PM turns an idea into a written decision and tracker work. The designer specifies screens, flows and motion on a canvas, never in production code. The engineer implements backend and frontend code to the repo's conventions. Each of them has a reviewer that oversees the work without being a step after it. The head of product directs them all and is the only one they report to.
+Il team di prodotto è dove le funzionalità vengono decise e costruite. Il PM trasforma un’idea in una decisione scritta e in lavoro sul tracker. Il designer specifica schermate, flussi e animazioni su un canvas, mai in codice di produzione. L’ingegnere implementa codice backend e frontend secondo le convenzioni del repo. Ognuno ha un revisore che sorveglia il lavoro senza essere un passaggio successivo. L’head of product li dirige tutti ed è l’unico a cui riportano.
 
-## How it is built
+## Come è fatto
 
-| Role | Owns | Skills |
+| Ruolo | Si occupa di | Skill |
 |---|---|---|
-| PM | Ideas, PRDs and tracker work; never code | 5 |
-| PM review | PRD quality, with findings graded P0 to P3 | 2 |
-| Designer | Canvas specs, prototypes, journeys, motion, UX rules | 9 |
-| Design reviewer | Critique, scores, and whether a design is ready | 1 |
-| Engineer | Backend and frontend implementation | 16 |
-| Eng reviewer | Convention audit and frontend load speed | 2 |
+| PM | Idee, PRD e lavoro sul tracker; mai codice | 5 |
+| Revisione PM | Qualità dei PRD, con rilievi classificati da P0 a P3 | 2 |
+| Designer | Specifiche canvas, prototipi, percorsi utente, animazioni, regole UX | 9 |
+| Revisore design | Critica, punteggi, e se un design è pronto | 1 |
+| Ingegnere | Implementazione backend e frontend | 16 |
+| Revisore eng | Audit delle convenzioni e velocità di caricamento del frontend | 2 |
 
-The head of product has no skills of its own. It acts as any role above and loads that role's skills before acting. All skill names start with `leo-product-` followed by the role, so the PM's skills are `leo-product-pm-*` and the designer's are `leo-product-design-*`.
+L’head of product non ha skill proprie. Agisce come uno qualsiasi dei ruoli sopra e carica le skill di quel ruolo prima di agire. Tutti i nomi delle skill iniziano con `leo-product-` seguito dal ruolo, quindi le skill del PM sono `leo-product-pm-*` e quelle del designer `leo-product-design-*`.
 
-Backend modules follow DDD and CQRS with constructor injection: aggregates, serializers, repositories, and command and query handlers. The serverless glue is Lambda, SST, Hono and DynamoDB, which is queried and never scanned. The frontend is React 19, TypeScript and Tailwind, with TanStack Query for the API layer, Storybook stories, and routing rules for TanStack Router and the Next.js Pages Router.
+I moduli backend seguono DDD e CQRS con iniezione tramite costruttore: aggregati, serializzatori, repository e handler di comandi e query. Lo strato serverless usa Lambda, SST, Hono e DynamoDB, interrogato con query e mai con scan. Il frontend è React 19, TypeScript e Tailwind, con TanStack Query per lo strato API, storie Storybook e regole di routing per TanStack Router e il Pages Router di Next.js.
 
-The rules assume a few small shared utilities exist, such as a money primitive, a logger port and test providers. Setup installs them from templates.
+Le regole presuppongono alcune piccole utility condivise, come una primitiva per gli importi, una porta per il logger e provider per i test. Il setup le installa da modelli.
 
-## Flows
+## Flussi
 
-### Idea to tracker
-1. The PM writes a PRD page with a decisions tab from the idea.
-2. Optionally, prototypes go to a vote.
-3. The PM turns the PRD into milestones and issues.
-4. PM review grades the result.
+### Dall’idea al tracker
+1. Il PM scrive, a partire dall’idea, una pagina PRD con una scheda delle decisioni.
+2. Facoltativamente, i prototipi vanno al voto.
+3. Il PM trasforma il PRD in milestone e issue.
+4. La revisione PM valuta il risultato.
 
-### Design to code
-1. The designer writes a canvas spec or a journey flow.
-2. The design reviewer audits it.
-3. The engineer implements it, spec first, running the narrow checks.
-4. The eng reviewer audits the diff against the conventions, and QA signs off.
+### Dal design al codice
+1. Il designer scrive una specifica canvas o un percorso utente.
+2. Il revisore design la verifica.
+3. L’ingegnere la implementa, partendo dalla specifica ed eseguendo i controlli mirati.
+4. Il revisore eng verifica il diff rispetto alle convenzioni, e QA approva.
 
-## Where the code lives
+## Dove sta il codice
 
-*Verify against the live tree; this may be stale.*
+*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-product/agents/`: the six agents
-- `plugins/leo-product/skills/`: the 35 skills
-- `plugins/leo-product/evals/`: trigger cases for each skill
-- `docs/raw_sources/skills.md`: the skill list
+- `plugins/leo-product/agents/`: i sei agenti
+- `plugins/leo-product/skills/`: le 35 skill
+- `plugins/leo-product/evals/`: i casi di attivazione per ogni skill
+- `docs/raw_sources/skills.md`: l’elenco delle skill
