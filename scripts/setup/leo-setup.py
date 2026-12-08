@@ -672,6 +672,13 @@ class SummaryScreen(Screen):
         if self.missing_plugins:
             lines.append("Plugins to install:")
             lines.extend(f"  - {name}@{MARKETPLACE}" for name in self.missing_plugins)
+        not_enabled = local_enabled_plugins(self.app.root_path)["notEnabled"]
+        if not_enabled:
+            lines.append("Plugins to enable in .claude/settings.local.json:")
+            lines.extend(f"  - {key}" for key in not_enabled)
+        hooks = guardians_hook_status(self.app.root_path)
+        lines.append(f"Hooks: leo-guardians {hooks['leoGuardians']}"
+                     + (f"; duplicate hook entries in {', '.join(hooks['duplicateHookEntries'])}" if hooks["duplicateHookEntries"] else ""))
         if not lines:
             lines.append("No changes.")
         self.query_one("#lbl-summary", Label).update("\n".join(lines))
