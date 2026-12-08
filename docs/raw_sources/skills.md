@@ -56,6 +56,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-platform-persisted-schema-migration` | leo-platform | platform |
 | `leo-platform-sst-stage-ops` | leo-platform | platform |
 | `leo-dev-ex-add-rule` | leo-dev-ex | DevEx |
+| `leo-dev-ex-add-skill-to-organization` | leo-dev-ex | DevEx |
+| `leo-add-skill-to-organization` (alias command) | leo-admin-commands | DevEx |
 | `leo-dev-ex-find-enforcement-opportunities` | leo-dev-ex | DevEx |
 | `leo-dev-ex-fold-corpus-rules` | leo-dev-ex | DevEx |
 | `leo-dev-ex-monorepo-health-check` | leo-dev-ex | DevEx |
@@ -114,7 +116,7 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 - **1-specify:** `leo-product-pm-idea-to-prd`, `leo-product-design-ui-prototype-design`, `leo-prodops-write-support-articles`, `leo-product-design-ux-rules`
 - **2-plan:** `leo-product-pm-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-pm-prd-to-tracker-work`, `leo-prodops-prod-error-triage`, `leo-prodops-nonprod-error-triage`, `leo-product-eng-preflight-checks`, `leo-platform-persisted-schema-migration` (platform)
 - **3-implement:** `leo-product-eng-serverless-backend`, `leo-product-eng-coder-spec-driven`, `leo-product-eng-ddd-cqrs-backend`, `leo-product-design-ui-motion-rules`, `leo-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-app-routing-rules`, `leo-product-eng-storybook-rules`, `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`
-- **4-verify:** `leo-product-eng-reviewer-convention-audit` (leo-eng-reviewer), `leo-qa-debug-bug-fix-verification` (QA), `leo-product-design-reviewer-critique-review` (leo-design-reviewer), `leo-product-eng-pr-hygiene-gate`, `leo-qa-test-architecture-rules` (QA)
+- **4-verify:** `leo-product-eng-reviewer-convention-audit` (leo-eng-reviewer), `leo-qa-debug-bug-fix-verification` (QA), `leo-product-design-reviewer-critique-review` (leo-design-reviewer), `leo-product-eng-pr-hygiene-gate`, `leo-qa-test-architecture-rules` (QA) `leo-qa-pre-launch-sweep` (QA; whole-app ship check before a launch), `leo-product-eng-frontend-craft-rules` (leo-eng-reviewer; UI diff standards).
 - **5-ship:** `leo-platform-git-flow-release` (platform), `leo-platform-backport` (platform), `leo-platform-retarget-branch` (platform); `leo-platform-ship`, `leo-platform-promote` (platform — release manager); `leo-qa-sign-off` (QA — independent sign-off before ship)
 - **6-maintain:** `leo-install-prerequisites`, `leo-librarian-curate-wiki`, `leo-prodops-hotfix` (product-operate); `leo-product-eng-ci-failure-fixer`, `leo-platform-sst-stage-ops` (platform)
 - **7-analysis:** `leo-product-eng-extract-components`, `leo-dev-ex-repo-declutter-cleanup` (dev-ex), `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-qa-test-suite-audit`, `leo-dev-ex-analytics-tracking-audit`, `leo-librarian-docs-governance` (librarian)
