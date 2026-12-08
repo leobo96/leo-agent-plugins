@@ -1,0 +1,34 @@
+---
+name: leo-dev-ex-add-skill-to-organization
+description: Use when a new or unplaced skill (or a set of skills) must be assigned to the plugin and role agent that should own it; analyzes the skill against the organization and asks the user when the owner is not clear.
+argument-hint: <skill path | skill name | folder of skills>
+disable-model-invocation: true
+---
+
+# Add skill to organization
+
+Place these skills: $ARGUMENTS
+
+A skill belongs to exactly one plugin (its home) and is preloaded or called by zero or more role agents. This skill decides both, asks when the evidence is split, and edits only after the user confirms.
+
+## Guard rails
+
+- **One home per skill.** Never copy a skill into two plugins; a second consumer references the skill by name.
+- **Ask, never guess.** Every unresolved owner goes through AskUserQuestion, one question per skill, recommended option first. A set of skills never shares one answer by default.
+- **Third-party skills stay repo-local.** A vendored skill (upstream author, license or a `name` that differs from its folder) is a misfit by default; wrapping or renaming it breaks upstream updates, so move it only when the user asks.
+- **No edits before the plan is confirmed.** The analysis is read-only; moves, frontmatter and agent edits come after.
+- **Never commit or push.** Report the files changed.
+
+## Steps
+
+1. **Load the input.** Read every `SKILL.md` named by the argument (a folder means every skill under it) with its `references/` and `scripts/` listing. No argument: list skills that sit outside `plugins/*/skills/` or are referenced by no agent, and ask which to place.
+2. **Load the organization.** Follow `references/organization-map.md`: plugins, their role, agents and the skills each agent preloads.
+3. **Score each skill** against the criteria in `references/placement-criteria.md`: lane (product, platform, QA, prodops, dev-ex, librarian, soft-skills), audience (agent-only or user-invoked), and the agent that would use it.
+4. **Classify the result** per skill:
+   - **Clear:** one plugin leads on at least two criteria and none contradicts it.
+   - **Conflict:** two plugins tie, criteria point at different lanes, or the skill spans lanes (for example a skill that both ships code and triages errors).
+   - **Misfit:** no plugin fits; the choice is a new plugin or a split of the skill.
+5. **Resolve conflicts.** For each conflict or misfit, AskUserQuestion with 2-4 options (candidate plugins, split the skill, new plugin), the evidence in the question in one or two sentences, recommended first.
+6. **Show the plan** as a table: skill, home plugin, consuming agents, alias command (yes/no), why. Then AskUserQuestion to confirm before any edit.
+7. **Apply** the confirmed plan per `references/apply-placement.md`.
+8. **Report** the table, the files changed, the checks run, and what is unverified.
