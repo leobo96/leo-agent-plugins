@@ -8,19 +8,19 @@
       "name": "leo-guardians",
       "source": "./plugins/leo-guardians",
       "description": "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "leo-constitution",
       "source": "./plugins/leo-constitution",
       "description": "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "leo-librarian",
       "source": "./plugins/leo-librarian",
       "description": "Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "leo-admin-commands",
@@ -32,19 +32,19 @@
       "name": "leo-soft-skills",
       "source": "./plugins/leo-soft-skills",
       "description": "Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "leo-ctpo",
       "source": "./plugins/leo-ctpo",
       "description": "Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "leo-product",
       "source": "./plugins/leo-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "leo-prodops",
@@ -56,7 +56,7 @@
       "name": "leo-qa",
       "source": "./plugins/leo-qa",
       "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "leo-security",
@@ -68,7 +68,7 @@
       "name": "leo-platform",
       "source": "./plugins/leo-platform",
       "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "leo-dev-ex",
