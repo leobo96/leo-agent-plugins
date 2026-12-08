@@ -20,3 +20,14 @@
 | Regression suite | Frontmatter, manifest, hook checks, scan + gate, leo-dev-ex-add-rule, Grit | `tests/run.sh [biome-binary]` (helpers in `tests/lib.sh`, one file per section in `tests/cases/`) |
 
 **Repo-neutral hooks.** Branch names, tracker keys, hosts and languages come from the vocabulary keys below or from env (`LEO_PROD_HOST_PATTERN`); a repo that sets none gets the static fallbacks (long-lived branches `main|master|staging|dev|develop`) or an inert hook.
+
+## Feature map: setup reports, a skill owns it
+
+| Part | Role | Where |
+|---|---|---|
+| Vocabulary key | `Feature map` names the map file; fallback `.docs/agents/feature-map.md`, `n/a` means the repo has none | `leo-constitution-repo-concepts/references/concepts.md`, repo CLAUDE.md `## Orchestrator` |
+| Setup (report only) | `scan` returns `featureMap` (`present` with entry count, `missing`, `n/a`); the TUI Apply screen shows it and points to the skill when missing. Setup never builds or edits the map | `scripts/setup/leo-setup.py` (`feature_map_status`), `scripts/setup/README.md` |
+| Skill (rules and build) | When to read the map, how to update it when a PR adds, moves or removes a mapped path, how to build it | `plugins/leo-soft-skills/skills/leo-soft-skills-feature-map/` (`references/format.md`, `update.md`, `build.md`) |
+| Users | `leo-ctpo` reads it before planning and briefing and keeps it current; coders get the relevant entries in the brief and do not load the skill | `leo-ctpo` agent, briefs |
+
+Flow: setup `scan` shows `missing` → an agent runs the skill's `build.md` → later PRs follow `update.md` → `scan` shows `present` and the entry count.
