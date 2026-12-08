@@ -18,6 +18,12 @@ The Claude Code column is injected at session start by `plugins/leo-guardians/ho
 2. Provide the mapping to the agent the way that harness loads standing instructions (its instructions file or session hook).
 3. Hooks are a separate seam: see `plugins/leo-guardians/hooks/leo-guard-contract.md`.
 
+## Install paths
+
+- **Claude Code:** `.claude-plugin/marketplace.json` and `claude plugin install <name>@leo-local`; hooks come from each plugin's `hooks/hooks.json`.
+- **Anything else:** read the plain `SKILL.md` files and the repo's `AGENTS.md` directly. Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/repo-values.json` (`leo-lib.sh`, `scripts/setup`). The guards are not wired; `plugins/leo-guardians/hooks/leo-guard-contract.md` says what each needs.
+- **Hermes:** `ARCHITECTURE.md` (Decision 3) describes it as a second supported harness with its own root `plugin.json`. No plugin in this repo has that file and no test mentions Hermes, so treat that section as unverified until someone installs it there.
+
 ## Permanent exceptions
 
 Files that legitimately name the Claude names are listed in `tests/allowlist-claude-terms.txt`: the mapping rule file, the always-loaded core, the Claude-only ask-user guard, the Claude transcript auditor and the Claude settings template. Agent and skill frontmatter (`tools:`, `model:`, `allowed-tools:`) is Claude-specific by design.

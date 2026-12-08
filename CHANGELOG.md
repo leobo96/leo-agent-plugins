@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: harness portability seams
+Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/CLAUDE.md`, then `.claude/repo-values.json` (`leo_instruction_files` in `leo-lib.sh`; `scripts/setup` reads and updates `AGENTS.md`, `scan` adds `instructionsFile`). Skill, agent and reference text uses capability words (`ask-user`, `cheap`/`standard`/`strong` model) mapped in `docs/raw_sources/harness-mapping.md`; Claude still receives the explicit names through `plugins/leo-guardians/rules/leo-harness-mapping.md` at SessionStart, and `tests/allowlist-claude-terms.txt` lists the permanent exceptions. Guard input parsing is isolated in `leo_hook_field` and `plugins/leo-guardians/hooks/leo-guard-contract.md` documents each guard's event, input and decision. Every file naming a `superpowers:` skill points at `leo-constitution-superpowers-stand-ins`. No second-harness adapter was built or tested.
+
 ## Unreleased: leo-ctpo as the default agent
 The settings template sets `agent: leo-ctpo`, and `leo-setup.py apply --global-settings` merges the template into `~/.claude/settings.json` (backup first, `--dry-run` shows the diff). Opt-in, because the template also sets model and permissions.
 
