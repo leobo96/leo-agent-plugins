@@ -2,6 +2,8 @@
 # Frontmatter lines (tools:, model:, allowed-tools:) are exempt everywhere and need no entry.
 plugins/leo-guardians/rules/leo-constitution.md
 plugins/leo-guardians/rules/leo-harness-mapping.md
+plugins/leo-guardians/hooks/guards/leo-load-core.sh
+plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md
 plugins/leo-guardians/hooks/guards/leo-require-ask-user-question.sh
 plugins/leo-guardians/hooks/guards/leo-require-ask-user-question.md
 plugins/leo-dev-ex/skills/leo-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py

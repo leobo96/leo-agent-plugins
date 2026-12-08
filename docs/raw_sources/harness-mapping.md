@@ -12,6 +12,10 @@ Skill, agent and rule text names capabilities, not one vendor's tools. Each harn
 
 The Claude Code column is injected at session start by `plugins/leo-guardians/hooks/guards/leo-load-core.sh` from `plugins/leo-guardians/rules/leo-harness-mapping.md`, so Claude still sees the explicit tool and model names.
 
+## Overriding the names per repo
+
+The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `Standard model`, `Strong model`, listed under "Optional keys" in the concept table). Define one in the repo's `AGENTS.md` `## Orchestrator` and `leo-load-core.sh` writes it into the mapping injected at session start. Unset, the Claude Code names above apply. Setup and the session warning never require them.
+
 ## Adding a harness
 
 1. Add a column to the table above and fill in each row; leave `unmapped` where the harness has no equivalent.

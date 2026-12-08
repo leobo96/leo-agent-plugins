@@ -155,6 +155,8 @@ def vocabulary_keys():
     keys = []
     with open(tables[0]) as handle:
         for line in handle:
+            if line.startswith("## Optional"):
+                break
             cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
             if len(cells) >= 4 and line.lstrip().startswith("|") and cells[0] != "Concept" and not set(cells[0]) <= {"-"}:
                 keys += [name for name in re.findall(r"`([^`]+)`", cells[1]) if name not in keys]
