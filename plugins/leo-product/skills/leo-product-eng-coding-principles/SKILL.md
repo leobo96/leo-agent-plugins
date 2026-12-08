@@ -36,7 +36,7 @@ Project rules override these wherever they conflict.
 - **Follow the project's layer layout**; put new code in the layer that owns it and mirror the source structure in tests.
 
 ## Simplicity and scope
-- **Check first** whether existing code, the stdlib, the platform or an installed dependency already solves it.
+- **Ask first whether it needs to exist at all,** then check whether existing code, the stdlib, the platform or an installed dependency already solves it; write the minimum only after both. Never cut trust-boundary validation, data-loss handling, security or accessibility.
 - **No new dependencies, wrapper classes, managers, config options or abstraction layers** unless they remove real duplication or improve a clear boundary.
 - **Prefer small edits to existing files** over new files.
 - **No speculative features, configurability or handling of impossible cases.**

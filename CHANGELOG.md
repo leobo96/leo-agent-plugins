@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1: coding principles ask whether it needs to exist
+`leo-product-eng-coding-principles` Simplicity opens with "does it need to exist" before the reuse check and names the never-cut areas; the coder report line 5 also names what was chosen not to be built. Idea from the ponytail plugin.
+
 ## Unreleased: add-skill-to-organization checks that a skill is generic
 `leo-dev-ex-add-skill-to-organization` gains step 2b and `references/generic-check.md`: before scoring, each skill goes through the vocabulary technique (product names become concept keys) and the policy/exec refactor (mechanics out of `SKILL.md`), and is classed generic, fixable or repo-specific. Repo-specific skills are not placed in a plugin.
 

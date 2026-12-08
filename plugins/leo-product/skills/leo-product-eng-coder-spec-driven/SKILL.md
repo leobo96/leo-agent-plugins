@@ -49,4 +49,4 @@ see `references/coder-execution.md` for `/simplify` invocation before the commit
 2. Commit hashes (if any) and files changed.
 3. **Checks run:** see `references/coder-execution.md` for how to run and report each check.
 4. **Specs written or changed:** each spec file with its run result, or "not run" and why (frontend, user-visible change).
-5. Anything unverified or risky (for UI, what you could not exercise in a browser).
+5. Anything unverified or risky (for UI, what you could not exercise in a browser), and what you chose not to build.
