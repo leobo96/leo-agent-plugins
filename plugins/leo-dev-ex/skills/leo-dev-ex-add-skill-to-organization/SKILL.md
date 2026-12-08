@@ -16,6 +16,8 @@ A skill belongs to exactly one plugin (its home) and is preloaded or called by z
 - **One home per skill.** Never copy a skill into two plugins; a second consumer references the skill by name.
 - **Ask, never guess.** Every unresolved owner goes through AskUserQuestion, one question per skill, recommended option first. A set of skills never shares one answer by default.
 - **Third-party skills are vendored, never left as-is.** An upstream skill (foreign author, license, or a `name` that differs from its folder) is either folded into an existing skill as a `references/` doc, or becomes a new skill under the `leo-<plugin>-<role>-<topic>` naming convention. Keep upstream author and license in the vendored file; the user chooses fold or new skill when both fit.
+- **No new user-invoked-only skills from vendoring.** A vendored skill is model-invocable (no `disable-model-invocation`) and attaches to an agent; a vendored workflow with no agent consumer folds into an existing skill's `references/`. Strip `disable-model-invocation` and any alias command unless the user asks for one.
+- **Split by lane.** A skill that mixes design and engineering content is split: design parts go to `leo-product-design-*` (or fold into one), engineering parts to `leo-product-eng-*`.
 - **No edits before the plan is confirmed.** The analysis is read-only; moves, frontmatter and agent edits come after.
 - **Never commit or push.** Report the files changed.
 
