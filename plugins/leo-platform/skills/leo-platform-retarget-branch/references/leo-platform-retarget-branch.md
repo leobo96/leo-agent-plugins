@@ -1,6 +1,6 @@
 # Retarget a branch and its PR
 
-Arguments: `$ARGUMENTS`. First word = old base (default: the `Integration branch` in the repo's vocabulary), second = new base (default: its `Base branch`). When either default is unset, ask the user once via AskUserQuestion and suggest saving it under that key. Below, `OLD` and `NEW` are those two names.
+Arguments: `$ARGUMENTS`. First word = old base (default: the `Integration branch` in the repo's vocabulary), second = new base (default: its `Base branch`). When either default is unset, ask the user once via ask-user and suggest saving it under that key. Below, `OLD` and `NEW` are those two names.
 
 Rewrites branch history and force-pushes. Run only the read-only scoping in Step 1 before the user confirms.
 

@@ -42,12 +42,12 @@ Then attach the PR link(s) (shipped PR + back-port commit when step 7 produced o
 Skip when the issue already has a project.
 
 - **Multi-PR** → `list_projects` with the series name. Found → set it on the issue (no ask: the
-  series already decided it). Not found → `AskUserQuestion` proposing a new project: name per
+  series already decided it). Not found → `ask-user` proposing a new project: name per
   conventions, the repo's tracker team, status `In Progress` (work has started), lead `me`, description =
   outcome + list of the series' PRs. Options: create it (Recommended) / pick an existing one /
   leave unattached. Create only on an explicit yes, then set it on the issue.
 - **Single PR** → `list_projects` (active statuses: Backlog, Planned, In Progress) and rank by fit
-  against the PR title, touched paths and the issue's area. `AskUserQuestion` with the top ≤3
+  against the PR title, touched paths and the issue's area. `ask-user` with the top ≤3
   candidates (best first, one-line why each) plus the `Housekeeping project` (the catch-all for CI, tooling and
   housekeeping PRs; suggest it instead of "leave unattached", and rank it first for such PRs). Never create a project
   for a single PR, and never attach to a guess without the answer.

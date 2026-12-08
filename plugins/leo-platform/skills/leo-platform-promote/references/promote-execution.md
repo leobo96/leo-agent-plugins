@@ -23,7 +23,7 @@ Collect its tracker IDs (the repo's `Tracker key` pattern in title, branch or bo
 ### Step 3 — Write the body
 - `Promotes <HEAD> to <BASE> (N commits)`.
 - One `### <KEY-123> <issue title>` section per tracker ID, listing its PRs as `#<pr> <title>`; read the title from the tracker.
-- PRs with no tracker ID: ask ONE PR AT A TIME with AskUserQuestion (up to 4 PRs per call) which tracker project it belongs to, options being the 2-3 likeliest active projects (recommended first) plus "No tracker issue". Then create one issue per chosen project (status untouched, PR links in the description) and file those PRs under it. "No tracker issue" PRs stay under `### No tracker issue`.
+- PRs with no tracker ID: ask ONE PR AT A TIME with ask-user (up to 4 PRs per call) which tracker project it belongs to, options being the 2-3 likeliest active projects (recommended first) plus "No tracker issue". Then create one issue per chosen project (status untouched, PR links in the description) and file those PRs under it. "No tracker issue" PRs stay under `### No tracker issue`.
 - `### Risk / post-deploy`: migrations, backend paths (a deploy follows), env or secrets, manual steps any PR carries.
 - `### To resolve after deploy`: the collected error-monitoring IDs, if any.
 - End with the attribution line for PR bodies given in the session's system-reminder.

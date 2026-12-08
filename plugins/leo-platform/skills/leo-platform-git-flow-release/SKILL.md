@@ -13,7 +13,7 @@ This flow applies unless the repo's CLAUDE.md specifies its own flow, or the use
 
 The concepts and keys the git-flow skills read (`leo-platform-promote`, `leo-platform-backport`, `leo-prodops-hotfix`, `leo-platform-ship`, `leo-platform-preflight-checks`) are defined in `leo-constitution-repo-concepts`.
 
-If `Base branch` has no value, ask the user once via AskUserQuestion and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
+If `Base branch` has no value, ask the user once via ask-user and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
 
 ## Branch and release flow
 Read `references/branches-and-merges.md` before working on this topic.

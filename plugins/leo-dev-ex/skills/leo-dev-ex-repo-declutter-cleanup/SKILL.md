@@ -6,7 +6,7 @@ description: Use when auditing repo-plus-setup hygiene — scouts find, the deve
 
 ## 0. Scope first
 
-The request rarely names a target ("go wild" still doesn't). Before any investigation, ask via AskUserQuestion (multiSelect) which areas, each with a time/cost estimate. Skip the rest.
+The request rarely names a target ("go wild" still doesn't). Before any investigation, ask via ask-user (multiSelect) which areas, each with a time/cost estimate. Skip the rest.
 
 | Area | Cost | Output |
 |---|---|---|
