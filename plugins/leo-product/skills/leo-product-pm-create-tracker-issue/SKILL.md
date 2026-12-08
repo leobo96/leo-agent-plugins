@@ -43,7 +43,7 @@ Drawn from Linear's own method pages and community practice (Linear "Write issue
 6. **Acceptance criteria are yes/no and about the outcome**, not the implementation. Skip them for small obvious tasks. A bug lists environment, reproduction steps, expected and actual behaviour, one defect per issue.
 7. **A parent's description lists its children by key and says what the group is.** The children carry the status; never copy it into the parent. A parent closing completes its children, so list them before and after.
 8. **Keep statuses few.** Nuance goes in comments or project updates, not in new statuses.
-9. **Agent detail goes in a collapsible `+++ ⚙️ FOR AGENTS` block** below the `---` separator, closed by `+++` on its own line, never in the visible body. The `leo-guard-linear-issue-body` hook denies a new issue without it.
+9. **Agent detail goes in a collapsible `+++ ⚙️ FOR AGENTS` block** below the `---` separator, closed by `+++` on its own line, never in the visible body.
 
 ## Structure and related sections
 
@@ -51,8 +51,8 @@ Read `references/structure-and-splitting.md` before working on this topic.
 
 ## Tracker status and issue body
 
-- **Human-only statuses** (`leo-guard-tracker-status`): moving an issue to a human-only status (set in the repo's vocabulary → `Human-only statuses`) is blocked. Leave the status alone; don't propose it. A state given as an ID can't be checked against the human-only list — pass it by name, or confirm it isn't one of them.
-- **New issue body** (`leo-guard-linear-issue-body`): a new issue (no id) is denied until its description has: a `TL;DR` opening, a `---` separator after it, a collapsible `+++ ... AGENTS` (or `AGENTI`) block closed by `+++`, no `<details>`/`<summary>` (they don't collapse in Linear), and no local path references (dot-claude plans dir, temp dir, home dir, private dir — inline the content instead).
+- **Human-only statuses:** never move an issue to a human-only status (set in the repo's vocabulary → `Human-only statuses`). Leave the status alone; don't propose it. A state given as an ID can't be checked against the human-only list — pass it by name, or confirm it isn't one of them.
+- **New issue body:** a new issue (no id) needs a description with: a `TL;DR` opening, a `---` separator after it, a collapsible `+++ ... AGENTS` (or `AGENTI`) block closed by `+++`, no `<details>`/`<summary>` (they don't collapse in Linear), and no local path references (dot-claude plans dir, temp dir, home dir, private dir — inline the content instead).
 
 ## Language
 
