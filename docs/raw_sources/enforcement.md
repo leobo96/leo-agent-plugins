@@ -67,10 +67,16 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-constitution.
 
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
+| SessionStart | `-` | `leo-load-core.sh` | SessionStart hook: injects rules/leo-constitution.md as always-loaded context. | hook-only |
 | PreToolUse | `Bash` | `leo-guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form. | hook-only |
+| PreToolUse | `Bash` | `leo-guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). | `../leo-platform/skills/leo-platform-git-flow-release/SKILL.md` |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `leo-guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
 | PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `../leo-platform/skills/leo-platform-git-flow-release/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `leo-guard-aws-stripe-destructive.sh` | Asks before destructive aws verbs and Stripe live-mode/write calls (settings allow aws:* and stripe:* wholesale). | hook-only |
 | PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../leo-platform/skills/leo-platform-git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Edit\|Write` | `leo-guard-lockfiles.sh` | Asks before Write/Edit touches a lockfile (regenerate via the package manager) or a tracked migration file. | hook-only |
+| PostToolUse | `Write\|Edit` | `leo-check-ts-core.sh` | PostToolUse hook: grep-level checks for TS-core preferences on the edited file. | `../leo-product/skills/leo-product-eng-typescript-rules/SKILL.md` |
+| PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |
 | Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUs | `../leo-constitution/skills/leo-constitution-agent-behavior-rules/SKILL.md` |
+| Stop | `-` | `leo-report-dev-servers.sh` | Report-only: lists dev-server ports still listening. Never kills (other worktree sessions share these ports). | hook-only |

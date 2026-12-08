@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: six guards ported into leo-guardians
+`leo-guard-git-footguns`, `leo-guard-lockfiles`, `leo-check-ts-core`, `leo-report-push-sha`, `leo-report-dev-servers` and `leo-load-core` (with `rules/leo-constitution.md`, loaded at SessionStart) moved from the vendored Plannix `.agent-catalog/plugins/leo` into `plugins/leo-guardians`, so the vendored copy can be deleted. The `tests/cases/21` count check no longer double-prints `0`.
+
 ## Unreleased: emil-* skills vendored as frontend and design craft rules
 The 18 `emil-*` skills (Emil Kowalski's design-engineering practice) are consolidated into the existing structure, credited in each skill's `NOTICE.md`. New skills: `leo-product-eng-frontend-craft-rules`, `leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules`, `leo-product-design-typography-rules`, `leo-qa-pre-launch-sweep`. Merged as references: component API into `leo-product-eng-react-component-rules`, animation guide, patterns and techniques into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules` (with a short plain-voice section), the live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`. `leo-design` and `leo-eng` preload the new skills; stale `emil-*` names in the critique review's code lens now point to the plugin's skills.
 

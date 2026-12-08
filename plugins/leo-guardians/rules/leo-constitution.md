@@ -1,6 +1,6 @@
 # leo: coding preferences (TypeScript)
 
-- **Comments:** default to none; one only for a non-obvious why, max 2 lines. Never history, and delete narration on sight (diff, restating the identifier, work-marking, `// ---` scaffolding, hedging), also in code you edit nearby. Detail: the repo's TypeScript conventions skill.
+- **Comments:** default to none; one only for a non-obvious why, max 2 lines. Never history, and delete narration on sight (restating the code, work-marking, scaffolding, hedging), also in code you edit nearby. Detail: the repo's TypeScript conventions skill.
 - **No `as` casts** (incl. `as unknown as`, `as never`) without asking; an approved one gets a 1-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.
 - **Never assign `undefined`.** Omit the key: `...(x != null && { key: x })`.
 - **Nullish:** `x == null`, never `!x`, when `0` or `""` are valid values.
@@ -11,7 +11,7 @@
 - Load the repo's conventions skill (`Conventions skill`) for constants and type naming, enum-from-const, money field pairs and collection grouping, and its schema skill when writing entity, command, read or form schemas.
 
 ## Leo working agreement (plugin core)
-- **Every question to the user goes through the `AskUserQuestion` tool, never as prose at the end of a reply:** this includes clarifying questions, "which approach", the plan "go", the execution method, the agent budget, "which next" and "does this capture what you want". It overrides any skill text that says to ask, offer or invite a reply in the output (brainstorming, writing-plans, subagent-driven-development and the like). Report findings in the reply first, then call the tool with 2-4 options (recommended first) and a question of one or two sentences. Only a commit/push confirmation with no real choice may stay short text.
+- **Every question to the user goes through `AskUserQuestion`, never as prose at the end of a reply:** clarifying questions, "which approach", the plan "go", the agent budget, "which next". It overrides skill text that says to ask in the output. Report findings first, then call the tool with 2-4 options (recommended first). Only a commit/push confirmation with no real choice may stay short text.
 - **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
 - **Bugs:** state ranked root-cause hypotheses and report before touching code.
 - **Never claim done** without running the project's documented typecheck, lint and tests.
