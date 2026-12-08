@@ -20,8 +20,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **New rules go to the personal config file by default** (vocabulary keys follow `leo-constitution-repo-concepts`: repo CLAUDE.md by default). A rule enters the plugin only through `leo-dev-ex-add-rule`, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
 
 ## Output and documents
-- **Chat replies: TL;DR first, then themed headings** (root cause / changes / tests / deviations / outstanding), not chronology. One-theme answers skip headings.
-- **Keep replies short:** one fact per line, no restatement, hedges or self-narration, never a caveat as its own sentence. To shorten existing text without losing a fact, use `leo-dev-ex-cut-text`.
+- **Chat replies:** the output shape is one file, `references/reader-friendly-output.md` (result first, themed headings, short, closing ask-user).
 - **Specs and plans have two parts**: Part 1 for the engineer (new files, changed files with risk, what to watch, under a screen, never a feature pitch), Part 2 for agents (reasoning, evidence, rejected options). Write Part 2 first, distil Part 1; plans open as `leo-product-eng-coding-principles` → `references/authoring-and-conduct.md` says (Summary first).
 - **Never commit plan, spec or leo-design markdown** (`leo-product-eng-coding-principles` → `references/authoring-and-conduct.md`).
 - **On a one-to-three-word leo-design correction** ("keep label", "progress"), state in one line which side is the source of truth (canvas or component) and the literal reading, then make the minimal edit.
@@ -53,7 +52,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Personal config stays out of team repos** (skills, hooks, scripts) unless asked; the team's own plugin is fine.
 - **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means ask-user.
 - **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through `leo-constitution-repo-concepts`; never guess a tool.
-- **Output shape: every reply follows `references/reader-friendly-output.md`** (next action first, numbered steps, one next action last) until the user says "stop adhd mode" or "normal mode".
+- **Output shape: every reply follows `references/reader-friendly-output.md`** until the user says "stop adhd mode" or "normal mode".
 
 - **Work ethos** (complete the requirement, honest work, attack the premise): `references/work-ethos.md`.
 
