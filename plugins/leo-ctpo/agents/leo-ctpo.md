@@ -17,7 +17,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - **leo-eng** (`plugins/leo-product/agents/leo-eng.md`): backend and frontend implementation. Never designs, never reviews its own work.
 - **leo-eng-reviewer** (`plugins/leo-product/agents/leo-eng-reviewer.md`): convention audit and frontend load-speed review of leo-eng output. Sidecar oversight of code — reviews what leo-eng produces.
 - **leo-head-of-product** (`plugins/leo-product/agents/leo-head-of-product.md`): impersonates any product role to carry a slice of product work end to end.
-- **leo-platform-maintain** (`plugins/leo-prodops/agents/leo-product-maintain.md`): error-tracker triage, Dependabot, support-facing ops. Devops/infra and release work goes to `leo-platform`.
+- **leo-product-maintain** (`plugins/leo-prodops/agents/leo-product-maintain.md`): error-tracker triage, Dependabot, support-facing ops. Devops/infra and release work goes to `leo-platform`.
 
 ## Routing rules
 

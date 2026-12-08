@@ -5,12 +5,12 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Concept | Key | Example value | Used by |
 |---|---|---|---|
 | Where feature PRs land | `Base branch` | `staging` | every git flow skill |
-| Receives every base merge | `Integration branch` | `dev` | `leo-branch-promotion-pr`, `leo-platform-backport`, `leo-prodops-hotfix` |
-| Production ships from | `Release branch` | `master` | `leo-branch-promotion-pr` |
-| Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-branch-promotion-pr`, `leo-platform-preflight-checks` |
-| Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-branch-promotion-pr`, `leo-product-pm-prd-to-tracker-work`, `leo-product-pm-create-tracker-issue`, `leo-platform-preflight-checks` |
-| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-branch-promotion-pr`, `leo-prodops-prod-error-triage`, `leo-platform-ship`, `leo-platform-sst-stage-ops` |
-| Paths whose change triggers a backend deploy | `Backend paths` | `apps/api/**, infra/**` | `leo-branch-promotion-pr` |
+| Receives every base merge | `Integration branch` | `dev` | `leo-platform-promote`, `leo-platform-backport`, `leo-prodops-hotfix` |
+| Production ships from | `Release branch` | `master` | `leo-platform-promote` |
+| Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-platform-promote`, `leo-platform-preflight-checks` |
+| Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-platform-promote`, `leo-product-pm-prd-to-tracker-work`, `leo-product-pm-create-tracker-issue`, `leo-platform-preflight-checks` |
+| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-platform-promote`, `leo-prodops-prod-error-triage`, `leo-platform-ship`, `leo-platform-sst-stage-ops` |
+| Paths whose change triggers a backend deploy | `Backend paths` | `apps/api/**, infra/**` | `leo-platform-promote` |
 | Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-prodops-prod-error-triage`, `leo-prodops-nonprod-error-triage` |
 | A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` | `leo-prodops-prod-error-triage`, `leo-prodops-nonprod-error-triage` |
 | Product analytics tool, its projects and the repo's event rules | `Analytics`, `Analytics projects`, `Tracking guidelines` | `Mixpanel`, `prod 123, non-prod 456`, `docs/TRACKING.md` | `leo-dev-ex-analytics-tracking-audit` |
@@ -20,7 +20,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Local quality gates | `Typecheck command`, `Related-test command` | `pnpm check`, `pnpm test` | `leo-platform-ship` |
 | Where infra commands run, the infra build command and the cloud region | `Infra directory`, `Infra build command`, `Cloud region` | `infra`, `sst build --stage <stage>`, `eu-central-1` | `leo-platform-sst-stage-ops`, `leo-platform-sst-stage-ops` |
 | Language of issues and product pages | `Issue language` | `Italian` | `leo-product-pm-prd-to-tracker-work`, `leo-product-pm-idea-to-prd` |
-| How to confirm a release deployed | `Release deploy checks` | `workflow deploy-prod.yml; deployment Production` | `leo-branch-promotion-pr` |
+| How to confirm a release deployed | `Release deploy checks` | `workflow deploy-prod.yml; deployment Production` | `leo-platform-promote` |
 | Which cloud account a task needs | `Cloud account check` | `aws sts get-caller-identity --query Account --output text` | `leo-platform-preflight-checks` |
 | API client that holds the endpoint requests, and the folder it keeps them in (Bruno, Hurl, Postman or plain `.http`) | `API client`, `API client path` | `Bruno`, `bruno` | `leo-product-eng-serverless-backend`, `leo-dev-ex-fold-corpus-rules` |
 | Web source directory | `Web source path` | `apps/web/src` | `leo-qa-test-suite-audit` |
@@ -44,8 +44,8 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Repositories searched for leo-design references and the repo's own conventions skill | `Design repositories`, `Conventions skill` | `a list of repos`, `leo-working-with-<repo>` | `leo-product-design-reviewer-critique-review`, `leo-product-eng-coding-principles` |
 | Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-product-eng-coder-spec-driven` |
 | Team chat tool and the format of a thread title | `Team chat`, `Thread title format` | `Slack`, `🧵 <topic> e <request> @person` | `leo-soft-skills-write-team-messages` |
-| Where Storybook runs and the command that starts it narrowed to stories | `Storybook directory`, `Storybook start command` | `apps/web`, `STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open` | `leo-start-dev-servers` |
-| The dev servers, their log patterns, the env files a worktree needs and extra preflight | `Dev servers`, `Local env files`, `Dev server preflight`, `Install command` | `pnpm web (ready: Ready in)`, `apps/web/.env.local`, `docs/dev-server-preflight.md`, `pnpm install --frozen-lockfile --prefer-offline` | `leo-start-dev-servers` |
+| Where Storybook runs and the command that starts it narrowed to stories | `Storybook directory`, `Storybook start command` | `apps/web`, `STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open` | `leo-soft-skills-dev-servers` |
+| The dev servers, their log patterns, the env files a worktree needs and extra preflight | `Dev servers`, `Local env files`, `Dev server preflight`, `Install command` | `pnpm web (ready: Ready in)`, `apps/web/.env.local`, `docs/dev-server-preflight.md`, `pnpm install --frozen-lockfile --prefer-offline` | `leo-soft-skills-dev-servers` |
 | Secret storage, how a secret is set, where functions bind secrets and how reads are eager or lazy | `Secret store`, `Secret set command`, `Secret binding`, `Secret read modes` | `AWS SSM`, `gh workflow run set-secret.yml`, `bind: list in infra/stacks/api.ts`, `getSecret vs getSecretLazy` | `leo-platform-sst-stage-ops` |
 | Design system artifact and doc, the decision page, where UI decisions are stored and the skill that exports them | `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill` | `the product leo-design system`, `DESIGN.md`, `Decided`, `.docs/decisions/ui/`, `a repo skill` | `leo-product-design-ui-prototype-design` |
 | Published audit artifact of the e2e corpus | `E2E audit artifact` | `an artifact URL` | `leo-qa-test-suite-audit` |

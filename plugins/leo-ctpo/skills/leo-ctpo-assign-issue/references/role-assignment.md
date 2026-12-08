@@ -10,7 +10,7 @@
 | leo-eng | plugins/leo-product/agents/leo-eng.md | backend and frontend implementation |
 | leo-eng-reviewer | plugins/leo-product/agents/leo-eng-reviewer.md | convention audit and frontend load-speed review |
 | leo-head-of-product | plugins/leo-product/agents/leo-head-of-product.md | impersonates any product role, one slice end to end |
-| leo-platform-maintain | plugins/leo-prodops/agents/leo-product-maintain.md | error-tracker triage, Dependabot, support ops |
+| leo-product-maintain | plugins/leo-prodops/agents/leo-product-maintain.md | error-tracker triage, Dependabot, support ops |
 
 Outside this list: devops/infrastructure and releases → `leo-platform` (platform / release manager); QA sign-off before ship → `leo-qa`.
 
@@ -26,7 +26,7 @@ Load every skill named in the role agent file's frontmatter `skills:` list, by e
 | leo-eng | leo-product-eng-coder-spec-driven, leo-product-eng-coding-principles, plus the lane skill for the code area (backend, frontend, schemas, …) |
 | leo-eng-reviewer | leo-product-eng-reviewer-convention-audit, leo-product-eng-reviewer-frontend-load-speed |
 | leo-head-of-product | none declared (it impersonates; the impersonated role's skills load instead) |
-| leo-platform-maintain | none declared (it acts on reports from reviewer-codebase via its commands) |
+| leo-product-maintain | none declared (it acts on reports from reviewer-codebase via its commands) |
 
 ## Steps
 

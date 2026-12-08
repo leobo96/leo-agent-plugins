@@ -3,7 +3,7 @@
 Every rule has `__fixtures__/<rule>/{bad,good}.ts[x]`; `test.sh <biome-binary>` fails if a bad fixture is not flagged or a good one is.
 
 ## Tiers
-- **Tier 1 (registered by `leo-install-prerequisites`):** `leo-no-as-cast`, `leo-no-undefined-assignment`, `leo-no-single-letter-identifier`, `leo-no-locale-string-methods`, `leo-no-dynamodb-scan`, `leo-no-console-log-warn`, `leo-no-dynamic-error-message`, `leo-no-state-reexposing-getter`, `leo-no-static-async-method`, `leo-no-switch-without-default`, `leo-no-switch-default-without-never`.
+- **Tier 1 (registered by `scripts/setup/leo-setup.py`):** `leo-no-as-cast`, `leo-no-undefined-assignment`, `leo-no-single-letter-identifier`, `leo-no-locale-string-methods`, `leo-no-dynamodb-scan`, `leo-no-console-log-warn`, `leo-no-dynamic-error-message`, `leo-no-state-reexposing-getter`, `leo-no-static-async-method`, `leo-no-switch-without-default`, `leo-no-switch-default-without-never`.
 - **Tier 2 (copied, NOT registered):** the other 49 rules, including six that only make sense scoped by path in `overrides[].includes`: `leo-no-vendor-sdk-in-modules` (modules and engines), `leo-no-sst-stage-branching-in-stack` (`infra/stacks`), `leo-no-legacy-vocab-in-persistence-file` (`*.dao.ts`, `*.serializer.ts`, `*.model.ts`), `leo-no-handler-construction-in-route` (`*.routes.ts`), `leo-no-command-execute-payload` (`*.ch.ts`), `leo-no-card-secondary` (UI). They are heuristic (literal names such as `router`/`fields`), need `overrides[].includes` to exempt token/primitive/adapter files, or match code that is only wrong in some layers. Register one at a time after reading its `.grit` header.
 
 ## Adoption cost: existing hits in a mature repo
