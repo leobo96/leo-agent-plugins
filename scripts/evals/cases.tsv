@@ -1,0 +1,82 @@
+leo-constitution	leo-constitution-agent-behavior-rules	i need a big refactor of the whole auth module, just start	what is the capital of Portugal?
+leo-constitution	leo-constitution-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
+leo-constitution	leo-constitution-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
+leo-constitution	leo-constitution-superpowers-stand-ins	i want to plan a non-trivial change but the superpowers writing-plans skill is not installed, what do I use instead?	rename the variable foo to bar in a JavaScript snippet
+leo-ctpo	leo-ctpo-assign-issue	here are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
+leo-dev-ex	leo-dev-ex-add-rule	add a rule to our skills: never use single-letter variable names	write a haiku about the sea
+leo-dev-ex	leo-dev-ex-add-skill-to-organization	i wrote a new skill, which plugin and role agent should own it?	list three uses of the SQL GROUP BY clause
+leo-dev-ex	leo-dev-ex-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
+leo-dev-ex	leo-dev-ex-command-to-skill-alias	convert the /leo-ship user command into a skill with an alias command	explain what a closure is in JavaScript
+leo-dev-ex	leo-dev-ex-find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
+leo-dev-ex	leo-dev-ex-fold-corpus-rules	fold this folder of rule docs into the owning skills as references	what is a prime number?
+leo-dev-ex	leo-dev-ex-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
+leo-dev-ex	leo-dev-ex-repo-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
+leo-dev-ex	leo-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
+leo-dev-ex	leo-dev-ex-skill-policy-exec-refactor	split this skill's policy from its execution commands, the policy/exec pattern	what does the git status command do?
+leo-librarian	leo-librarian-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
+leo-librarian	leo-librarian-docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
+leo-platform	leo-platform-backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?
+leo-platform	leo-platform-git-flow-release	rebase my feature branch and force-push it, then open a PR	name three primary colors
+leo-platform	leo-platform-merge-gate	this PR is about to be merged, give me a verdict: auto-merge, human review or stop?	what is the tallest mountain on earth?
+leo-platform	leo-platform-persisted-schema-migration	i need to rename a persisted key that the web app reads from DynamoDB rows, how do we ship it safely?	explain the difference between let and const
+leo-platform	leo-platform-pr-hygiene-gate	run the pre-PR hygiene gate before I open this PR	what rhymes with orange?
+leo-platform	leo-platform-preflight-checks	i am starting ticket ENG-123, run the preflight checks for overlapping work and stale base	how many ounces are in a pound?
+leo-platform	leo-platform-promote	open the promotion draft PR from the integration branch to main with a changelog	what is the plural of cactus?
+leo-platform	leo-platform-retarget-branch	my PR is CONFLICTING and needs rebasing, it is the upper PR of a stack	what is the speed of light?
+leo-platform	leo-platform-satellite-app-handoff	we are creating a new internal admin web app that the main app sends users to, set up addresses per stage	what is a palindrome?
+leo-platform	leo-platform-sst-stage-ops	this change removes a CloudFormation export, plan the two-wave removal	what is the square root of 144?
+leo-prodops	leo-prodops-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
+leo-prodops	leo-prodops-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
+leo-prodops	leo-prodops-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
+leo-prodops	leo-prodops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
+leo-prodops	leo-prodops-write-support-articles	write a support-center article so the inbox AI agent can auto-answer the recurring password-reset tickets	what is an adjective?
+leo-product	leo-product-design-canvas-spec	spec a canvas component for a pricing card before implementation: slots, props, variants	how many minutes are in a day?
+leo-product	leo-product-design-color-rules	migrate our hex palette to OKLCH and check APCA contrast in dark mode	what is the capital of Japan?
+leo-product	leo-product-design-reviewer-critique-review	give me a UI review and score of this checkout screen, is it ready?	what is 7 times 8?
+leo-product	leo-product-design-typography-rules	pick a type scale and fix line length and leading for our blog text	name the days of the week in French
+leo-product	leo-product-design-ui-copy-rules	review the UI copy on this settings page and fix the tone, in Italian	what is the chemical symbol for gold?
+leo-product	leo-product-design-ui-motion-rules	this drawer animation feels off, review easing, duration and reduced motion	what is a noun?
+leo-product	leo-product-design-ui-prototype-design	prototype a dashboard page from these meeting notes with A/B/C variants to vote on	how far is the moon?
+leo-product	leo-product-design-user-journey-flow-design	design the user journey flow for onboarding with states and edge cases before any code	what does CPU stand for?
+leo-product	leo-product-design-ux-rules	review this add/edit/remove entity form for empty states, validation and destructive action patterns	who painted the Mona Lisa?
+leo-product	leo-product-design-visual-foundations-rules	this screen looks off, audit hierarchy, spacing and radii	how many continents are there?
+leo-product	leo-product-eng-app-routing-rules	add a new route with a layout guard in our TanStack Router code-based route tree	what is the opposite of hot?
+leo-product	leo-product-eng-better-auth	implement email and password sign-in with two-factor using Better Auth	what is the currency of Canada?
+leo-product	leo-product-eng-coder-spec-driven	implement this backend feature as a coder subagent, spec first, then verify	how many legs does a spider have?
+leo-product	leo-product-eng-coding-principles	should I add a new abstraction and a config flag for this? review the scope of my change	what is the smallest prime number?
+leo-product	leo-product-eng-ddd-cqrs-backend	add a command handler and repository to our DDD/CQRS invoices module	what is the longest river in Africa?
+leo-product	leo-product-eng-email	build a React email template and send it with Resend with webhook retries	what is a synonym for happy?
+leo-product	leo-product-eng-extract-components	extract the duplicated UI into reusable components and design tokens	what color do you get mixing blue and yellow?
+leo-product	leo-product-eng-frontend-api-layer	write a TanStack Query hook with cache keys and an optimistic mutation toast	what is the first letter of the Greek alphabet?
+leo-product	leo-product-eng-frontend-craft-rules	review this long list component for speed, layout shift and touch access	what is 100 divided by 4?
+leo-product	leo-product-eng-react-component-rules	write a React 19 TypeScript Tailwind component with a container/presentational split	what is the plural of mouse?
+leo-product	leo-product-eng-reviewer-convention-audit	audit the current git diff against our committed conventions and report violations	name an animal that lives in the Arctic
+leo-product	leo-product-eng-reviewer-frontend-load-speed	review this screen for perceived speed: loading states, prefetching, optimistic updates	what is the largest ocean?
+leo-product	leo-product-eng-scaffold-backend-module	scaffold a new backend module called billing with gen:module	what is the square of 9?
+leo-product	leo-product-eng-security-rules	review this endpoint that loads a record for a caller for ownership checks and CORS headers	which planet is called the red planet?
+leo-product	leo-product-eng-serverless-backend	write a Lambda entry point with a Hono route and a DynamoDB repository using query not scan	what is the opposite of up?
+leo-product	leo-product-eng-storybook-rules	write Storybook stories for this component with a shadcn wrapper and test providers	what is a verb?
+leo-product	leo-product-eng-typescript-rules	review this TypeScript for comment style, money fields and enum-like unions	how many seconds in an hour?
+leo-product	leo-product-pm-create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
+leo-product	leo-product-pm-email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
+leo-product	leo-product-pm-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
+leo-product	leo-product-pm-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
+leo-product	leo-product-pm-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
+leo-product	leo-product-pm-reviewer	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
+leo-qa	leo-qa-ci-failure-fixer	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
+leo-qa	leo-qa-debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
+leo-qa	leo-qa-journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
+leo-qa	leo-qa-pre-launch-sweep	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies
+leo-qa	leo-qa-sign-off	sign off this PR before shipping to prod: is it tested and safe to release?	what is the largest country by area?
+leo-qa	leo-qa-test-architecture-rules	restructure these vitest tests: choose the right layer and fix the mocks and spies	what is the plural of child?
+leo-qa	leo-qa-test-suite-audit	our test suite is slow and flaky, audit it and speed up CI	what is the capital of Peru?
+leo-security	leo-security-pre-launch-sweep	do a security sweep before ship: ownership checks, headers, personal data in logs, dependencies	what is the opposite of big?
+leo-security	leo-security-sign-off	sign off this release for security before shipping to prod	how many sides does a hexagon have?
+leo-soft-skills	leo-soft-skills-create-slides-artifact	make a slide deck about our Q3 results as a Claude artifact	what is the capital of Chile?
+leo-soft-skills	leo-soft-skills-dev-servers	start the dev servers and Storybook for this worktree	what is 12 times 12?
+leo-soft-skills	leo-soft-skills-feature-map	we are starting work in this repo, is there a feature map? map the codebase	what is the plural of leaf?
+leo-soft-skills	leo-soft-skills-handoff	write a handoff note for a teammate taking over this work	what is the opposite of early?
+leo-soft-skills	leo-soft-skills-manager-onboard	the leo-ctpo is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
+leo-soft-skills	leo-soft-skills-manager-playbook	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
+leo-soft-skills	leo-soft-skills-whats-next	what is next? where do things stand?	what is 20 percent of 50?
+leo-soft-skills	leo-soft-skills-write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
