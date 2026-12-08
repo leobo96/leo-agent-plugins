@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0: security rules move to leo-product
+`leo-security-rules` is now `leo-product-eng-security-rules` in `leo-product` (0.3.0), because coders write against it. `leo-security` (0.1.1) keeps the independent pre-launch sweep and sign-off gate.
+
 ## 0.2.0: Osmani-derived rules, agent-budget fix, doubt step, doc-drift check
 `leo-guardians`, `leo-constitution`, `leo-librarian`, `leo-soft-skills`, `leo-ctpo`, `leo-product`, `leo-qa` and `leo-platform` go to 0.2.0 so installed copies refresh (a same-version plugin is not re-fetched). Changes: the agent budget is asked before any subagent dispatch, research included; edit-time suppression guard hook; doubt-before-a-decision in `subagents.md`; engineering decision records and the git-order drift check in the librarian; observability and DynamoDB/Lambda performance references; idempotency, mutation-probe, debugging, browser-untrusted-content and plan-slicing rules. `leo-security` stays at 0.1.0 (new plugin).
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-security-rules — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-product-eng-security-rules — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-security-rules"
+SKILL="leo-product-eng-security-rules"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

@@ -44,7 +44,7 @@
       "name": "leo-product",
       "source": "./plugins/leo-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "leo-prodops",
@@ -61,8 +61,8 @@
     {
       "name": "leo-security",
       "source": "./plugins/leo-security",
-      "description": "Security skills: engineering security rules (threat model, resource ownership, personal data, headers), pre-launch security sweep, independent security sign-off gate before shipping.",
-      "version": "0.1.0"
+      "description": "Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.",
+      "version": "0.1.1"
     },
     {
       "name": "leo-platform",

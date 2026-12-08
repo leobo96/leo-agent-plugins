@@ -22,9 +22,9 @@ Sweeps a change or release against a security ship bar and hands what code readi
 ## Lanes (details and hunt lists in `references/lanes.md`)
 | Lane | Question | Owning skill for deep fixes |
 |---|---|---|
-| Ownership | Does every record load by a request id compare its owner with the session? | `leo-security-rules` |
-| Headers, CORS, errors | What is really set, on the deployed stage? | `leo-security-rules` |
-| Personal data and telemetry | Where does personal data go: logs, error context, analytics, vendors, exports? | `leo-security-rules` |
+| Ownership | Does every record load by a request id compare its owner with the session? | `leo-product-eng-security-rules` |
+| Headers, CORS, errors | What is really set, on the deployed stage? | `leo-product-eng-security-rules` |
+| Personal data and telemetry | Where does personal data go: logs, error context, analytics, vendors, exports? | `leo-product-eng-security-rules` |
 | Dependencies and secrets | New packages, install scripts, audit, secrets in the diff or history | `leo-prodops-triage-dependabot` |
 | Integrations | Webhook verify-first, dedupe, idempotency keys, no payloads in logs | the repo's integrations checklist |
 | Auth surface | Rate limits, session cookie flags, trusted origins | `leo-product-eng-better-auth` |

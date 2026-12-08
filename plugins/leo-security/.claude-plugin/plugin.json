@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-security",
-  "version": "0.1.0",
-  "description": "Security skills: engineering security rules (threat model, resource ownership, personal data, headers), pre-launch security sweep, independent security sign-off gate before shipping.",
+  "version": "0.1.1",
+  "description": "Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.",
   "author": {
     "name": "Leo"
   },

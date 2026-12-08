@@ -7,13 +7,13 @@ disable-model-invocation: true
 
 # Security sign-off gate
 
-Independent security verification that runs before `leo-platform-ship` merges a security-relevant PR to prod. Security does not write code: it verifies that the coder's change was checked against `leo-security-rules` and that nothing in it is unsafe to release. It checks what `leo-qa-sign-off` does not and never repeats QA's items (tests, layers, CI, typecheck).
+Independent security verification that runs before `leo-platform-ship` merges a security-relevant PR to prod. Security does not write code: it verifies that the coder's change was checked against `leo-product-eng-security-rules` and that nothing in it is unsafe to release. It checks what `leo-qa-sign-off` does not and never repeats QA's items (tests, layers, CI, typecheck).
 
 ## When it is required
 The change touches auth or sessions, a handler or view that loads a record by an id, stored or sent personal data, headers or CORS, a vendor integration or webhook, or adds or upgrades a dependency. A change that touches none of these is signed off as "not applicable" in one line.
 
 ## Role
-Independent of the coder. The coder follows `leo-security-rules` while writing; security verifies from the diff and, where the sweep says so, from a deployed stage.
+Independent of the coder. The coder follows `leo-product-eng-security-rules` while writing; security verifies from the diff and, where the sweep says so, from a deployed stage.
 
 ## Sign-off checklist
 1. **Ownership:** each handler, listener or view that loads by an id compares its owner with the caller from the session; a denied test exists for each.
