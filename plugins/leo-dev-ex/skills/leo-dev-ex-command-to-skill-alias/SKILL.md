@@ -122,4 +122,4 @@ Skills that are agent-only (no command alias): `leo-platform-preflight-checks`, 
 
 ## Commands that stay as commands (no skill)
 
-`leo-install-prerequisites` — these are user-invoked-only and have no corresponding skill, so they remain commands without aliases.
+None today: every command in `plugins/leo-admin-commands/commands/` is an alias. A user-invoked-only command with no corresponding skill would stay a command without an alias and be listed here.

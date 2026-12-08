@@ -1,6 +1,6 @@
 # Bootstrap execution
 
-Command mechanics behind the `leo-install-prerequisites` policy. `SKILL.md` carries the procedure and rules; this file carries the exact shell invocations.
+Command mechanics behind the prerequisite installer in `scripts/setup/leo-setup.py`. `scripts/setup/SKILL.md` carries the procedure and rules; this file carries the exact shell invocations.
 
 ## Prereqs list
 
