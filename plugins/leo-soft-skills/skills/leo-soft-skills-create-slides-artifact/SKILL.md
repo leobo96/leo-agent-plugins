@@ -28,19 +28,25 @@ Build a deck from the Slides artifact type. The repo's design system decides eve
 Copy the font files the README lists into the deck with the install entries, and record the system in the index. A system that serves no tokens file still installs its font. Say which menus (Theme, colour pickers) will not list tokens.
 
 ## 4. Plan the outline
-- Open with the main idea the audience must hold, not with background.
-- One slide per role, topic or decision; one idea per slide; at most five items in a list.
+Read `references/clarity-presentation-design.md` and `references/storytelling-agent-slides.md` first.
+- Answer the audience questions before any slide: who, the one main message, three to five supporting points, the action wanted.
+- Open with the main idea the audience must hold, not with background. Order the story with the Pyramid Principle or SCQA.
+- Every content slide title is an action title: a complete sentence stating the so what, never a topic label.
+- One slide per role, topic or decision; one idea per slide; at most five items in a list. Prefer an assertion with visual evidence to bullets.
 - Put long tables near the end and split any that would pass 824 px of height.
 
 ## 5. Write and publish
 1. Index first, with the full slide order, then the shared stylesheet and the cover, in one publish.
 2. Remaining slides in batches of three to five per publish, in order.
-3. Every colour, radius and weight comes from the design system. No off-palette accent, no shadow where the system says flat, no serif where the system reserves it.
+3. Pick layouts from `references/layout-presentation-design.md` (full statement, split, metrics, section divider): impact comes from scale, with four levels of text contrast. Its example colours and font are ignored. Every colour, radius and weight comes from the design system. No off-palette accent, no shadow where the system says flat, no serif where the system reserves it.
 4. Give each role, actor or concept slide one illustration: a flat inline SVG tile in the design system's palette, pinned top right, drawn from the role's job (a hub for a router, a checklist for a PRD, a magnifier for a reviewer). Recipe and limits in `references/illustrations.md`. Illustrations never carry text or data.
 5. Small changes later: edit the file and republish in the same response.
 
 ## 6. Check
-Preview only with a browser tool the type allows. Without one, estimate the height of each dense slide and say the deck was not rendered.
+1. Critique pass before the report: run the deck against `references/common-mistakes-agent-slides.md` and the sanity check at the end of the storytelling reference. Fix topic titles, walls of text and more than one message per slide, then republish.
+2. Preview only with a browser tool the type allows. Without one, estimate the height of each dense slide and say the deck was not rendered.
+
+Sources and licences of the vendored references: `NOTICE.md`.
 
 ## Report
 - The link, and that it is private until shared.
