@@ -67,6 +67,15 @@ check "a dry run enables nothing locally" "$(jq -r '.enabledPlugins | length' "$
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >/dev/null
 check "apply enables every leo-local plugin in settings.local.json" "$(jq -r '.enabledPlugins["leo-guardians@leo-local"]' "$R/.claude/settings.local.json")" "true"
 check "apply keeps other settings.local.json content" "$(jq -r '.theme + (.enabledPlugins["other@x"]|tostring)' "$R/.claude/settings.local.json")" "xtrue"
+GH="$WORK/global-home"; mkdir -p "$GH/.claude"; UB="$(python3 -m site --user-base)"; echo '{"model":"opus","keep":1}' > "$GH/.claude/settings.json"
+HOME="$GH" PYTHONUSERBASE="$UB" python3 "$SETUP" apply --root "$R" --dry-run --global-settings | jq -e '.globalSettingsLog | map(test("CHANGE")) | any' >/dev/null
+check "a dry run leaves the global settings alone" "$(jq -r '.model' "$GH/.claude/settings.json")" "opus"
+HOME="$GH" PYTHONUSERBASE="$UB" python3 "$SETUP" apply --root "$R" --global-settings >/dev/null
+check "--global-settings sets leo-ctpo as the default agent" "$(jq -r '.agent' "$GH/.claude/settings.json")" "leo-ctpo"
+check "--global-settings keeps unrelated global keys" "$(jq -r '.keep' "$GH/.claude/settings.json")" "1"
+HOME="$GH" PYTHONUSERBASE="$UB" python3 "$SETUP" apply --root "$R" >/dev/null; rm -f "$GH/.claude/settings.json"
+HOME="$GH" PYTHONUSERBASE="$UB" python3 "$SETUP" apply --root "$R" >/dev/null
+check "apply without the flag never creates global settings" "$(test -f "$GH/.claude/settings.json" && echo yes || echo no)" "no"
 check "a rescan has nothing left to enable" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.pluginsNotEnabledLocally | length')" "0"
 check "a feature map marked n/a is not reported missing" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.state')" "n/a"
 python3 "$SETUP" apply --root "$R" --set "Feature map=.docs/agents/feature-map.md" >/dev/null
