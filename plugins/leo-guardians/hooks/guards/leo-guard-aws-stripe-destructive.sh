@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Asks before destructive aws verbs and Stripe live-mode/write calls (settings allow aws:* and stripe:* wholesale).
-cmd=$(jq -r '.tool_input.command // empty')
+. "$(dirname "$0")/../leo-lib.sh"
+cmd=$(leo_hook_command "$(cat)")
 sq="'"
 flag="( +--[a-z-]+([ =](\"[^\"]*\"|${sq}[^${sq}]*${sq}|[^ ]+))?)*" # flags may be boolean or take a value
 start='(^|[;&|] *)'

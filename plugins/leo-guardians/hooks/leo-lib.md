@@ -8,7 +8,8 @@ Fires on nothing directly; sourced by:
 
 ## Provided functions
 
-- `leo_claude_md <root>` — paths of `CLAUDE.md` / `.claude/CLAUDE.md` under a root
+- `leo_instruction_files <root>` — paths of `AGENTS.md`, `CLAUDE.md` and `.claude/CLAUDE.md` under a root, in that order, a symlinked duplicate listed once (`leo_claude_md` is an alias)
+- `leo_hook_field <json> <jq path>` — value at a path of the hook input JSON, empty and exit 0 on absent or malformed input; `leo_hook_command`, `leo_hook_file_path` and `leo_hook_cwd` wrap the common paths (see `leo-guard-contract.md`)
 - `leo_root` — git toplevel of cwd, else `$CLAUDE_PROJECT_DIR` / `$PWD`
 - `leo_repo_value <Key> [root]` — value of `- **Key:** value` under `## Orchestrator`, else the key in `.claude/repo-values.json` (trailing `(note)` ignored)
 - `leo_repo_token <Key> [root]` — first backticked token of the value, else its first word

@@ -4,8 +4,8 @@
 # The pushed SHA comes from git's own "old..new  src -> dst" output line, because the session cwd
 # is often a different checkout than the one pushed (git -C <worktree> push, with the path in a shell variable).
 input=$(cat)
-printf '%s' "$input" | jq -r '.tool_input.command // empty' | grep -Eq '(^|[;&| ]) *git( +-C +[^ ]+)? +push( |$)' || exit 0
-cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
+leo_hook_command "$input" | grep -Eq '(^|[;&| ]) *git( +-C +[^ ]+)? +push( |$)' || exit 0
+cwd=$(leo_hook_cwd "$input")
 [ -n "$cwd" ] || exit 0
 
 output=$(printf '%s' "$input" | jq -r '[.tool_response.stdout?, .tool_response.stderr?, (.tool_response | strings)] | map(select(. != null)) | join("\n")' 2>/dev/null)

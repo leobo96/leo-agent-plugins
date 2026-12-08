@@ -2,8 +2,8 @@
 # Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or commit -n) on commit/push (skips the type-check hook).
 . "$(dirname "$0")/../leo-lib.sh"
 input=$(cat)
-cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
-cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
+cmd=$(leo_hook_command "$input")
+cwd=$(leo_hook_cwd "$input")
 git_re='git( +(-C +[^ ]+|-c +[^ ]+))*'
 
 block() {

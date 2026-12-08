@@ -1,7 +1,8 @@
 #!/bin/bash
 # Blocks `gh pr merge` while the PR's CI checks are pending or failing.
 # Bypass only when Leo says to skip CI: append `# skip-ci-gate` to the command.
-cmd=$(jq -r '.tool_input.command // empty' 2>/dev/null)
+. "$(dirname "$0")/../leo-lib.sh"
+cmd=$(leo_hook_command "$(cat)")
 case "$cmd" in
   *"gh pr merge"*) ;;
   *) exit 0 ;;

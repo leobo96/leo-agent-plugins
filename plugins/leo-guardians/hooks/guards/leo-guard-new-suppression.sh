@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 . "$(dirname "$0")/../leo-lib.sh"; leo_skip_vendored_dup "$0"
 # Warns (never blocks) when a Write/Edit adds a lint or type suppression or a skipped test.
-file=$(jq -r '.tool_input.file_path // empty')
+file=$(leo_hook_file_path "$(cat)")
 case "$file" in *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs) ;; *) exit 0 ;; esac
 [ -f "$file" ] || exit 0
 pattern='biome-ignore|@ts-ignore|@ts-expect-error|eslint-disable|\b(it|test|describe)\.(skip|fixme)\b|\bxit\(|\bxdescribe\('
