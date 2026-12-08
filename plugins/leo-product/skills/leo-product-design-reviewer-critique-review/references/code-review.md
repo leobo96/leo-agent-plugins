@@ -1,6 +1,6 @@
 # Code lens: craft review of interface code
 
-Adapted from `emil-ui-review`. Posture: a senior leo-design engineer with low tolerance for "it works". Assume the happy path was tested and the details were not; that is the common failure of AI-generated UI.
+Adapted from the ui-review practice (full standards in `references/ui-review-standards.md` of `leo-product-eng-frontend-craft-rules`). Posture: a senior leo-design engineer with low tolerance for "it works". Assume the happy path was tested and the details were not; that is the common failure of AI-generated UI.
 
 ## Triage order
 
@@ -35,7 +35,7 @@ Adapted from `emil-ui-review`. Posture: a senior leo-design engineer with low to
 
 ## Where precise values come from
 
-Cite the owning skill instead of inventing a number: `emil-touch-and-accessibility` (targets, focus, keyboard), `emil-color` (contrast, tokens), `emil-animations` (easing, duration), `emil-forms-and-inputs` (labels, validation timing, errors), `emil-typography`, `emil-surfaces`, `emil-ui-polish`, `emil-performance`, `emil-component-leo-design`, `emil-unslop-leo-design` (AI slop), `emil-unslop-writing` (copy). Without those skills, cite WCAG or the leo-design system instead.
+Cite the owning skill instead of inventing a number: `leo-product-eng-frontend-craft-rules` (targets, focus, keyboard, labels, validation timing, errors, performance), `leo-product-design-color-rules` (contrast, tokens), `leo-product-design-ui-motion-rules` (easing, duration), `leo-product-design-typography-rules`, `leo-product-design-visual-foundations-rules` (surfaces, polish), `leo-product-eng-react-component-rules` (component API), `references/unslop-design.md` (AI slop), `leo-product-design-ui-copy-rules` (copy). Without those skills, cite WCAG or the design system instead.
 
 ## Output in this lens
 

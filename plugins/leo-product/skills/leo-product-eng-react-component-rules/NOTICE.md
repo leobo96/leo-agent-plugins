@@ -1,0 +1,1 @@
+Vendored and consolidated from the emil-* skills, which carry Emil Kowalski's design-engineering practice (https://emilkowal.ski). Reference files under references/ are copies with cross-skill names rewritten to this plugin's skills; SKILL.md is a rewrite that routes to them. Applies to references/component-api.md and references/component-api-implementation.md.

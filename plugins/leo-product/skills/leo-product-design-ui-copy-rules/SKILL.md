@@ -18,3 +18,15 @@ description: Use when writing or reviewing user-facing copy, translation/glossar
 - **For a NEW leo-design under discussion** (options, layouts), build one canvas artifact with an artboard per option, never ASCII mockups.
 - **For changes already implemented**, review the running UI: hover, focus, viewport resizing, sibling stories. Compare against the canvas spec, not memory.
 - **Screenshot only when an image is asked for** or for a PR attachment; otherwise link the running Storybook.
+
+## Plain voice (no AI tells)
+Run this pass over UI copy, release notes, docs and commit messages. Full word lists and the voice half are in `references/unslop-writing.md`.
+- **Plain word over model word:** use, help, show, improve. Not leverage, facilitate, showcase, enhance, seamless, robust.
+- **Say "is" and "has"**, not "serves as", "boasts", "offers".
+- **Delete filler and trailing clauses:** "in order to" becomes "to"; cut ", ensuring reliability" style endings.
+- **No "not just X, but Y".** State Y. Break the compulsive rule of three: count the real items.
+- **Name the actor; hedge once at most.** "The compiler validates queries", not "queries are validated".
+- **Say what it does, not how it feels.** Replace a feeling with the mechanism or the number.
+- **No chatbot residue** ("Great question", "I hope this helps"), no decorative emojis, sentence-case headings.
+- **Then put a voice back:** vary rhythm, be specific, one real reaction where it fits. Clean-but-voiceless is its own tell.
+- Typography in rendered UI copy stays typographic (curly quotes, real dashes); straight quotes belong to source prose such as commit messages and docs source.

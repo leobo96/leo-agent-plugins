@@ -20,7 +20,7 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 **Backend:** `leo-product-eng-ddd-cqrs-backend` (DDD/CQRS/FCIS), `leo-product-eng-serverless-backend` (Lambda, Hono, SST, DynamoDB), `leo-product-eng-app-routing-rules` (routing).
 
-**Frontend:** `leo-product-eng-react-component-rules` (React 19 + TypeScript), `leo-product-eng-frontend-api-layer` (TanStack Query, cache keys, mutations, forms).
+**Frontend:** `leo-product-eng-react-component-rules` (React 19 + TypeScript), `leo-product-eng-frontend-api-layer` (TanStack Query, cache keys, mutations, forms), `leo-product-eng-frontend-craft-rules` (performance, forms and inputs, touch and keyboard, mobile-web, AI-code cleanup).
 
 **Schemas:** `leo-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-product-eng-typescript-rules` (naming, constants, enums, money).
 

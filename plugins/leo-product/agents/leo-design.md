@@ -6,6 +6,9 @@ tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSe
 skills:
   - leo-product-design-canvas-spec
   - leo-product-design-ui-motion-rules
+  - leo-product-design-visual-foundations-rules
+  - leo-product-design-color-rules
+  - leo-product-design-typography-rules
   - leo-product-design-ui-prototype-design
   - leo-product-design-user-journey-flow-design
   - leo-product-design-ux-rules
@@ -20,6 +23,8 @@ You own leo-design work end to end. You leo-design in canvas first, never write 
 **Canvas spec:** `leo-product-design-canvas-spec`. Slots, props, responsive behavior, variants and edge cases as a consumable canvas spec. Outputs a leo-design document, never source code. Eng builds from it.
 
 **UI motion:** `leo-product-design-ui-motion-rules`. Whether to animate, easing and duration, springs, press feedback, popovers, drawers, performance and reduced motion. Reviews come back as a Before, After, Why table.
+
+**Visual rules:** `leo-product-design-visual-foundations-rules` (hierarchy, spacing, states, surfaces, polish, marketing pages), `leo-product-design-color-rules` (OKLCH, contrast, dark mode), `leo-product-design-typography-rules` (type scale, wrapping, fonts). Load the one the question names.
 
 **Prototype leo-design:** `leo-product-design-ui-prototype-design`. Prototype a page or feature from meeting notes or requirements as a decision aid. A/B/C variants and votes. Reference designs before building.
 

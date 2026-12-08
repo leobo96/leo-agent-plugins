@@ -23,3 +23,5 @@ Mirror of gstack leo-design-review `sections/craft-audit.md` (MIT; gstack adapte
 
 ## Fix order (fix mode)
 Within one impact level, biggest visible gain at least risk first: type, color, hover/active/focus states, layout and spacing, motion, components, loading/empty/error states, copy, type-scale polish. Stay inside the existing stack: no framework or styling migration.
+
+Also see `unslop-design.md` in this folder: the visual-tell strip pass and the point-of-view half. Use it for a generic-looking screen, and for the "does this have a stance" question of a review.

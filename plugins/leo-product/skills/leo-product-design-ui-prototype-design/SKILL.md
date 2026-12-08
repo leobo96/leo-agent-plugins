@@ -120,3 +120,11 @@ When the team must pick between variants, run the vote loop in `references/vote-
 ## Also covers
 - **Design references:** When asked for reference designs for a UI element or screen: read `references/design-refs.md`.
 - **Reference-first research method:** When designing new screens, redesigns or landing pages from references: read `references/research-method.md`.
+## Live variants in code (interaction and feel)
+A canvas settles layout and requirements. When the open question is how an interaction *feels*, or two ideas must be compared on real product data, build live variants behind a picker instead. Method and phases: `references/variant-picker.md`; picker markup `references/variant-picker-harness.md`; numbers on live sliders `references/variant-controls.md`; mixing parts of variants `references/variant-mix.md`.
+- **Never touch production code while exploring.** Variants live in a throwaway directory nothing imports.
+- **Real materials, worst content:** real tokens and components, the longest name, forty rows, the empty state.
+- **Diverge on a named axis** (layout, density, personality, motion, interaction model). Three tints of one idea waste the picker; default 3 variants, max 5.
+- **Every variant fully works.** No dead buttons, no placeholder text.
+- **The output is a decision:** chosen values and rejected options written down, then the surface deleted. Rejections are the part that saves the next discussion.
+- Already decided and want one thing built? Skip this and build it.

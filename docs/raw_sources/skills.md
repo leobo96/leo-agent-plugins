@@ -13,6 +13,9 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-product-design-canvas-spec` | leo-product | leo-design |
 | `leo-product-design-ui-motion-rules` | leo-product | leo-design |
 | `leo-product-design-ui-prototype-design` | leo-product | leo-design |
+| `leo-product-design-visual-foundations-rules` | leo-product | leo-design |
+| `leo-product-design-color-rules` | leo-product | leo-design |
+| `leo-product-design-typography-rules` | leo-product | leo-design |
 | `leo-product-design-user-journey-flow-design` | leo-product | leo-design |
 | `leo-product-design-ux-rules` | leo-product | leo-design |
 | `leo-product-design-reviewer-critique-review` | leo-product | leo-design-reviewer |
@@ -21,6 +24,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-product-eng-serverless-backend` | leo-product | leo-eng |
 | `leo-product-eng-frontend-api-layer` | leo-product | leo-eng |
 | `leo-product-eng-react-component-rules` | leo-product | leo-eng |
+| `leo-product-eng-frontend-craft-rules` | leo-product | leo-eng |
 | `leo-product-eng-app-routing-rules` | leo-product | leo-eng |
 | `leo-product-eng-typescript-rules` | leo-product | leo-eng |
 | `leo-product-eng-zod-schema-rules` | leo-product | leo-eng |
@@ -37,6 +41,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-qa-test-architecture-rules` | leo-qa | QA |
 | `leo-qa-test-suite-audit` | leo-qa | QA |
 | `leo-qa-sign-off` | leo-qa | QA |
+| `leo-qa-pre-launch-sweep` | leo-qa | QA |
 | `leo-dev-ex-analytics-tracking-audit` | leo-dev-ex | DevEx |
 | `leo-prodops-hotfix` | leo-prodops | Product Ops |
 | `leo-prodops-nonprod-error-triage` | leo-prodops | Product Ops |
@@ -91,6 +96,7 @@ Commands that stay as commands (user-invoked, no skill counterpart): `leo-instal
 - **Superpowers fallback:** `leo-constitution-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
 - **Coders:** `leo-product-eng-coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
 - **Feature work:** `leo-product-design-ui-prototype-design` (after `leo-product-pm-idea-to-prd`, before `leo-product-pm-prd-to-tracker-work`).
+- **Craft rules (vendored from the emil-* skills, Emil Kowalski's design-engineering practice):** `leo-product-eng-frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `leo-product-design-visual-foundations-rules` (hierarchy, spacing, states, surfaces, polish, marketing pages), `leo-product-design-color-rules`, `leo-product-design-typography-rules`, `leo-qa-pre-launch-sweep` (QA). Merged into existing skills as references: component API into `leo-product-eng-react-component-rules`, animation guide into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules`, live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`.
 - **Design references:** `leo-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
 - **Wiki curation:** `leo-librarian-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `leo-curate-wiki`; governed by `leo-librarian-docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
 - **Ported from `~/.claude`:** `leo-product-eng-extract-components` (extract, set up and audit a component library; long detail in references); the `leo-soft-skills-manager-onboard` skill (in `leo-soft-skills`) layers a personal orchestrator on a repo's own one.

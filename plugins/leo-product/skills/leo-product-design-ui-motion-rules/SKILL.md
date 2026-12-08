@@ -53,4 +53,6 @@ Answer a UI review with one markdown table, one row per issue:
 | `ease-in` on a dropdown | custom ease-out | Ease-in feels sluggish |
 
 ## References
-- `references/gestures-springs-materials.md`: springs and interruptibility, drag, momentum, velocity handoff, rubber-banding, materials and depth, typography, the eight foundations.
+- `references/gestures-springs-materials.md`: springs and interruptibility, drag, momentum, velocity handoff, rubber-banding, materials and depth, typography, the eight foundations.- `references/animation-guide.md`: the full decision guide (when to animate, easing, duration, enter and exit, performance, reduced motion), with worked examples for modals, popovers, drawers, toasts and buttons.
+- `references/animation-patterns.md`: component-by-component patterns. `references/animation-techniques.md`: implementation techniques (CSS, WAAPI, Motion, clip-path, stagger).
+- Sibling: `leo-product-design-visual-foundations-rules` (finishing details such as hit areas and layout shift), `leo-product-eng-frontend-craft-rules` (animation performance in React renders).

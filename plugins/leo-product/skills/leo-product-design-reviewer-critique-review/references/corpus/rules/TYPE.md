@@ -47,7 +47,7 @@ Why: smaller text is unreadable and triggers zoom.
 Check: R. Smallest size on 390 boards, from source or computed style, confirmed on the screenshot. The size the board renders at its own width counts; a size set only by a touch-device media query is not drawn and not scored.
 Severity: P1 under 12px.
 Fix: raise the size.
-Source: emil-touch-and-accessibility.
+Source: leo-product-eng-frontend-craft-rules.
 
 ## TYPE-005 Numbers align
 Rule: amounts and figures in columns use tabular numerals and a consistent decimal format.

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: emil-* skills vendored as frontend and design craft rules
+The 18 `emil-*` skills (Emil Kowalski's design-engineering practice) are consolidated into the existing structure, credited in each skill's `NOTICE.md`. New skills: `leo-product-eng-frontend-craft-rules`, `leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules`, `leo-product-design-typography-rules`, `leo-qa-pre-launch-sweep`. Merged as references: component API into `leo-product-eng-react-component-rules`, animation guide, patterns and techniques into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules` (with a short plain-voice section), the live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`. `leo-design` and `leo-eng` preload the new skills; stale `emil-*` names in the critique review's code lens now point to the plugin's skills.
+
 ## Unreleased: new leo-soft-skills plugin
 `leo-manager-onboard`, `leo-manager-playbook` and the four constitution soft skills (`leo-shared-core-agent-behavior-rules`, `leo-shared-core-engineer-roles`, `leo-shared-core-repo-concepts`, `leo-shared-core-superpowers-stand-ins`) moved into `plugins/leo-soft-skills/` — a soft-skills plugin outside the role hierarchy that every agent can rely on. `leo-constitution` is now infrastructure-only (hooks, bin, settings, biome-plugins, no skills). `leo-managing-agent` removed. <!-- renames-skip -->
 

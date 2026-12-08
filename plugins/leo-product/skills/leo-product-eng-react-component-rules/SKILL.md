@@ -35,3 +35,5 @@ Assumes TypeScript, React 19 (compiler on), Tailwind, react-hook-form + zod. Det
 - `references/react19-and-traps.md`: react-hook-form render-lag trap, debugging UI/layout bugs.
 - Sibling skills: `leo-product-eng-zod-schema-rules` (schema shapes), `leo-product-eng-frontend-api-layer` (queries, mutations, optimistic updates, toasts), `leo-product-eng-storybook-rules` (stories), `leo-product-design-ui-copy-rules` (copy), `leo-product-design-ux-rules` (interaction patterns).
 - `references/loading-states.md`: one loading state per surface (own markup with loading leaves), the `Loading` story, keeping it level with the loaded layout.
+- `references/component-api.md`: designing a component's public API, composition over configuration, compound components, controlled and uncontrolled state, slots, props that are hard to misuse. Working code in `references/component-api-implementation.md`.
+- Sibling: `leo-product-eng-frontend-craft-rules` (performance, forms, touch, mobile-web, AI-code cleanup).

@@ -32,7 +32,7 @@ explains why.
 3. Name concepts, not products, and keep the generic skills free of repo-specific values
    (`tests/cases/24` scans for product names; `tests/cases/26` checks the vocabulary).
 4. Add the skill to `docs/raw_sources/skills.md` (`tests/cases/20`).
-5. Run `bash tests/run.sh`. All 372 checks must pass.
+5. Run `bash tests/run.sh`. All 436 checks must pass.
 
 ## Changing a rule
 
