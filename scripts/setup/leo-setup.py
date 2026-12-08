@@ -87,6 +87,11 @@ def load_json(path: Path, default: Any) -> Any:
 # Orchestrator key parsing / writing
 # ---------------------------------------------------------------------------
 
+def _input_id(key: str) -> str:
+    """Widget id for a key; Textual ids allow only letters, digits, underscores and hyphens."""
+    return "input-" + re.sub(r"[^A-Za-z0-9_-]+", "-", key).strip("-").lower()
+
+
 ORCHESTRATOR_KEYS = [
     "Base branch",
     "Integration branch",
@@ -384,7 +389,7 @@ class KeysScreen(Screen):
         val = self.app.existing_keys.get(key, "")
         return Horizontal(
             Label(key, classes="key-label"),
-            Input(value=val, id=f"input-{key}"),
+            Input(value=val, id=_input_id(key)),
             classes="key-row",
         )
 
@@ -397,7 +402,7 @@ class KeysScreen(Screen):
         if event.button.id == "continue":
             # collect values
             for key in ORCHESTRATOR_KEYS:
-                inp = self.query_one(f"#input-{key}", Input)
+                inp = self.query_one(f"#{_input_id(key)}", Input)
                 self._existing_keys[key] = inp.value
             self.app.existing_keys = self._existing_keys
             self.app.push_screen(PrereqsScreen())
