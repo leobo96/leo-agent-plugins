@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-platform-merge-gate
+New skill `leo-platform-merge-gate` (adapted from the SFIAMMER `merge-gate`, credited in `NOTICE.md`): one verdict per PR, `AUTO-MERGE`, `HUMAN-REVIEW` or `STOP`, from the repo's vocabulary keys. `references/verdict.md` holds the ordered checks (green run on the head SHA, domain owners, evidence in the PR body), `references/merge-steps.md` the merge, landing proof and hand-off.
+
 ## 0.2.1: ship checks QA sign-off
 `leo-platform` (0.2.1): `leo-platform-ship` stops before the merge when a tier M or L change has no QA sign-off verdict, like the security gate.
 
