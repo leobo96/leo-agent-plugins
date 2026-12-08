@@ -162,12 +162,13 @@ def find_repo_root() -> Path:
 
 
 def find_instructions_file(root: Path) -> Path | None:
-    """AGENTS.md, else CLAUDE.md, else .claude/CLAUDE.md, else None."""
-    for name in ("AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md"):
-        p = root / name
-        if p.is_file():
+    """The first of AGENTS.md, CLAUDE.md, .claude/CLAUDE.md that holds Orchestrator keys (as the hooks read them),
+    else the first that exists, else None. A stub AGENTS.md beside a real CLAUDE.md must not hide its keys."""
+    found = [root / name for name in ("AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md") if (root / name).is_file()]
+    for p in found:
+        if parse_orchestrator_keys(p.read_text()):
             return p
-    return None
+    return found[0] if found else None
 
 
 find_claude_md = find_instructions_file
