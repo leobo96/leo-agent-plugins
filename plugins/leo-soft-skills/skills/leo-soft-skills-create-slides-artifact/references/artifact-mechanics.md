@@ -28,4 +28,9 @@ Commands and shapes for `leo-soft-skills-create-slides-artifact`. The type's own
 - A deck made without listing the design systems carried a made-up palette; always list first.
 - Colours given as oklch in the source need a hex conversion for slides; record that they are approximate.
 - Tables with long cells wrap; keep rows to one or two lines or split the slide.
+- Tables are native: they draw their own hairlines, so custom cell borders, `border-collapse` and cell `padding` are dropped or put text on the rule. Style only the `<table>` (font, colour), the header `color` and a flat `tr` background.
+- Dropped selectors and properties: `::marker`, attribute and `:is()` selectors, `font-feature-settings`, `text-transform` inside tables. Do not rely on them for the look.
+- Rewriting a deck from scratch over published files is refused until each file is read; when the user asked for the rewrite, list the paths in `overwrite_unread`. Delete the old local slide files first (copy them aside), so the file tool can create fresh ones.
+- A pinned illustration tile sits at top 128 to 408: keep full-width rows below y 440 on those slides, or they overlap it.
+- Check a tint against the page ground before using it on a chip: a very light info surface is nearly invisible on a near-white page; use the system's stronger tint for small shapes.
 - Inline colour styles survive a stylesheet change; search the slide files for the old hexes after restyling.

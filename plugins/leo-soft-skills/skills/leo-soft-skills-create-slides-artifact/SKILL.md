@@ -38,13 +38,13 @@ Read `references/clarity-presentation-design.md` and `references/storytelling-ag
 ## 5. Write and publish
 1. Index first, with the full slide order, then the shared stylesheet and the cover, in one publish.
 2. Remaining slides in batches of three to five per publish, in order.
-3. Pick layouts from `references/layout-presentation-design.md` (full statement, split, metrics, section divider): impact comes from scale, with four levels of text contrast. Its example colours and font are ignored. Every colour, radius and weight comes from the design system. No off-palette accent, no shadow where the system says flat, no serif where the system reserves it.
+3. Pick layouts from `references/layout-presentation-design.md` (full statement, split, metrics, section divider): impact comes from scale, with four levels of text contrast. Its example colours and font are ignored. Every colour, radius and weight comes from the design system. No off-palette accent, no shadow where the system says flat, no serif where the system reserves it. Take the type roles, ink levels, radii and dark-ground rules from the system's tokens document (scale its sizes up for the 1920 px canvas), and keep dark grounds for the brand moments it names (cover, dividers) when it favours a quiet light ground.
 4. Give each role, actor or concept slide one illustration: a flat inline SVG tile in the design system's palette, pinned top right, drawn from the role's job (a hub for a router, a checklist for a PRD, a magnifier for a reviewer). Recipe and limits in `references/illustrations.md`. Illustrations never carry text or data.
 5. Small changes later: edit the file and republish in the same response.
 
 ## 6. Check
 1. Critique pass before the report: run the deck against `references/common-mistakes-agent-slides.md` and the sanity check at the end of the storytelling reference. Fix topic titles, walls of text and more than one message per slide, then republish.
-2. Preview only with a browser tool the type allows. Without one, estimate the height of each dense slide and say the deck was not rendered.
+2. Preview only with a browser tool the type allows; check the dense table slides and any slide with a pinned illustration. Without one, estimate the height of each dense slide and say the deck was not rendered.
 
 Sources and licences of the vendored references: `NOTICE.md`.
 
