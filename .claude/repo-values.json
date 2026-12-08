@@ -87,7 +87,7 @@
   "E2E audit layout": "n/a - plugins source repo",
   "Typecheck policy": "n/a - plugins source repo",
   "CI wait policy": "n/a - plugins source repo",
-  "Feature map": "n/a - plugins source repo",
+  "Feature map": ".docs/agents/feature-map.md",
   "Safe agent cap": "n/a - plugins source repo",
   "UI PR screenshot policy": "n/a - plugins source repo"
 }
