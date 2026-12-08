@@ -38,3 +38,13 @@ Three tiers. Pick the closest match; never split one domain's copy across tiers.
 - **Any turn that touches Storybook ends with the story links**, unprompted, as the last section, grouped by flow. Take ids from the live `/index.json`, not derived from titles (a rename changes the id), and note which stories appeared or disappeared.
 - **A screenshot-based visual review means before/after image pairs**, grouped 4-5 groups at a time, even at zero pixel diff. A pixel-diff gate sits beside the pairs as a badge, never in place of them. Crop each pair to the same box; publish images as artifact files, not data URIs. On the review page: red border on changed regions of the "after" image, one tab per group with arrow-key navigation, a per-pair approve control saved in local storage.
 - **For bulk before/after shots over hundreds of stories, mount many components in one throwaway (uncommitted) story** and shoot regions per component, instead of navigating story by story. Check that providers/decorators match first; fall back to per-story shots for components that don't compose.
+
+## Storybook workflows
+Read the matching reference before the task:
+- **Component lookup** (props, usage, reuse before building): `references/component-docs.md`
+- **Add Storybook** to a project without it: `references/storybook-init.md`
+- **Set up** preview and stories for real components: `references/storybook-setup.md`
+- **Upgrade** Storybook: `references/storybook-upgrade.md`
+- **Write or update stories** (states, play functions, mocks): `references/write-stories.md`
+- **Run story tests** with accessibility checks: `references/test-stories.md`
+- **Show components rendered** for review: `references/ui-review.md`
