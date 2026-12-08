@@ -66,3 +66,5 @@ Repo-specific defaults (module imports, schema nullability, spec location) live 
 - **New module, service or boundary:** read `references/design-it-twice.md` (second shape, eight red flags, scope challenge).
 
 - **Plan review (error and rescue map, threat model, async ordering, rollout, reversibility):** read `references/plan-review-lenses.md`.
+
+- **Error responses of an API, CLI or tool (eight-item contract, caps):** read `references/error-contract.md`.
