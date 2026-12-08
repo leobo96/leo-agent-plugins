@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: setup hook check reads the settings registration
+Since the guard hooks moved from the plugin's `hooks.json` to settings, `leo-setup.py`'s hook check reported `wired` whenever `leo-guardians` was enabled, even with no guard registered, and flagged a repo-level registration as a duplicate. It now reads the guards from `hooks.settings.json` and looks for them in `~/.claude/settings.json` and the repo's settings files: `wired` means every guard is registered somewhere, `missingHooks` lists the rest, and a duplicate is a guard registered in two files.
+
 ## Unreleased: marketplace renamed, Hermes manifests back, product hub routing, root feature map
 - The marketplace is now `leo-agent-plugins`, the repo's name; install with `<plugin>@leo-agent-plugins`.
 - Every plugin has its Hermes `plugin.json` at the plugin root again; `tests/cases/07` checks its name and version against `.claude-plugin/plugin.json`.

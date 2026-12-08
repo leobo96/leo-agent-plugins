@@ -21,7 +21,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, ScrollableContainer, Vertical
@@ -94,7 +94,32 @@ def enable_plugins_locally(root: Path, dry_run: bool) -> list[str]:
     return [f"{'would enable' if dry_run else 'enabled'} {key} in .claude/settings.local.json" for key in todo]
 
 
+HOOK_TEMPLATE = PLUGIN / "hooks" / "hooks.settings.json"
+GUARD_COMMAND = re.compile(r'([\w.-]+\.(?:sh|py))"?((?: [a-z][\w-]*)*)\s*$')
+
+
+def guard_ids(commands: Iterable[str]) -> set[str]:
+    """Name each guard by its script and arguments ("leo-prereqs.py gate"), so a registration matches whatever checkout path it resolved to."""
+    ids = set()
+    for command in commands:
+        match = GUARD_COMMAND.search(command or "")
+        if match:
+            ids.add(match.group(1) + match.group(2))
+    return ids
+
+
+def registered_guard_ids(path: Path) -> set[str]:
+    try:
+        settings = json.loads(path.read_text()) if path.is_file() else {}
+    except (OSError, ValueError):
+        return set()
+    groups = [group for event in (settings.get("hooks") or {}).values() if isinstance(event, list) for group in event if isinstance(group, dict)]
+    return guard_ids(hook.get("command", "") for group in groups for hook in group.get("hooks", []) if isinstance(hook, dict))
+
+
 def guardians_hook_status(root: Path) -> dict[str, Any]:
+    """Since the guard hooks are registered through settings (leo-install-settings.py --hooks), "wired" means every
+    guard in hooks.settings.json is registered at user or repo level, and a duplicate is a guard registered in two files."""
     import subprocess
 
     state = "missing"
@@ -105,13 +130,28 @@ def guardians_hook_status(root: Path) -> dict[str, Any]:
                 state = "enabled" if item.get("enabled") else "disabled"
     except (OSError, ValueError, subprocess.SubprocessError):
         state = "unknown"
-    duplicates = []
-    for name in ("settings.json", "settings.local.json"):
-        path = root / ".claude" / name
-        text = path.read_text() if path.is_file() else ""
-        if '"hooks"' in text and re.search(r"leo-guard-|leo-report-push-sha|leo-load-core|leo-prereqs\.py|\.agent-catalog/plugins/leo/", text):
-            duplicates.append(f".claude/{name}")
-    return {"leoGuardians": state, "duplicateHookEntries": duplicates, "wired": state == "enabled" and not duplicates}
+    wanted = registered_guard_ids(HOOK_TEMPLATE)
+    places = {
+        "~/.claude/settings.json": Path.home() / ".claude" / "settings.json",
+        ".claude/settings.json": root / ".claude" / "settings.json",
+        ".claude/settings.local.json": root / ".claude" / "settings.local.json",
+    }
+    seen: set[Path] = set()
+    found = {}
+    for label, path in places.items():  # run from the home folder, the repo's settings.json is the user one: count it once
+        if path.resolve() not in seen:
+            seen.add(path.resolve())
+            found[label] = registered_guard_ids(path) & wanted
+    registered = set().union(*found.values())
+    duplicates = [label for label, ids in found.items() if any(ids & other for name, other in found.items() if name != label)]
+    missing = sorted(wanted - registered)
+    return {
+        "leoGuardians": state,
+        "registeredIn": [label for label, ids in found.items() if ids],
+        "missingHooks": missing,
+        "duplicateHookEntries": duplicates,
+        "wired": bool(wanted) and not missing and not duplicates,
+    }
 
 
 def missing_plugins() -> list[str]:
@@ -695,8 +735,9 @@ class SummaryScreen(Screen):
         fmap = feature_map_status(self.app.root_path, self.app.existing_keys)
         lines.append(f"Feature map: {fmap['state']} ({fmap['path']})" + ("; ask an agent to build it with leo-soft-skills-feature-map" if fmap["state"] == "missing" else ""))
         hooks = guardians_hook_status(self.app.root_path)
-        lines.append(f"Hooks: leo-guardians {hooks['leoGuardians']}"
-                     + (f"; duplicate hook entries in {', '.join(hooks['duplicateHookEntries'])}" if hooks["duplicateHookEntries"] else ""))
+        lines.append(f"Hooks: {'wired' if hooks['wired'] else 'not wired'} (leo-guardians {hooks['leoGuardians']})"
+                     + (f"; {len(hooks['missingHooks'])} guard hook(s) not registered, run apply --global-settings" if hooks["missingHooks"] else "")
+                     + (f"; the same guard is registered in {', '.join(hooks['duplicateHookEntries'])}" if hooks["duplicateHookEntries"] else ""))
         if not lines:
             lines.append("No changes.")
         self.query_one("#lbl-summary", Label).update("\n".join(lines))

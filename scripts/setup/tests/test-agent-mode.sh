@@ -53,9 +53,18 @@ LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >
 check "apply installs each missing plugin and skips installed ones" "$(grep -c 'plugin install' "$WORK/claude-calls")" "$(jq '.missingPlugins | length' <<<"$pscan")"
 check "an installed plugin is not reinstalled" "$(grep -c 'leo-guardians@leo-agent-plugins' "$WORK/claude-calls")" "0"
 printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-guardians@leo-agent-plugins\\",\\"enabled\\":true}]"; fi\n' > "$FAKE"
-check "hooks are wired when leo-guardians is enabled and no entry is duplicated" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.wired')" "true"
-mkdir -p "$R/.claude"; echo '{"hooks":{"PreToolUse":[{"hooks":[{"command":"bash x/leo-guard-git-footguns.sh"}]}]}}' > "$R/.claude/settings.local.json"
-check "a duplicate hook entry in settings.local.json is reported" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.duplicateHookEntries[0]')" ".claude/settings.local.json"
+HK="$WORK/hooks-home"; rm -rf "$HK"; mkdir -p "$HK/.claude" "$R/.claude"; rm -f "$R/.claude/settings.local.json"; UB="$(python3 -m site --user-base)"
+hook_scan() { HOME="$HK" PYTHONUSERBASE="$UB" LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r "$1"; }
+install_hooks() { HOME="$HK" PYTHONUSERBASE="$UB" python3 "$SRC/scripts/setup/leo-install-settings.py" --hooks-only "$@" >/dev/null; }
+check "an enabled plugin alone does not wire the hooks" "$(hook_scan '.hooks.wired')" "false"
+check "every unregistered guard is listed" "$(hook_scan '.hooks.missingHooks | length')" "$(jq '[.hooks[][].hooks[]] | length' "$SRC/plugins/leo-guardians/hooks/hooks.settings.json")"
+install_hooks
+check "hooks registered in user settings are wired" "$(hook_scan '.hooks.wired')" "true"
+install_hooks --target "$R/.claude/settings.local.json"
+check "a guard registered at user and repo level is a duplicate" "$(hook_scan '.hooks.duplicateHookEntries | join(",")')" "~/.claude/settings.json,.claude/settings.local.json"
+check "duplicates are not wired" "$(hook_scan '.hooks.wired')" "false"
+rm "$HK/.claude/settings.json"
+check "hooks registered for one repo only are wired" "$(hook_scan '.hooks.wired')" "true"
 rm "$R/.claude/settings.local.json"
 printf '#!/bin/bash\necho "[]"\n' > "$FAKE"
 check "a missing leo-guardians is reported" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.leoGuardians')" "missing"
