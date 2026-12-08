@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-security plugin
+New `plugins/leo-security`, a peer of `leo-qa`, outside `leo-product`: `leo-security-rules` (threat model, resource ownership, personal data, headers, dependencies; adapted from addyosmani/agent-skills, MIT), `leo-security-pre-launch-sweep` and `leo-security-sign-off` (an advisory PASS/BLOCK gate after QA sign-off). `risk-categories.md` gains a forced-critical resource-ownership category; `leo-qa-sign-off` and the `leo-ctpo` agent name the second sign-off.
+
 ## Unreleased: setup enables the plugins in settings.local.json
 `leo-setup.py apply --install-plugin` (and the TUI Apply) also sets `enabledPlugins` for every `leo-local` plugin in the repo's `.claude/settings.local.json`, keeping its other content; `scan` reports `pluginsNotEnabledLocally`.
 

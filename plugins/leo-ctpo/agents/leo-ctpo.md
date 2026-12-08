@@ -25,7 +25,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - Design work (canvas specs, UI motion, prototypes) → `leo-design`.
 - Design review → `leo-design-reviewer`.
 - Code implementation → `leo-eng`.
-- Code review → `leo-eng-reviewer`; QA sign-off before ship → `leo-qa`.
+- Code review → `leo-eng-reviewer`; QA sign-off before ship → `leo-qa`; a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies) also gets `leo-security`'s sign-off.
 - Codebase health and triage → `leo-prodops`.
 - **Devops/infrastructure → `leo-platform`**
 - **Release to prod (ship, promote) → `leo-platform`**

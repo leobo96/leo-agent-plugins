@@ -154,9 +154,11 @@ directs all Tier 3 pillars.
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
+| Tier 1 | `leo-librarian` | Docs governance and wiki curation. Depends only on `leo-constitution`; no role depends on it. |
 | Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonates each. Directs Tier 3 pillars. |
 | Tier 3 | `leo-head-of-product` | Sub-tier 1. Sole communication hub for the product team. |
 | Tier 3 | `product-qa` | Independent verification, sign-off gate. |
+| Tier 3 | `leo-security` | Independent security verification, sign-off gate after QA. Outside `leo-product`, like QA. |
 | Tier 3 | `product-platform` | CI/CD, git flow, SST ops, release & infra. |
 | Tier 3 | `product-operate` | Triage, Dependabot, Sentry, live product ops. |
 
@@ -186,7 +188,7 @@ consumed by the doer. Report verdict to `leo-head-of-product` when review is com
 
 ### Diagram sources
 
-- `docs/raw_sources/dependency-map.html` — live organigram (edited directly, no rebuild).
+- `docs/raw_sources/dependency-map/dependency-map.html` — plugin dependency map, generated from `dependency-map.architecture.json` with Archify (`finalize architecture <spec> <html> --quality showcase`). Edit the JSON and re-run; do not hand-edit the HTML.
 - `docs/raw_sources/use-case-flowchart.html` — workflow routes through `leo-head-of-product`.
 - `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md` — tier model + dependency mismatches (M1–M7).
 - `docs/raw_sources/ORGANOGRAM_CHART.html` — standalone render of the organigram.

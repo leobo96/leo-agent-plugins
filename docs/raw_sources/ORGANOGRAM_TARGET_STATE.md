@@ -8,11 +8,13 @@
 ### Tier 3 — Siblings under Tech Lead
 - `leo-head-of-product` — Product team orchestrator (sub-tier 1 inside product team)
 - `product-qa` — Independent verification, sign-off gate
+- `leo-security` — Independent security verification and sign-off gate (peer of QA, outside product). Runs after QA sign-off for a security-relevant change.
 - `product-platform` — Ship, promote, CI/CD, git flow, back-port, SST ops
 - `product-operate` — Triage, Dependabot, Sentry, live product ops
 
 ### Layer 1 — Base (no deps)
 - `core-plugin` — Core + FCIS
+- `leo-librarian` — Docs governance and wiki curation. Linked only to the core plugin (leo-constitution): nothing else feeds it and no role depends on it.
 
 ### User-Only Commands
 - `commands` — User-invoked entry points
@@ -45,6 +47,7 @@
 | leo-ctpo | product-qa | directs |
 | leo-ctpo | product-platform | directs |
 | leo-ctpo | product-operate | directs |
+| leo-ctpo | leo-security | directs |
 
 ### Sub-tier 2 → Sub-tier 1 (reports when done)
 | From | To | Label |
@@ -71,6 +74,7 @@
 |------|-----|-------|
 | core-plugin | leo-ctpo | feeds |
 | core-plugin | commands | feeds |
+| core-plugin | leo-librarian | feeds |
 
 **Rule: Zero direct peer-to-peer edges among sub-tier 2 members.** leo-pm does not talk to leo-design, leo-eng does not talk to leo-design-reviewer, etc. All internal product team communication goes through leo-head-of-product.
 

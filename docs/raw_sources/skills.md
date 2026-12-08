@@ -46,6 +46,9 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-qa-test-suite-audit` | leo-qa | QA |
 | `leo-qa-sign-off` | leo-qa | QA |
 | `leo-qa-pre-launch-sweep` | leo-qa | QA |
+| `leo-security-rules` | leo-security | Security |
+| `leo-security-pre-launch-sweep` | leo-security | Security |
+| `leo-security-sign-off` | leo-security | Security |
 | `leo-dev-ex-analytics-tracking-audit` | leo-dev-ex | DevEx |
 | `leo-prodops-hotfix` | leo-prodops | Product Ops |
 | `leo-prodops-nonprod-error-triage` | leo-prodops | Product Ops |

@@ -33,6 +33,8 @@ QA never merges, never pushes, never marks a PR ready. The sign-off is advisory;
 
 For a launch or a release that ships UI, run `leo-qa-pre-launch-sweep` first and attach its verdict to the sign-off.
 
+A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs `leo-security-sign-off` (plugin `leo-security`); QA does not check those.
+
 
 ## References
 - Coverage of the diff, regression rule, red-suite triage: `references/coverage-audit.md`.

@@ -1,14 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "451aed6a-8724-43e0-90c0-6a2a2e4ffb1b",
-  "status": "failed",
+  "receiptId": "97974717-12e6-4781-a96b-ca9618f88e87",
+  "status": "current",
   "command": "deliver",
-  "stage": "render",
+  "type": "architecture",
   "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
   "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
-  "artifact": {
-    "sha256": "98b34de6a3f33cbc200904e55986aa0318f6f966f71bf2aff39e53821736fb0a",
-    "bytes": 953925
+  "specification": {
+    "sha256": "9827a3b5859eca8668f674298f37231cd2140a28cf06a4c31a7fc3ac5cf82a0c",
+    "bytes": 6988
   },
-  "error": "Architecture layout validation failed:\n- Sublabel \"code reviewer: convention, CI, load\" needs ~126px at the 6px legible minimum, but component \"reviewer-code\" provides 112px — shorten the sublabel or widen size.\n- Sublabel \"general reviewer: codebase health\" needs ~119px at the 6px legible minimum, but component \"reviewer-codebase\" provides 112px — shorten the sublabel or widen size."
+  "artifact": {
+    "sha256": "e0193173791091d31a5c1d955375c418ca0458cb6925c33028c295679d295d80",
+    "bytes": 960985
+  }
 }

@@ -26,6 +26,7 @@ Details in `references/`; read the one matching the file you touch.
 
 ## Hono routes (`references/hono-routes.md`)
 - **Routers live in the app that serves them**, not in the domain module. The module is HTTP-free; the router is thin glue.
+- **Ownership is checked on the loaded record, not only by the route middleware** (`leo-security-rules`).
 - **Authorization is a route concern**: gate with a permission middleware scoped by path (`.use("/x", ...)` + `.use("/x/*", ...)`), never a bare `.use(...)`. Commands and queries never decide access.
 - **Instantiate handlers per request**, no singletons.
 - **A new endpoint ships with its API-client request** (an API-client file, for example Bruno or an HTTP file) in the same change, URL matching the real mount including `basePath`.

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="generator" content="archify 3.3.5">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Plugin Dependency Map — Modular Diagram</title>
+  <title>Plugin Dependency Map Diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -347,7 +347,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     /* ==========================================================
        BLUEPRINT — a review-first drafting preset for deployment,
-       infrastructure, and technical leo-design documentation. It keeps
+       infrastructure, and technical design documentation. It keeps
        the same semantic palette and geometry while trading glow for
        precise grid contrast, squared materials, and drafting marks.
        ========================================================== */
@@ -428,7 +428,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     /* ==========================================================
-       EDITORIAL — a warm, publication-minded preset for leo-design
+       EDITORIAL — a warm, publication-minded preset for design
        reviews, launch notes, and documentation. The diagram keeps
        the same semantic palette and exact geometry, but trades
        software chrome for paper, ink, ruled structure, and one
@@ -6209,9 +6209,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="BLUEPRINT / REV 01"
            data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
         <div class="pulse-dot"></div>
-        <h1>Plugin Dependency Map — Modular</h1>
+        <h1>Plugin Dependency Map</h1>
       </div>
-      <p class="subtitle">Bottom-up mirror of the organogram: leo-soft-skills (root) → leo-constitution → leaf roles (qa, platform, product-operate, dev-ex, shared-commands) → leo-product → leo-ctpo. Each higher role depends on the layers below it it impersonates.</p>
+      <p class="subtitle">Bottom-up: leo-soft-skills (root) → leo-constitution → leo-librarian (tier 1, constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.</p>
     </div>
 
 
@@ -6221,9 +6221,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-            <svg viewBox="0 0 926 852" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="blueprint" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
-        <title id="archify-diagram-title">Plugin Dependency Map — Tiered Org</title>
-        <desc id="archify-diagram-description">Bottom-up mirror of the organogram: leo-soft-skills root hub → leo-constitution foundation → leaf role plugins → leo-product → leo-ctpo. Each higher role depends on the layers below it it impersonates.</desc>
+      <svg viewBox="0 0 1100 648" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="blueprint" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
+        <title id="archify-diagram-title">Plugin Dependency Map</title>
+        <desc id="archify-diagram-description">Bottom-up: leo-soft-skills (root) → leo-constitution → leo-librarian (tier 1, constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6261,411 +6261,343 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           svg[data-node-ui] .phase-chip { stroke: var(--lane-stroke); stroke-width: .75px; }
           svg[data-node-ui] g[data-edge-from] > rect.c-mask { rx: 7px; stroke: var(--lane-stroke); stroke-width: .75px; }
           svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 2px; }
+          svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 3px; }
         </style>
+
         <!-- Background Grid -->
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Layer 0 — Root Hubs (leo-soft-skills, leo-constitution)" x="430" y="740" width="240" height="120" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Layer 5 — User-Invoked Commands" x="358" y="50" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="Layer 2 — Role Plugins (product, qa, platform, product-operate, dev-ex)" x="10" y="400" width="1040" height="140" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="Layer 3 — Tech Lead / EM (ctpo)" x="358" y="154" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="5" data-composition-frame-label="Layer 5 — User-Invoked Commands (admin-commands)" x="430" y="0" width="240" height="40" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="Layer 2 — Role Plugins" x="10" y="258" width="1050" height="110" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="3" data-composition-frame-label="Layer 3 — Tech Lead / EM (ctpo)" x="430" y="40" width="240" height="100" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="3" data-composition-frame-label="Layer 1 — Librarian" x="10" y="362" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="4" data-composition-frame-label="Layer 0 — Root Hubs" x="358" y="466" width="528" height="110" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
-        <!-- leo-ctpo → leo-product (directs) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 550 120 Q 550 160 550 240" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-product" data-edge-label="directs" data-edge-key="0" data-edge-id="e0" data-composition-crossover="halo" data-composition-independent="true" d="M 550 120 Q 670 280 790 420" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 388 200 L 108 200 Q 100 200 100 208 L 100 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-product" data-edge-label="directs" data-edge-key="0" data-edge-id="e0-ctpo-product" data-composition-points="388,200;100,200;100,288" data-composition-crossover="halo" data-composition-independent="true" d="M 388 200 L 108 200 Q 100 200 100 208 L 100 288" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-ctpo → leo-qa (directs) -->
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 510 120 Q 300 280 110 420" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-qa" data-edge-label="directs" data-edge-key="1" data-edge-id="e1" data-composition-crossover="halo" data-composition-independent="true" d="M 510 120 Q 300 280 110 420" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 388 214 L 282 214 Q 274 214 274 222 L 274 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-qa" data-edge-label="directs" data-edge-key="1" data-edge-id="e1-ctpo-qa" data-composition-points="388,214;274,214;274,288" data-composition-crossover="halo" data-composition-independent="true" d="M 388 214 L 282 214 Q 274 214 274 222 L 274 288" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-ctpo → leo-platform (directs) -->
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 530 120 Q 430 280 310 420" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-platform" data-edge-label="directs" data-edge-key="2" data-edge-id="e2" data-composition-crossover="halo" data-composition-independent="true" d="M 530 120 Q 430 280 310 420" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 448 244 L 448 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-security" data-edge-label="directs" data-edge-key="2" data-edge-id="e2-ctpo-security" data-composition-points="448,244;448,288" data-composition-crossover="halo" data-composition-independent="true" d="M 448 244 L 448 288" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-ctpo → leo-prodops (directs) -->
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 550 120 Q 550 280 510 420" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-prodops" data-edge-label="directs" data-edge-key="3" data-edge-id="e3" data-composition-crossover="halo" data-composition-independent="true" d="M 550 120 Q 550 280 510 420" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 508 214 L 614 214 Q 622 214 622 222 L 622 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-platform" data-edge-label="directs" data-edge-key="3" data-edge-id="e3-ctpo-platform" data-composition-points="508,214;622,214;622,288" data-composition-crossover="halo" data-composition-independent="true" d="M 508 214 L 614 214 Q 622 214 622 222 L 622 288" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-ctpo → leo-constitution (depends on) -->
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 570 120 Q 570 380 580 600" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="4" data-edge-id="e4" data-composition-crossover="halo" data-composition-independent="true" d="M 570 120 Q 570 380 580 600" class="a-emphasis" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 492 244 L 492 264 Q 492 272 500 272 L 744 272 Q 752 272 752 280 L 752 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-prodops" data-edge-label="directs" data-edge-key="4" data-edge-id="e4-ctpo-prodops" data-composition-points="492,244;492,272;752,272;752,288" data-composition-crossover="halo" data-composition-independent="true" d="M 492 244 L 492 264 Q 492 272 500 272 L 744 272 Q 752 272 752 280 L 752 288" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-ctpo → leo-soft-skills (depends on) -->
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 590 120 Q 590 580 520 780" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="5" data-edge-id="e5" data-composition-crossover="halo" data-composition-independent="true" d="M 590 120 Q 590 580 520 780" class="a-emphasis" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 508 228 L 962 228 Q 970 228 970 236 L 970 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-dev-ex" data-edge-label="directs" data-edge-key="5" data-edge-id="e5-ctpo-dev-ex" data-composition-points="508,228;970,228;970,288" data-composition-crossover="halo" data-composition-independent="true" d="M 508 228 L 962 228 Q 970 228 970 236 L 970 288" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-product → leo-constitution (depends on) -->
+        <g data-graph-role="automatic-crossover" style="--step:6">
+          <path data-graph-role="automatic-crossover-underlay" d="M 455 184 L 455 140" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="6" data-edge-id="e6-ctpo-admin-commands" data-composition-points="455,184;455,140" data-composition-crossover="halo" data-composition-independent="true" d="M 455 184 L 455 140" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:7">
+          <path data-graph-role="automatic-crossover-underlay" d="M 100 348 L 100 364 Q 100 372 108 372 L 396 372 Q 404 372 404 380 L 404 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-product" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="7" data-edge-id="e7-product-constitution" data-composition-points="100,348;100,372;404,372;404,496" data-composition-crossover="halo" data-composition-independent="true" d="M 100 348 L 100 364 Q 100 372 108 372 L 396 372 Q 404 372 404 380 L 404 496" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:8">
+          <path data-graph-role="automatic-crossover-underlay" d="M 274 348 L 274 532 Q 274 540 282 540 L 388 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-qa" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="8" data-edge-id="e8-qa-constitution" data-composition-points="274,348;274,540;388,540" data-composition-crossover="halo" data-composition-independent="true" d="M 274 348 L 274 532 Q 274 540 282 540 L 388 540" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 790 448 Q 550 650 430 790" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-product" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="9" data-edge-id="e9" data-composition-crossover="halo" data-composition-independent="true" d="M 790 448 Q 550 650 430 790" class="a-emphasis" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 427.7142857142857 348 L 427.7142857142857 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-security" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="9" data-edge-id="e9-security-constitution" data-composition-points="427.7142857142857,348;427.7142857142857,496" data-composition-crossover="halo" data-composition-independent="true" d="M 427.7142857142857 348 L 427.7142857142857 496" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-product → leo-soft-skills (depends on) -->
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 790 448 Q 700 650 670 790" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-product" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="10" data-edge-id="e10" data-composition-crossover="halo" data-composition-independent="true" d="M 790 448 Q 700 650 670 790" class="a-emphasis" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 622 348 L 622 414 Q 622 422 614 422 L 474.85714285714283 422 Q 466.85714285714283 422 466.85714285714283 430 L 466.85714285714283 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-platform" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="10" data-edge-id="e10-platform-constitution" data-composition-points="622,348;622,422;466.85714285714283,422;466.85714285714283,496" data-composition-crossover="halo" data-composition-independent="true" d="M 622 348 L 622 414 Q 622 422 614 422 L 474.85714285714283 422 Q 466.85714285714283 422 466.85714285714283 430 L 466.85714285714283 496" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-qa → leo-constitution (depends on) -->
         <g data-graph-role="automatic-crossover" style="--step:11">
-          <path data-graph-role="automatic-crossover-underlay" d="M 110 480 Q 330 540 500 600" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-qa" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="11" data-edge-id="e11" data-composition-crossover="halo" data-composition-independent="true" d="M 110 480 Q 330 540 500 600" class="a-emphasis" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 736 332 L 720 332 Q 712 332 712 340 L 712 504 Q 712 512 704 512 L 508 512" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-prodops" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="11" data-edge-id="e11-prodops-constitution" data-composition-points="736,332;712,332;712,512;508,512" data-composition-crossover="halo" data-composition-independent="true" d="M 736 332 L 720 332 Q 712 332 712 340 L 712 504 Q 712 512 704 512 L 508 512" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-platform → leo-constitution (depends on) -->
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 310 480 Q 430 540 530 600" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-platform" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="12" data-edge-id="e12" data-composition-crossover="halo" data-composition-independent="true" d="M 310 480 Q 430 540 530 600" class="a-emphasis" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 970 348 L 970 580 Q 970 588 962 588 L 470 588 Q 462 588 462 580 L 462 556" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-dev-ex" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="12" data-edge-id="e12-dev-ex-constitution" data-composition-points="970,348;970,588;462,588;462,556" data-composition-crossover="halo" data-composition-independent="true" d="M 970 348 L 970 580 Q 970 588 962 588 L 470 588 Q 462 588 462 580 L 462 556" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-prodops → leo-constitution (depends on) -->
         <g data-graph-role="automatic-crossover" style="--step:13">
-          <path data-graph-role="automatic-crossover-underlay" d="M 510 480 Q 530 540 550 600" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-prodops" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="13" data-edge-id="e13" data-composition-crossover="halo" data-composition-independent="true" d="M 510 480 Q 530 540 550 600" class="a-emphasis" data-animate="edge" style="--step:13" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 388 228 L 354 228 Q 346 228 346 236 L 346 504 Q 346 512 354 512 L 388 512" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="13" data-edge-id="e13-ctpo-constitution" data-composition-points="388,228;346,228;346,512;388,512" data-composition-crossover="halo" data-composition-independent="true" d="M 388 228 L 354 228 Q 346 228 346 236 L 346 504 Q 346 512 354 512 L 388 512" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-dev-ex → leo-constitution (depends on) -->
         <g data-graph-role="automatic-crossover" style="--step:14">
-          <path data-graph-role="automatic-crossover-underlay" d="M 710 480 Q 640 540 580 600" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-dev-ex" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="14" data-edge-id="e14" data-composition-crossover="halo" data-composition-independent="true" d="M 710 480 Q 640 540 580 600" class="a-emphasis" data-animate="edge" style="--step:14" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 100 452 L 100 518 Q 100 526 108 526 L 388 526" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-librarian" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="14" data-edge-id="e14-librarian-constitution" data-composition-points="100,452;100,526;388,526" data-composition-crossover="halo" data-composition-independent="true" d="M 100 452 L 100 518 Q 100 526 108 526 L 388 526" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
-
-        <!-- leo-qa → leo-soft-skills (depends on) -->
+        <g data-graph-role="automatic-crossover" style="--step:15">
+          <path data-graph-role="automatic-crossover-underlay" d="M 508 110 L 524 110 Q 532 110 532 118 L 532 464 Q 532 472 524 472 L 449.7142857142857 472 Q 441.7142857142857 472 441.7142857142857 480 L 441.7142857142857 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-admin-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="e15-admin-commands-constitution" data-composition-points="508,110;532,110;532,472;441.7142857142857,472;441.7142857142857,496" data-composition-crossover="halo" data-composition-independent="true" d="M 508 110 L 524 110 Q 532 110 532 118 L 532 464 Q 532 472 524 472 L 449.7142857142857 472 Q 441.7142857142857 472 441.7142857142857 480 L 441.7142857142857 496" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
         <g data-graph-role="automatic-crossover" style="--step:16">
-          <path data-graph-role="automatic-crossover-underlay" d="M 90 480 Q 300 620 440 780" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-qa" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="16" data-edge-id="e16" data-composition-crossover="halo" data-composition-independent="true" d="M 90 480 Q 300 620 440 780" class="a-emphasis" data-animate="edge" style="--step:16" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-platform → leo-soft-skills (depends on) -->
-        <g data-graph-role="automatic-crossover" style="--step:17">
-          <path data-graph-role="automatic-crossover-underlay" d="M 290 480 Q 400 620 500 780" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-platform" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="17" data-edge-id="e17" data-composition-crossover="halo" data-composition-independent="true" d="M 290 480 Q 400 620 500 780" class="a-emphasis" data-animate="edge" style="--step:17" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-prodops → leo-soft-skills (depends on) -->
-        <g data-graph-role="automatic-crossover" style="--step:18">
-          <path data-graph-role="automatic-crossover-underlay" d="M 490 480 Q 500 620 560 780" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-prodops" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="18" data-edge-id="e18" data-composition-crossover="halo" data-composition-independent="true" d="M 490 480 Q 500 620 560 780" class="a-emphasis" data-animate="edge" style="--step:18" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-dev-ex → leo-soft-skills (depends on) -->
-        <g data-graph-role="automatic-crossover" style="--step:19">
-          <path data-graph-role="automatic-crossover-underlay" d="M 690 480 Q 600 620 620 780" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-dev-ex" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="19" data-edge-id="e19" data-composition-crossover="halo" data-composition-independent="true" d="M 690 480 Q 600 620 620 780" class="a-emphasis" data-animate="edge" style="--step:19" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-ctpo → leo-dev-ex (directs) -->
-        <g data-graph-role="automatic-crossover" style="--step:31">
-          <path data-graph-role="automatic-crossover-underlay" d="M 590 120 Q 650 280 710 420" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-dev-ex" data-edge-label="directs" data-edge-key="31" data-edge-id="e31" data-composition-crossover="halo" data-composition-independent="true" d="M 590 120 Q 650 280 710 420" class="a-default" data-animate="edge" style="--step:31" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-ctpo → leo-admin-commands (directs) -->
-        <g data-graph-role="automatic-crossover" style="--step:23">
-          <path data-graph-role="automatic-crossover-underlay" d="M 550 70 Q 550 20 550 40" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="23" data-edge-id="e23" data-composition-crossover="halo" data-composition-independent="true" d="M 550 70 Q 550 20 550 40" class="a-default" data-animate="edge" style="--step:23" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-product → leo-admin-commands (directs) -->
-        <g data-graph-role="automatic-crossover" style="--step:24">
-          <path data-graph-role="automatic-crossover-underlay" d="M 790 448 Q 790 60 550 40" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-product" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="24" data-edge-id="e24" data-composition-crossover="halo" data-composition-independent="true" d="M 790 448 Q 790 60 550 40" class="a-default" data-animate="edge" style="--step:24" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-qa → leo-admin-commands (directs) -->
-        <g data-graph-role="automatic-crossover" style="--step:25">
-          <path data-graph-role="automatic-crossover-underlay" d="M 110 480 Q 300 220 550 40" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-qa" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="25" data-edge-id="e25" data-composition-crossover="halo" data-composition-independent="true" d="M 110 480 Q 300 220 550 40" class="a-default" data-animate="edge" style="--step:25" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-platform → leo-admin-commands (directs) -->
-        <g data-graph-role="automatic-crossover" style="--step:26">
-          <path data-graph-role="automatic-crossover-underlay" d="M 310 480 Q 430 220 550 40" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-platform" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="26" data-edge-id="e26" data-composition-crossover="halo" data-composition-independent="true" d="M 310 480 Q 430 220 550 40" class="a-default" data-animate="edge" style="--step:26" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-prodops → leo-admin-commands (directs) -->
-        <g data-graph-role="automatic-crossover" style="--step:27">
-          <path data-graph-role="automatic-crossover-underlay" d="M 510 480 Q 550 220 550 40" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-prodops" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="27" data-edge-id="e27" data-composition-crossover="halo" data-composition-independent="true" d="M 510 480 Q 550 220 550 40" class="a-default" data-animate="edge" style="--step:27" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-dev-ex → leo-admin-commands (directs) -->
-        <g data-graph-role="automatic-crossover" style="--step:28">
-          <path data-graph-role="automatic-crossover-underlay" d="M 710 480 Q 630 220 550 40" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-dev-ex" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="28" data-edge-id="e28" data-composition-crossover="halo" data-composition-independent="true" d="M 710 480 Q 630 220 550 40" class="a-default" data-animate="edge" style="--step:28" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-constitution → leo-admin-commands (depends on) -->
-        <g data-graph-role="automatic-crossover" style="--step:29">
-          <path data-graph-role="automatic-crossover-underlay" d="M 430 790 Q 430 80 550 40" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-constitution" data-edge-to="leo-admin-commands" data-edge-label="depends on" data-edge-key="29" data-edge-id="e29" data-composition-crossover="halo" data-composition-independent="true" d="M 430 790 Q 430 80 550 40" class="a-emphasis" data-animate="edge" style="--step:29" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-
-        <!-- leo-soft-skills → leo-admin-commands (depends on) -->
-        <g data-graph-role="automatic-crossover" style="--step:30">
-          <path data-graph-role="automatic-crossover-underlay" d="M 670 790 Q 670 80 550 40" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-soft-skills" data-edge-to="leo-admin-commands" data-edge-label="depends on" data-edge-key="30" data-edge-id="e30" data-composition-crossover="halo" data-composition-independent="true" d="M 670 790 Q 670 80 550 40" class="a-emphasis" data-animate="edge" style="--step:30" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 508 526 L 736 526" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-constitution" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="16" data-edge-id="e16-constitution-soft-skills" data-composition-points="508,526;736,526" data-composition-crossover="halo" data-composition-independent="true" d="M 508 526 L 736 526" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
-
-        <g id="node-leo-soft-skills" data-node-id="leo-soft-skills" data-node-label="leo-soft-skills" tabindex="0" role="button" aria-label="Focus leo-soft-skills, root hub · manager playbook/onboard, agent behavior, engineer roles, Layer 0 — Root Hubs" aria-pressed="false" data-node-kind="backend" data-node-sublabel="root hub" data-node-context="Layer 0 — Root Hubs">
-          <title>leo-soft-skills · root hub · Layer 0 — Root Hubs</title>
-          <rect x="610" y="760" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="610" y="760" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(616 766) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="670" y="788" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-soft-skills</text>
-        </g>
-
-        <g id="node-leo-constitution" data-node-id="leo-constitution" data-node-label="leo-constitution" tabindex="0" role="button" aria-label="Focus leo-constitution, foundation hub · biome plugins, hooks, settings, Layer 0 — Root Hubs" aria-pressed="false" data-node-kind="backend" data-node-sublabel="foundation hub" data-node-context="Layer 0 — Root Hubs">
-          <title>leo-constitution · foundation hub · Layer 0 — Root Hubs</title>
-          <rect x="370" y="760" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="370" y="760" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(376 766) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="430" y="788" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-constitution</text>
-        </g>
-
-        <g id="node-leo-ctpo" data-node-id="leo-ctpo" data-node-label="leo-ctpo" tabindex="0" role="button" aria-label="Focus leo-ctpo, Tech Lead / EM · org-wide orchestrator, Layer 3 — Tech Lead / EM (ctpo)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="org-wide orchestrator" data-node-context="Layer 3 — Tech Lead / EM (ctpo)">
-          <title>leo-ctpo · org-wide orchestrator · Layer 3 — Tech Lead / EM (ctpo)</title>
-          <rect x="490" y="60" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="490" y="60" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(496 66) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="550" y="88" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-ctpo</text>
-        </g>
-
-        <g id="node-leo-product" data-node-id="leo-product" data-node-label="leo-product" tabindex="0" role="button" aria-label="Focus leo-product, Product team · pm/design/eng + reviewers, Layer 2 — Role Plugins" aria-pressed="false" data-node-kind="backend" data-node-sublabel="product team" data-node-context="Layer 2 — Role Plugins">
-          <title>leo-product · product team · Layer 2 — Role Plugins</title>
-          <rect x="730" y="420" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="730" y="420" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(736 426) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="790" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-product</text>
-        </g>
-
-        <g id="node-leo-qa" data-node-id="leo-qa" data-node-label="leo-qa" tabindex="0" role="button" aria-label="Focus leo-qa, Independent QA · verification, test architecture, QA sign-off, Layer 2 — Leaf Role Plugins" aria-pressed="false" data-node-kind="backend" data-node-sublabel="independent QA" data-node-context="Layer 2 — Leaf Role Plugins">
-          <title>leo-qa · independent QA · Layer 2 — Leaf Role Plugins</title>
-          <rect x="50" y="420" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="50" y="420" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(56 426) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="110" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-qa</text>
-        </g>
-
-        <g id="node-leo-platform" data-node-id="leo-platform" data-node-label="leo-platform" tabindex="0" role="button" aria-label="Focus leo-platform, Platform / DevOps · ship, promote, git-flow, SST ops, Layer 2 — Leaf Role Plugins" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="platform / DevOps" data-node-context="Layer 2 — Leaf Role Plugins">
-          <title>leo-platform · platform / DevOps · Layer 2 — Leaf Role Plugins</title>
-          <rect x="250" y="420" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="250" y="420" width="120" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(256 426) scale(0.6875)">
-            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="310" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-platform</text>
-        </g>
-
-        <g id="node-leo-prodops" data-node-id="leo-prodops" data-node-label="leo-prodops" tabindex="0" role="button" aria-label="Focus leo-prodops, Product Ops / SRE · analytics, hotfix, error triage, Dependabot, Layer 2 — Leaf Role Plugins" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="product ops / SRE" data-node-context="Layer 2 — Leaf Role Plugins">
-          <title>leo-prodops · product ops / SRE · Layer 2 — Leaf Role Plugins</title>
-          <rect x="450" y="420" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="450" y="420" width="120" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:6" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(456 426) scale(0.6875)">
-            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="510" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-prodops</text>
-        </g>
-
-        <g id="node-leo-dev-ex" data-node-id="leo-dev-ex" data-node-label="leo-dev-ex" tabindex="0" role="button" aria-label="Focus leo-dev-ex, DevEx · add-rule, find-enforcement, fold-corpus, monorepo-health, repo-declutter, Layer 2 — Leaf Role Plugins" aria-pressed="false" data-node-kind="backend" data-node-sublabel="DevEx" data-node-context="Layer 2 — Leaf Role Plugins">
-          <title>leo-dev-ex · DevEx · Layer 2 — Leaf Role Plugins</title>
-          <rect x="650" y="420" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="650" y="420" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(656 426) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="710" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-dev-ex</text>
-        </g>
-
-        <g id="node-leo-admin-commands" data-node-id="leo-admin-commands" data-node-label="leo-admin-commands" tabindex="0" role="button" aria-label="Focus leo-admin-commands, user-invoked command aliases, Layer 5 — User-Invoked Commands" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="command aliases" data-node-context="Layer 5 — User-Invoked Commands">
+        <g id="node-leo-admin-commands" data-node-id="leo-admin-commands" data-node-label="leo-admin-commands" tabindex="0" role="button" aria-label="Focus leo-admin-commands, command aliases, Layer 5 — User-Invoked Commands" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="command aliases" data-node-context="Layer 5 — User-Invoked Commands">
           <title>leo-admin-commands · command aliases · Layer 5 — User-Invoked Commands</title>
-          <rect x="490" y="0" width="120" height="40" rx="8" class="c-mask"/>
-          <rect x="490" y="0" width="120" height="40" rx="8" class="c-messagebus" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(496 6) scale(0.6875)">
-            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5" cy="4.5" r="1" class="sigil-fill"/><circle cx="10.5" cy="8" r="1" class="sigil-fill"/><circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
+          <rect x="388" y="80" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="388" y="80" width="120" height="60" rx="8" class="c-messagebus" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(394 86) scale(0.6875)">
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+            <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
+            <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
+            <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="550" y="28" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-admin-commands</text>
+          <text data-node-label="" data-detail-anchor="" x="448" y="108" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">leo-admin-commands</text>
+        <text data-detail="context" x="448" y="124" class="t-muted" font-size="10.5" text-anchor="middle">command aliases</text>
+        </g>
+
+        <g id="node-leo-ctpo" data-node-id="leo-ctpo" data-node-label="leo-ctpo" tabindex="0" role="button" aria-label="Focus leo-ctpo, org-wide orchestrator, Layer 3 — Tech Lead / EM (ctpo)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="org-wide orchestrator" data-node-context="Layer 3 — Tech Lead / EM (ctpo)">
+          <title>leo-ctpo · org-wide orchestrator · Layer 3 — Tech Lead / EM (ctpo)</title>
+          <rect x="388" y="184" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="388" y="184" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(394 190) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="448" y="212" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">leo-ctpo</text>
+        <text data-detail="context" x="448" y="228" class="t-muted" font-size="8.8" text-anchor="middle">org-wide orchestrator</text>
+        </g>
+
+        <g id="node-leo-product" data-node-id="leo-product" data-node-label="leo-product" tabindex="0" role="button" aria-label="Focus leo-product, product team, Layer 2 — Role Plugins" aria-pressed="false" data-node-kind="backend" data-node-sublabel="product team" data-node-context="Layer 2 — Role Plugins">
+          <title>leo-product · product team · Layer 2 — Role Plugins</title>
+          <rect x="40" y="288" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="40" y="288" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(46 294) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="100" y="316" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-product</text>
+        <text data-detail="context" x="100" y="332" class="t-muted" font-size="10.5" text-anchor="middle">product team</text>
+        </g>
+
+        <g id="node-leo-qa" data-node-id="leo-qa" data-node-label="leo-qa" tabindex="0" role="button" aria-label="Focus leo-qa, independent QA, Layer 2 — Role Plugins" aria-pressed="false" data-node-kind="backend" data-node-sublabel="independent QA" data-node-context="Layer 2 — Role Plugins">
+          <title>leo-qa · independent QA · Layer 2 — Role Plugins</title>
+          <rect x="214" y="288" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="214" y="288" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(220 294) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="274" y="316" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">leo-qa</text>
+        <text data-detail="context" x="274" y="332" class="t-muted" font-size="10.5" text-anchor="middle">independent QA</text>
+        </g>
+
+        <g id="node-leo-security" data-node-id="leo-security" data-node-label="leo-security" tabindex="0" role="button" aria-label="Focus leo-security, security gate, Layer 2 — Role Plugins" aria-pressed="false" data-node-kind="security" data-node-sublabel="security gate" data-node-context="Layer 2 — Role Plugins">
+          <title>leo-security · security gate · Layer 2 — Role Plugins</title>
+          <rect x="388" y="288" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="388" y="288" width="120" height="60" rx="8" class="c-security" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(394 294) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="448" y="316" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-security</text>
+        <text data-detail="context" x="448" y="332" class="t-muted" font-size="10.5" text-anchor="middle">security gate</text>
+        </g>
+
+        <g id="node-leo-platform" data-node-id="leo-platform" data-node-label="leo-platform" tabindex="0" role="button" aria-label="Focus leo-platform, platform / DevOps, Layer 2 — Role Plugins" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="platform / DevOps" data-node-context="Layer 2 — Role Plugins">
+          <title>leo-platform · platform / DevOps · Layer 2 — Role Plugins</title>
+          <rect x="562" y="288" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="562" y="288" width="120" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(568 294) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="622" y="316" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-platform</text>
+        <text data-detail="context" x="622" y="332" class="t-muted" font-size="10.5" text-anchor="middle">platform / DevOps</text>
+        </g>
+
+        <g id="node-leo-prodops" data-node-id="leo-prodops" data-node-label="leo-prodops" tabindex="0" role="button" aria-label="Focus leo-prodops, product ops / SRE, Layer 2 — Role Plugins" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="product ops / SRE" data-node-context="Layer 2 — Role Plugins">
+          <title>leo-prodops · product ops / SRE · Layer 2 — Role Plugins</title>
+          <rect x="736" y="288" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="736" y="288" width="120" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(742 294) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="796" y="316" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-prodops</text>
+        <text data-detail="context" x="796" y="332" class="t-muted" font-size="10.5" text-anchor="middle">product ops / SRE</text>
+        </g>
+
+        <g id="node-leo-dev-ex" data-node-id="leo-dev-ex" data-node-label="leo-dev-ex" tabindex="0" role="button" aria-label="Focus leo-dev-ex, DevEx, Layer 2 — Role Plugins" aria-pressed="false" data-node-kind="backend" data-node-sublabel="DevEx" data-node-context="Layer 2 — Role Plugins">
+          <title>leo-dev-ex · DevEx · Layer 2 — Role Plugins</title>
+          <rect x="910" y="288" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="910" y="288" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(916 294) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="970" y="316" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">leo-dev-ex</text>
+        <text data-detail="context" x="970" y="332" class="t-muted" font-size="10.5" text-anchor="middle">DevEx</text>
+        </g>
+
+        <g id="node-leo-librarian" data-node-id="leo-librarian" data-node-label="leo-librarian" tabindex="0" role="button" aria-label="Focus leo-librarian, docs and wiki, Layer 1 — Librarian" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="docs and wiki" data-node-context="Layer 1 — Librarian">
+          <title>leo-librarian · docs and wiki · Layer 1 — Librarian</title>
+          <rect x="40" y="392" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="40" y="392" width="120" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 398) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="100" y="420" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-librarian</text>
+        <text data-detail="context" x="100" y="436" class="t-muted" font-size="10.5" text-anchor="middle">docs and wiki</text>
+        </g>
+
+        <g id="node-leo-constitution" data-node-id="leo-constitution" data-node-label="leo-constitution" tabindex="0" role="button" aria-label="Focus leo-constitution, foundation hub, Layer 0 — Root Hubs" aria-pressed="false" data-node-kind="backend" data-node-sublabel="foundation hub" data-node-context="Layer 0 — Root Hubs">
+          <title>leo-constitution · foundation hub · Layer 0 — Root Hubs</title>
+          <rect x="388" y="496" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="388" y="496" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(394 502) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="448" y="524" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-constitution</text>
+        <text data-detail="context" x="448" y="540" class="t-muted" font-size="10.5" text-anchor="middle">foundation hub</text>
+        </g>
+
+        <g id="node-leo-soft-skills" data-node-id="leo-soft-skills" data-node-label="leo-soft-skills" tabindex="0" role="button" aria-label="Focus leo-soft-skills, root hub, Layer 0 — Root Hubs" aria-pressed="false" data-node-kind="backend" data-node-sublabel="root hub" data-node-context="Layer 0 — Root Hubs">
+          <title>leo-soft-skills · root hub · Layer 0 — Root Hubs</title>
+          <rect x="736" y="496" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="736" y="496" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(742 502) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="796" y="524" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-soft-skills</text>
+        <text data-detail="context" x="796" y="540" class="t-muted" font-size="10.5" text-anchor="middle">root hub</text>
         </g>
 
         <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-product" data-edge-label="directs" data-edge-key="0" data-edge-id="l0">
-          <rect x="630" y="255" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="647" y="265" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">directs</text>
+        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-product" data-edge-label="directs" data-edge-key="0" data-edge-id="e0-ctpo-product">
+          <rect x="78.2" y="224" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="100" y="234" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-qa" data-edge-label="directs" data-edge-key="1" data-edge-id="l1">
-          <rect x="300" y="285" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="317" y="295" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">directs</text>
+        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-qa" data-edge-label="directs" data-edge-key="1" data-edge-id="e1-ctpo-qa">
+          <rect x="252.2" y="231" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="274" y="241" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-platform" data-edge-label="directs" data-edge-key="2" data-edge-id="l2">
-          <rect x="410" y="285" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="427" y="295" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">directs</text>
+        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-security" data-edge-label="directs" data-edge-key="2" data-edge-id="e2-ctpo-security">
+          <rect x="398.4" y="259" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="420.2" y="269" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-prodops" data-edge-label="directs" data-edge-key="3" data-edge-id="l3">
-          <rect x="520" y="285" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="537" y="295" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">directs</text>
+        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-platform" data-edge-label="directs" data-edge-key="3" data-edge-id="e3-ctpo-platform">
+          <rect x="543.2" y="194" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="565" y="204" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="4" data-edge-id="l4">
-          <rect x="400" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="417" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-prodops" data-edge-label="directs" data-edge-key="4" data-edge-id="e4-ctpo-prodops">
+          <rect x="684.2046511627913" y="272.99999999999955" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="706.0046511627912" y="282.99999999999955" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="5" data-edge-id="l5">
-          <rect x="640" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="657" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-dev-ex" data-edge-label="directs" data-edge-key="5" data-edge-id="e5-ctpo-dev-ex">
+          <rect x="948.2" y="238" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="970" y="248" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-product" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="9" data-edge-id="l9">
-          <rect x="560" y="600" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="577" y="610" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="6" data-edge-id="e6-ctpo-admin-commands">
+          <rect x="405.4" y="144" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="427.2" y="154" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-product" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="10" data-edge-id="l10">
-          <rect x="700" y="600" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="717" y="610" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-product" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="7" data-edge-id="e7-product-constitution">
+          <rect x="147" y="352" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="176" y="362" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-qa" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="11" data-edge-id="l11">
-          <rect x="400" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="417" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-qa" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="8" data-edge-id="e8-qa-constitution">
+          <rect x="210" y="437" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="239" y="447" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-platform" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="12" data-edge-id="l12">
-          <rect x="400" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="417" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-security" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="9" data-edge-id="e9-security-constitution">
+          <rect x="433.7142857142857" y="378" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="462.7142857142857" y="388" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-prodops" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="13" data-edge-id="l13">
-          <rect x="400" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="417" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-platform" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="10" data-edge-id="e10-platform-constitution">
+          <rect x="558" y="378" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="587" y="388" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-dev-ex" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="14" data-edge-id="l14">
-          <rect x="400" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="417" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-prodops" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="11" data-edge-id="e11-prodops-constitution">
+          <rect x="683" y="402" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="712" y="412" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-admin-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="l15">
-          <rect x="400" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="417" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-dev-ex" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="12" data-edge-id="e12-dev-ex-constitution">
+          <rect x="791" y="560" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="820" y="570" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-qa" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="16" data-edge-id="l16">
-          <rect x="640" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="657" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="13" data-edge-id="e13-ctpo-constitution">
+          <rect x="285.62790697674455" y="382.0344827586214" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="314.62790697674455" y="392.0344827586214" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-platform" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="17" data-edge-id="l17">
-          <rect x="640" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="657" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-librarian" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="14" data-edge-id="e14-librarian-constitution">
+          <rect x="36" y="482" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="65" y="492" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-prodops" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="18" data-edge-id="l18">
-          <rect x="640" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="657" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-admin-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="e15-admin-commands-constitution">
+          <rect x="538" y="148.25" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="567" y="158.25" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
-
-        <g data-detail="context" data-edge-from="leo-dev-ex" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="19" data-edge-id="l19">
-          <rect x="640" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="657" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="leo-admin-commands" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="20" data-edge-id="l20">
-          <rect x="640" y="775" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="657" y="785" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="leo-constitution" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="21" data-edge-id="l21">
-          <rect x="533" y="725" width="34" height="14" rx="3" class="c-mask"/>
-          <text x="550" y="735" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">depends on</text>
+        <g data-detail="context" data-edge-from="leo-constitution" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="16" data-edge-id="e16-constitution-soft-skills">
+          <rect x="593" y="536" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="622" y="546" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
-
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="Layer 0 — Root Hub (no deps)">
-          <rect data-graph-role="structural-frame-label-mask" x="434" y="770" width="232" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="438" y="783" class="t-cloud" font-size="9" font-weight="600">Layer 0 — Root Hub (no deps)</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="Layer 5 — User-Invoked Commands">
+          <rect data-graph-role="structural-frame-label-mask" x="362" y="60" width="172" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="366" y="72.70967741935485" class="t-cloud" font-size="8.70967741935484" font-weight="600">Layer 5 — User-Invoked Commands</text>
         </g>
 
-
-
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="region" data-composition-frame-label="Layer 2 — Role Plugins (product, qa, platform, product-operate, dev-ex, shared-commands)">
-          <rect data-graph-role="structural-frame-label-mask" x="152" y="410" width="596" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="156" y="423" class="t-cloud" font-size="9" font-weight="600">Layer 2 — Role Plugins (product, qa, platform, product-operate, dev-ex, shared-commands)</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="Layer 3 — Tech Lead / EM (ctpo)">
+          <rect data-graph-role="structural-frame-label-mask" x="362" y="164" width="172" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="366" y="176.70967741935485" class="t-cloud" font-size="8.70967741935484" font-weight="600">Layer 3 — Tech Lead / EM (ctpo)</text>
         </g>
 
-
-
-
-
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="4" data-composition-frame-kind="region" data-composition-frame-label="Layer 3 — Tech Lead / EM (ctpo)">
-          <rect data-graph-role="structural-frame-label-mask" x="434" y="50" width="232" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="438" y="63" class="t-cloud" font-size="9" font-weight="600">Layer 3 — Tech Lead / EM (ctpo)</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="region" data-composition-frame-label="Layer 2 — Role Plugins">
+          <rect data-graph-role="structural-frame-label-mask" x="108" y="268" width="128.8" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="112" y="281" class="t-cloud" font-size="9" font-weight="600">Layer 2 — Role Plugins</text>
         </g>
 
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="3" data-composition-frame-kind="region" data-composition-frame-label="Layer 1 — Librarian">
+          <rect data-graph-role="structural-frame-label-mask" x="14" y="372" width="112.6" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="18" y="385" class="t-cloud" font-size="9" font-weight="600">Layer 1 — Librarian</text>
+        </g>
 
-
-
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="4" data-composition-frame-kind="region" data-composition-frame-label="Layer 0 — Root Hubs">
+          <rect data-graph-role="structural-frame-label-mask" x="474.85714285714283" y="476" width="112.6" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="478.85714285714283" y="489" class="t-cloud" font-size="9" font-weight="600">Layer 0 — Root Hubs</text>
+        </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="816" class="t-primary" font-size="12" font-weight="650">Legend</text>
-          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Frontend" data-legend-x="40" data-legend-baseline="836" data-legend-width="93">
-            <rect x="40" y="827" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="836" class="t-muted" font-size="10" font-weight="500">Frontend</text>
+          <text x="40" y="612" class="t-primary" font-size="12" font-weight="650">Legend</text>
+          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Frontend" data-legend-x="40" data-legend-baseline="632" data-legend-width="93">
+            <rect x="40" y="623" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="632" class="t-muted" font-size="10" font-weight="500">Frontend</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Backend" data-legend-x="155" data-legend-baseline="836" data-legend-width="87">
-            <rect x="155" y="827" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="177" y="836" class="t-muted" font-size="10" font-weight="500">Backend</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Backend" data-legend-x="155" data-legend-baseline="632" data-legend-width="87">
+            <rect x="155" y="623" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="177" y="632" class="t-muted" font-size="10" font-weight="500">Backend</text>
           </g>
-          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="Cloud" data-legend-x="264" data-legend-baseline="836" data-legend-width="74">
-            <rect x="264" y="827" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
-            <text x="286" y="836" class="t-muted" font-size="10" font-weight="500">Cloud</text>
+          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="Cloud" data-legend-x="264" data-legend-baseline="632" data-legend-width="74">
+            <rect x="264" y="623" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
+            <text x="286" y="632" class="t-muted" font-size="10" font-weight="500">Cloud</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Security" data-legend-x="360" data-legend-baseline="836" data-legend-width="93">
-            <rect x="360" y="827" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
-            <text x="382" y="836" class="t-muted" font-size="10" font-weight="500">Security</text>
+          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Security" data-legend-x="360" data-legend-baseline="632" data-legend-width="93">
+            <rect x="360" y="623" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="382" y="632" class="t-muted" font-size="10" font-weight="500">Security</text>
           </g>
-          <g data-legend-semantic-kind="messagebus" data-legend-kind="messagebus" data-legend-label="Message bus" data-legend-x="475" data-legend-baseline="836" data-legend-width="112">
-            <rect x="475" y="827" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
-            <text x="497" y="836" class="t-muted" font-size="10" font-weight="500">Message bus</text>
+          <g data-legend-semantic-kind="messagebus" data-legend-kind="messagebus" data-legend-label="Message bus" data-legend-x="475" data-legend-baseline="632" data-legend-width="112">
+            <rect x="475" y="623" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
+            <text x="497" y="632" class="t-muted" font-size="10" font-weight="500">Message bus</text>
           </g>
         </g>
       </svg>
-
       <p class="intent-trace-status no-print" id="intent-trace-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <div class="diagram-guide no-print" id="diagram-guide" hidden role="dialog" aria-modal="false" aria-labelledby="diagram-guide-title">
         <div class="diagram-guide-head">
@@ -6865,15 +6797,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Info Cards -->
     <div class="cards">
       <div class="card">
-      <div class="card-header">
-        <div class="card-dot cyan"></div>
-        <h3>CTPO — Tech Lead / EM impersonates all</h3>
-      </div>
-      <ul>
-        <li>CTPO sizes changes (tier S/M/L), routes and briefs work, coordinates code review</li>
-        <li>Impersonates any role org-wide; never writes product code directly</li>
-        <li>Devops/infrastructure and releases go to leo-platform</li>
-      </ul>
+        <div class="card-header">
+          <div class="card-dot cyan"></div>
+          <h3>CTPO — Tech Lead / EM</h3>
+        </div>
+        <ul>
+          <li>Sizes changes (tier S/M/L), routes and briefs work</li>
+          <li>Directs every role plugin; never writes product code</li>
+          <li>Security-relevant changes also need the security sign-off</li>
+        </ul>
       </div>
 
       <div class="card">
@@ -6882,58 +6814,57 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>QA — Independent verification</h3>
         </div>
         <ul>
-          <li>QA verifies independently: debug, test architecture, suite audit, conventions, sign-off gate</li>
-          <li>Never writes code, never merges — separate plugin from product</li>
+          <li>Debug, test architecture, suite audit, sign-off gate</li>
+          <li>Writes no code, never merges</li>
           <li>QA sign-off is the gate before leo-platform-ship merges</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-dot emerald"></div>
-          <h3>Design & Design-reviewer (sidecar pair)</h3>
-        </div>
-        <ul>
-          <li>Same layer as leo-eng — leo-design-reviewer shares leo-design skills with designer</li>
-          <li>Designer: canvas specs, UI motion, prototype, user journey, UX rules (canvas-first, no code)</li>
-          <li>Design-reviewer: critique review, rendered/usability/code lenses, P0-P3 scoring</li>
-          <li>Design-reviewer audits designer output as sidecar oversight</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-dot slate"></div>
-          <h3>Eng & Eng-reviewer (sidecar pair)</h3>
-        </div>
-        <ul>
-          <li>Same layer as PM — leo-eng-reviewer shares leo-eng skills with leo-eng</li>
-          <li>Eng: writes code, fixes own CI failures — never self-verifies</li>
-          <li>Eng-reviewer: convention audit, frontend load speed — checks conventions respected</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
           <div class="card-dot rose"></div>
-          <h3>Platform / DevOps — Release & Infra</h3>
+          <h3>Security — Independent verification</h3>
         </div>
         <ul>
-          <li>Ship, promote, CI/CD infra, git flow, back-port, schema migration, SST ops</li>
-          <li>Coder fixes own CI failures; platform owns pipeline, not individual test failures</li>
+          <li>Security rules, pre-launch sweep, sign-off gate</li>
+          <li>Peer of QA, outside leo-product; checks what QA does not</li>
+          <li>Ownership, personal data, headers, dependencies</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot emerald"></div>
+          <h3>Product — PM, Design, Eng</h3>
+        </div>
+        <ul>
+          <li>Head-of-product routes PM, design and eng sub-teams</li>
+          <li>Each doer has a sidecar reviewer</li>
+          <li>Sub-tier 2 roles never talk to each other directly</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot amber"></div>
-          <h3>DevEx · Product Operate · QA · Tech Lead</h3>
+          <h3>Platform · Product Operate · DevEx</h3>
         </div>
         <ul>
-          <li>DevEx: monorepo health, declutter, add-rule, fold-corpus-rules, session audit</li>
-          <li>Product Operate: analytics, hotfix, error triage, Dependabot, support articles</li>
-          <li>QA: independent verification, sign-off gate before ship</li>
-          <li>Tech Lead: org-wide coordinator, impersonates each role</li>
+          <li>Platform: ship, promote, git flow, SST ops</li>
+          <li>Product Operate: error triage, Dependabot, support articles</li>
+          <li>DevEx: monorepo health, rules, corpus audits</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot cyan"></div>
+          <h3>Librarian — Tier 1</h3>
+        </div>
+        <ul>
+          <li>Docs governance and wiki curation</li>
+          <li>Depends only on leo-constitution</li>
+          <li>No role plugin and no tech lead depends on it</li>
         </ul>
       </div>
     </div>
