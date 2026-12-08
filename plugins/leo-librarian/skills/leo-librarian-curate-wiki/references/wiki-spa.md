@@ -16,7 +16,7 @@ Open `<Wiki directory>/index.html` in a browser.
 
 ## How links resolve
 
-A relative `.md` link in any page becomes a `#/<path>` route, resolved from the page's own folder, so pages link to each other with plain relative Markdown links. The sidebar lists every `## Heading` and the page links in list items under it, in order; links in paragraphs (such as a start-here paragraph) stay out of the sidebar, and a heading with no list links is skipped.
+A relative `.md` link in any page becomes a `#/<path>` route, resolved from the page's own folder, so pages link to each other with plain relative Markdown links. The sidebar lists every `## Heading` and the page links in list items under it, in order; links in paragraphs (such as a start-here paragraph) stay out of the sidebar, and a heading with no list links is skipped. On the start page itself those grouped lists are not repeated in the body, since the sidebar shows them; the previous and next links continue the reading order. Diagrams take their colours from the template's tokens, a diagram up to 30% wider than the column shrinks to fit, and a table column of numbers is right-aligned with tabular figures.
 
 ## Design
 

@@ -79,6 +79,7 @@
   td { padding: var(--space-2) var(--space-3) var(--space-2) 0; vertical-align: top; }
   tr + tr td { border-top: 1px solid var(--rule); }
   td code { white-space: nowrap; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
 
   .diagram { margin: 0 0 var(--space-8); padding: var(--space-6) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow-x: auto; }
   .diagram svg { display: block; margin-inline: auto; height: auto; }
@@ -130,6 +131,26 @@ let mermaidLoading = null;
 function isDark() {
   const forced = document.documentElement.dataset.theme;
   return forced ? forced === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function tokenColor(name) {
+  // Mermaid's colour parser does not read oklch(), so resolve each token to rgb through a canvas pixel.
+  const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  context.fillRect(0, 0, 1, 1);
+  const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+  return "rgb(" + r + ", " + g + ", " + b + ")";
+}
+
+function diagramTheme() {
+  const paper = tokenColor("--paper"), deep = tokenColor("--paper-deep"), ink = tokenColor("--ink");
+  const soft = tokenColor("--ink-soft"), rule = tokenColor("--rule"), wash = tokenColor("--accent-wash");
+  return {
+    background: paper, primaryColor: deep, primaryTextColor: ink, primaryBorderColor: rule,
+    secondaryColor: wash, tertiaryColor: paper, lineColor: soft, textColor: ink,
+    clusterBkg: paper, clusterBorder: rule, edgeLabelBackground: paper,
+    fontFamily: "ui-sans-serif, system-ui, sans-serif", fontSize: "14px",
+  };
 }
 
 function loadMermaid() {
@@ -209,7 +230,14 @@ async function renderMarkdown(path) {
     });
     box.appendChild(copy);
   });
-  container.querySelectorAll("table").forEach((table) => wrap(table, "table-wrap"));
+  container.querySelectorAll("table").forEach((table) => {
+    const rows = [...table.querySelectorAll("tbody tr")];
+    [...table.querySelectorAll("thead th")].forEach((header, column) => {
+      const cells = rows.map((row) => row.children[column]).filter(Boolean);
+      if (cells.length && cells.every((cell) => /^[\d.,%+-]+$/.test(cell.textContent.trim()))) [header, ...cells].forEach((cell) => cell.classList.add("num"));
+    });
+    wrap(table, "table-wrap");
+  });
   rewriteLinks(container, path);
   return container;
 }
@@ -219,13 +247,15 @@ async function renderDiagrams() {
   if (diagrams.length === 0) return;
   try {
     const mermaid = await loadMermaid();
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: isDark() ? "dark" : "neutral", fontFamily: "ui-sans-serif, system-ui, sans-serif" });
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: diagramTheme() });
     for (const diagram of diagrams) {
       const { svg } = await mermaid.render("d" + Math.random().toString(36).slice(2), diagram.dataset.source);
       diagram.innerHTML = svg;
       const drawing = diagram.querySelector("svg");
       const naturalWidth = drawing.viewBox.baseVal.width;
-      if (naturalWidth > 0) { drawing.style.maxWidth = "none"; drawing.style.width = naturalWidth + "px"; }
+      // Natural size by default; a diagram up to 30% wider than the column shrinks to fit, a wider one scrolls.
+      const fits = naturalWidth <= diagram.clientWidth * 1.3;
+      if (naturalWidth > 0) { drawing.style.maxWidth = fits ? "100%" : "none"; drawing.style.width = (fits ? Math.min(naturalWidth, diagram.clientWidth) : naturalWidth) + "px"; }
     }
   } catch {
     diagrams.forEach((diagram) => {
@@ -292,10 +322,22 @@ function buildPager(path) {
   });
 }
 
+function dropReadingOrder(content) {
+  // On the start page the sidebar already lists every page, so the index's grouped lists are not repeated in the body.
+  content.querySelectorAll("ol, ul").forEach((list) => {
+    const links = [...list.querySelectorAll("a")];
+    if (links.length === 0 || !links.every((link) => readingOrder.includes(link.getAttribute("href").slice(2)))) return;
+    const heading = list.previousElementSibling;
+    list.remove();
+    if (heading?.tagName === "H2" && heading.nextElementSibling?.tagName !== "P") heading.remove();
+  });
+}
+
 async function show() {
   const path = currentPath();
   try {
     const content = await renderMarkdown(path);
+    if (path === INDEX_FILE && readingOrder.length > 1) dropReadingOrder(content);
     page.replaceChildren(...content.childNodes);
     document.title = (page.querySelector("h1") || { textContent: "Wiki" }).textContent;
   } catch (error) {
