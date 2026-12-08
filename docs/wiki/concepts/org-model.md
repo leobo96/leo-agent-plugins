@@ -12,19 +12,10 @@ The org has one rule that shapes everything else: **product roles never hand wor
 
 ```mermaid
 flowchart TD
-  ctpo["leo-ctpo<br/>Tier 2 · tech lead"]
-  hop["leo-head-of-product<br/>product hub"]
-  qa["leo-qa<br/>sign-off gate"]
-  sec["leo-security<br/>sign-off after QA"]
-  plat["leo-platform<br/>ship, promote, CI/CD"]
-  ops["leo-prodops<br/>triage, Dependabot"]
-  ctpo -->|directs| hop & qa & sec & plat & ops
-  subgraph product["Product team (sub-tier 2)"]
-    pm["leo-pm"] ; design["leo-design"] ; designrev["leo-design-reviewer"]
-    eng["leo-eng"] ; engrev["leo-eng-reviewer"]
-  end
-  hop -->|directs| pm & design & designrev & eng & engrev
-  pm & design & designrev & eng & engrev -.->|reports when done| hop
+  ctpo["leo-ctpo · Tier 2 tech lead"]
+  ctpo -->|directs| hop["leo-head-of-product · hub"]
+  ctpo -->|directs| pillars["leo-qa · leo-security · leo-platform · leo-prodops"]
+  hop <-->|"directs · reports when done"| product["Product team · sub-tier 2, no peer edges<br/>leo-pm · leo-design · leo-design-reviewer<br/>leo-eng · leo-eng-reviewer"]
 ```
 
 - **Tier 1, base:** `leo-constitution` (always-on rules and the repo vocabulary), `leo-guardians` (hooks and lint), `leo-librarian` (docs and this wiki). Nothing depends on the last two.

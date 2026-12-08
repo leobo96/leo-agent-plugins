@@ -6,6 +6,7 @@
 - `leo-product` 0.3.3, `leo-ctpo` 0.2.1, `leo-soft-skills` 0.3.2: `leo-head-of-product` is the only way to reach a product role. `leo-pm` hands design and code to it; `leo-ctpo` and the manager playbook dispatch every product-role step (including the tier M coder and reviewer) as the hub acting as that role. The hub gains `Edit` and loads the impersonated role's skills first.
 - `leo-soft-skills` 0.3.2, `leo-constitution` 0.2.3: the `Feature map` fallback is the root `FEATURE_MAP.md`; this repo's map moved there.
 - `leo-librarian` 0.2.1: `leo-librarian-curate-wiki` rebuilds `<Wiki directory>/index.html` after every write with `scripts/leo-build-wiki-viewer.py`: a single-page viewer (Markdown and Mermaid, sidebar from the index file) with the pages embedded, so it opens from `file://`.
+- Wiki: 16 curated pages in `docs/wiki/` (concepts, domains, infrastructure) consolidating `docs/raw_sources/` and the plugins' skills; the viewer is restyled per the design skills (OKLCH tokens with dark mode, 1.2 type scale, 70ch measure, previous/next pager, copy buttons, themed diagrams).
 - Docs: stale paths, counts and pre-reorg names fixed in README, ARCHITECTURE, CONTRIBUTING and the reference docs; Wiki keys set for this repo.
 
 ## Unreleased: harness portability seams
