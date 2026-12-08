@@ -1,6 +1,6 @@
 # Guard hooks
 
-Shell scripts wired to session and tool events block the expensive mistakes and ask before risky calls, so a rule that must never be broken does not rely on the model remembering it.
+Shell scripts registered on session and tool events block the expensive mistakes and ask before risky calls, so a rule that must never be broken does not rely on the model remembering it.
 
 ## What it does
 
@@ -8,11 +8,10 @@ Most rules live in skills, and the agent follows them. A few mistakes are so cos
 
 ## How it is built
 
-The guards live in the leo-guardians plugin, grouped here by the moment they run.
+The guard scripts live in the leo-guardians plugin. The plugin does not wire them itself: the settings installer registers them in your settings from `hooks.settings.json`, resolving each script's path to this checkout. They are grouped here by the moment they run.
 
 ### When a session starts
-- Load core injects the core rules and the harness mapping.
-- The prerequisites check reports missing prerequisites.
+The prerequisites check reports what the repo is missing. No rules are injected at session start: rules live in skills, and the tech lead's agent prompt carries the harness mapping.
 
 ### Before a shell command runs
 | Guard | Decision |
@@ -44,7 +43,7 @@ Each guard reads one JSON payload on standard input and answers with exit 0 to a
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-guardians/hooks/hooks.json`: the wiring
+- `plugins/leo-guardians/hooks/hooks.settings.json` and `scripts/setup/leo-install-settings.py`: the wiring and its installer
 - `plugins/leo-guardians/hooks/guards/`: one script per guard, each with a `.md` explaining it
 - `plugins/leo-guardians/hooks/leo-lib.sh` and `leo-guard-contract.md`: the library and the contract
 - `tests/cases/11-git-and-workflow-guards.sh` and `12-shared-hook-scripts.sh`: the checks

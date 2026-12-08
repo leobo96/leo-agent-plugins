@@ -20,7 +20,7 @@ The superpowers plugin is optional. When it is absent, the leo-constitution-supe
 
 ### Adding a harness
 1. Add a column to the mapping table, writing `unmapped` where it has no equivalent.
-2. Load the mapping the way that harness loads standing instructions.
+2. Give the agent the mapping the way that harness loads standing instructions, such as its instructions file or a session hook.
 3. Wire the guard scripts to its events according to the guard contract.
 
 ### Where it stands

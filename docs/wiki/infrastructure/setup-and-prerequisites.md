@@ -20,7 +20,7 @@ Setup runs five jobs:
 
 People run `python3 scripts/setup/leo-setup.py` and get an interactive screen. Agents use its `scan` and `apply` subcommands with flags; `scan` writes nothing.
 
-Plugins cannot ship permissions, a default model or a theme, so a separate settings installer merges a template into the user's `~/.claude/settings.json`. It makes the tech lead the default agent, backs the file up first and writes atomically. Delete old backups, because they can contain secrets.
+Plugins cannot ship permissions, a default model or a theme, so a separate settings installer merges a template into the user's `~/.claude/settings.json`. It makes the tech lead the default agent, backs the file up first and writes atomically. With `--hooks` it also registers the guard hooks, which is how they get wired. Delete old backups, because they can contain secrets.
 
 At session start the plugin reports what the repo lacks. When an edit relies on a missing utility, a post-edit hook tells the agent to create it first. The superpowers plugin is recommended but not required; without it, the stand-ins take over.
 
@@ -38,5 +38,5 @@ At session start the plugin reports what the repo lacks. When an edit relies on 
 
 - `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup and its guide
 - `scripts/setup/leo-install-settings.py` and `scripts/setup/settings/leo-settings.template.json`: the settings installer
-- `plugins/leo-guardians/prereqs/` and `plugins/leo-guardians/hooks/leo-prereqs.py`: prerequisite templates and the gate
+- `scripts/setup/prereqs/` and `scripts/setup/leo-prereqs.py`: prerequisite templates and the gate
 - `tests/cases/16-settings-installer.sh` and `scripts/setup/tests/`: the checks
