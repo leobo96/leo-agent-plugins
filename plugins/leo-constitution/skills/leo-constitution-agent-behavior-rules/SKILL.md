@@ -43,6 +43,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 
 ## Core working agreement (from leo-constitution rules)
 - **Questions go through `AskUserQuestion`**, never prose, overriding skill text that asks in the output: report first, then 2-4 options, recommended first. Only a commit/push confirmation with no choice may stay text.
+- **"Other" or free-text answer:** read it as the user's next instruction, never as a pick. Answer it in the next reply (the question, correction or redirect itself) before any new `AskUserQuestion` or tool call, and ask a new question only if one is still open.
 - **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change, no backend logic or handler change: one-line plan, proceed.
 - **Bugs:** ranked root-cause hypotheses and a report before touching code.
 - **Never claim done** without the project's documented typecheck, lint and tests, at the scope `Typecheck policy` allows.
