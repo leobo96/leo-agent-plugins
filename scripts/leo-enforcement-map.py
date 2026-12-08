@@ -86,6 +86,7 @@ NO_SOURCE = {
     'leo-no-fields-update',
     'leo-no-static-async-method',
     'leo-guard-lockfiles.sh',
+    'leo-guard-new-suppression.sh',
     'leo-guard-subagent-model.py',
     'leo-guard-linear-issue-body.sh',
     'leo-remind-pattern-b.sh',

@@ -281,3 +281,7 @@ Header submenus on marketing pages render their content server-side and hide it,
 ## A21. Test with a keyboard and a screen reader — always
 
 From code you can prove attributes exist. You cannot prove the reading order makes sense or that the focus path is sane. Put both on the device list, concretely: "unplug the mouse and complete signup → create project → invite using only Tab, Enter, Escape, and arrows", "turn on VoiceOver (Cmd+F5) and listen to the dashboard top to bottom". Report these as device checks, never as verified.
+
+## A22. Automated pass first, then tag what it cannot prove — always
+
+Run an automated accessibility scan on the rendered page before the manual items (`@axe-core/playwright` in a spec, or the axe CLI) and keep its findings separate from the hunt lists above: each finding names the WCAG success criterion. The scan finds roughly a third of issues. Anything proven only by reading code or by the scan is `static`; anything that needs a person (reading order, screen-reader output, zoom to 200%) is tagged `manual, not verified` until someone does it. Never report a clean scan as "accessible".

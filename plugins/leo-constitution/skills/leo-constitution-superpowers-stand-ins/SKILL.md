@@ -30,7 +30,7 @@ The `superpowers` plugin is a recommended companion of `leo`, not a hard depende
 ## 1. Brainstorm (feature or behavior change, before the 5-bullet plan)
 
 1. Read the relevant code, docs and recent commits first; never ask what the project already answers.
-2. Ask the user one question at a time, multiple choice when possible, until purpose, constraints and success criteria are clear.
+2. Ask the user one question at a time, multiple choice when possible, each with your own best guess attached, until purpose, constraints, success criteria and what is out of scope are clear. Say your confidence in the intent; "whatever you think" and "sounds good" are not a yes to a restated intent.
 3. Propose 2-3 approaches with trade-offs and a recommendation; the user picks.
 4. Present the leo-design in short sections, a yes on each. Apply YAGNI: cut anything not required.
 5. Write the agreed leo-design to `<Plans folder>/YYYY-MM-DD-<topic>-leo-design.md` and get the user's approval before planning. No code before it.
@@ -45,7 +45,7 @@ A task list a coder with no context can follow. Start with the Summary (`leo-pro
 - the narrow, per-package run command and expected pass (never the full suite or a root check);
 - a commit step with explicit paths.
 
-Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from `leo-prodops-prod-error-triage` keep that skill's own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
+Slice vertically (one complete path through schema, API and UI per task), not by layer. Put the riskiest or least known task first so it fails early, and add a checkpoint (checks green, scope re-read) after every 2-3 tasks. A task touching more than about 5 files or carrying more than 3 acceptance bullets is split. Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from `leo-prodops-prod-error-triage` keep that skill's own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
 
 ## 3. Implement: choose the mode, then run it (after the plan has the user's "go")
 Read `references/implement.md` before working on this topic.

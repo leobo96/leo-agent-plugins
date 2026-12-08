@@ -30,5 +30,13 @@ A finding is a defect class, not a line.
 - **Changed function with parity claims:** find mirrored helpers, docstrings and parity tests that claim parity and flag each one left unchanged.
 - **Pool query inside a caller's transaction on a hot path:** holds two connections and cannot see the transaction's writes.
 
-## 5. Output
+## 5. Test and size probes
+- **Mutation probe:** for each test the change adds, invert one condition the change adds (flip a comparison, drop a branch) and run that test. A test that stays green is a finding: it does not pin the behavior.
+- **Size:** about 100 changed lines is a good review unit; about 1000 should be split. A refactor and a feature in one change are split. A small diff that pushes a file past about 1000 lines is a finding.
+- **Dependency upgrades:** one package per change, changelog read, lockfile diff checked for unrelated bumps.
+
+## 6. Severity
+Prefix each finding: `Critical` (blocks merge), `Required` (fix before merge, no prefix needed on NEEDS INPUT lines), `Nit`, `Optional`, `FYI`. Forced-critical items in section 4 are always `Critical`.
+
+## 7. Output
 Terse: one line for the problem, one line for the fix, `file:line`. No preamble, no "looks good overall". Sections: `AUTO-FIXED` and `NEEDS INPUT`; none found: `No issues found.`

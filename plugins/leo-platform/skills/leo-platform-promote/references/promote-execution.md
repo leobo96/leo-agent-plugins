@@ -62,5 +62,11 @@ Only once steps 2 and 3 are green, set each ID from the PR body's list to resolv
 ### Step 5 — Report
 Report the deploy status per side and the issues resolved or skipped, with IDs. A failed deploy stops before step 4; report the failing job and log line.
 
+## Rollout and rollback (every release PR body)
+- **Rollback:** one line naming how to undo it (revert the promotion merge, redeploy the previous run, flag off) and what it cannot undo (a data migration, a sent email). A release touching stored shapes follows `leo-platform-persisted-schema-migration`.
+- **Flags:** a flag introduced by the release has an owner, a removal condition and a cleanup issue. Do not leave a flag with no exit.
+- **Thresholds:** for a gradual or flag-gated rollout, state before the rollout the numbers that advance it, hold it or roll it back (for example error rate versus baseline, a failing journey). With no numbers agreed, say so in the PR.
+- **First hour:** after a green deploy, check error monitoring for new issues since the deploy time and the key journeys once, then report.
+
 ## The back-port
 The back-port of the base into the integration branch is its own skill: `leo-platform-backport`.

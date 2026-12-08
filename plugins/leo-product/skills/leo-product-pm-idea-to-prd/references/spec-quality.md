@@ -19,3 +19,6 @@ Process: understand the why, then scope and boundaries, then read the code befor
 12. **Root cause** for bugs: why it exists before the fix.
 13. **Effort per component**, not only a total.
 14. **Rollback** for anything touching data, infrastructure or shared state, even "revert the PR".
+15. **Out of scope (deferred):** what was considered and left for later, so it is not rebuilt by accident. A change after ship is a delta: what is added, changed or removed against the shipped spec, not a rewritten spec.
+16. **Measurable success:** turn a vague ask into a number and a way to measure it ("faster" becomes a named metric, a threshold and where it is read).
+17. **Boundaries in three tiers:** always do, ask first, never do.
