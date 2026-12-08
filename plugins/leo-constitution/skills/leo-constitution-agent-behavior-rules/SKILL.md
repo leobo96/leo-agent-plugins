@@ -53,3 +53,5 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Output shape: every reply follows `references/reader-friendly-output.md`** (next action first, numbered steps, one next action last) until the user says "stop adhd mode" or "normal mode".
 
 - **Work ethos** (complete the requirement, honest work, attack the premise): `references/work-ethos.md`.
+
+- **Vendor dashboards and other third-party sites:** `references/third-party-actions.md`.

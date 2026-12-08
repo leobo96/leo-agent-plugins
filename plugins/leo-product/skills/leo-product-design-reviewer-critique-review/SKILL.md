@@ -95,3 +95,5 @@ Read `references/rules.md` before working on this topic.
 - `references/completeness/NOTICE.md`: license notice; merged-source provenance is at the end of `references/evals.md`.
 
 - **Frontend source thresholds and triage (auto-fix, ask, possible):** read `references/detection-thresholds.md`.
+
+- **Review that also fixes (rate, fix, re-rate, risk cap):** read `references/fix-loop-risk-cap.md`.

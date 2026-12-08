@@ -19,3 +19,6 @@ See `leo-product-eng-typescript-rules` → `references/tsc-build-performance.md`
 ## Biome and Grit plugins
 
 see `references/monorepo-execution.md`.
+
+
+A single weighted score with trend: `references/composite-score.md`.
