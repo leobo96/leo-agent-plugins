@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -92,26 +93,62 @@ def _input_id(key: str) -> str:
     return "input-" + re.sub(r"[^A-Za-z0-9_-]+", "-", key).strip("-").lower()
 
 
-ORCHESTRATOR_KEYS = [
-    "Base branch",
-    "Integration branch",
-    "Release branch",
-    "Tracker",
-    "Tracker key",
-    "Human-only statuses",
-    "Error monitoring",
-    "Analytics",
-    "Support inbox",
-    "Deploy host",
-    "Environments",
-    "Package manager",
-    "Typecheck command",
-    "Related-test command",
-    "Lint command",
-    "Dead-code command",
-    "Issue language",
-    "Copy language",
+FALLBACK_KEYS = [
+    "Base branch", "Integration branch", "Release branch", "Tracker", "Tracker key",
+    "Human-only statuses", "Error monitoring", "Analytics", "Support inbox", "Deploy host",
+    "Environments", "Package manager", "Typecheck command", "Related-test command",
+    "Lint command", "Dead-code command", "Issue language", "Copy language",
 ]
+
+CONCEPTS_RELATIVE = Path("skills") / "leo-constitution-repo-concepts" / "references" / "concepts.md"
+
+
+@dataclass(frozen=True)
+class VocabKey:
+    name: str
+    concept: str = ""
+    example: str = ""
+
+
+def find_concepts_file() -> Path | None:
+    """The concept table: checkout layout first, then the installed plugin cache."""
+    here = Path(__file__).resolve()
+    candidates = list((here.parents[2] / "plugins").glob(f"*/{CONCEPTS_RELATIVE}")) if len(here.parents) > 2 else []
+    if candidates:
+        return candidates[0]
+    cache = Path.home() / ".claude" / "plugins"
+    if cache.is_dir():
+        for found in cache.rglob("concepts.md"):
+            if found.parent.parent.name == "leo-constitution-repo-concepts":
+                return found
+    return None
+
+
+def parse_concept_table(text: str) -> list[VocabKey]:
+    """Rows of `| Concept | `Key`, `Key 2` | `example`, `example 2` | Used by |`."""
+    found: list[VocabKey] = []
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or not line.lstrip().startswith("|"):
+            continue
+        names = re.findall(r"`([^`]+)`", cells[1])
+        if not names or cells[0] in ("Concept", "---") or set(cells[0]) <= {"-"}:
+            continue
+        examples = re.findall(r"`([^`]+)`", cells[2])
+        for index, name in enumerate(names):
+            example = examples[index] if len(examples) == len(names) else ""
+            found.append(VocabKey(name=name, concept=cells[0], example=example))
+    return found
+
+
+def discover_vocabulary(existing: dict[str, str]) -> list[VocabKey]:
+    """Keys the plugin's skills read (the concept table), then keys the repo already defines."""
+    concepts_file = find_concepts_file()
+    table = parse_concept_table(concepts_file.read_text()) if concepts_file else []
+    keys = table or [VocabKey(name=name) for name in FALLBACK_KEYS]
+    known = {key.name for key in keys}
+    keys.extend(VocabKey(name=name, concept="defined in this repo") for name in existing if name not in known)
+    return keys
 
 
 def parse_orchestrator_keys(text: str) -> dict[str, str]:
@@ -124,7 +161,7 @@ def parse_orchestrator_keys(text: str) -> dict[str, str]:
             continue
         if not in_section:
             continue
-        m = re.match(r"^[-*]\s+\*\*(.+?)\*\*:\s*(.*)$", line)
+        m = re.match(r"^[-*]\s+\*\*(.+?):?\*\*:?\s*(.*)$", line)
         if m:
             name = m.group(1).strip()
             val = m.group(2).strip()
@@ -134,41 +171,41 @@ def parse_orchestrator_keys(text: str) -> dict[str, str]:
     return keys
 
 
-def write_orchestrator_keys(claude_md: Path, keys: dict[str, str]) -> None:
-    """Upsert Orchestrator keys into CLAUDE.md, creating the section if needed."""
-    text = claude_md.read_text() if claude_md.exists() else ""
+def upsert_orchestrator(text: str, keys: dict[str, str], original: dict[str, str]) -> str:
+    """Set changed or new non-empty keys in the ## Orchestrator section; every other line stays as written."""
     lines = text.splitlines()
-
-    # Build new Orchestrator block
-    block: list[str] = ["## Orchestrator", ""]
-    for key in ORCHESTRATOR_KEYS:
-        val = keys.get(key, "")
-        block.append(f"- **{key}:** {val}")
-
-    # Find existing section
-    start = None
-    end = None
-    in_section = False
-    for i, line in enumerate(lines):
-        if line.strip() == "## Orchestrator":
-            start = i
-            in_section = True
+    start = next((i for i, line in enumerate(lines) if line.strip() == "## Orchestrator"), None)
+    if start is None:
+        end = len(lines)
+        lines = lines + ([""] if lines and lines[-1].strip() else []) + ["## Orchestrator", ""]
+        start = len(lines) - 2
+        end = len(lines)
+    else:
+        end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    pending: list[str] = []
+    for key, value in keys.items():
+        value = value.strip()
+        if not value or value == original.get(key):
             continue
-        if in_section and line.startswith("## "):
-            end = i
-            break
-        if in_section:
-            end = i + 1
+        entry = f"- **{key}:** {value}"
+        pattern = re.compile(r"^[-*]\s+\*\*" + re.escape(key) + r":?\*\*:?")
+        for i in range(start + 1, end):
+            if pattern.match(lines[i]):
+                lines[i] = entry
+                break
+        else:
+            pending.append(entry)
+    if pending:
+        insert_at = end
+        while insert_at > start + 1 and not lines[insert_at - 1].strip():
+            insert_at -= 1
+        lines[insert_at:insert_at] = pending
+    return "\n".join(lines) + "\n"
 
-    new_lines = lines[:start] if start is not None else lines
-    new_lines.extend(block)
-    if end is not None:
-        new_lines.extend(lines[end:])
-    elif start is None:
-        # append at end
-        pass
 
-    claude_md.write_text("\n".join(new_lines) + "\n")
+def write_orchestrator_keys(claude_md: Path, keys: dict[str, str], original: dict[str, str]) -> None:
+    text = claude_md.read_text() if claude_md.exists() else ""
+    claude_md.write_text(upsert_orchestrator(text, keys, original))
 
 
 # ---------------------------------------------------------------------------
@@ -378,20 +415,18 @@ class KeysScreen(Screen):
         yield Header(show_clock=True)
         yield Static("Step 2: Orchestrator keys", id="title")
         yield ScrollableContainer(
-            *[self._key_row(k) for k in ORCHESTRATOR_KEYS],
+            *[self._key_row(k) for k in self.app.vocab],
             Button("Continue →", id="continue", variant="primary"),
             Button("← Back", id="back", variant="default"),
             id="keys-container",
         )
         yield Footer()
 
-    def _key_row(self, key: str) -> Horizontal:
-        val = self.app.existing_keys.get(key, "")
-        return Horizontal(
-            Label(key, classes="key-label"),
-            Input(value=val, id=_input_id(key)),
-            classes="key-row",
-        )
+    def _key_row(self, key: VocabKey) -> Horizontal:
+        val = self.app.existing_keys.get(key.name, "")
+        field = Input(value=val, placeholder=key.example, id=_input_id(key.name))
+        field.tooltip = key.concept or None
+        return Horizontal(Label(key.name, classes="key-label"), field, classes="key-row")
 
     def on_mount(self) -> None:
         self._root = self.app.root_path
@@ -401,9 +436,9 @@ class KeysScreen(Screen):
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "continue":
             # collect values
-            for key in ORCHESTRATOR_KEYS:
-                inp = self.query_one(f"#{_input_id(key)}", Input)
-                self._existing_keys[key] = inp.value
+            for key in self.app.vocab:
+                inp = self.query_one(f"#{_input_id(key.name)}", Input)
+                self._existing_keys[key.name] = inp.value
             self.app.existing_keys = self._existing_keys
             self.app.push_screen(PrereqsScreen())
         elif event.button.id == "back":
@@ -477,10 +512,10 @@ class SummaryScreen(Screen):
         lines: list[str] = []
         if self.app.existing_keys:
             lines.append("Orchestrator keys:")
-            for key in ORCHESTRATOR_KEYS:
-                val = self.app.existing_keys.get(key, "")
-                if val:
-                    lines.append(f"  - {key}: {val}")
+            for key in self.app.vocab:
+                val = self.app.existing_keys.get(key.name, "")
+                if val and val != self.app.original_keys.get(key.name):
+                    lines.append(f"  - {key.name}: {val}")
         if self.app.selected_prereqs:
             lines.append("Prerequisites to install:")
             for pid in self.app.selected_prereqs:
@@ -498,7 +533,7 @@ class SummaryScreen(Screen):
                 cm = root / "CLAUDE.md"
                 cm.write_text("# Repo\n\n")
                 self.app.claude_md = cm
-            write_orchestrator_keys(cm, self.app.existing_keys)
+            write_orchestrator_keys(cm, self.app.existing_keys, self.app.original_keys)
             for pid in self.app.selected_prereqs:
                 install_prereq(self.app.plugin_root, root, pid)
             self.app.exit(result="applied")
@@ -538,6 +573,8 @@ class LeoSetupApp(App):
         self.existing_keys: dict[str, str] = parse_orchestrator_keys(
             self.claude_md.read_text()
         ) if self.claude_md and self.claude_md.is_file() else {}
+        self.original_keys: dict[str, str] = dict(self.existing_keys)
+        self.vocab: list[VocabKey] = discover_vocabulary(self.existing_keys)
         self.selected_prereqs: list[str] = []
 
     def on_mount(self) -> None:
