@@ -50,7 +50,7 @@ When asked to audit docs governance:
 2. List every in-progress doc under `.docs/` grouped by subfolder
 3. Flag any doc referenced from a wiki page or agent that has no raw_sources counterpart
 4. Propose a migration: copy the stray doc into `docs/raw_sources/`, then update the referencing file to point at it
-5. Flag any wiki page whose raw_sources counterpart has changed since the page was last curated — that page needs re-curation by the curate-wiki agent
+5. Flag any wiki page whose raw_sources counterpart has changed since the page was last curated — that page needs re-curation by the curate-wiki agent. Decide by commit order (`references/adr-and-drift.md`), and report an undeterminable order as "can't tell", not as current
 6. Flag any `.docs/` doc that has been static long enough to graduate to `docs/raw_sources/`
 
 ## Related
@@ -61,3 +61,5 @@ When asked to audit docs governance:
 
 
 After a release, to find what the docs now miss: read `references/release-coverage-map.md`.
+
+Engineering decision records (ADR shape, supersede never delete) and the git-order check for a stale doc: `references/adr-and-drift.md`. Audit step 5 below uses that check.
