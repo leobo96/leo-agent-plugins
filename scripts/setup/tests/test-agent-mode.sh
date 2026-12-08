@@ -15,10 +15,19 @@ before="$(cat "$R/CLAUDE.md")"
 dry="$(python3 "$SETUP" apply --root "$R" --dry-run --set "Tracker=Linear" --set "API client=Bruno")"
 check "dry run writes nothing" "$(cat "$R/CLAUDE.md")" "$before"
 check "dry run reports the diff" "$(jq -r '.claudeMdDiff | contains("+- **Tracker:** Linear")' <<<"$dry")" "true"
-python3 "$SETUP" apply --root "$R" --set "Tracker=Linear" --set "API client=Bruno" --path "api-client-request=bruno" --install api-client-request > "$WORK/agent-apply.json"
+check "scan says the setup is incomplete" "$(jq -r '.complete' <<<"$scan")" "false"
+partial="$(python3 "$SETUP" apply --root "$R" --set "Tracker=Linear" 2>/dev/null)"; code=$?
+check "apply refuses while keys are empty" "$code" "1"
+check "the refusal lists the missing keys" "$(jq -r '.missingKeys | length > 50' <<<"$partial")" "true"
+check "a refused apply writes nothing" "$(cat "$R/CLAUDE.md")" "$before"
+check "a dry run reports the missing keys without failing" "$(jq -r '.missingKeys | length > 50' <<<"$dry")" "true"
+fill=(); while IFS= read -r name; do fill+=(--set "$name=n/a - test"); done < <(jq -r '.undefinedKeys[]' <<<"$scan")
+python3 "$SETUP" apply --root "$R" "${fill[@]}" --set "Tracker=Linear" --set "API client=Bruno" --path "api-client-request=bruno" --install api-client-request > "$WORK/agent-apply.json"
+check "apply succeeds once every key has a value" "$(jq -r '.complete' "$WORK/agent-apply.json")" "true"
+check "a completed repo scans as complete" "$(python3 "$SETUP" scan --root "$R" | jq -r '.complete')" "true"
 check "apply sets the key before the marker" "$(awk '/Tracker/{t=NR} /marker/{m=NR} END{print (t>0 && t<m)}' "$R/CLAUDE.md")" "1"
 check "apply keeps existing lines as written" "$(grep -c 'staging`. (note)' "$R/CLAUDE.md")" "1"
 check "apply records the path override" "$(jq -r '."api-client-request".path' "$R/.claude/prereqs.json")" "bruno"
 check "apply installs the prerequisite template" "$(test -f "$R/bruno/example-endpoint.http" && echo yes)" "yes"
-python3 "$SETUP" apply --root "$R" --ignore api-client-request >/dev/null
+python3 "$SETUP" apply --root "$R" --ignore api-client-request > /dev/null
 check "apply can ignore a prerequisite" "$(jq -r '."api-client-request".ignore' "$R/.claude/prereqs.json")" "true"

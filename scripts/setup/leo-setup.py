@@ -91,6 +91,11 @@ def load_json(path: Path, default: Any) -> Any:
         return default
 
 
+def undefined_keys(vocab: list[VocabKey], values: dict[str, str]) -> list[str]:
+    """Setup requires every vocabulary key to hold a value; `n/a - reason` counts when a concept truly does not apply."""
+    return [key.name for key in vocab if not values.get(key.name, "").strip()]
+
+
 # ---------------------------------------------------------------------------
 # Orchestrator key parsing / writing
 # ---------------------------------------------------------------------------
@@ -456,6 +461,14 @@ class KeysScreen(Screen):
             for key in self.app.vocab:
                 inp = self.query_one(f"#{_input_id(key.name)}", Input)
                 self._existing_keys[key.name] = inp.value
+            missing = undefined_keys(self.app.vocab, self._existing_keys)
+            if missing:
+                self.query_one(f"#{_input_id(missing[0])}", Input).focus()
+                self.app.notify(
+                    f"{len(missing)} key(s) still empty, first: {missing[0]}. Every key needs a value (use 'n/a - reason' if it does not apply).",
+                    severity="error", timeout=8,
+                )
+                return
             self.app.existing_keys = self._existing_keys
             self.app.push_screen(PrereqsScreen())
         elif event.button.id == "back":
@@ -606,14 +619,17 @@ def scan_repo(root: Path) -> dict[str, Any]:
     claude_md = find_claude_md(root)
     existing = parse_orchestrator_keys(claude_md.read_text()) if claude_md and claude_md.is_file() else {}
     overrides = load_json(root / ".claude" / "prereqs.json", {})
+    vocab = discover_vocabulary(existing)
     return {
         "root": str(root),
         "claudeMd": str(claude_md) if claude_md else None,
+        "complete": not undefined_keys(vocab, existing),
+        "undefinedKeys": undefined_keys(vocab, existing),
         "packageManager": detect_package_manager(root),
         "keys": [
             {"name": key.name, "concept": key.concept, "example": key.example,
              "value": existing.get(key.name, ""), "defined": bool(existing.get(key.name))}
-            for key in discover_vocabulary(existing)
+            for key in vocab
         ],
         "missingPrereqs": [
             {"id": entry["id"], "mode": entry.get("mode"), "rule": entry.get("rule"),
@@ -645,14 +661,21 @@ def apply_setup(root: Path, sets: dict[str, str], installs: list[str], ignores: 
     text = claude_md.read_text() if claude_md.is_file() else "# Repo\n\n"
     original = parse_orchestrator_keys(text)
     new_text = upsert_orchestrator(text, {**original, **sets}, original)
-    vocabulary = {key.name for key in discover_vocabulary(original)}
+    vocab = discover_vocabulary(original)
+    vocabulary = {key.name for key in vocab}
+    missing = undefined_keys(vocab, {**original, **sets})
     result: dict[str, Any] = {
         "dryRun": dry_run,
+        "complete": not missing,
+        "missingKeys": missing,
         "claudeMd": str(claude_md),
         "keysChanged": sorted(name for name, value in sets.items() if value and value != original.get(name)),
         "keysOutsideVocabulary": sorted(name for name in sets if name not in vocabulary),
         "claudeMdDiff": "".join(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), "CLAUDE.md", "CLAUDE.md")),
     }
+    if missing and not dry_run:
+        result["error"] = f"{len(missing)} vocabulary key(s) have no value; setup requires all of them. Nothing was written."
+        return result
     overrides_path = root / ".claude" / "prereqs.json"
     overrides = load_json(overrides_path, {})
     for prereq_id in ignores:
@@ -696,7 +719,7 @@ def run_agent_mode(argv: list[str]) -> int:
     result = apply_setup(root, split_pairs(args.set, "--set"), args.install, args.ignore,
                          split_pairs(args.path, "--path"), args.dry_run)
     print(json.dumps(result, indent=2))
-    return 0
+    return 1 if result.get("error") else 0
 
 
 def main() -> None:
