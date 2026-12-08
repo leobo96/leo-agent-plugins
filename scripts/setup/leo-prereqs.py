@@ -26,7 +26,7 @@ ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 REPO_ROOT = os.path.dirname(os.path.dirname(PLUGIN))
 PREREQS_DIR = os.path.join(REPO_ROOT, "scripts", "setup", "prereqs")
 def _vendored_duplicate():
-    if "/.agents/plugins/leo-core-plugin/" not in os.path.abspath(__file__):
+    if "/.agent-catalog/plugins/leo-core-plugin/" not in os.path.abspath(__file__):
         return False
     try:
         cfg = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "settings.json")

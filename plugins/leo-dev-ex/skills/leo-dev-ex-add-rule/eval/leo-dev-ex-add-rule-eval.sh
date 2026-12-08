@@ -63,10 +63,10 @@ fi
 TMP_AR="$(mktemp -d)"
 TMP_CR="$(mktemp -d)"
 trap 'rm -rf "$TMP_AR" "$TMP_CR"' EXIT
-mkdir -p "$TMP_AR/plugin/.claude-plugin" "$TMP_AR/plugin/skills/leo-demo"          "$TMP_AR/repo/.agents/plugins/leo-core-plugin/skills/leo-demo"
+mkdir -p "$TMP_AR/plugin/.claude-plugin" "$TMP_AR/plugin/skills/leo-demo"          "$TMP_AR/repo/.agent-catalog/plugins/leo-core-plugin/skills/leo-demo"
 echo '{"name":"leo-core-plugin"}' > "$TMP_AR/plugin/.claude-plugin/plugin.json"
 printf -- '---\nname: leo-demo\ndescription: Use when demo\n---\n\n## Alpha\n- **One.** first\n\n## References\nSee x.\n' > "$TMP_AR/plugin/skills/leo-demo/SKILL.md"
-cp "$TMP_AR/plugin/skills/leo-demo/SKILL.md" "$TMP_AR/repo/.agents/plugins/leo-core-plugin/skills/leo-demo/SKILL.md"
+cp "$TMP_AR/plugin/skills/leo-demo/SKILL.md" "$TMP_AR/repo/.agent-catalog/plugins/leo-core-plugin/skills/leo-demo/SKILL.md"
 git -C "$TMP_AR/repo" init -q -b main
 AR="$SKILL_DIR/scripts/leo-add-rule.py"
 if env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$AR" leo-demo Alpha "**Two.** second" --plugin "$TMP_AR/plugin" --repo "$TMP_AR/repo" --dry-run 2>&1 | grep -q "WOULD ADD"; then

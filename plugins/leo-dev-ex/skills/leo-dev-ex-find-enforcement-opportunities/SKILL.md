@@ -13,7 +13,7 @@ Report only. Write no file until the user says "go".
 
 ## Steps
 
-1. **Inventory what is already enforced.** In the current repo: the Grit rules registered in `biome.json` (`plugins`, including any `.agents/plugins/*/biome-plugins/` or `biome-plugins/` folder), and the hooks wired in `.claude/settings.json` (the `scripts/*.sh` they call). If the plugin is installed, also `skills/leo-dev-ex-find-enforcement-opportunities/biome-plugins/*.grit` and `skills/leo-dev-ex-find-enforcement-opportunities/hooks/leo-check-ts-core.sh`. Read the rules of the target skill(s): `.agents/plugins/*/skills/`, `.agents/skills/`, or `skills/`.
+1. **Inventory what is already enforced.** In the current repo: the Grit rules registered in `biome.json` (`plugins`, including any `.agent-catalog/plugins/*/biome-plugins/` or `biome-plugins/` folder), and the hooks wired in `.claude/settings.json` (the `scripts/*.sh` they call). If the plugin is installed, also `skills/leo-dev-ex-find-enforcement-opportunities/biome-plugins/*.grit` and `skills/leo-dev-ex-find-enforcement-opportunities/hooks/leo-check-ts-core.sh`. Read the rules of the target skill(s): `.agent-catalog/plugins/*/skills/`, `.agent-catalog/skills/`, or `skills/`.
 2. **Classify every bullet** into one of:
    - **Grit**: a syntactic pattern in one file (`as` casts, `switch` without `default`, a banned call or identifier). Needs no type information.
    - **Hook**: a line-level or path-level check that is cheap and tolerates false positives (comment length, file naming, a banned import).

@@ -2,14 +2,14 @@
 set -u
 D=$(cd "$(dirname "$0")" && pwd); T=$(cd "$(mktemp -d)" && pwd -P); fail=0
 chk(){ if ! eval "$2"; then echo "FAIL: $1"; fail=1; fi; }
-R=$T/myrepo; mkdir -p $R/.claude $R/.agents/plugins/pl/00-core/agents $R/.agents/plugins/pl/.claude-plugin $R/.claude-plugin; git -C $R init -q
-echo x > $R/.agents/plugins/pl/00-core/agents/orchestrator.md
-echo '{"name":"pl","agents":["./00-core/agents/orchestrator.md"]}' > $R/.agents/plugins/pl/.claude-plugin/plugin.json
-echo '{"name":"mk","plugins":[{"name":"pl","source":"./.agents/plugins/pl"}]}' > $R/.claude-plugin/marketplace.json
+R=$T/myrepo; mkdir -p $R/.claude $R/.agent-catalog/plugins/pl/00-core/agents $R/.agent-catalog/plugins/pl/.claude-plugin $R/.claude-plugin; git -C $R init -q
+echo x > $R/.agent-catalog/plugins/pl/00-core/agents/orchestrator.md
+echo '{"name":"pl","agents":["./00-core/agents/orchestrator.md"]}' > $R/.agent-catalog/plugins/pl/.claude-plugin/plugin.json
+echo '{"name":"mk","plugins":[{"name":"pl","source":"./.agent-catalog/plugins/pl"}]}' > $R/.claude-plugin/marketplace.json
 echo '{"agent":"pl:orchestrator","extraKnownMarketplaces":{"mk":{"source":{"source":"directory","path":"."}}},"enabledPlugins":{"pl@mk":true}}' > $R/.claude/settings.json
 out=$(cd $R && python3 -I $D/resolve-repo-orchestrator.py); rc=$?
 chk "plugin agent exit 0" "[ $rc -eq 0 ]"
-chk "path" "[ \"\$(echo \"\$out\" | sed -n 1p)\" = \"$R/.agents/plugins/pl/00-core/agents/orchestrator.md\" ]"
+chk "path" "[ \"\$(echo \"\$out\" | sed -n 1p)\" = \"$R/.agent-catalog/plugins/pl/00-core/agents/orchestrator.md\" ]"
 chk "prefix" "[ \"\$(echo \"\$out\" | sed -n 2p)\" = 'pl:' ]"
 chk "repo name" "[ \"\$(echo \"\$out\" | sed -n 3p)\" = 'myrepo' ]"
 echo '{"agent":"leo-ctpo"}' > $R/.claude/settings.json

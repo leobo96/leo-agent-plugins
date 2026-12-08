@@ -99,7 +99,7 @@ keeps them in step.
   without a harness-specific variable.
 
 **Why not two copies?** A vendored copy of the plugin is already the norm in a target repo
-(`.agents/plugins/<plugin>/`), and it is how the rules reach a repo that does not install
+(`.agent-catalog/plugins/<plugin>/`), and it is how the rules reach a repo that does not install
 the plugin. Two maintained copies would be a third, worse one.
 
 ## Layers

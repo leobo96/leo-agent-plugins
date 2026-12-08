@@ -22,7 +22,7 @@ import time
 PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 def _vendored_duplicate():
-    if "/.agents/plugins/leo-core-plugin/" not in os.path.abspath(__file__):
+    if "/.agent-catalog/plugins/leo-core-plugin/" not in os.path.abspath(__file__):
         return False
     try:
         cfg = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "settings.json")

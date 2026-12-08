@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Add one rule bullet to a plugin skill and mirror it into a repo's .agents/skills copy.
+"""Add one rule bullet to a plugin skill and mirror it into a repo's .agent-catalog/skills copy.
 
   leo-dev-ex-add-rule.py <skill> <section> "<rule text>" [--file references/x.md] [--plannix DIR]
               [--plannix-only | --plugin-only] [--dry-run]
 
-The plugin skill is the source. The repo copy (<DIR>/.agents/skills/<skill>) gets the same bullet
+The plugin skill is the source. The repo copy (<DIR>/.agent-catalog/skills/<skill>) gets the same bullet
 under the same heading. Edits files only: never stages, commits or pushes. Re-running is a no-op.
 Plannix-only rules go to the repo's `leo-working-with-<repo>` skill with --plannix-only.
 """
@@ -73,9 +73,9 @@ def repo_root(explicit):
     for candidate in filter(None, candidates):
         top = subprocess.run(["git", "-C", candidate, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
         root = top.stdout.strip() if top.returncode == 0 else candidate
-        if os.path.isdir(os.path.join(root, ".agents")):
+        if os.path.isdir(os.path.join(root, ".agent-catalog")):
             return root
-    fail("no repo with an .agents folder found; pass --repo <dir>")
+    fail("no repo with an .agent-catalog folder found; pass --repo <dir>")
 
 
 def main():
@@ -109,8 +109,8 @@ def main():
         targets.append(("plugin", os.path.join(skill_dir(os.path.join(plugin, "skills"), args.skill), args.file)))
     if not args.plugin_only:
         repo = repo_root(args.repo)
-        mirror = skill_dir(os.path.join(repo, ".agents", "plugins", "leo-core-plugin", "skills"), args.skill)
-        own = os.path.join(repo, ".agents", "skills", args.skill)
+        mirror = skill_dir(os.path.join(repo, ".agent-catalog", "plugins", "leo-core-plugin", "skills"), args.skill)
+        own = os.path.join(repo, ".agent-catalog", "skills", args.skill)
         targets.append(("repo", os.path.join(mirror if os.path.isdir(mirror) else own, args.file)))
 
     plans = []
