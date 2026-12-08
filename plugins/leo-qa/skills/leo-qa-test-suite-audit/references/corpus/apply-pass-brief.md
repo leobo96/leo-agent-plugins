@@ -1,6 +1,6 @@
 # Apply-pass brief (one journey: re-bucket, split, trim, fix, unit moves)
 
-Copy this brief and fill every `{{...}}`. Grep the filled text for a leftover `{{` or `LIST` before dispatch. A `<...>` is a format description and stays. Agent: the frontend coder on sonnet, one per journey, with disjoint files. A separate coder owns the context manifest.
+Copy this brief and fill every `{{...}}`. Grep the filled text for a leftover `{{` or `LIST` before dispatch. A `<...>` is a format description and stays. Agent: the frontend coder on the standard model, one per journey, with disjoint files. A separate coder owns the context manifest.
 
 The residual pass in step 4 uses the same brief, with only the rows still below target and the scorer's current reason.
 

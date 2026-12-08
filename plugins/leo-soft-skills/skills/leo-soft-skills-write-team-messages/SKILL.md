@@ -15,7 +15,7 @@ Keys: `Team chat` (the tool), `Thread title format` (default `🧵 <topic> and <
 
 ## Before sending anything with a tag
 - Never send a message that contains an @mention without the user's explicit confirmation of the final text and who is tagged. Create a draft with the `Team chat` tool, or show the text, then wait for the go.
-- "Send in <channel>" is not confirmation of the tags. Resolve who to tag from the topic (the person being asked), put the draft in front of the user with AskUserQuestion, and send only after the yes. A sent tag notifies people and cannot be edited by you.
+- "Send in <channel>" is not confirmation of the tags. Resolve who to tag from the topic (the person being asked), put the draft in front of the user with ask-user, and send only after the yes. A sent tag notifies people and cannot be edited by you.
 - A message with no tag still gets a draft first when the user has not seen the text.
 
 ## Email copy

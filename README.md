@@ -20,6 +20,7 @@ A local-path marketplace serves the working tree, so uncommitted edits go live; 
 - [Layout and layers](docs/raw_sources/layout.md): what lives where (hooks, skills, agents, lint, prerequisites, tests)
 - [Skills and agents](docs/raw_sources/skills.md)
 - [Repo values (the vocabulary keys)](docs/raw_sources/repo-values.md)
+- [Harness mapping](docs/raw_sources/harness-mapping.md): capability words, install paths and the guard contract for harnesses other than Claude Code
 - [Settings installer](docs/raw_sources/settings.md)
 - [Companions and prerequisites](docs/raw_sources/companions.md)
 - [Authoring skills](docs/raw_sources/contributing/skill-skeletons.md) and [rule to enforcer map](docs/raw_sources/enforcement.md): see both before adding a rule, hook or skill

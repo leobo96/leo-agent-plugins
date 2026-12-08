@@ -6,7 +6,7 @@ description: Use when a request is ambiguous or large, when answering or reviewi
 # Agent working style
 
 ## Token discipline
-- **Name the model on every dispatch** (`haiku` mechanical, `sonnet` integration and per-task review, `opus` architecture and whole-branch review). Never override a model an agent definition pins.
+- **Name the model on every dispatch** (`cheap` mechanical, `standard` integration and per-task review, `strong` architecture and whole-branch review). Never override a model an agent definition pins.
 - **Minimize fan-out**: one scoped Explore over several overlapping ones.
 - **Read narrow ranges** (offset/limit) and use narrow Grep/Glob; never re-read a just-edited file.
 - **Estimate cost and offer a cheaper scoped option** before big operations (full rebuilds, deep passes, large fan-outs).
@@ -43,15 +43,15 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Weigh adding a skill, plugin, MCP server or rule:** When weighing adding a plugin, skill, MCP server, rule or always-loaded instruction: read `references/skill-installation.md`.
 
 ## Core working agreement (from leo-constitution rules)
-- **Questions go through `AskUserQuestion`**, never prose, overriding skill text that asks in the output: report first, then 2-4 options, recommended first. Only a commit/push confirmation with no choice may stay text.
-- **"Other" or free-text answer:** read it as the user's next instruction, never as a pick. Answer it in the next reply (the question, correction or redirect itself) before any new `AskUserQuestion` or tool call, and ask a new question only if one is still open.
+- **Questions go through `ask-user`**, never prose, overriding skill text that asks in the output: report first, then 2-4 options, recommended first. Only a commit/push confirmation with no choice may stay text.
+- **"Other" or free-text answer:** read it as the user's next instruction, never as a pick. Answer it in the next reply (the question, correction or redirect itself) before any new `ask-user` or tool call, and ask a new question only if one is still open.
 - **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change, no backend logic or handler change: one-line plan, proceed.
 - **Bugs:** ranked root-cause hypotheses and a report before touching code.
 - **Never claim done** without the project's documented typecheck, lint and tests, at the scope `Typecheck policy` allows.
 - **Git:** absolute paths, explicit staging only, no `git stash` for checks.
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
 - **Personal config stays out of team repos** (skills, hooks, scripts) unless asked; the team's own plugin is fine.
-- **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means AskUserQuestion.
+- **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means ask-user.
 - **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through `leo-constitution-repo-concepts`; never guess a tool.
 - **Output shape: every reply follows `references/reader-friendly-output.md`** (next action first, numbered steps, one next action last) until the user says "stop adhd mode" or "normal mode".
 

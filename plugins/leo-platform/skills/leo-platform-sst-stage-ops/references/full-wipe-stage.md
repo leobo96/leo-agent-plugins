@@ -8,7 +8,7 @@ This is irreversible and deletes real data (DynamoDB tables, S3 bucket contents)
 touching anything:
 - Confirm the target stage name.
 - Confirm full wipe (including table/bucket data) vs. partial (compute/IAM/messaging only,
-  keep data-bearing resources) via AskUserQuestion — do not assume.
+  keep data-bearing resources) via ask-user — do not assume.
 
 ## 1. Stack-level teardown
 

@@ -1,6 +1,6 @@
 # Read-pass brief (score, class and verdict; read-only)
 
-Copy this brief and fill every `{{...}}`. Before dispatch, grep the filled text for a leftover `{{` or `LIST`. A `<...>` is a format description and stays. Agent: `general-purpose` on sonnet, one per chunk.
+Copy this brief and fill every `{{...}}`. Before dispatch, grep the filled text for a leftover `{{` or `LIST`. A `<...>` is a format description and stays. Agent: `general-purpose` on the standard model, one per chunk.
 
 Mode A (step 2) asks for everything. Mode B (step 4 rescore) asks only for `c`, `sc` and `left`: drop the `cls` and `verdict` fields.
 

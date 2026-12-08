@@ -5,7 +5,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 ### Step 0. Frame and decide once
 - **Inputs:** the tracker issue, the repo's test rules, and the current layout and context manifest.
 - **Who:** the main session, with the user.
-- **Decide with one AskUserQuestion round, then never ask these again:**
+- **Decide with one ask-user round, then never ask these again:**
   - The rubric and its calibration.
   - The class definitions.
   - The target and the stop rule, for example "core 10/10, extra as high as possible, or stop after 3 improvement iterations".
@@ -30,7 +30,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 - **Rerun step 1** after every change to the corpus, before spawning any reader. Readers always get a fresh list.
 
 ### Step 2. One read pass: score, class and verdict per test
-- **Who:** read-only reader agents, `general-purpose` on sonnet, one per chunk.
+- **Who:** read-only reader agents, `general-purpose` on the standard model, one per chunk.
   - Never use `Explore`: it reads excerpts.
   - Never use the reviewer agent as a bulk scorer.
   - Never use a script or regex counter.
@@ -51,7 +51,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
   - Each reader reported that it opened the helpers.
 
 ### Step 3. One apply pass per journey: organize, split, fix
-- **Who:** coder agents (frontend coder on sonnet), one per journey.
+- **Who:** coder agents (frontend coder on the standard model), one per journey.
   - Disjoint files; at most 4 in parallel in one worktree, or the user's budget.
   - One more coder owns the context manifest and generator files. No journey coder touches them.
 - **Brief:** the apply pass brief listed in `SKILL.md`. It covers the re-bucketing moves, the C2 splits with each part placed by its class, the trims, the quality fixes, and the unit moves.
@@ -115,7 +115,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 - **Done when:** the tree is clean and the gates are green.
 
 ### Step 7. One validation run, with consent
-- Propose it once, through AskUserQuestion. The consent covers the mode, the contexts and the workers.
+- Propose it once, through ask-user. The consent covers the mode, the contexts and the workers.
 - Run the core contexts on the built app through the repo's context task, one context at a time, in sequence.
 - Before each run:
   - Check that the port is free.

@@ -67,3 +67,12 @@ How the repo wants a behavior to run. Each has a default, so an undefined policy
 | How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-ctpo` |
 | UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-ctpo` |
 
+
+## Optional keys (harness names)
+
+Setup and the session warning do not require these. Unset, the names in `docs/raw_sources/harness-mapping.md` apply (Claude Code: `AskUserQuestion`, haiku, sonnet, opus). Set one to rename it for the harness this repo is used with; `leo-load-core.sh` applies it to the mapping injected at session start.
+
+| Concept | Key | Example value | Used by |
+|---|---|---|---|
+| The tool that puts a question to the person with options | `Ask-user tool` | `AskUserQuestion` | `leo-load-core.sh`, every skill that says `ask-user` |
+| Model tiers used when naming a subagent model | `Cheap model`, `Standard model`, `Strong model` | `haiku`, `sonnet`, `opus` | `leo-load-core.sh`, every skill that names `cheap`, `standard` or `strong` |

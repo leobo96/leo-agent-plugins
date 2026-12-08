@@ -115,20 +115,22 @@ def applies(entry, deps):
 
 
 def orchestrator_values():
-    """Keys of the repo's ## Orchestrator section, then of .claude/repo-values.json (CLAUDE.md wins)."""
+    """Keys of the ## Orchestrator section of AGENTS.md, CLAUDE.md, .claude/CLAUDE.md (earlier file wins per key, as in
+    leo-lib.sh), then of .claude/repo-values.json (the instructions files win)."""
     values = {}
-    try:
-        with open(os.path.join(ROOT, "CLAUDE.md")) as handle:
-            in_section = False
-            for line in handle:
-                if line.startswith("## "):
-                    in_section = line.strip() == "## Orchestrator"
-                    continue
-                match = re.match(r"^[-*]\s+\*\*(.+?):?\*\*:?\s*(.*)$", line)
-                if in_section and match:
-                    values[match.group(1).strip()] = match.group(2).strip()
-    except OSError:
-        pass
+    for name in ("AGENTS.md", "CLAUDE.md", os.path.join(".claude", "CLAUDE.md")):
+        try:
+            with open(os.path.join(ROOT, name)) as handle:
+                in_section = False
+                for line in handle:
+                    if line.startswith("## "):
+                        in_section = line.strip() == "## Orchestrator"
+                        continue
+                    match = re.match(r"^[-*]\s+\*\*(.+?):?\*\*:?\s*(.*)$", line)
+                    if in_section and match:
+                        values.setdefault(match.group(1).strip(), match.group(2).strip())
+        except OSError:
+            continue
     cold = load_json(os.path.join(ROOT, ".claude", "repo-values.json"), {})
     if isinstance(cold, dict):
         for name, value in cold.items():
@@ -153,6 +155,8 @@ def vocabulary_keys():
     keys = []
     with open(tables[0]) as handle:
         for line in handle:
+            if line.startswith("## Optional"):
+                break
             cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
             if len(cells) >= 4 and line.lstrip().startswith("|") and cells[0] != "Concept" and not set(cells[0]) <= {"-"}:
                 keys += [name for name in re.findall(r"`([^`]+)`", cells[1]) if name not in keys]
@@ -238,7 +242,7 @@ def session():
     undefined = undefined_vocabulary()
     if undefined:
         shown = ", ".join(undefined[:8]) + (f" and {len(undefined) - 8} more" if len(undefined) > 8 else "")
-        lines.append(f"[leo] {len(undefined)} vocabulary key(s) have no value in this repo's CLAUDE.md ## Orchestrator section: {shown}. "
+        lines.append(f"[leo] {len(undefined)} vocabulary key(s) have no value in this repo's instructions file (AGENTS.md or CLAUDE.md) ## Orchestrator section: {shown}. "
                      "Skills that read them stop at an undefined key. Complete them with scripts/setup/leo-setup.py (scan, then apply); every key needs a value, or `n/a - <reason>`.")
     if not missing:
         if lines:

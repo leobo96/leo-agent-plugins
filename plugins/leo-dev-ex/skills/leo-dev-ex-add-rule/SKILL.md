@@ -20,7 +20,7 @@ Add this rule: $ARGUMENTS
 2. If it fits no section, or a similar bullet already exists, extend the existing bullet without asking (the user chose this 7 of 7 times); ask only when no section fits.
 3. Dry-run and show the result: see `references/add-rule-execution.md` step 3.
 4. If the dry-run result looks right, run it again without `--dry-run` straight away: see `references/add-rule-execution.md` step 4. It edits files only and never stages or commits.
-5. When the rule was added during another task, ask via AskUserQuestion whether to fold it into that task's PR (the repo copy lands uncommitted and otherwise ships separately or gets forgotten).
+5. When the rule was added during another task, ask via ask-user whether to fold it into that task's PR (the repo copy lands uncommitted and otherwise ships separately or gets forgotten).
 6. Report the files changed. Remind that the repo copy still needs the user's own commit, and that a matching Grit rule or hook is a separate step (`leo-dev-ex-find-enforcement-opportunities`).
 
 ## Also covers

@@ -19,7 +19,7 @@
 - **Validation and rescoring on partial passes.** "we said we would have run all tests at the end"; "complete all, then check together". Fix: steps 6 and 7 follow a finished, committed pass.
 - **Run or rescore proposed before the reorganization was done.** "I supposed you already did this job when you proposed me to run". Fix: done-conditions per step.
 - **A decided organization left as a documented target.** The core contexts still held every test in the core folders. Fix: apply end to end (step 3).
-- **Decisions asked again, and prose questions.** "you need a go?"; "what do you need from me?". Fix: step 0 settles them once, with AskUserQuestion.
+- **Decisions asked again, and prose questions.** "you need a go?"; "what do you need from me?". Fix: step 0 settles them once, with ask-user.
 - **Everything rescored.** Unchanged specs were rescored. Fix: rescore only changed specs (step 4).
 - **Readers spawned on stale lists.** Briefs needed a "locate by stem" fallback, and stale titles were scored against the nearest test. Fix: relist before every reader wave (step 1).
 - **Unasked pushes.** "why are you pushing?" Fix: on a shared branch push only when the user asks or the plan has a push step (steps 6 and 8); on a feature branch the git skill applies (`leo-platform-git-flow-release`: push without asking).

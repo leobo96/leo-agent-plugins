@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 . "$(dirname "$0")/../leo-lib.sh"; leo_skip_vendored_dup "$0"
 # Blocks blanket staging and git stash (206-file mis-push, lost untracked files).
-cmd=$(jq -r '.tool_input.command // empty')
+cmd=$(leo_hook_command "$(cat)")
 git_re='git( +-C +[^ ]+)?'
 if printf '%s' "$cmd" | grep -Eq "${git_re} +add( +[^;&|]*)? +(-A|--all|-u|--update|\.)( |$|;|&|\|)"; then
   echo "[leo] Blocked: blanket 'git add' (-A / -u / .). Stage explicit paths only." >&2

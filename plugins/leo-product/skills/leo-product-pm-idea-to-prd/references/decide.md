@@ -12,7 +12,7 @@
 | Task for a person (review, share, measure) | a message or a line for `leo-product-pm-prd-to-tracker-work`, not a card |
 
 - Before asking, check each input against the **other** decided cards and the dates; put any clash in the same round.
-- Ask the person running only about **their own** cards: AskUserQuestion, at most 4 questions per round, recommended option first with a one-line why, blocking cards first (anything due before launch).
+- Ask the person running only about **their own** cards: ask-user, at most 4 questions per round, recommended option first with a one-line why, blocking cards first (anything due before launch).
 - An answer that asks to check something (code, permissions) is checked before saving.
 - Save with `ArtifactData`: `set` on `decisions/<id>` with `recordedFor`, `at`, the answer fields and `note`. A doc that exists (a reopened card has one) needs `if_version` from the `get` or `list` that read it; keep its old note as context in the new one. Several answers go in one `batch`. Cards owned by someone else stay open: never record a decision for them.
 - Then update the document tab: requirements, flows, rules, communications, versions.

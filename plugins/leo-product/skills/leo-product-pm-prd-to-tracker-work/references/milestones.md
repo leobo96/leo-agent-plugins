@@ -16,7 +16,7 @@ Rules behind the split:
 - **Mixed issues are split** along that line: commands and rules stay in milestone 2; queries and non-API backend (jobs, sends, events, cleanup) move to a new issue in milestone 4. The old issue keeps its numbering with a line per moved point («moved to <KEY>-…»).
 - A milestone with no work is dropped, not created empty.
 
-**Confirm before writing.** Show the proposal (milestone, target date, macro title, the issues that would move in, the issues to split) and ask with AskUserQuestion: «Create as proposed (Recommended)», «Change names or dates», «Change the split», «Skip milestones». Create nothing until the user picks. When milestones already exist, propose only the difference.
+**Confirm before writing.** Show the proposal (milestone, target date, macro title, the issues that would move in, the issues to split) and ask with ask-user: «Create as proposed (Recommended)», «Change names or dates», «Change the split», «Skip milestones». Create nothing until the user picks. When milestones already exist, propose only the difference.
 
 Then create in this order: milestones (`save_milestone` with target date and a one-line description of what belongs there), macro issues (one per milestone), placement of existing issues (`parentId` + `milestone`), splits. Never set a `Human-only statuses` value yourself.
 

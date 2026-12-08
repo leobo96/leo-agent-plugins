@@ -13,7 +13,7 @@ Product work, done by the main session (not coders). Page text in the repo's `Is
 
 ## 0. Every run starts here: find the state
 
-1. **Locate the feature.** The PRD page link from the argument; otherwise ask once with AskUserQuestion (the page link, or "new").
+1. **Locate the feature.** The PRD page link from the argument; otherwise ask once with ask-user (the page link, or "new").
 2. **Read what exists**, in parallel: the page (Artifact `read`) and its decisions (`ArtifactData` `list` on collection `decisions`; a doc with an answer and no `reopened: true` is decided); the new input the user brought.
 3. **Know who is running.** `OWNER_LABEL` in the page maps owner keys to people (for example `tech` → the technical lead, `mkt` → Marketing). Ask once if it is not clear who the runner is.
 4. **Fill the stage table** and say in one line which stages run and which are skipped:
@@ -30,7 +30,7 @@ Product work, done by the main session (not coders). Page text in the repo's `Is
 
 ## 1. Spec (new features only)
 
-- No written spec: give the owner [marketer-interview-prompt.md](marketer-interview-prompt.md) to run in claude.ai, or run the same interview here with AskUserQuestion (one topic per round, recommended option first).
+- No written spec: give the owner [marketer-interview-prompt.md](marketer-interview-prompt.md) to run in claude.ai, or run the same interview here with ask-user (one topic per round, recommended option first).
 - A spec arrives as a file, a doc or pasted text: keep its wording; it becomes the document tab.
 
 ## 2. Ground every open point in the code
@@ -41,7 +41,7 @@ Product work, done by the main session (not coders). Page text in the repo's `Is
 
 ## 3. Research (when the feature follows a known pattern)
 
-One background `general-purpose` agent on `sonnet`: how 6–10 established products handle the pattern, a comparison table, standard practices, recommendations for this product, source URLs, unverified claims marked. Its findings become options and recommendations on the cards, and one paragraph in the page (the versions row or a research section).
+One background `general-purpose` agent on the `standard model`: how 6–10 established products handle the pattern, a comparison table, standard practices, recommendations for this product, source URLs, unverified claims marked. Its findings become options and recommendations on the cards, and one paragraph in the page (the versions row or a research section).
 
 ## 4. Build or update the page
 Read `references/build-page.md` before working on this topic.
@@ -51,7 +51,7 @@ Read `references/decide.md` before working on this topic.
 
 ## 6. Communicate
 
-- Owners of open cards (owner names in the page's info block and `OWNER_LABEL`): one channel message per round, in the channel the user names (ask once through AskUserQuestion, suggest the feature's product channel), in the format of the user's team-chat memory if present (`leo-soft-skills-write-team-messages`), with the page link and the cards they own. Draft first; post only when the user says so.
+- Owners of open cards (owner names in the page's info block and `OWNER_LABEL`): one channel message per round, in the channel the user names (ask once through ask-user, suggest the feature's product channel), in the format of the user's team-chat memory if present (`leo-soft-skills-write-team-messages`), with the page link and the cards they own. Draft first; post only when the user says so.
 
 ## 7. Handoff
 

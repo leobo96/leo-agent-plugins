@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, since other worktree sessions share dev ports.
-cmd=$(jq -r '.tool_input.command // empty')
+. "$(dirname "$0")/../leo-lib.sh"
+cmd=$(leo_hook_command "$(cat)")
 reason=""
 decision="ask"
 if printf '%s' "$cmd" | grep -Eq '(^|[;&|] *)curl( |$)' \
