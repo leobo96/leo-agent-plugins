@@ -1,6 +1,6 @@
 # Promotion execution
 
-Command mechanics behind the `leo-branch-promotion-pr` policy. `SKILL.md` carries the guard rails, modes and output format; this file carries the exact shell invocations.
+Command mechanics behind the `leo-platform-promote` policy. `SKILL.md` carries the guard rails, modes and output format; this file carries the exact shell invocations.
 
 ## Open/update
 

@@ -1,6 +1,6 @@
 # Dev servers — execution
 
-Command mechanics behind the `leo-start-dev-servers` policy. `SKILL.md` carries the preflight rules, copy rules, and output format; this file carries the exact shell invocations. All commands are available via `python3 scripts/dev-servers.py`.
+Command mechanics behind the `leo-soft-skills-dev-servers` policy. `SKILL.md` carries the preflight rules, copy rules, and output format; this file carries the exact shell invocations. All commands are available via `python3 scripts/dev-servers.py`.
 
 ## Absolute paths
 

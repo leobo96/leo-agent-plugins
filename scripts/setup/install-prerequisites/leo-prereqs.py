@@ -185,7 +185,7 @@ def session():
         lines.append(f"AUTO (install from template, no questions): {auto}")
     if ask:
         lines.append(f"ASK (need a repo decision first): {ask}")
-    lines.append("Install with skill leo:leo-install-prerequisites (all, or one id). Opt out per id in .claude/prereqs.json. "
+    lines.append("Install with scripts/setup/leo-setup.py (apply --install <id>, one per missing id). Opt out per id in .claude/prereqs.json. "
                  "When code you write relies on a missing one, create it first.")
     emit("SessionStart", "\n".join(lines))
 
@@ -224,7 +224,7 @@ def gate():
         open(os.path.join(marker_dir, cid), "w").close()
     notes = [f"- `{item['id']}` ({item['mode']}): {item['rule']}. Default path: {item['path']}." for item in missing_prereqs(only=set(fresh))]
     if notes:
-        emit("PostToolUse", f"{rel} relies on a prerequisite this repo lacks. Create it first with skill leo:leo-install-prerequisites:\n" + "\n".join(notes))
+        emit("PostToolUse", f"{rel} relies on a prerequisite this repo lacks. Create it first with scripts/setup/leo-setup.py (apply --install <id>):\n" + "\n".join(notes))
 
 
 def list_missing():
