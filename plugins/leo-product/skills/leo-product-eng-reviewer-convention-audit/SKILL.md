@@ -50,3 +50,6 @@ If the diff is empty, report that instead of a findings list.
 - **Frontend diff audit:** When auditing the branch's frontend diff for reuse and extraction: read `references/frontend-diff-audit.md`.
 
 - **Technical UI audit (report only):** When asked to audit a built web UI across accessibility, performance, theming, responsive and integrity with P0-P3 severity: read `references/technical-audit.md`.
+
+- **Gate integrity:** when the diff touches a test, threshold, timeout, lint rule, CI job or snapshot: read `references/gate-integrity.md`.
+- **Review method:** PR type, two passes, fix-first, sideways sweep: read `references/review-method.md`. Risk categories (enum completeness, trust boundaries, races, test-diff checks): `references/risk-categories.md`.

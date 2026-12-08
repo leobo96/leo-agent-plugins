@@ -27,3 +27,7 @@ Write `leo-pm-audit-<slug>.md` in the report directory, then give the user, in c
 5. One-line summary: "PM review: <verdict>, N findings (p0/p1/p2/p3)."
 
 Report the verdict to `leo-head-of-product` when the review is complete.
+
+
+## References
+- Scope and premise check of a plan or PRD: `references/scope-challenge.md`.

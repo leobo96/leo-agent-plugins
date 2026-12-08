@@ -27,3 +27,5 @@ Write for a colleague, not an agent: plain language, no skill names, no tool nam
 Redact API keys, tokens, passwords and personal data (emails, phone numbers). Say what was deliberately left out.
 
 If the user passed arguments, they say who takes over and what comes next; tailor the note to that person and task: $ARGUMENTS
+
+Same-work checkpoint for a returning session: `references/checkpoint.md`.

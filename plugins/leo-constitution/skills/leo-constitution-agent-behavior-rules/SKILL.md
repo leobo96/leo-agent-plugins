@@ -51,3 +51,5 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means AskUserQuestion.
 - **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through `leo-constitution-repo-concepts`; never guess a tool.
 - **Output shape: every reply follows `references/reader-friendly-output.md`** (next action first, numbered steps, one next action last) until the user says "stop adhd mode" or "normal mode".
+
+- **Work ethos** (complete the requirement, honest work, attack the premise): `references/work-ethos.md`.

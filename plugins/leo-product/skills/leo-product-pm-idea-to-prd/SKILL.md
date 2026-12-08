@@ -69,3 +69,4 @@ End every run that changed the page with one line: the new page version, what ch
 
 - [prd-page.template.html](prd-page.template.html): page with the document skeleton, styles, tabs and the decisions engine (shared database, open and decided tabs, reopen, owner filter).
 - [marketer-interview-prompt.md](marketer-interview-prompt.md): prompt for Marketing or PM to run in claude.ai to turn an idea into a PRD draft.
+- **Spec quality (14 criteria):** read `references/spec-quality.md`. **Pressure-testing demand:** read `references/forcing-questions.md`.

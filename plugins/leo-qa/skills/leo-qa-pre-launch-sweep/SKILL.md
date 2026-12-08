@@ -40,3 +40,7 @@ Four parts, all required: **Verdict**, **Findings tables** (fixed and open), **N
 ## Related
 - One diff judged against a craft bar, report only: `references/code-review.md` in `leo-product-design-reviewer-critique-review`.
 - Sign-off before shipping: `leo-qa-sign-off`.
+
+
+## More references
+- Hard values for the content and states lanes: `references/worst-case-data.md`. Severity scale, categories and per-page checklist: `references/issue-taxonomy.md`.

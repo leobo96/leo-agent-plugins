@@ -62,3 +62,4 @@ Project rules override these wherever they conflict.
 - `references/forwarder-sweep.md`: the reviewer's mandatory forwarder sweep over added or moved functions.
 
 Repo-specific defaults (module imports, schema nullability, spec location) live in the repo's conventions skill (the `Conventions skill` key).
+- **New module, service or boundary:** read `references/design-it-twice.md` (second shape, eight red flags, scope challenge).

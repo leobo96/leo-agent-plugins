@@ -35,3 +35,6 @@ A skill belongs to exactly one plugin (its home) and is preloaded or called by z
 6. **Show the plan** as a table: skill, home plugin, consuming agents, alias command (yes/no), why. Then AskUserQuestion to confirm before any edit.
 7. **Apply** the confirmed plan per `references/apply-placement.md`.
 8. **Report** the table, the files changed, the checks run, and what is unverified.
+
+
+Writing or slimming the skill itself: read `references/lean-skill-writing.md`.

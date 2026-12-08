@@ -18,3 +18,5 @@ see `references/pre-pr-execution.md`.
 Then dispatch one `leo-reviewer` (opus, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
 
 Output a table: step | pass/fail | first failing line (`error TS…`, `Failed:`, `ELIFECYCLE`). If something could not run, say why and what stays unverified. End with the single first fix.
+
+Stale or someone else's PR: read `references/stale-pr-triage.md` first.

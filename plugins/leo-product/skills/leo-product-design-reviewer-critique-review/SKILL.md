@@ -93,3 +93,5 @@ Read `references/feedback-and-fix-loop.md` before working on this topic: it cove
 Read `references/rules.md` before working on this topic.
 - `references/completeness/worst-case-data.md`, `references/completeness/prd-traceability.md`: completeness-mode checks.
 - `references/completeness/NOTICE.md`: license notice; merged-source provenance is at the end of `references/evals.md`.
+
+- **Frontend source thresholds and triage (auto-fix, ask, possible):** read `references/detection-thresholds.md`.

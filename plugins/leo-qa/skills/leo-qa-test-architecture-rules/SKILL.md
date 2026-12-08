@@ -69,3 +69,4 @@ Read `references/test-value.md` before touching a failing or flaky test.
 - **Never spy on observability** (`references/biome-no-observability-assertions.md`): detection, where to place, how to register the lint rule for test files.
 - **Don't vi.mock your own modules** (`references/biome-no-mock-own-modules.md`): detection, where to place, how to register the lint rule for test files.
 - **Node and browser vitest configs split** (`references/vitest-node-browser-split.md`): detection, where to place, how to split configs by filename.
+- Twins for external APIs and webhooks: `references/digital-twins.md`.

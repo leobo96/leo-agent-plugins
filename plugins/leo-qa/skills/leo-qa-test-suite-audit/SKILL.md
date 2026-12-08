@@ -25,3 +25,5 @@ Strategy usually comes first; layer placement, corpus and import-time are the de
 
 ## Also covers
 - **E2E spec drift:** When CI shows red UI or e2e specs after merges: read `references/e2e-spec-drift.md`.
+
+- **Authoring gate, low-value tests, flake fixes:** read `references/test-authoring-gate.md`.

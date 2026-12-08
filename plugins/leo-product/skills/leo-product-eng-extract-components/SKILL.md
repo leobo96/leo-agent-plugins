@@ -83,3 +83,4 @@ zsh traps when scripting counts: `"<$t[ >]"` is parsed as a subscript, write `"<
 ## References
 - `references/standards.md`: sources and industry standards behind these rules.
 - `references/advanced.md`: reading class clusters, evaluating composition, abstraction is not promotion, audit traps (measurement errors), verifying a migration visually. Read it before an extraction scan or an audit.
+- **Shared-code extraction across callers:** read `references/shared-code-rubric.md`.
