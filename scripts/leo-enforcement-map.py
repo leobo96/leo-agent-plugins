@@ -76,7 +76,6 @@ GRIT = {
 # hook script -> (source skill or "core", key phrase)
 HOOKS = {
     'leo-guard-git-footguns.sh': ('leo-platform-git-flow-release', 'git add -A'),
-    'leo-guard-pr-create.sh': ('leo-platform-git-flow-release', 'Check the PR base before opening it'),
     'leo-guard-force-push.sh': ('leo-platform-git-flow-release', 'Never force-push a shared long-lived branch'),
     'leo-merge-ci-gate.sh': ('leo-platform-git-flow-release', 'Wait for CI to finish before merging'),
     'leo-require-ask-user-question.sh': ('leo-constitution-agent-behavior-rules', 'AskUserQuestion'),
@@ -93,28 +92,16 @@ NO_SOURCE = {
     'leo-no-static-async-method',
     'leo-guard-lockfiles.sh',
     'leo-guard-new-suppression.sh',
-    'leo-guard-subagent-model.py',
-    'leo-guard-linear-issue-body.sh',
-    'leo-remind-pattern-b.sh',
     'leo-guard-test-invocation.sh',
     'leo-no-inline-query-key',
     'leo-no-link-onclick-without-href',
     'leo-no-returntype-of-module-factory',
     'leo-load-core.sh',
     'leo-prereqs.py',
-    'leo-check-worktree-clean.sh',
-    'leo-check-worktree-deps.sh',
-    'leo-check-base-behind.sh',
     'leo-guard-worktree-rm.sh',
-    'leo-guard-pr-parent-key.sh',
     'leo-guard-prod-curl-pkill.sh',
     'leo-guard-aws-stripe-destructive.sh',
-    'leo-check-merge-preconditions.sh',
-    'leo-guard-tracker-status.sh',
     'leo-report-push-sha.sh',
-    'leo-check-italian-apostrophe.sh',
-    'leo-plan-compact-reminder.sh',
-    'leo-adhd-reminder.sh',
 }
 
 
