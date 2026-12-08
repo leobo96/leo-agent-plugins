@@ -1,6 +1,6 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== repo values (## Orchestrator keys)"
-LV() { (cd "$ORCH" && . "$ROOT/hooks/leo-lib.sh" && "$@"); }
+LV() { (cd "$ORCH" && . "$HOOKS/leo-lib.sh" && "$@"); }
 check "repo value reads a key" "$(LV leo_repo_token 'Base branch')" "trunk"
 check "integration branch key" "$(LV leo_integration_branch)" "next"
 check "release branch key" "$(LV leo_release_branch)" "stable"

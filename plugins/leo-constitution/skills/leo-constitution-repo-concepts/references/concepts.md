@@ -27,9 +27,9 @@ One row per concept: what it means, the key a repo defines, an example value and
 | E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-qa-test-suite-audit` |
 | Persisted data store and its read-only access | `Data store` | `DynamoDB; read-only profile in personal memory` | `leo-platform-persisted-schema-migration` |
 | Identity stores to cross-check users | `Identity stores` | `BetterAuth Postgres, Cognito` | `leo-platform-persisted-schema-migration` |
-| Window to quarantine a flaky test, where catches are logged, and the marker for critical journeys | `Flaky quarantine window`, `Test catch log`, `Critical journeys marker` | `24 hours`, `.docs/raw-sources/web/test-catch-log.md`, `@critical tag` | `leo-qa-test-architecture-rules` (`references/test-value.md`) |
+| Window to quarantine a flaky test, where catches are logged, and the marker for critical journeys | `Flaky quarantine window`, `Test catch log`, `Critical journeys marker` | `24 hours`, `.docs/raw-sources/web/test-catch-log.md`, `@critical tag` | `leo-qa-test-architecture-rules` |
 | Persisted query-cache allowlist and the e2e fault helpers | `Persisted cache allowlist`, `Network fault helpers` | `query-persist-allowlist.ts`, `e2e/_fixtures/network-faults.ts` | `leo-product-eng-reviewer-frontend-load-speed` |
-| Check that every fetching surface has a `Loading` story | `Loading story check` | `pnpm skeleton-stories` | `leo-product-eng-react-component-rules` (`references/loading-states.md`) |
+| Check that every fetching surface has a `Loading` story | `Loading story check` | `pnpm skeleton-stories` | `leo-product-eng-react-component-rules` |
 | Hook components call to emit analytics events | `Tracking hook` | `useTracking()` | `leo-dev-ex-analytics-tracking-audit` |
 | Wiki folder, index file, raw sources, language, layout, external sources and protected paths | `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths` | `.docs/wiki/`, `WIKI.md`, `.docs/raw-sources/**`, `Italian` |
 | Where DDD modules live, the folder of server functions and the import alias | `Module root`, `Server functions folder`, `Import alias` | `src/lib`, `src/server`, `#/` | `leo-product-eng-app-routing-rules`, `leo-product-eng-ddd-cqrs-backend` |
@@ -70,9 +70,9 @@ How the repo wants a behavior to run. Each has a default, so an undefined policy
 
 ## Optional keys (harness names)
 
-Setup and the session warning do not require these. Unset, the names in `docs/raw_sources/harness-mapping.md` apply (Claude Code: `AskUserQuestion`, haiku, sonnet, opus). Set one to rename it for the harness this repo is used with; `leo-load-core.sh` applies it to the mapping injected at session start.
+Setup and the session warning do not require these. Unset, the names in `docs/raw_sources/harness-mapping.md` apply (Claude Code: `AskUserQuestion`, haiku, sonnet, opus). Set one to rename it for the harness this repo is used with; the `leo-ctpo` agent applies it to its harness mapping.
 
 | Concept | Key | Example value | Used by |
 |---|---|---|---|
-| The tool that puts a question to the person with options | `Ask-user tool` | `AskUserQuestion` | `leo-load-core.sh`, every skill that says `ask-user` |
-| Model tiers used when naming a subagent model | `Cheap model`, `Standard model`, `Strong model` | `haiku`, `sonnet`, `opus` | `leo-load-core.sh`, every skill that names `cheap`, `standard` or `strong` |
+| The tool that puts a question to the person with options | `Ask-user tool` | `AskUserQuestion` | `leo-ctpo`, every skill that says `ask-user` |
+| Model tiers used when naming a subagent model | `Cheap model`, `Standard model`, `Strong model` | `haiku`, `sonnet`, `opus` | `leo-ctpo`, every skill that names `cheap`, `standard` or `strong` |

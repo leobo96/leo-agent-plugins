@@ -12,7 +12,7 @@ You classify Playwright tests **by reading them**. No scripts, no edits, no Play
 
 **Classes (decided with the product owner; do not re-decide):**
 - **core:** the main happy path of ONE user goal, the single test whose failure means the goal is broken for a real user.
-  - A goal is a spec name, and it has exactly ONE core test across the whole repo (`leo-qa-test-architecture-rules` → `references/layers-and-e2e.md`).
+  - A goal is a spec name, and it has exactly ONE core test across the whole repo (`leo-qa-test-architecture-rules`).
   - For `.t0`/`@critical` specs, the core test is the one carrying the critical claim.
   - Do not propose a core test for a spec whose goal already has a core test in `{{spec root}}/ui/<journey>/core/`. Check by spec name before proposing.
 - **extra (default):** validation, error and empty states, navigation, keyboard, URL state, display preferences, secondary parts of a goal, one claim of a split.

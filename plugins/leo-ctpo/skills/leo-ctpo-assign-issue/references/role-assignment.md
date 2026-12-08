@@ -31,7 +31,7 @@ Load every skill named in the role agent file's frontmatter `skills:` list, by e
 ## Steps
 
 1. **Take the issue set.** Each issue or use-case owned by leo-ctpo goes in one list with its source.
-2. **Size each issue.** Tier S/M/L per `leo-soft-skills-manager-playbook` (`references/tiers.md`); tier S gets a one-line plan and a direct edit.
+2. **Size each issue.** Tier S/M/L per `leo-soft-skills-manager-playbook`; tier S gets a one-line plan and a direct edit.
 3. **Decide the responsible role.** Exactly one role one layer below per issue; write `issue → role` plus a one-line why. Impersonate the role in the main session or spawn it as a subagent (plugins/leo-ctpo/agents/leo-ctpo.md § Role bots).
 4. **Load skills.** Load the role's skills (table above) before any work starts.
 5. **Brief the role.** Goal, exact files, acceptance criteria, what must not change; point to files and skills instead of pasting conventions or code.

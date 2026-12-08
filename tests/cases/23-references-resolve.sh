@@ -7,3 +7,14 @@ for file in "${LEO_SKILL_FILES[@]}"; do
   done < <(grep -vE 'in `leo-|→|plugins/' "$file" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
 done
 ok
+
+echo "== skills do not read another skill's files"
+skill_names="$(for file in "${LEO_SKILL_FILES[@]}"; do basename "$(dirname "$file")"; done | paste -sd'|' -)"
+for file in "${LEO_SKILL_FILES[@]}"; do
+  dir="$(dirname "$file")"; self="$(basename "$dir")"
+  [[ "$self" == leo-dev-ex-* || "$dir" != */skills/* ]] && continue
+  while IFS= read -r hit; do
+    [[ "$hit" == "$self" ]] || bad "$self: reads another skill's files ($hit)"
+  done < <(grep -rhoE "(^|[^[:alnum:]-])($skill_names)(\`)?[^[:alnum:]\n]{1,6}(\`)?(references|scripts)/[A-Za-z0-9_./-]+|skills/($skill_names)/[A-Za-z0-9_./-]+" "$dir" --include=*.md | grep -oE "$skill_names" | head -1)
+done
+ok

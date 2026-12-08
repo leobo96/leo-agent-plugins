@@ -6,7 +6,7 @@ Use when asked to audit a built web UI. It documents; it does not fix. It is a c
 
 ## Five dimensions, score each 0-4
 1. **Accessibility:** contrast under 4.5:1; `prefers-reduced-motion` needs an intentional alternative (a global near-zero kill that destroys feedback is a finding); missing roles, names, states; focus indicators, tab order, keyboard traps; heading hierarchy and landmarks; divs used as buttons; alt text; unlabeled inputs.
-2. **Performance:** layout thrash, expensive animation, missing lazy loading, `will-change` overuse, unused imports, needless re-renders (method: `leo-product-eng-reviewer-frontend-load-speed` → `references/performance-method.md`).
+2. **Performance:** layout thrash, expensive animation, missing lazy loading, `will-change` overuse, unused imports, needless re-renders (method: `leo-product-eng-reviewer-frontend-load-speed`).
 3. **Theming:** hard-coded colors, broken or missing dark mode, wrong or mixed tokens, values that ignore theme switches.
 4. **Responsive:** fixed widths, touch targets under 44x44 px, horizontal scroll, layouts that break with larger text, missing breakpoints.
 5. **Implementation integrity:** repeated shortcuts, design-system drift, misleading or decorative content; check each tool finding in context and call out false positives.

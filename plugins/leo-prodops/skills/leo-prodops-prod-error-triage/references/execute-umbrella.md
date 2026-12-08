@@ -2,7 +2,7 @@
 
 Use this after step 6 of `SKILL.md` got an explicit yes on the umbrella and the sub-PR split. Until then nothing here runs.
 
-1. Create the umbrella (`leo-platform-persisted-schema-migration` → `references/release-sequencing.md`, Umbrella mechanics).
+1. Create the umbrella (`leo-platform-persisted-schema-migration`, Umbrella mechanics).
 2. One coder per sub-PR: branch off the umbrella, PR into the umbrella (the coder the routing table names), a reviewer on each. Squash each sub-PR into the umbrella; sub-PRs never reach the Base branch.
 3. STOP with the umbrella ready and its checks green, then ask the user.
 

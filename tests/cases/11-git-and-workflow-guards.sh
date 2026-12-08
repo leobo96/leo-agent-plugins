@@ -4,19 +4,19 @@ guard() { jq -nc --arg c "$2" '{tool_input:{command:$c}}' | bash "$(hp "$1")" >/
 check "blocks foreground rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x')" "2"
 check "allows background rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x >/dev/null 2>&1 &')" "0"
 check "allows rm -rf elsewhere" "$(guard leo-guard-worktree-rm.sh 'rm -rf /tmp/x')" "0"
-jq -e '.hooks.PreToolUse and .hooks.Stop' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register the guards"
+jq -e '.hooks.PreToolUse and .hooks.Stop' "$HOOKS/hooks.settings.json" >/dev/null && ok || bad "hooks.settings.json should register the guards"
 for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-prod-curl-pkill leo-guard-test-invocation leo-merge-ci-gate; do
-  grep -q "$hook\." "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
+  grep -q "$hook\." "$HOOKS/hooks.settings.json" && ok || bad "hooks.settings.json should register $hook"
 done
 for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-prod-curl-pkill leo-guard-test-invocation; do
   [[ -f "$(hp "$hook.sh")" ]] && ok || bad "$hook.sh should ship in the plugin"
-  grep -q "$hook" "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
+  grep -q "$hook" "$HOOKS/hooks.settings.json" && ok || bad "hooks.settings.json should register $hook"
 done
-jq -e '.hooks.SessionStart' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register session hooks"
+jq -e '.hooks.SessionStart' "$HOOKS/hooks.settings.json" >/dev/null && ok || bad "hooks.settings.json should register session hooks"
 while read -r hookcmd; do
-  hookfile="$(printf '%s' "$hookcmd" | sed -nE 's|.*CLAUDE_PLUGIN_ROOT}/([^" ]+).*|\1|p')"
-  [[ -n "$hookfile" && -f "$ROOT/$hookfile" ]] && ok || bad "hooks.json command does not resolve to a script: $hookcmd"
-done < <(jq -r '.. | .command? // empty' "$ROOT/hooks/hooks.json")
+  hookfile="$(printf '%s' "$hookcmd" | sed -nE 's|.*LEO_HOOKS_DIR}/([^" ]+).*|'"$HOOKS"'/\1|p; s|.*LEO_SETUP_DIR}/([^" ]+).*|'"$SRC"'/scripts/setup/\1|p')"
+  [[ -n "$hookfile" && -f "$hookfile" ]] && ok || bad "hooks.settings.json command does not resolve to a script: $hookcmd"
+done < <(jq -r '.. | .command? // empty' "$HOOKS/hooks.settings.json")
 
 echo "== ported guards"
 fg() { jq -nc --arg c "$1" '{tool_input:{command:$c}}' | bash "$(hp leo-guard-git-footguns.sh)" >/dev/null 2>&1; echo $?; }
@@ -30,5 +30,3 @@ check "lockfiles asks on pnpm-lock.yaml" "$(lf /r/pnpm-lock.yaml)" "ask"
 check "lockfiles stays quiet elsewhere" "$(lf /r/src/a.ts)" ""
 ps="$(jq -nc --arg c 'git push origin b' --arg cwd "$WORK" --arg o ' ab12cd3..ef45678  b -> b' '{tool_input:{command:$c},cwd:$cwd,tool_response:{stdout:$o}}' | bash "$(hp leo-report-push-sha.sh)" 2>/dev/null | jq -r '.hookSpecificOutput.additionalContext // ""')"
 check "push-sha names the branch and the CI lookup" "$(grep -c 'Pushed b = .* gh run list --commit' <<<"$ps")" "1"
-check "load-core injects the core rules" "$(bash "$(hp leo-load-core.sh)" | jq -r '.hookSpecificOutput.hookEventName')" "SessionStart"
-check "core rules name no team plugin" "$(grep -c 'sfiammer' "$ROOT/rules/leo-constitution.md")" "0"

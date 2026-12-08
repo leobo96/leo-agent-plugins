@@ -11,4 +11,4 @@
 6. **Keep physical-name moves in their own PR.**
 
 ## Recovery
-- Deadlock found (`UPDATE_ROLLBACK_COMPLETE` + `DEPENDENCY_FAILED`)? Follow `leo-product-eng-serverless-backend` → `references/sst-deploy-and-cfn.md` (CloudFormation failures); do not use `--resources-to-skip`.
+- Deadlock found (`UPDATE_ROLLBACK_COMPLETE` + `DEPENDENCY_FAILED`)? Follow `leo-product-eng-serverless-backend` (CloudFormation failures); do not use `--resources-to-skip`.

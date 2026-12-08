@@ -45,10 +45,10 @@ description: Use when building or reviewing user-facing forms, entity add/edit/r
 ## Gated actions and screen composition
 - **A CTA gated on data that may be absent fails safe, never to a plausible-wrong fallback.** Three states: feature off, known generic fallback; on with data, the specific destination; on with data absent, disabled and inert (no navigation, no tracking), plus a loud signal so the gap is observable. Never collapse the last two into `specific ?? fallback`.
 - **A screen holds only the elements needed to take the action**; layout of leo-design pages and the standing exceptions: `references/screen-composition.md`.
-- **A feature's leo-design is complete when its canvas has a `Screens` page (named in the `Copy language`): every screen and state as its own static artboard (lane layout: `leo-product-design-reviewer-critique-review` → `references/rules.md` rule 11).** Happy path first in order of occurrence, then edge cases by surface (refusals, errors, expired, blocked); nothing hidden behind Play or Tweaks; superseded pages move to an `Archive · …` page, never deleted.
+- **A feature's leo-design is complete when its canvas has a `Screens` page (named in the `Copy language`): every screen and state as its own static artboard (lane layout: `leo-product-design-reviewer-critique-review` rule 11).** Happy path first in order of occurrence, then edge cases by surface (refusals, errors, expired, blocked); nothing hidden behind Play or Tweaks; superseded pages move to an `Archive · …` page, never deleted.
 
 ## Scroll-spy navigation
-- **Table-of-contents sidebars: see `leo-product-eng-react-component-rules` → `references/scroll-spy.md`** (click lock, max-ratio active item, retained last-active).
+- **Table-of-contents sidebars: see `leo-product-eng-react-component-rules`** (click lock, max-ratio active item, retained last-active).
 
 ## Design taste (defaults when the repo's leo-design doc is silent)
 - **Minimal in the interface, the copy and the scope:** the fewest elements and words that do the job; no explanatory notes (a field's one-line description is not a note).

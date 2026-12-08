@@ -23,7 +23,7 @@
 - **Stored shape differs from Row** (legacy/absent columns): declare `StoredXRow` as the normalizer's input.
 
 ## Read-boundary normalization
-- **Read-boundary normalization and heal tasks** follow `leo-product-eng-ddd-cqrs-backend` → `references/repositories.md`: reads reshape in memory, never persist.
+- **Read-boundary normalization and heal tasks** follow `leo-product-eng-ddd-cqrs-backend`: reads reshape in memory, never persist.
 - **Pure canonicalisation runs before the zod parse**, with one public entry method per read path; per-field remaps and `LEGACY_*_MAP` consts stay private.
 - **`.nullable()` rejects an absent key** (`undefined` is not `null`). Widening a persisted read schema, even with a nullable field, needs a backfill in the normalizer or reads of old rows throw.
 - **Writes never sanitize.** A write persists what the domain produced. Legacy rows are written back only by a separate heal task (off the repo interface), dry-run by default, reporting each heal once per run. Convergence is `healed: 0`.

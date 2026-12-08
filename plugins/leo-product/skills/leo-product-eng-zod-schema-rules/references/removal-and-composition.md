@@ -6,7 +6,7 @@
   - Pure removal: a default `z.object` strips the undeclared discriminator on read (verify no `.strict`), so no heal is needed.
   - Rename that adds a REQUIRED field: every legacy row lacks it, the parse fails, and a read-boundary sanitizer that drops corrupt records loses the whole record silently. Add a remap in the sanitizer, composed before the parse, plus a round-trip test feeding an old-shape row through schema + sanitizer. A lossy guess is fine when transient (the next write re-serializes from the intact source).
 - After the change, run a forced root check: a typed dropped field surfaces across consumer packages, but a persisted-row parse failure surfaces only in a runtime or round-trip test.
-- The adding twin (every routing allowlist must admit a new event type) is in `leo-product-eng-serverless-backend` -> `references/change-safety-backend.md`.
+- The adding twin (every routing allowlist must admit a new event type) is in `leo-product-eng-serverless-backend`.
 
 ## Adding a field to a live add-command
 - A required add-field breaks BOTH rollout orders: back end first rejects an old client's payload (missing field, 400); front end first fails to parse an old back end's read response. No safe order exists, and unit, component, e2e and type checks all stay green.

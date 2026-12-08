@@ -2,7 +2,7 @@
 
 Distilled from impeccable (pbakaus/impeccable v4.0.3, Apache 2.0, (c) Paul Bakaus); a rewrite of the model-usable knowledge, not a copy.
 
-Use when implementing motion or an ambitious effect. Whether to animate is decided by `leo-product-design-ui-motion-rules` → `references/motion-thesis.md`.
+Use when implementing motion or an ambitious effect. Whether to animate is decided by `leo-product-design-ui-motion-rules`.
 
 - **Runtime choice:** CSS transitions and keyframes for state; Web Animations API or the project's existing motion library for interruption, sequencing and dynamic values; View Transitions or FLIP for continuity; scroll-driven animation only when the scroll relationship carries meaning. No new dependency for an effect the stack already expresses.
 - **Safety:** content visible in the default state so failed scripts never hide the page; avoid casually animating `width`, `height`, `top`, `left`, margins; bound blur, filter, shadow, canvas and shader work to isolated regions; `will-change` only as a targeted hint; stop nonessential loops offscreen or hidden; no autoplay sound without opt-in.
@@ -10,4 +10,4 @@ Use when implementing motion or an ambitious effect. Whether to animate is decid
 - **Discipline:** every technique degrades gracefully (`@supports`, feature detection, a CSS-only fallback that still looks good); target 60 fps and simplify below 50; lazy-initialize heavy resources near the viewport; pause offscreen rendering; test on a mid-range device.
 - **Extraordinary is contextual:** on functional UI the wow is feel (a dialog morphing from its trigger, 100k rows smooth, instant optimistic save), not particles on a settings page. Propose 2-3 directions with trade-offs before building a spectacular effect; one focal moment, never several; never use technical ambition to hide weak fundamentals.
 
-Curves, springs, interruptibility and debugging live in `leo-product-design-ui-motion-rules` → `references/animation-techniques.md`.
+Curves, springs, interruptibility and debugging live in `leo-product-design-ui-motion-rules`.

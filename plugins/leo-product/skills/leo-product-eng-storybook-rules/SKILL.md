@@ -21,7 +21,7 @@ Three tiers. Pick the closest match; never split one domain's copy across tiers.
 
 ## shadcn primitives
 - **Never modify the vendored primitive.** Neutralize conflicting classes in your own wrapper.
-- **tw-merge overrides need the same breakpoint** (`leo-product-eng-react-component-rules` → `references/design-tokens-and-layout.md`).
+- **tw-merge overrides need the same breakpoint** (`leo-product-eng-react-component-rules`).
 
 ## Storybook stories
 - **Every page/container gets `.stories.tsx`.** No API calls: mock data only, and mock data uses valid enum members.

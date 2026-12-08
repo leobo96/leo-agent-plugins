@@ -15,7 +15,7 @@ Adapted from addyosmani/agent-skills `security-and-hardening` (MIT).
 ## Headers, CORS and responses
 - **Security headers on every response** from the web app and the API: a content security policy that starts from `default-src 'self'` and is tightened, strict transport security, `X-Content-Type-Options: nosniff`, a frame policy, a referrer policy. A header change that loosens one is "ask first".
 - **CORS is an explicit origin list from configuration.** Never `*` with credentials. An origin added for a preview or a partner is added by name.
-- **Errors:** a generic body for the caller, the detail in the log or error report with a static message and ids in the context (`leo-product-eng-serverless-backend` → `references/lambda-handlers.md`). No stack trace, no internal path, no vendor message in a response.
+- **Errors:** a generic body for the caller, the detail in the log or error report with a static message and ids in the context (`leo-product-eng-serverless-backend`). No stack trace, no internal path, no vendor message in a response.
 - **Strip before returning:** hashes, tokens, internal ids and fields the caller's role should not see. A response shape is an allowlist, not "the entity minus a few fields".
 - **Cookies for sessions:** `httpOnly`, `secure`, `sameSite` lax or strict, bounded lifetime. The session library's own reference owns the details.
 

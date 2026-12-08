@@ -5,7 +5,7 @@ description: Use when a feature with a PRD page has to become or stay tracker wo
 
 # leo-product-pm-prd-to-tracker-work: from decided specs to tracker work
 
-The **PRD page** built by [`leo-product-pm-idea-to-prd`](../leo-product-pm-idea-to-prd/SKILL.md) is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-product-pm-idea-to-prd`, not into an issue.
+The **PRD page** built by `leo-product-pm-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-product-pm-idea-to-prd`, not into an issue.
 
 Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps are in `references/linear.md`. For example, when the `Tracker` is Linear, load `leo-product-pm-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
 

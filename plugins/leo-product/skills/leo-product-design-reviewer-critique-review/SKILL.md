@@ -58,7 +58,7 @@ Then: the cognitive-load checklist (8 items; 0–1 fails low, 2–3 moderate, 4+
 
 ## 6. Code lens (owned by the eng reviewer)
 
-This skill does not judge code. When the target has code and the user wants it covered, brief a fresh `leo-eng-reviewer` with the target and `leo-product-eng-frontend-craft-rules` → `references/ui-code-review.md`, never with your findings, and merge its `C` findings in section 8 under the same P0-P3 scale and the craft-floor IDs (`references/craft-floor.md`). Without that run, report the code lens as "not run".
+This skill does not judge code. When the target has code and the user wants it covered, brief a fresh `leo-eng-reviewer` with the target and `leo-product-eng-frontend-craft-rules`, never with your findings, and merge its `C` findings in section 8 under the same P0-P3 scale and the craft-floor IDs (`references/craft-floor.md`). Without that run, report the code lens as "not run".
 
 What stays here: check the craft-floor thresholds by ID on the rendered result, write findings in implementation terms (selector, property, value) so `leo-eng` can act, and for a prototype note its mechanics (placeholder payment steps, `href="#"` on out-of-scope links, runtime files) without flagging them; turn behaviour the prototype can't express (focus traps, Escape on a sheet the canvas can't script) into acceptance criteria for the build, graded P2.
 
