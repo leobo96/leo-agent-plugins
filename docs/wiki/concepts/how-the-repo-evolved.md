@@ -1,40 +1,44 @@
 # How the repo evolved
 
-**TL;DR:** one personal coding plugin (first commit 3 November 2026) became twelve role-based plugins by 8 December, through an import of personal rules, coverage audits, a skill reorganization and a role-based plugin split.
+One personal coding plugin, first committed on 3 November 2026, became twelve role-based plugins by 8 December. This is the short history of how, so the names and folders make sense.
 
 ## What it does
 
-This page is the short history (the import and coverage reports carry no dates of their own), so a newcomer understands why names, folders and roles look the way they do. Each step below has a raw source with the full detail; those records are kept as written and are not updated.
+A newcomer meets names, folders and roles that only make sense in the light of how they got there. Each step below has a raw source with the full detail. Those records are kept as written and are not updated; the import and coverage reports carry no dates of their own, so they appear as undated.
 
 ## How it is built
 
 ```mermaid
 timeline
-  title From one plugin to a company of roles
-  3 Nov : First commit, one personal coding plugin
-  Undated : Personal rules imported (CLAUDE.md, rules, 171 feedback memories)
-          : Reverse coverage audits (backend, frontend) and Grit rules for mechanical gaps
-  30 Nov : Skills stress test (48 skills, conflicts and drift found)
-  1 Dec : Navigation cleanup plan (README split, one eval convention, hook folders)
-  7 Dec : Skill reorganization into clusters, then role-based plugins with leo-[plugin]-[skill] names
-        : Organigram target state (tiers, head-of-product hub)
-  8 Dec : Harness portability, evals for every skill, docs audit and wiki
+  3 Nov : First commit
+  Undated : Personal rules imported
+          : Coverage audits
+  30 Nov : Skills stress test
+  1 Dec : Navigation cleanup
+  7 Dec : Role-based plugins
+        : Organigram target state
+  8 Dec : Harness portability and the wiki
 ```
 
-- **Personal import.** Leo's `CLAUDE.md`, a Plannix rules file and 171 feedback memories were triaged into skills: 91 rules from the first import alone, ported with machine-specific detail trimmed. Rules tied to one app stayed in that app's repo.
-- **Coverage audits.** Every Plannix backend and frontend rule was checked against the skills (missing, partial, covered). Rules that a machine could check became Grit lint rules with fixtures, or were marked hook-only when they need path or content scope.
-- **Stress test.** A sampled read of 48 skills found contradictions and drift between the plugin and older `~/.claude` copies. It led to the one-home-per-rule test.
-- **Reorganization.** Skills were first grouped into seven clusters, then split into plugins that mirror company roles: product (PM, design, eng and their reviewers), QA, security, platform, prodops, DevEx, librarian, soft skills. Every skill name carries its plugin; renames go through `scripts/leo-renames.tsv` so vendored copies in other repos update with one command.
-- **Organigram.** The target state put `leo-ctpo` at Tier 2 and `leo-head-of-product` as the only channel inside the product team ([Org model](org-model.md)).
-- **Gap analysis.** Each step of the use-case flowchart was mapped to a skill as covered, partial or gap, which drove new skills such as the PM reviewer and the merge gate.
+It started with an import. Leo's personal instructions, a Plannix rules file and 171 feedback memories were triaged into skills: 91 rules from the first import alone, ported with machine-specific detail trimmed. Rules tied to one app stayed in that app's repo.
+
+Coverage audits followed. Every Plannix backend and frontend rule was checked against the skills and marked missing, partial or covered. Rules a machine could check became Grit lint rules with fixtures, or were marked hook-only when they need a path or content scope.
+
+On 30 November a stress test read 48 skills and found contradictions, and drift between the plugin and older copies in the user's home folder. It led to the one-home-per-rule test described in [Policy and mechanism](policy-and-mechanism.md).
+
+On 7 December the skills were grouped into seven clusters, then split into plugins that mirror company roles: product, QA, security, platform, product ops, DevEx, the librarian and soft skills. Every skill name now carries its plugin. The same day, the organigram set the target state: the tech lead at tier 2, and the head of product as the only channel inside the product team ([Org model](org-model.md)). A gap analysis mapped each step of the use-case flowchart to a skill as covered, partial or missing, which drove new skills such as PM review and the merge gate.
 
 ## Flows
 
-**Renaming anything** (skill, plugin, command, marketplace): add a row to `scripts/leo-renames.tsv`, run `python3 scripts/leo-apply-renames.py <paths>` here and in every repo that vendors the plugins; `tests/cases/03-rename-dictionary-is-fully-applied.sh` fails on an unapplied rename.
+### Renaming anything
+Skills, plugins, commands and the marketplace are all renamed the same way. Add a row to `scripts/leo-renames.tsv`, then run `python3 scripts/leo-apply-renames.py <paths>` here and in every repo that vendors the plugins. A test fails on any rename that has not been applied.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
+
 - `CHANGELOG.md`: every change since the split
-- `scripts/leo-renames.tsv`, `scripts/leo-apply-renames.py`
-- Raw sources: `docs/raw_sources/personal-import/`, `docs/raw_sources/coverage/`, `docs/raw_sources/audit-2026-11-30-skills-stress-test.md`, `docs/raw_sources/superpowers/plans/2026-12-01-leo-plugin-reorg.md`, `docs/raw_sources/REORGANIZATION_PROPOSAL.md`, `docs/raw_sources/plugin-reorganization-plan.md`, `docs/raw_sources/plan-plugin-subfolder.md`, `docs/raw_sources/role-mismatch-audit-plan.md`, `docs/raw_sources/skill-use-case-gap-analysis.md`, `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md`
+- `scripts/leo-renames.tsv` and `scripts/leo-apply-renames.py`: the rename dictionary and its tool
+- `docs/raw_sources/personal-import/` and `docs/raw_sources/coverage/`: the import and the audits
+- `docs/raw_sources/audit-2026-11-30-skills-stress-test.md`: the stress test
+- `docs/raw_sources/REORGANIZATION_PROPOSAL.md`, `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md` and `docs/raw_sources/skill-use-case-gap-analysis.md`: the reorganization

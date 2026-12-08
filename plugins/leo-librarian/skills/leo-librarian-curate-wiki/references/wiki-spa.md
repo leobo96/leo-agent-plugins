@@ -1,6 +1,6 @@
 # Wiki viewer (single-page app)
 
-The template is `assets/wiki-spa.html`. `scripts/leo-build-wiki-viewer.py` copies it to `<Wiki directory>/index.html` with every `.md` page under the wiki embedded as JSON, so the file opens straight from disk (`file://`). The viewer renders Markdown and Mermaid and builds the sidebar from the index file's headings and links. Libraries load from jsDelivr at pinned versions, so the first open needs a network connection.
+The template is `assets/wiki-spa.html`. `scripts/leo-build-wiki-viewer.py` copies it to `<Wiki directory>/index.html` with every `.md` page under the wiki embedded as JSON, so the file opens straight from disk (`file://`). The viewer renders Markdown and Mermaid and builds the sidebar from the index file's headings and links. The reading face, Source Serif 4 (OFL-1.1, licence in `assets/fonts/OFL.txt`), is embedded as base64 `@font-face` rules into the template's `/* wiki-fonts */` slot, so type renders offline. marked and DOMPurify load from jsDelivr at pinned versions, so the first open needs a network connection; Mermaid loads only on a page that has a diagram, and a diagram that cannot render falls back to its source.
 
 ## Build it (after every approved write)
 
@@ -16,4 +16,8 @@ Open `<Wiki directory>/index.html` in a browser.
 
 ## How links resolve
 
-A relative `.md` link in any page becomes a `#/<path>` route, resolved from the page's own folder, so pages link to each other with plain relative Markdown links. The sidebar lists every `## Heading` and page link in the index file, in order.
+A relative `.md` link in any page becomes a `#/<path>` route, resolved from the page's own folder, so pages link to each other with plain relative Markdown links. The sidebar lists every `## Heading` and the page links in list items under it, in order; links in paragraphs (such as a start-here paragraph) stay out of the sidebar, and a heading with no list links is skipped.
+
+## Design
+
+The template is an editorial reading layout: warm paper and ink tokens in OKLCH with a dark remap, one green accent, a 38rem measure, a standfirst style for the first paragraph, booktabs-style tables and hairline-ruled diagrams. Copy rules that keep pages consistent with it are in `page-style.md`; template changes pass the design review named there.

@@ -1,39 +1,47 @@
-# Product team (leo-product)
+# Product team
 
-**TL;DR:** six agents and 35 skills turn an idea into a decided PRD, tracker issues, designs and code, each output checked by its own reviewer, with `leo-head-of-product` as the only channel between them.
+Six agents and 35 skills turn an idea into a decided PRD, tracker issues, designs and code. Each output is checked by its own reviewer, and the head of product is the only channel between them.
 
 ## What it does
 
-The product team is where features are decided and built. The PM turns an idea into a written decision and tracker work. The designer specifies screens, flows and motion on a canvas, never in production code. The engineer implements backend and frontend code to the repo's conventions. Each has a reviewer that oversees the work without being a step after it. The head of product directs them and is the only one they report to.
+The product team is where features are decided and built. The PM turns an idea into a written decision and tracker work. The designer specifies screens, flows and motion on a canvas, never in production code. The engineer implements backend and frontend code to the repo's conventions. Each of them has a reviewer that oversees the work without being a step after it. The head of product directs them all and is the only one they report to.
 
 ## How it is built
 
-| Role | Owns | Key skills |
+| Role | Owns | Skills |
 |---|---|---|
-| `leo-pm` | idea → PRD → tracker; never code | `…-pm-idea-to-prd`, `…-pm-prd-to-tracker-work`, `…-pm-create-tracker-issue`, `…-pm-plg`, `…-pm-email-practices` |
-| PM review (skill) | PRD quality, P0–P3 findings | `…-pm-reviewer`, `…-pm-reviewer-prd-review` |
-| `leo-design` | canvas specs, prototypes, journeys, motion, UX rules | `…-design-canvas-spec`, `…-design-ui-prototype-design`, `…-design-user-journey-flow-design`, `…-design-ux-rules`, `…-design-visual-foundations-rules`, `…-design-color-rules`, `…-design-typography-rules`, `…-design-ui-motion-rules`, `…-design-ui-copy-rules` |
-| `leo-design-reviewer` | critique, scores, "is it ready" | `…-design-reviewer-critique-review` |
-| `leo-eng` | backend and frontend implementation | `…-eng-coder-spec-driven`, `…-eng-coding-principles`, `…-eng-typescript-rules`, `…-eng-zod-schema-rules`, `…-eng-ddd-cqrs-backend`, `…-eng-serverless-backend`, `…-eng-react-component-rules`, `…-eng-frontend-api-layer`, `…-eng-app-routing-rules`, `…-eng-security-rules` and more |
-| `leo-eng-reviewer` | convention audit, frontend load speed | `…-eng-reviewer-convention-audit`, `…-eng-reviewer-frontend-load-speed` |
-| `leo-head-of-product` | the hub; acts as any role above | loads the role's skills before acting |
+| PM | Ideas, PRDs and tracker work; never code | 5 |
+| PM review | PRD quality, with findings graded P0 to P3 | 2 |
+| Designer | Canvas specs, prototypes, journeys, motion, UX rules | 9 |
+| Design reviewer | Critique, scores, and whether a design is ready | 1 |
+| Engineer | Backend and frontend implementation | 16 |
+| Eng reviewer | Convention audit and frontend load speed | 2 |
 
-(`…` stands for `leo-product`.)
+The head of product has no skills of its own. It acts as any role above and loads that role's skills before acting. All skill names start with `leo-product-` followed by the role, so the PM's skills are `leo-product-pm-*` and the designer's are `leo-product-design-*`.
 
-- **Backend style.** Modules follow DDD and CQRS with constructor injection: aggregates, serializers, repositories, command and query handlers. Serverless glue is Lambda, SST, Hono and DynamoDB (query, never scan).
-- **Frontend style.** React 19, TypeScript and Tailwind, TanStack Query for the API layer, Storybook stories, routing rules for TanStack Router and the Next.js Pages Router.
-- **Prerequisites.** Rules assume small shared utilities exist (money primitive, logger port, test providers); setup installs them from templates.
+Backend modules follow DDD and CQRS with constructor injection: aggregates, serializers, repositories, and command and query handlers. The serverless glue is Lambda, SST, Hono and DynamoDB, which is queried and never scanned. The frontend is React 19, TypeScript and Tailwind, with TanStack Query for the API layer, Storybook stories, and routing rules for TanStack Router and the Next.js Pages Router.
+
+The rules assume a few small shared utilities exist, such as a money primitive, a logger port and test providers. Setup installs them from templates.
 
 ## Flows
 
-**Idea to tracker:** idea → `…-pm-idea-to-prd` (a PRD page with a decisions tab) → optional prototype vote → `…-pm-prd-to-tracker-work` (milestones and issues) → PM review.
+### Idea to tracker
+1. The PM writes a PRD page with a decisions tab from the idea.
+2. Optionally, prototypes go to a vote.
+3. The PM turns the PRD into milestones and issues.
+4. PM review grades the result.
 
-**Design to code:** canvas spec or journey flow → design review → implementation by `leo-eng` (spec first, narrow checks) → convention audit by `leo-eng-reviewer` → QA sign-off.
+### Design to code
+1. The designer writes a canvas spec or a journey flow.
+2. The design reviewer audits it.
+3. The engineer implements it, spec first, running the narrow checks.
+4. The eng reviewer audits the diff against the conventions, and QA signs off.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
+
 - `plugins/leo-product/agents/`: the six agents
-- `plugins/leo-product/skills/`: 35 skills
-- `plugins/leo-product/evals/`: fires and skips cases per skill
-- Raw sources: `docs/raw_sources/skills.md`, `docs/raw_sources/skill-use-case-gap-analysis.md`
+- `plugins/leo-product/skills/`: the 35 skills
+- `plugins/leo-product/evals/`: trigger cases for each skill
+- `docs/raw_sources/skills.md`: the skill list

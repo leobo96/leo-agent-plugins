@@ -1,6 +1,6 @@
-# Docs, wiki and shared skills (leo-librarian, leo-soft-skills, leo-constitution)
+# Docs, wiki and shared skills
 
-**TL;DR:** three plugins every role leans on: the constitution (always-on behavior rules and the repo vocabulary), soft skills (feature map, playbook, handoff, slides, dev servers, team messages) and the librarian (docs governance and this wiki).
+Three plugins every role leans on: the constitution holds the always-on behavior rules and the repo vocabulary, soft skills hold everyday helpers, and the librarian keeps the docs and this wiki.
 
 ## What it does
 
@@ -8,30 +8,33 @@ Some knowledge is not a role. How an agent should behave (ask before costly work
 
 ## How it is built
 
-**Constitution** (`leo-constitution`): `…-agent-behavior-rules` (ambiguity, chat replies, subagents, cost, scheduled work, when to add a rule), `…-repo-concepts` (the vocabulary, see [Repo vocabulary](../concepts/repo-vocabulary.md)), `…-engineer-roles` (product vs platform engineer), `…-superpowers-stand-ins`.
+The constitution, leo-constitution, has four skills. The agent behavior rules cover ambiguity, chat replies, helper agents, cost, scheduled work, and when to add a rule. Repo concepts is the vocabulary described in [Repo vocabulary](../concepts/repo-vocabulary.md). Engineer roles explains product and platform engineers, and the superpowers stand-ins cover for that plugin when it is absent.
 
-**Soft skills** (`leo-soft-skills`): `…-feature-map` (root `FEATURE_MAP.md`: each feature's routes, modules, data, specs and terms), `…-manager-playbook` and `…-manager-onboard` (the tech lead's long steps), `…-handoff`, `…-whats-next`, `…-create-slides-artifact`, `…-dev-servers`, `…-write-team-messages`.
+Soft skills, leo-soft-skills, has eight. The feature map skill maintains `FEATURE_MAP.md` at the repo root, listing each feature's routes, modules, data, specs and terms. The manager playbook and manager onboarding hold the tech lead's longer procedures. The rest are handoff, what's next, slide decks, dev servers and team messages.
 
-**Librarian** (`leo-librarian`):
+The librarian, leo-librarian, has two skills, and they decide where every document lives:
 
 ```mermaid
-flowchart LR
-  produced["Any produced doc"] --> raw["docs/raw_sources/<br/>committed, append-only"]
-  produced -.in progress.-> work[".docs/<br/>gitignored working docs"]
-  raw -->|curate-wiki, approved| wiki["docs/wiki/<br/>curated pages"]
-  wiki --> viewer["docs/wiki/index.html<br/>opens from disk"]
+flowchart TD
+  produced["Any document"] --> raw["docs/raw_sources: committed, append-only"]
+  produced -.->|in progress| work[".docs: gitignored drafts"]
+  raw -->|curated, with approval| wiki["docs/wiki: curated pages"]
+  wiki --> viewer["docs/wiki/index.html"]
 ```
 
-- `leo-librarian-docs-governance`: every doc lives in `docs/raw_sources/` (committed) or `.docs/` (in-progress, gitignored); checks raw-source drift against wiki pages by commit order.
-- `leo-librarian-curate-wiki`: reads raw sources and the skills, proposes page changes, writes only after approval, and rebuilds the viewer with every page embedded.
+Docs governance puts every document in `docs/raw_sources/`, which is committed, or `.docs/`, which holds work in progress and is ignored by git. It also checks whether a raw source changed after the wiki page built from it, by commit order. Curate wiki reads the raw sources and the skills, proposes page changes, writes only after approval, and rebuilds the viewer with every page embedded so it opens from disk.
 
 ## Flows
 
-**Curating the wiki:** pick a page → gather its raw sources and skills → diff against the page → propose → approve → write → rebuild `index.html`.
+### Curating the wiki
+1. Pick a page, then gather its raw sources and skills.
+2. Compare them with the page and propose the changes.
+3. After approval, write the page and rebuild `index.html`.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
-- `plugins/leo-constitution/skills/`, `plugins/leo-soft-skills/skills/`, `plugins/leo-librarian/skills/`
-- `plugins/leo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`
-- `FEATURE_MAP.md`, `docs/raw_sources/`, `docs/wiki/`
+
+- `plugins/leo-constitution/skills/`, `plugins/leo-soft-skills/skills/` and `plugins/leo-librarian/skills/`: the three plugins
+- `plugins/leo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build
+- `FEATURE_MAP.md`, `docs/raw_sources/` and `docs/wiki/`: what they maintain

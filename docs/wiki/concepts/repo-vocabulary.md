@@ -1,46 +1,47 @@
-# Repo vocabulary: how generic skills learn a repo's facts
+# Repo vocabulary
 
-**TL;DR:** skills never name a repo, branch, tracker or command; they name a *concept* (`Base branch`, `Tracker`, `Typecheck command`), and each repo states the value once in its instructions file or `.claude/repo-values.json`.
+Skills never name a repo's branch, tracker or commands. They name a concept, such as the base branch or the typecheck command, and each repo states the value once.
 
 ## What it does
 
-The same plugins serve several repos: an app with a staging branch, a small site with only `master`, this plugin repo itself. If a skill said "merge into staging" it would be wrong everywhere else. So skills speak in concepts, and each repo fills them in. When a skill needs a concept the repo has not defined, it stops, asks once and saves the answer, so the question is never asked twice.
+The same plugins serve several repos: an app with a staging branch, a small site with only `master`, and this plugin repo itself. A skill that said "merge into staging" would be wrong everywhere else. So skills speak in concepts, and each repo fills them in. When a skill needs a concept the repo has not defined, it stops, asks once and saves the answer, so the question is never asked twice.
 
-A value of `n/a - <reason>` means "this concept does not apply here" (this plugin repo has no tracker or error monitoring). Hooks treat `n/a` as unset and fall back to safe defaults, such as protecting `main` and `master` from force-push.
+A value of `n/a - <reason>` means the concept does not apply here; this plugin repo, for example, has no tracker or error monitoring. Hooks treat `n/a` as unset and fall back to safe defaults, such as protecting `main` and `master` from force-push.
 
 ## How it is built
 
 ```mermaid
-flowchart LR
-  concepts["Concept table<br/>leo-constitution-repo-concepts"] -->|defines keys| repo
+flowchart TD
+  table["Concept table (leo-constitution)"] -->|defines keys| repo
   subgraph repo["One repo"]
-    hot["AGENTS.md / CLAUDE.md<br/>## Orchestrator (hot keys)"]
-    cold[".claude/repo-values.json<br/>(everything else)"]
+    hot["Instructions file, Orchestrator section"]
+    cold[".claude/repo-values.json"]
   end
-  repo -->|leo_repo_value| hooks["Hooks"]
-  repo -->|read on demand| skills["Skills and agents"]
-  setup["scripts/setup/leo-setup.py"] -->|fills and checks| repo
+  setup["Setup script"] -->|fills and checks| repo
+  repo --> hooks["Hooks"]
+  repo --> skills["Skills and agents"]
 ```
 
-- **Two homes.** The few keys every session needs sit as `- **Key:** value` lines under `## Orchestrator` in the repo's instructions file. The rest go in `.claude/repo-values.json`, which is not loaded into context. The instructions file wins when both define a key; files are read in the order `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`.
-- **The concept table** lists every key with an example and the skills that read it. Adding a key means adding its row in the same change; a test fails on a cited key with no row.
-- **Personal values** (AWS profile, personal stage names, the prod host pattern) live in personal settings, never in a repo.
-- **Optional keys** rename the harness capability words for one repo (`Ask-user tool`, `Cheap model`, `Strong model`); see [Harness portability](harness-portability.md).
+Values live in two places. The few keys every session needs sit as `- **Key:** value` lines under `## Orchestrator` in the repo's instructions file. The rest go in `.claude/repo-values.json`, which is not loaded into context. When both define a key the instructions file wins, and the files are read in the order `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`.
+
+The concept table in leo-constitution lists every key with an example and the skills that read it. Adding a key means adding its row in the same change; a test fails on a cited key with no row. Personal values, such as an AWS profile, personal stage names or the production host pattern, live in personal settings and never in a repo. A few optional keys rename the harness capability words for one repo, described in [Harness portability](harness-portability.md).
 
 ## Flows
 
-**Setting up a new repo**
-1. Run `python3 scripts/setup/leo-setup.py` (TUI) or `scan`/`apply` (agent mode).
-2. Setup refuses to write while any key is empty; a concept that does not apply gets `n/a - <reason>`.
+### Setting up a new repo
+1. Run `python3 scripts/setup/leo-setup.py` for the interactive version, or its `scan` and `apply` subcommands from an agent.
+2. Setup refuses to write while any key is empty. A concept that does not apply gets `n/a - <reason>`.
 3. Hot keys stay in the instructions file; new keys go to the JSON file.
 
-**A skill meets an undefined key:** stop, ask the user once, save the answer to the repo's values, continue.
+### A skill meets an undefined key
+It stops, asks the user once, saves the answer to the repo's values and carries on.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
+
 - `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`: the concept table
-- `plugins/leo-guardians/hooks/leo-lib.sh`: `leo_repo_value`, `leo_repo_token`, `leo_repo_list`
-- `scripts/setup/leo-setup.py`, `scripts/setup/README.md`
-- `tests/cases/19-repo-values-orchestrator-keys.sh`, `26-vocabulary.sh`
-- Raw source: `docs/raw_sources/repo-values.md`
+- `plugins/leo-guardians/hooks/leo-lib.sh`: the helpers hooks use to read values
+- `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup
+- `tests/cases/19-repo-values-orchestrator-keys.sh` and `tests/cases/26-vocabulary.sh`: the checks
+- `docs/raw_sources/repo-values.md`: the raw source

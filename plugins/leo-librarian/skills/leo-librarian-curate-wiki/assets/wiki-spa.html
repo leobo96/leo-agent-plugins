@@ -5,111 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wiki</title>
 <style>
+  /* wiki-fonts */
   :root {
-    --surface: oklch(0.985 0.004 85);
-    --surface-raised: oklch(1 0 0);
-    --surface-sunken: oklch(0.955 0.006 85);
-    --text: oklch(0.24 0.01 85);
-    --text-muted: oklch(0.45 0.012 85);
-    --hairline: oklch(0.9 0.008 85);
-    --accent: oklch(0.48 0.17 262);
-    --accent-soft: oklch(0.95 0.03 262);
-    --accent-on: oklch(0.99 0.005 262);
-    --shadow-1: 0 1px 2px oklch(0.24 0.01 85 / 0.06), 0 1px 1px oklch(0.24 0.01 85 / 0.04);
-    --shadow-2: 0 4px 12px oklch(0.24 0.01 85 / 0.08), 0 1px 2px oklch(0.24 0.01 85 / 0.06);
-    --ring: 0 0 0 1px var(--hairline);
+    --paper: oklch(0.975 0.008 85);
+    --paper-deep: oklch(0.945 0.011 85);
+    --ink: oklch(0.23 0.012 85);
+    --ink-soft: oklch(0.4 0.012 85);
+    --rule: oklch(0.86 0.012 85);
+    --accent: oklch(0.45 0.09 155);
+    --accent-wash: oklch(0.93 0.025 155);
     --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem;
-    --step--1: 0.833rem; --step-0: 1rem; --step-1: 1.2rem; --step-2: 1.44rem; --step-3: 1.728rem; --step-4: 2.074rem;
-    --radius-outer: 12px; --radius-inner: 8px; --radius-tight: 4px;
-    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --step--1: 0.875rem; --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: 1.5rem; --step-3: 2rem; --step-4: 2.5rem;
+    --radius: 6px;
+    --serif: "Source Serif 4", "Iowan Old Style", "Charter", Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --surface: oklch(0.18 0.006 85); --surface-raised: oklch(0.22 0.007 85); --surface-sunken: oklch(0.15 0.006 85);
-      --text: oklch(0.93 0.006 85); --text-muted: oklch(0.72 0.01 85); --hairline: oklch(0.3 0.008 85);
-      --accent: oklch(0.78 0.11 262); --accent-soft: oklch(0.28 0.05 262); --accent-on: oklch(0.18 0.03 262);
-      --shadow-1: none; --shadow-2: none; --ring: 0 0 0 1px var(--hairline);
-      color-scheme: dark;
+      --paper: oklch(0.2 0.008 85); --paper-deep: oklch(0.24 0.009 85); --ink: oklch(0.92 0.008 85); --ink-soft: oklch(0.74 0.01 85);
+      --rule: oklch(0.34 0.01 85); --accent: oklch(0.78 0.08 155); --accent-wash: oklch(0.3 0.035 155); color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --surface: oklch(0.18 0.006 85); --surface-raised: oklch(0.22 0.007 85); --surface-sunken: oklch(0.15 0.006 85);
-    --text: oklch(0.93 0.006 85); --text-muted: oklch(0.72 0.01 85); --hairline: oklch(0.3 0.008 85);
-    --accent: oklch(0.78 0.11 262); --accent-soft: oklch(0.28 0.05 262); --accent-on: oklch(0.18 0.03 262);
-    --shadow-1: none; --shadow-2: none; --ring: 0 0 0 1px var(--hairline);
-    color-scheme: dark;
+    --paper: oklch(0.2 0.008 85); --paper-deep: oklch(0.24 0.009 85); --ink: oklch(0.92 0.008 85); --ink-soft: oklch(0.74 0.01 85);
+    --rule: oklch(0.34 0.01 85); --accent: oklch(0.78 0.08 155); --accent-wash: oklch(0.3 0.035 155); color-scheme: dark;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-6); }
-  body { margin: 0; background: var(--surface); color: var(--text); font: var(--step-0)/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-tight); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: var(--step-0)/1.6 var(--serif); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
-  .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: 100vh; }
-  .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: var(--space-8) var(--space-4); background: var(--surface-sunken); box-shadow: inset -1px 0 0 var(--hairline); }
-  .sidebar .home { display: block; padding: var(--space-2) var(--space-3); margin-bottom: var(--space-4); font-weight: 650; font-size: var(--step-0); letter-spacing: -0.01em; }
-  .sidebar h2 { margin: var(--space-6) 0 var(--space-2); padding: 0 var(--space-3); font-size: var(--step--1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
-  .sidebar a { display: block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-inner); color: var(--text); text-decoration: none; font-size: 0.9375rem; line-height: 1.45; transition: background-color 120ms ease-out, color 120ms ease-out; }
-  .sidebar a:hover { background: var(--hairline); }
-  .sidebar a:active { background: var(--accent-soft); }
-  .sidebar a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
-  .theme-toggle { margin: var(--space-8) var(--space-3) 0; }
+  .layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); min-height: 100vh; }
+  .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: var(--space-12) var(--space-4) var(--space-8); border-right: 1px solid var(--rule); font-family: var(--sans); }
+  .sidebar .home { display: block; margin: 0 0 var(--space-8); padding: 0 var(--space-3); font-family: var(--serif); font-size: var(--step-1); font-weight: 600; line-height: 1.25; color: var(--ink); text-decoration: none; }
+  .sidebar h2 { margin: var(--space-6) 0 var(--space-1); padding: 0 var(--space-3); font-size: var(--step--1); font-weight: 500; color: var(--ink-soft); }
+  .sidebar a:not(.home) { display: flex; align-items: center; min-height: 2rem; padding: 0 var(--space-3); border-radius: var(--radius); color: var(--ink); text-decoration: none; font-size: 0.9375rem; line-height: 1.35; }
+  .sidebar a:not(.home):hover { background: var(--paper-deep); }
+  .sidebar a:not(.home)[aria-current="page"] { background: var(--accent-wash); color: var(--accent); }
+  .sidebar button { margin: var(--space-8) var(--space-3) 0; }
 
-  main { padding: var(--space-12) var(--space-12) var(--space-16); }
-  article { max-width: 70ch; margin: 0 auto; }
-  article h1 { font-size: var(--step-4); line-height: 1.15; letter-spacing: -0.022em; font-weight: 700; margin: 0 0 var(--space-6); text-wrap: balance; }
-  article h2 { font-size: var(--step-2); line-height: 1.25; letter-spacing: -0.012em; font-weight: 650; margin: var(--space-12) 0 var(--space-4); text-wrap: balance; }
-  article h3 { font-size: var(--step-1); line-height: 1.3; font-weight: 600; margin: var(--space-8) 0 var(--space-3); }
-  article p, article li { text-wrap: pretty; }
-  article p { margin: 0 0 var(--space-4); }
-  article ul, article ol { padding-left: var(--space-6); margin: 0 0 var(--space-4); }
-  article li { margin-bottom: var(--space-2); }
-  article li::marker { color: var(--text-muted); }
-  article a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in oklch, var(--accent) 40%, transparent); transition: text-decoration-color 120ms ease-out; }
-  article a:hover { text-decoration-color: var(--accent); }
-  article strong { font-weight: 650; }
-  article em { color: var(--text-muted); }
-  article > p.lead { font-size: var(--step-1); line-height: 1.5; padding: var(--space-4) var(--space-6); background: var(--accent-soft); border-radius: var(--radius-outer); box-shadow: inset 3px 0 0 var(--accent); }
-  article > p.lead strong:first-child { display: block; font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-1); }
+  main { padding: var(--space-16) var(--space-8) var(--space-16); }
+  article, .pager { max-width: 38rem; margin: 0 auto; }
+  article h1 { font-size: var(--step-4); line-height: 1.1; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 var(--space-6); text-wrap: balance; }
+  article h1 + p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); margin: 0 0 var(--space-12); }
+  article h2 { font-size: var(--step-2); line-height: 1.25; font-weight: 600; margin: var(--space-12) 0 var(--space-4); text-wrap: balance; }
+  article h3 { font-size: var(--step-1); line-height: 1.3; font-weight: 600; margin: var(--space-8) 0 var(--space-2); }
+  article p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+  article ul, article ol { margin: 0 0 var(--space-6); padding-left: 1.25em; }
+  article li { margin-bottom: var(--space-2); text-wrap: pretty; }
+  article li::marker { color: var(--ink-soft); }
+  article a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  article a:hover { text-decoration-thickness: 2px; }
+  article strong { font-weight: 600; }
+  article em { font-style: italic; }
+  article hr { border: 0; border-top: 1px solid var(--rule); margin: var(--space-12) 0; }
 
-  code { font-family: var(--font-mono); font-size: 0.875em; background: var(--surface-sunken); padding: 0.1em 0.35em; border-radius: var(--radius-tight); box-shadow: var(--ring); overflow-wrap: anywhere; }
+  code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-deep); padding: 0.08em 0.3em; border-radius: 3px; }
   .code-block { position: relative; margin: 0 0 var(--space-6); }
-  pre { margin: 0; padding: var(--space-4) var(--space-6); background: var(--surface-sunken); border-radius: var(--radius-outer); box-shadow: var(--ring); overflow-x: auto; font-size: 0.875rem; line-height: 1.55; }
-  pre code { background: none; padding: 0; box-shadow: none; font-size: inherit; overflow-wrap: normal; }
+  pre { margin: 0; padding: var(--space-4); background: var(--paper-deep); border-radius: var(--radius); overflow-x: auto; font-size: 0.875rem; line-height: 1.55; }
+  pre code { background: none; padding: 0; font-size: inherit; }
   .copy { position: absolute; top: var(--space-2); right: var(--space-2); }
 
-  button { font: inherit; font-size: var(--step--1); padding: var(--space-1) var(--space-3); min-height: 2rem; border: 0; border-radius: var(--radius-inner); background: var(--surface-raised); color: var(--text); box-shadow: var(--ring), var(--shadow-1); cursor: pointer; transition: background-color 120ms ease-out, transform 120ms ease-out; }
-  button:hover { background: var(--hairline); }
-  button:active { transform: scale(0.97); }
+  button { font: 500 var(--step--1)/1 var(--sans); min-height: 2rem; padding: 0 var(--space-3); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper); color: var(--ink); cursor: pointer; }
+  button:hover { background: var(--paper-deep); }
+  button:active { background: var(--rule); }
 
-  .table-wrap { overflow-x: auto; margin: 0 0 var(--space-6); border-radius: var(--radius-outer); box-shadow: var(--ring); }
-  table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
-  th, td { padding: var(--space-2) var(--space-4); text-align: left; vertical-align: top; }
-  th { background: var(--surface-sunken); font-weight: 600; font-size: var(--step--1); letter-spacing: 0.02em; color: var(--text-muted); }
-  tr + tr td, tbody tr:first-child td { box-shadow: inset 0 1px 0 var(--hairline); }
+  .table-wrap { overflow-x: auto; margin: 0 0 var(--space-8); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  table { border-collapse: collapse; width: 100%; font: var(--step--1)/1.5 var(--sans); }
+  th { text-align: left; font-weight: 600; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+  td { padding: var(--space-2) var(--space-3) var(--space-2) 0; vertical-align: top; }
+  tr + tr td { border-top: 1px solid var(--rule); }
+  td code { white-space: nowrap; }
 
-  .mermaid { margin: 0 0 var(--space-6); padding: var(--space-6); background: var(--surface-raised); border-radius: var(--radius-outer); box-shadow: var(--ring), var(--shadow-2); overflow-x: auto; text-align: center; }
-  .mermaid svg { height: auto; }
+  .diagram { margin: 0 0 var(--space-8); padding: var(--space-6) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow-x: auto; }
+  .diagram svg { display: block; margin-inline: auto; height: auto; }
+  .diagram pre { background: none; padding: 0; }
 
-  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); max-width: 70ch; margin: var(--space-16) auto 0; }
-  .pager a { display: block; padding: var(--space-4) var(--space-6); border-radius: var(--radius-outer); background: var(--surface-raised); box-shadow: var(--ring), var(--shadow-1); text-decoration: none; color: var(--text); transition: box-shadow 150ms ease-out; }
-  .pager a:hover { box-shadow: var(--ring), var(--shadow-2); }
-  .pager a.next { grid-column: 2; text-align: right; }
-  .pager span { display: block; font-size: var(--step--1); color: var(--text-muted); }
-  .pager strong { font-weight: 600; }
+  .pager { display: flex; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-16); padding-top: var(--space-6); border-top: 1px solid var(--rule); font-family: var(--sans); }
+  .pager a { display: block; max-width: 48%; color: var(--ink); text-decoration: none; }
+  .pager a.next { margin-left: auto; text-align: right; }
+  .pager span { display: block; font-size: var(--step--1); color: var(--ink-soft); }
+  .pager strong { font-family: var(--serif); font-size: var(--step-1); font-weight: 600; }
+  .pager a:hover strong { color: var(--accent); }
 
-  .error { padding: var(--space-4) var(--space-6); border-radius: var(--radius-outer); background: oklch(0.95 0.04 25); color: oklch(0.42 0.15 25); }
+  .error { color: oklch(0.45 0.15 30); }
   .menu { display: none; }
   @media (max-width: 52rem) {
     .layout { grid-template-columns: minmax(0, 1fr); }
-    .sidebar { position: static; height: auto; display: none; padding: var(--space-4); box-shadow: inset 0 -1px 0 var(--hairline); }
+    .sidebar { position: static; height: auto; display: none; padding: var(--space-4); border-right: 0; border-bottom: 1px solid var(--rule); }
     .sidebar.open { display: block; }
-    .menu { display: inline-flex; align-items: center; margin: var(--space-4) var(--space-4) 0; min-height: 2.75rem; }
-    main { padding: var(--space-6) var(--space-4) var(--space-12); }
+    .sidebar a:not(.home) { min-height: 2.75rem; }
+    .menu { display: inline-flex; align-items: center; min-height: 2.75rem; margin: var(--space-4) var(--space-4) 0; }
+    main { padding: var(--space-8) var(--space-4) var(--space-12); }
     article h1 { font-size: var(--step-3); }
-    .pager { grid-template-columns: 1fr; }
-    .pager a.next { grid-column: 1; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -123,20 +113,32 @@
 <script type="application/json" id="wiki-pages">{}</script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>
 // Generated by leo-librarian-curate-wiki (scripts/leo-build-wiki-viewer.py): pages are embedded, so file:// works; HTTP fetch is the fallback.
 const INDEX_FILE = "README.md";
+const MERMAID_SRC = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js";
 const EMBEDDED = JSON.parse(document.getElementById("wiki-pages").textContent);
 const nav = document.getElementById("nav");
 const page = document.getElementById("page");
 const pager = document.getElementById("pager");
 const menu = document.querySelector(".menu");
 let readingOrder = [];
+let mermaidLoading = null;
 
 function isDark() {
   const forced = document.documentElement.dataset.theme;
   return forced ? forced === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function loadMermaid() {
+  mermaidLoading ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = MERMAID_SRC;
+    script.onload = () => resolve(window.mermaid);
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return mermaidLoading;
 }
 
 function resolvePath(fromFile, href) {
@@ -149,8 +151,7 @@ function resolvePath(fromFile, href) {
 }
 
 function currentPath() {
-  const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-  return hash || INDEX_FILE;
+  return decodeURIComponent(location.hash.replace(/^#\/?/, "")) || INDEX_FILE;
 }
 
 function rewriteLinks(container, fromFile) {
@@ -169,45 +170,68 @@ async function readSource(path) {
   return response.text();
 }
 
+function wrap(element, className) {
+  const box = document.createElement("div");
+  box.className = className;
+  element.replaceWith(box);
+  box.appendChild(element);
+  return box;
+}
+
 async function renderMarkdown(path) {
   const container = document.createElement("div");
   container.innerHTML = DOMPurify.sanitize(marked.parse(await readSource(path)));
+  const standfirst = container.querySelector("h1 + p");
+  const label = standfirst?.firstElementChild;
+  if (label?.tagName === "STRONG" && /^TL;?DR:?$/i.test(label.textContent.trim()) && standfirst.firstChild === label) {
+    label.remove();
+    standfirst.innerHTML = standfirst.innerHTML.trimStart().replace(/^./, (first) => first.toUpperCase());
+  }
   container.querySelectorAll("pre code.language-mermaid").forEach((block) => {
     const diagram = document.createElement("div");
-    diagram.className = "mermaid";
-    diagram.textContent = block.textContent;
+    diagram.className = "diagram";
+    diagram.dataset.source = block.textContent;
+    diagram.textContent = "Loading diagram…";
     block.parentElement.replaceWith(diagram);
   });
   container.querySelectorAll("pre").forEach((pre) => {
-    const wrap = document.createElement("div");
-    wrap.className = "code-block";
-    pre.replaceWith(wrap);
-    wrap.appendChild(pre);
+    const box = wrap(pre, "code-block");
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "copy";
     copy.textContent = "Copy";
     copy.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = "Copied"; }
-      catch { copy.textContent = "Select and copy"; }
+      catch { copy.textContent = "Select to copy"; }
       setTimeout(() => { copy.textContent = "Copy"; }, 1500);
     });
-    wrap.appendChild(copy);
+    box.appendChild(copy);
   });
-  container.querySelectorAll("table").forEach((table) => {
-    const wrap = document.createElement("div");
-    wrap.className = "table-wrap";
-    table.replaceWith(wrap);
-    wrap.appendChild(table);
-  });
-  const first = container.querySelector("h1 + p");
-  if (first && /^TL;DR/i.test(first.textContent.trim())) {
-    first.classList.add("lead");
-    const label = first.querySelector("strong:first-child");
-    if (label) label.textContent = label.textContent.replace(/:\s*$/, "");
-  }
+  container.querySelectorAll("table").forEach((table) => wrap(table, "table-wrap"));
   rewriteLinks(container, path);
   return container;
+}
+
+async function renderDiagrams() {
+  const diagrams = [...page.querySelectorAll(".diagram")];
+  if (diagrams.length === 0) return;
+  try {
+    const mermaid = await loadMermaid();
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: isDark() ? "dark" : "neutral", fontFamily: "ui-sans-serif, system-ui, sans-serif" });
+    for (const diagram of diagrams) {
+      const { svg } = await mermaid.render("d" + Math.random().toString(36).slice(2), diagram.dataset.source);
+      diagram.innerHTML = svg;
+      const drawing = diagram.querySelector("svg");
+      const naturalWidth = drawing.viewBox.baseVal.width;
+      if (naturalWidth > 0) { drawing.style.maxWidth = "none"; drawing.style.width = naturalWidth + "px"; }
+    }
+  } catch {
+    diagrams.forEach((diagram) => {
+      const source = document.createElement("pre");
+      source.textContent = diagram.dataset.source;
+      diagram.replaceChildren(source);
+    });
+  }
 }
 
 async function buildNav() {
@@ -219,22 +243,25 @@ async function buildNav() {
   home.textContent = (index.querySelector("h1") || { textContent: "Wiki" }).textContent;
   nav.appendChild(home);
   readingOrder = [INDEX_FILE];
-  index.querySelectorAll("h2, a[href^='#/']").forEach((node) => {
+  // Sidebar groups come from the index's list links only; links in prose (a start-here paragraph) stay out of the nav.
+  let heading = null;
+  index.querySelectorAll("h2, li > a[href^='#/']").forEach((node) => {
     if (node.tagName === "H2") {
-      const heading = document.createElement("h2");
+      heading = document.createElement("h2");
       heading.textContent = node.textContent;
-      nav.appendChild(heading);
       return;
     }
+    const target = node.getAttribute("href").slice(2);
+    if (readingOrder.includes(target)) return;
+    if (heading) { nav.appendChild(heading); heading = null; }
     const link = document.createElement("a");
-    link.href = node.getAttribute("href");
+    link.href = "#/" + target;
     link.textContent = node.textContent;
     nav.appendChild(link);
-    readingOrder.push(link.getAttribute("href").slice(2));
+    readingOrder.push(target);
   });
   const toggle = document.createElement("button");
   toggle.type = "button";
-  toggle.className = "theme-toggle";
   toggle.textContent = isDark() ? "Light theme" : "Dark theme";
   toggle.addEventListener("click", () => {
     document.documentElement.dataset.theme = isDark() ? "light" : "dark";
@@ -244,25 +271,21 @@ async function buildNav() {
   nav.appendChild(toggle);
 }
 
-function titleOf(path) {
-  const link = nav.querySelector('a[href="#/' + path + '"]');
-  return link ? link.textContent : path;
-}
-
 function buildPager(path) {
   pager.replaceChildren();
   const position = readingOrder.indexOf(path);
   if (position < 0) return;
-  [[position - 1, "prev", "Previous"], [position + 1, "next", "Next"]].forEach(([target, className, label]) => {
+  [[position - 1, "prev", "Previous"], [position + 1, "next", "Next"]].forEach(([target, className, caption]) => {
     if (target < 0 || target >= readingOrder.length) return;
     const link = document.createElement("a");
     link.href = "#/" + readingOrder[target];
     link.className = className;
-    const caption = document.createElement("span");
-    caption.textContent = label;
+    const label = document.createElement("span");
+    label.textContent = caption;
     const title = document.createElement("strong");
-    title.textContent = titleOf(readingOrder[target]);
-    link.append(caption, title);
+    const navLink = nav.querySelector('a[href="#/' + readingOrder[target] + '"]');
+    title.textContent = navLink ? navLink.textContent : readingOrder[target];
+    link.append(label, title);
     pager.appendChild(link);
   });
 }
@@ -273,16 +296,10 @@ async function show() {
     const content = await renderMarkdown(path);
     page.replaceChildren(...content.childNodes);
     document.title = (page.querySelector("h1") || { textContent: "Wiki" }).textContent;
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: isDark() ? "dark" : "neutral", fontFamily: "ui-sans-serif, system-ui, sans-serif" });
-    await mermaid.run({ nodes: page.querySelectorAll(".mermaid") });
-    page.querySelectorAll(".mermaid svg").forEach((svg) => {
-      const naturalWidth = svg.viewBox.baseVal.width;
-      if (naturalWidth > 0) { svg.style.maxWidth = "none"; svg.style.width = naturalWidth + "px"; }
-    });
   } catch (error) {
     const message = document.createElement("p");
     message.className = "error";
-    message.textContent = "Could not load " + error.message + ". Rebuild the viewer: python3 <curate-wiki skill dir>/scripts/leo-build-wiki-viewer.py <wiki dir>";
+    message.textContent = "Could not load " + error.message + ". Rebuild the viewer with scripts/leo-build-wiki-viewer.py.";
     page.replaceChildren(message);
   }
   nav.querySelectorAll("a").forEach((link) => {
@@ -293,12 +310,10 @@ async function show() {
   nav.classList.remove("open");
   menu.setAttribute("aria-expanded", "false");
   window.scrollTo(0, 0);
+  renderDiagrams();
 }
 
-menu.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menu.setAttribute("aria-expanded", String(open));
-});
+menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(nav.classList.toggle("open"))));
 window.addEventListener("hashchange", () => { if (location.hash === "" || location.hash.startsWith("#/")) show(); });
 buildNav().catch(() => {}).finally(show);
 </script>

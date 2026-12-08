@@ -18,7 +18,7 @@ Humans are the primary readers, agents secondary. Write for a new engineer or PM
 - Never read personal memory or raw source code (trust the graph for code facts). Never move or write the `Wiki protected paths`.
 
 ## Page contract
-- Every article opens with a one-line TL;DR.
+- Every article opens with a standfirst: one or two full sentences under the title, with no label. The writing rules (no bold-label lists, code font only for literals, sentence case, no em dashes) are in `references/page-style.md`.
 - A domain article puts product and engineering together, in this order: what it does (product context, no code), how it is built (narration, plus a diagram when it clarifies the flow), flows (name, entry point, purpose, steps with source paths), where the code lives (the few paths that matter, with a "verify against the live tree; may be stale" disclaimer).
 - Concept articles are cross-cutting mental models; infrastructure articles are cross-cutting technical concerns.
 - The exact headings and folder names are in the `Wiki layout` reference.

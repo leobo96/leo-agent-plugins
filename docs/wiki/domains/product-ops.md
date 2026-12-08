@@ -1,29 +1,37 @@
-# Product ops (leo-prodops)
+# Product ops
 
-**TL;DR:** the maintainer keeps the live product healthy: error-tracker triage for prod and non-prod, Dependabot verdicts, hotfixes and support-center articles.
+The maintainer keeps the live product healthy: it triages errors in production and elsewhere, gives Dependabot PRs a verdict, rushes hotfixes, and writes support-center articles.
 
 ## What it does
 
-Once features ship, someone has to watch what breaks. Product ops ranks production errors by user and revenue impact, catches regressions on staging and personal stages before promotion, gives each dependency-update PR a clear verdict, rushes urgent fixes straight to production, and writes support articles so the support inbox's AI agent can answer recurring tickets. It also acts on codebase-health reports from DevEx.
+Once features ship, someone has to watch what breaks. Product ops ranks production errors by their impact on users and revenue, and catches regressions on staging and personal stages before promotion. It gives each dependency-update PR a clear verdict, rushes urgent fixes straight to production, and writes support articles so the support inbox's AI agent can answer recurring tickets. It also acts on codebase-health reports from DevEx.
 
 ## How it is built
 
-| Skill | Purpose |
-|---|---|
-| `leo-prodops-prod-error-triage` | rank unresolved prod issues; findings become one umbrella PR with a sub-PR per fix |
-| `leo-prodops-nonprod-error-triage` | unresolved non-prod issues grouped by stage, report only |
-| `leo-prodops-triage-dependabot` | READY, NEEDS-WORK or BLOCK per Dependabot PR, from the manifest diff and CI by head SHA |
-| `leo-prodops-hotfix` | branch from the base, draft PR into it, back-port; needs an `Integration branch` |
-| `leo-prodops-write-support-articles` | evidence-based articles mined from resolved conversations |
+The agent is leo-product-maintain, with five skills named `leo-prodops-` plus the job:
 
-The agent is `leo-product-maintain`. Error monitoring, support inbox and analytics come from vocabulary keys, so the skills name no vendor.
+| Job | What it does |
+|---|---|
+| Prod error triage | Ranks unresolved production issues; findings become one umbrella PR with a sub-PR per fix |
+| Non-prod error triage | Groups unresolved issues by stage; reports only |
+| Triage Dependabot | Gives each PR a verdict of ready, needs work or block, from the manifest diff and its CI |
+| Hotfix | Branches from the base, opens a draft PR into it, then back-ports |
+| Write support articles | Mines resolved conversations for evidence-based articles |
+
+The error monitor, support inbox and analytics tool come from vocabulary keys, so the skills name no vendor.
 
 ## Flows
 
-**Prod incident:** triage → root cause → umbrella PR with one sub-PR per fix → QA sign-off → ship. If it cannot wait for the next promotion: hotfix into the base branch, then back-port.
+### A production incident
+1. Triage, then find the root cause.
+2. Open an umbrella PR with one sub-PR per fix.
+3. QA signs off, then the fix ships.
+
+If it cannot wait for the next promotion, it goes out as a hotfix into the base branch and is back-ported afterwards.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
-- `plugins/leo-prodops/agents/leo-product-maintain.md`, `plugins/leo-prodops/skills/` (5 skills)
-- `plugins/leo-admin-commands/commands/`: `leo-hotfix`, `leo-triage-sentry-prod`, `leo-triage-sentry-nonprod`, `leo-triage-dependabot`
+
+- `plugins/leo-prodops/agents/leo-product-maintain.md` and `plugins/leo-prodops/skills/`: the agent and its skills
+- `plugins/leo-admin-commands/commands/`: the hotfix, triage and Dependabot slash commands
