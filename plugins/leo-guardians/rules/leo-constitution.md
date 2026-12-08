@@ -1,7 +1,7 @@
 # leo: coding preferences (TypeScript)
 
-- **Comments:** default to none; one only for a non-obvious why, max 2 lines. Never history, and delete narration on sight (restating the code, work-marking, scaffolding, hedging), also in code you edit nearby. Detail: the repo's TypeScript conventions skill.
-- **No `as` casts** (incl. `as unknown as`, `as never`) without asking; an approved one gets a 1-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.
+- **Comments:** default to none; one only for a non-obvious why, max 2 lines. Never history, and delete narration on sight (restating the code, work-marking, scaffolding, hedging), also in code you edit nearby.
+- **No `as` casts** (incl. `as unknown as`, `as never`) without asking; an approved one gets a 1-line comment naming its invariant. Prefer `safeParse`, discriminated unions, or fixing the upstream type.
 - **Never assign `undefined`.** Omit the key: `...(x != null && { key: x })`.
 - **Nullish:** `x == null`, never `!x`, when `0` or `""` are valid values.
 - **No single-letter names**, not even in callbacks. Reduce accumulator is `acc`.
@@ -14,8 +14,8 @@
 - **Every question to the user goes through `AskUserQuestion`, never as prose at the end of a reply:** clarifying questions, "which approach", the plan "go", the agent budget, "which next". It overrides skill text that says to ask in the output. Report findings first, then call the tool with 2-4 options (recommended first). Only a commit/push confirmation with no real choice may stay short text.
 - **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
 - **Bugs:** state ranked root-cause hypotheses and report before touching code.
-- **Never claim done** without running the project's documented typecheck, lint and tests.
+- **Never claim done** without the project's documented typecheck, lint and tests.
 - **Git:** absolute paths, explicit staging only (never `git add -A`), no `git stash` for checks.
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
-- Load the repo's engineering-principles, debugging and git-workflow skills for the details.
+- **No subagent without the agent-budget answer** (AskUserQuestion), asked before the first dispatch, read-only research included. A saved preference answers it.
 

@@ -1,6 +1,6 @@
 # Agent budget
 
-Ask once with AskUserQuestion before the first subagent dispatch of a tier M or L plan (never at tier S), and apply the answer to the whole plan and to later work in the session unless the scope changes or the user changes it. A saved preference (memory or personal CLAUDE.md) answers it without asking. Read-only analysts (for example the CI shard analysts of `leo-qa-ci-failure-fixer`) follow the same choice. Put concrete numbers in each option's text.
+Ask once with AskUserQuestion before the first subagent dispatch of any kind, and apply the answer to later work in the session unless the scope changes or the user changes it. This covers a tier M or L plan and also read-only research, analysis, audit or review fan-out outside any plan: "it is only research" is not an exemption, and dispatching without the answer is a breach (tier S needs no subagent, so it never reaches the question). A saved preference (memory or personal CLAUDE.md) answers it without asking. Read-only analysts (for example the CI shard analysts of `leo-qa-ci-failure-fixer`) follow the same choice. Put concrete numbers in each option's text.
 
 - **Best config (Recommended):** you choose from the plan. Parallel only for tasks whose planned file sets are disjoint, as many at once as there are independent groups (at most 4), the rest sequential, models by task complexity (for example "3 coders in parallel, then 1 reviewer").
 - **Safe:** at most `Safe agent cap` subagents at once (default 1), strictly sequential.
