@@ -1,20 +1,23 @@
-# leo-guardians
+# leo-agent-plugins
 
-Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.
+Leo's agent plugins: role agents (tech lead, product, platform, QA, security, prodops, DevEx), the skills they load, guard hooks and Biome GritQL lint rules.
 
-Plugins in one marketplace (`leo-local`): `leo-guardians` (`plugins/leo-guardians/`, hooks and Biome guard plugins). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-constitution-repo-concepts`.
+Twelve plugins in one marketplace (`leo-agent-plugins`), each in `plugins/<name>/`: `leo-constitution`, `leo-guardians`, `leo-librarian`, `leo-ctpo`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`, `leo-prodops`, `leo-dev-ex`, `leo-soft-skills`, `leo-admin-commands`. What each one holds: [FEATURE_MAP.md](FEATURE_MAP.md). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-constitution-repo-concepts`.
 
 ## Install from the local checkout
 ```
 claude plugin marketplace add <path-to-this-repo>
-claude plugin install leo-guardians@leo-local --scope user
+claude plugin install leo-guardians@leo-agent-plugins --scope user   # repeat per plugin
 ```
+Or install and enable all of them for a repo: `python3 scripts/setup/leo-setup.py apply --root <repo> --install-plugin all`.
 A local-path marketplace serves the working tree, so uncommitted edits go live; do not combine it with `--plugin-dir` for the same plugin.
 
 ## Try it
-`claude --plugin-dir /path/to/leo-guardians`
+`claude --plugin-dir plugins/<name>`
 
 ## Docs
+- [Wiki](docs/wiki/README.md): curated, guided reading path (start here)
+- [Feature map](FEATURE_MAP.md): every capability, its files and specs
 - [Architecture](ARCHITECTURE.md): why the plugin is shaped this way (the policy/mechanism split, one payload for two harnesses)
 - [Contributing](CONTRIBUTING.md): how to work in this repo (add a skill, change a rule, rename, release)
 - [Layout and layers](docs/raw_sources/layout.md): what lives where (hooks, skills, agents, lint, prerequisites, tests)

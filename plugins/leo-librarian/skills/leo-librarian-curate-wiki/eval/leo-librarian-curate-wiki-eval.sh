@@ -59,6 +59,12 @@ else
   ok "no scripts/"
 fi
 
+# --- viewer template: present, never overwrites, reads INDEX_FILE, renders mermaid ---
+SPA="$SKILL_DIR/assets/wiki-spa.html"
+[[ -s "$SPA" ]] && ok "viewer template present" || bad "assets/wiki-spa.html missing"
+grep -q 'const INDEX_FILE = ' "$SPA" 2>/dev/null && ok "viewer has INDEX_FILE" || bad "viewer lacks INDEX_FILE"
+grep -q 'language-mermaid' "$SPA" 2>/dev/null && ok "viewer renders mermaid" || bad "viewer does not render mermaid"
+grep -q 'test -e "$WIKI/index.html" ||' "$SKILL_DIR/references/wiki-spa.md" 2>/dev/null && ok "viewer copy is create-only" || bad "viewer copy may overwrite"
 
 echo "$SKILL eval: pass=$PASS fail=$FAIL"
 exit $FAIL

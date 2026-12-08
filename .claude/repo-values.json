@@ -87,7 +87,14 @@
   "E2E audit layout": "n/a - plugins source repo",
   "Typecheck policy": "n/a - plugins source repo",
   "CI wait policy": "n/a - plugins source repo",
-  "Feature map": ".docs/agents/feature-map.md",
+  "Feature map": "FEATURE_MAP.md",
   "Safe agent cap": "n/a - plugins source repo",
-  "UI PR screenshot policy": "n/a - plugins source repo"
+  "UI PR screenshot policy": "n/a - plugins source repo",
+  "Wiki directory": "docs/wiki",
+  "Wiki index file": "docs/wiki/README.md",
+  "Wiki raw sources": "docs/raw_sources",
+  "Wiki language": "English",
+  "Wiki layout": "concepts/ (cross-cutting mental models), domains/ (one page per plugin), infrastructure/ (hooks, setup, tests, manifests); index README.md is the guided reading order",
+  "Wiki external sources": "plugins/*/skills and plugins/*/agents (link rules, never restate); no code graph",
+  "Wiki protected paths": "docs/raw_sources"
 }

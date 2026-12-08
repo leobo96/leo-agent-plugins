@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: marketplace renamed, Hermes manifests back, product hub routing, root feature map
+- The marketplace is now `leo-agent-plugins`, the repo's name; install with `<plugin>@leo-agent-plugins`.
+- Every plugin has its Hermes `plugin.json` at the plugin root again; `tests/cases/07` checks its name and version against `.claude-plugin/plugin.json`.
+- `leo-product` 0.3.3, `leo-ctpo` 0.2.1, `leo-soft-skills` 0.3.2: `leo-head-of-product` is the only way to reach a product role. `leo-pm` hands design and code to it; `leo-ctpo` and the manager playbook dispatch every product-role step (including the tier M coder and reviewer) as the hub acting as that role. The hub gains `Edit` and loads the impersonated role's skills first.
+- `leo-soft-skills` 0.3.2, `leo-constitution` 0.2.3: the `Feature map` fallback is the root `FEATURE_MAP.md`; this repo's map moved there.
+- `leo-librarian` 0.2.1: `leo-librarian-curate-wiki` creates `<Wiki directory>/index.html` from `assets/wiki-spa.html` when missing, a single-page viewer for the wiki (Markdown and Mermaid, sidebar from the index file).
+- Docs: stale paths, counts and pre-reorg names fixed in README, ARCHITECTURE, CONTRIBUTING and the reference docs; Wiki keys set for this repo.
+
 ## Unreleased: harness portability seams
 Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/CLAUDE.md`, then `.claude/repo-values.json` (`leo_instruction_files` in `leo-lib.sh`; `scripts/setup` reads and updates `AGENTS.md`, `scan` adds `instructionsFile`). Skill, agent and reference text uses capability words (`ask-user`, `cheap`/`standard`/`strong` model) mapped in `docs/raw_sources/harness-mapping.md`; Claude still receives the explicit names through `plugins/leo-guardians/rules/leo-harness-mapping.md` at SessionStart, and `tests/allowlist-claude-terms.txt` lists the permanent exceptions. Guard input parsing is isolated in `leo_hook_field` and `plugins/leo-guardians/hooks/leo-guard-contract.md` documents each guard's event, input and decision. Every file naming a `superpowers:` skill points at `leo-constitution-superpowers-stand-ins`. No second-harness adapter was built or tested.
 
@@ -58,12 +66,12 @@ New skill `leo-platform-merge-gate` (adapted from the SFIAMMER `merge-gate`, cre
 New `plugins/leo-security`, a peer of `leo-qa`, outside `leo-product`: `leo-security-rules` (threat model, resource ownership, personal data, headers, dependencies; adapted from addyosmani/agent-skills, MIT), `leo-security-pre-launch-sweep` and `leo-security-sign-off` (an advisory PASS/BLOCK gate after QA sign-off). `risk-categories.md` gains a forced-critical resource-ownership category; `leo-qa-sign-off` and the `leo-ctpo` agent name the second sign-off.
 
 ## Unreleased: setup enables the plugins in settings.local.json
-`leo-setup.py apply --install-plugin` (and the TUI Apply) also sets `enabledPlugins` for every `leo-local` plugin in the repo's `.claude/settings.local.json`, keeping its other content; `scan` reports `pluginsNotEnabledLocally`.
+`leo-setup.py apply --install-plugin` (and the TUI Apply) also sets `enabledPlugins` for every `leo-agent-plugins` plugin in the repo's `.claude/settings.local.json`, keeping its other content; `scan` reports `pluginsNotEnabledLocally`.
 
 ## Unreleased: setup verifies the hook wiring
 `leo-setup.py scan` reports `hooks`: whether `leo-guardians` is installed and enabled, and any hook entry in the repo's `.claude/settings.json` or `settings.local.json` that duplicates the plugin's hooks (it would fire twice). Setup writes no hook entries; the plugin's `hooks.json` is the single wiring.
 
-## Unreleased: setup installs the leo-local plugins
+## Unreleased: setup installs the leo-agent-plugins plugins
 `leo-setup.py` reports `missingPlugins` in `scan`, installs them with `apply --install-plugin <name|all>` (dry-run lists them) and lists them on the TUI Apply screen, so the vocabulary table (`leo-constitution`) and the other plugins come with the guardians prerequisites.
 
 ## Unreleased: prerequisites moved into leo-guardians

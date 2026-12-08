@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-guardians",
+  "version": "0.2.1",
+  "description": "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT"
+}

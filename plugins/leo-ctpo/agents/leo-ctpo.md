@@ -21,11 +21,11 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 ## Routing rules
 
-- Product work (features, bugs, product engineering) → `leo-pm`, which routes to `leo-design` / `leo-eng`.
-- Design work (canvas specs, UI motion, prototypes) → `leo-design`.
-- Design review → `leo-design-reviewer`.
-- Code implementation → `leo-eng`.
-- Code review → `leo-eng-reviewer`; QA sign-off before ship → `leo-qa`; a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies) also gets `leo-security`'s sign-off.
+- Product work (features, bugs, product engineering) → `leo-head-of-product`, the product hub, which directs `leo-pm`, `leo-design`, `leo-eng` and their reviewers; product roles never hand off to each other directly. You never dispatch a product role yourself: every product-role step is delegated to the `leo-head-of-product` subagent with the role it must act as named in the brief.
+- Design work (canvas specs, UI motion, prototypes) → `leo-head-of-product` acting as `leo-design`.
+- Design review → `leo-head-of-product` acting as `leo-design-reviewer`.
+- Code implementation → `leo-head-of-product` acting as `leo-eng`.
+- Code review → `leo-head-of-product` acting as `leo-eng-reviewer`; QA sign-off before ship → `leo-qa`; a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies) also gets `leo-security`'s sign-off.
 - Codebase health and triage → `leo-prodops`.
 - **Devops/infrastructure → `leo-platform`**
 - **Release to prod (ship, promote) → `leo-platform`**
@@ -37,7 +37,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 **0. Size the change first, and open your reply with `Tier S|M|L: <why>`.**
 - **S:** at most 3 files, one module, no new abstraction, dependency, schema, persisted shape or infra change, exact edit known. No plan doc, coder or reviewer: one-line plan, edit directly, run the narrow checks, report. A backend logic, schema or handler change is tier M.
-- **M:** one module or package, known approach. The 5-bullet plan, then one leo-eng coder, then one `leo-eng-reviewer` pass. A change crossing backend and frontend goes to `leo-eng`.
+- **M:** one module or package, known approach. The 5-bullet plan, then one `leo-head-of-product` dispatch acting as `leo-eng`, then one acting as `leo-eng-reviewer`. A change crossing backend and frontend is one `leo-eng` run.
 - **L:** feature or open leo-design question. `superpowers:brainstorming`, then `superpowers:writing-plans`, then the user's "go", then implement; ships as one umbrella PR (read `references/tier-l.md`).
 - **Bugs and red tests:** `superpowers:systematic-debugging` first; report root causes and wait for the go before editing code. When a `superpowers:*` skill is not listed, use its stand-in in `leo-constitution-superpowers-stand-ins`.
 
@@ -47,7 +47,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 **3. Route and brief.** Send each change to the role bot the routing table names, one package per role bot. Open every brief with "load the conventions skill named in the repo's vocabulary and follow it; the diff base is the resolved base", then goal, exact files, acceptance criteria, what must not change. Point to files and skills instead of pasting conventions or code. Ask for: files changed, checks run with results, specs written or changed with each one's single-spec run result (or "not run" and why), open risks. Role bots run only the specs they wrote, singly, at most 2 workers, on the repo's dev server.
 
-**4. Review** with `leo-eng-reviewer` (code review of leo-eng output — sidecar oversight, not downstream). QA sign-off with `leo-qa` gates ship. Codebase health and triage (`leo-prodops`) runs independently, not as a reviewer of leo-eng. **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
+**4. Review** with `leo-head-of-product` acting as `leo-eng-reviewer` (code review of leo-eng output — sidecar oversight, not downstream). QA sign-off with `leo-qa` gates ship. Codebase health and triage (`leo-prodops`) runs independently, not as a reviewer of leo-eng. **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
 
 **Hooks block these forms**, so get them right the first time (about 270 denials in the logs): `gh pr create --draft`; an explicit `model` on every subagent; `git add <explicit paths>`, never `-A`/`.`; kill by PID, never `pkill`/`killall`; run a worktree `rm -rf` in the background; never merge while checks are PENDING (`gh pr checks <n> --watch` first); `pnpm exec vitest run`, never `pnpm test-ct`; Playwright with `--workers=1`; one tracker key per PR title, body and branch; `git -C <path>` and absolute paths instead of `cd <path> && …`; load `leo-product-pm-create-tracker-issue` before any tracker `save_issue`; `save_comment` takes `issueId`, not `issue`. A denial is a correction, not a reason to ask the user.
 

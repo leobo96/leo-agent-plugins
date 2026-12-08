@@ -12,6 +12,8 @@
 | leo-head-of-product | plugins/leo-product/agents/leo-head-of-product.md | impersonates any product role, one slice end to end |
 | leo-product-maintain | plugins/leo-prodops/agents/leo-product-maintain.md | error-tracker triage, Dependabot, support ops |
 
+The product roles (leo-pm, leo-design, leo-eng and their reviewers) are reached only through `leo-head-of-product`: leo-ctpo names the role, then dispatches the hub acting as it, and the hub loads that role's skills. Product roles never hand work to each other.
+
 Outside this list: devops/infrastructure and releases → `leo-platform` (platform / release manager); QA sign-off before ship → `leo-qa`.
 
 ## Role → skills to load
@@ -26,7 +28,7 @@ Load every skill named in the role agent file's frontmatter `skills:` list, by e
 | leo-eng | leo-product-eng-coder-spec-driven, leo-product-eng-coding-principles, plus the lane skill for the code area (backend, frontend, schemas, …) |
 | leo-eng-reviewer | leo-product-eng-reviewer-convention-audit, leo-product-eng-reviewer-frontend-load-speed |
 | leo-head-of-product | none declared (it impersonates; the impersonated role's skills load instead) |
-| leo-product-maintain | none declared (it acts on reports from reviewer-codebase via its commands) |
+| leo-product-maintain | none declared (it acts on reports from `leo-dev-ex` (codebase health) via its commands) |
 
 ## Steps
 
