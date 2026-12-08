@@ -67,7 +67,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Product team
 
 - **What:** PM, design and engineering roles: idea to PRD to tracker issues, canvas specs, prototypes, frontend and backend code, and their reviewers.
-- **Backend:** `plugins/leo-product/agents/*` (leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer, leo-head-of-product), `plugins/leo-product/skills/*` (34 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
+- **Backend:** `plugins/leo-product/agents/*` (leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer, leo-head-of-product), `plugins/leo-product/skills/*` (35 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
 - **Specs:** `plugins/leo-product/evals`.
 - **Terms:** hand: a role bot; sidecar review: review that oversees work without being downstream of it.
 - **Entry points:** `plugins/leo-product/agents/leo-head-of-product.md`, `plugins/leo-product/skills/leo-product-eng-coder-spec-driven/SKILL.md`.
