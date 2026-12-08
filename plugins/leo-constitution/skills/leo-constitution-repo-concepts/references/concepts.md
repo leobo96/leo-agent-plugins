@@ -63,6 +63,7 @@ How the repo wants a behavior to run. Each has a default, so an undefined policy
 |---|---|---|---|
 | When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | every skill that runs a root typecheck (`leo-product-eng-coder-spec-driven`, `leo-platform-ship`, `leo-platform-pr-hygiene-gate`, `leo-prodops-hotfix`, `leo-dev-ex-repo-declutter-cleanup`, `leo-platform-git-flow-release` and others) |
 | Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-ctpo`, `leo-qa-ci-failure-fixer`, `leo-platform-git-flow-release` |
+| Where the feature map lives | `Feature map` | `.docs/agents/feature-map.md` | `leo-soft-skills-feature-map`, `leo-ctpo` |
 | How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-ctpo` |
 | UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-ctpo` |
 

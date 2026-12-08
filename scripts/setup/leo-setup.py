@@ -676,6 +676,8 @@ class SummaryScreen(Screen):
         if not_enabled:
             lines.append("Plugins to enable in .claude/settings.local.json:")
             lines.extend(f"  - {key}" for key in not_enabled)
+        fmap = feature_map_status(self.app.root_path, self.app.existing_keys)
+        lines.append(f"Feature map: {fmap['state']} ({fmap['path']})" + ("; ask an agent to build it with leo-soft-skills-feature-map" if fmap["state"] == "missing" else ""))
         hooks = guardians_hook_status(self.app.root_path)
         lines.append(f"Hooks: leo-guardians {hooks['leoGuardians']}"
                      + (f"; duplicate hook entries in {', '.join(hooks['duplicateHookEntries'])}" if hooks["duplicateHookEntries"] else ""))
@@ -748,6 +750,16 @@ class LeoSetupApp(App):
 # Agent mode: the same setup without the TUI. `scan` reports, `apply` writes.
 # ---------------------------------------------------------------------------
 
+def feature_map_status(root: Path, values: dict[str, str]) -> dict[str, Any]:
+    rel = values.get("Feature map") or ".docs/agents/feature-map.md"
+    if rel.lower().startswith("n/a"):
+        return {"path": None, "state": "n/a", "entries": 0}
+    path = root / rel
+    if not path.is_file():
+        return {"path": rel, "state": "missing", "entries": 0}
+    return {"path": rel, "state": "present", "entries": len(re.findall(r"^## ", path.read_text(), re.M))}
+
+
 def scan_repo(root: Path) -> dict[str, Any]:
     claude_md = find_claude_md(root)
     in_md, in_file = load_all_values(root)
@@ -774,6 +786,7 @@ def scan_repo(root: Path) -> dict[str, Any]:
         ],
         "missingPlugins": missing_plugins(),
         "hooks": guardians_hook_status(root),
+        "featureMap": feature_map_status(root, existing),
         "pluginsNotEnabledLocally": local_enabled_plugins(root)["notEnabled"],
         "ignoredPrereqs": sorted(k for k, v in overrides.items() if v.get("ignore")),
     }

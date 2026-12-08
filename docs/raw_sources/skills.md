@@ -78,6 +78,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 || `leo-constitution-repo-concepts` | leo-constitution | Soft skills |
 || `leo-constitution-superpowers-stand-ins` | leo-constitution | Soft skills |
 ||| `leo-soft-skills-dev-servers` | leo-soft-skills | Soft skills |
+||| `leo-soft-skills-feature-map` | leo-soft-skills | Soft skills |
 ||| `leo-dev-ex-skill-policy-exec-refactor` | leo-dev-ex | DevEx (meta) |
 || `leo-dev-ex-command-to-skill-alias` | leo-dev-ex | DevEx (meta) |
 ||| `leo-librarian-curate-wiki` | leo-librarian | Librarian (wiki curation) |

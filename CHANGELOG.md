@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-soft-skills-feature-map
+New skill `leo-soft-skills-feature-map` (adapted from the SFIAMMER `feature-map`, credited in `NOTICE.md`): rules in `SKILL.md`, the build, entry format and stale-check procedures in `references/`. New `Feature map` concept key. `leo-setup scan` reports `featureMap` (missing or present, with the entry count) and the TUI Apply screen shows it; setup never builds the map.  It lives in `leo-soft-skills`: every agent (orchestrator, planner, coder, reviewer) uses the map.
+
 ## 0.3.1: coding principles ask whether it needs to exist
 `leo-product-eng-coding-principles` Simplicity opens with "does it need to exist" before the reuse check and names the never-cut areas; the coder report line 5 also names what was chosen not to be built. Idea from the ponytail plugin.
 

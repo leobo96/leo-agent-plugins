@@ -68,3 +68,8 @@ LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >
 check "apply enables every leo-local plugin in settings.local.json" "$(jq -r '.enabledPlugins["leo-guardians@leo-local"]' "$R/.claude/settings.local.json")" "true"
 check "apply keeps other settings.local.json content" "$(jq -r '.theme + (.enabledPlugins["other@x"]|tostring)' "$R/.claude/settings.local.json")" "xtrue"
 check "a rescan has nothing left to enable" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.pluginsNotEnabledLocally | length')" "0"
+check "a feature map marked n/a is not reported missing" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.state')" "n/a"
+python3 "$SETUP" apply --root "$R" --set "Feature map=.docs/agents/feature-map.md" >/dev/null
+check "scan reports a missing feature map" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.state')" "missing"
+mkdir -p "$R/.docs/agents"; printf '# Feature map\n\n## Billing\n\n## Settings\n' > "$R/.docs/agents/feature-map.md"
+check "scan counts the feature map entries" "$(python3 "$SETUP" scan --root "$R" | jq -r '.featureMap.entries')" "2"
