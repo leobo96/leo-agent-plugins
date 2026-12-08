@@ -25,5 +25,6 @@ Prescriptive rules for text on the web. This skill is a router: load the full gu
 | Leading, tracking, line length, wrapping, truncation, hyphenation | `references/line-behavior.md` |
 | Underlines, selection, form text, accessibility floors | `references/polish-and-accessibility.md` |
 | Translating a typographic decision into Tailwind classes | `references/tailwind-map.md` |
+| Improving hierarchy inside an established world (assess, set roles, apply, verify) | `references/type-system-method.md` |
 
 The project's own type tokens come first; these references fill the gaps they leave.

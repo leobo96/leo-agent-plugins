@@ -75,3 +75,4 @@ When a task ends with modified colors, walk through them grouped by file: quote 
 - [references/building-scales.md](references/building-scales.md) — tonal ramps, step naming, multi-hue families, dark mode derivation, why HSL ramps fail
 - [references/contrast.md](references/contrast.md) — APCA and WCAG 2 in practice, repairing pairs via L, quick heuristics
 - [references/gamut-p3-tailwind.md](references/gamut-p3-tailwind.md) — sRGB/P3 boundaries, clamping, progressive enhancement, Tailwind v4 theming
+- [references/color-roles-and-strategy.md](references/color-roles-and-strategy.md) — adding or auditing color on an existing UI: roles, strategy, contrast checks

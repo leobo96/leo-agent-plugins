@@ -128,3 +128,4 @@ A canvas settles layout and requirements. When the open question is how an inter
 - **Every variant fully works.** No dead buttons, no placeholder text.
 - **The output is a decision:** chosen values and rejected options written down, then the surface deleted. Rejections are the part that saves the next discussion.
 - Already decided and want one thing built? Skip this and build it.
+- New surface, extend vs replace a visual world, the four surface modes (Persuade, Operate, Read, Experience): `references/new-work-and-modes.md`.
