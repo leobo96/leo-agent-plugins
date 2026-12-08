@@ -80,11 +80,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-check-ts-core.sh\"",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/../../scripts/setup/leo-prereqs.py\" gate",
             "timeout": 15
           }
@@ -107,11 +102,6 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-require-ask-user-question.sh\"",
-            "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-report-dev-servers.sh\"",
             "timeout": 10
           }
         ]

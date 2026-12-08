@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: ts-core and dev-servers hooks dropped
+`leo-check-ts-core` (grep heuristics the linter does better; cast, `undefined` and naming rules belong in Biome) and `leo-report-dev-servers` (report-only noise on every Stop; the `leo-soft-skills-dev-servers` skill covers it) are removed from `leo-guardians`. The other four ported guards stay.
+
 ## Unreleased: six guards ported into leo-guardians
 `leo-guard-git-footguns`, `leo-guard-lockfiles`, `leo-check-ts-core`, `leo-report-push-sha`, `leo-report-dev-servers` and `leo-load-core` (with `rules/leo-constitution.md`, loaded at SessionStart) moved from the vendored Plannix `.agent-catalog/plugins/leo` into `plugins/leo-guardians`, so the vendored copy can be deleted. The `tests/cases/21` count check no longer double-prints `0`.
 

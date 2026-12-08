@@ -32,8 +32,3 @@ ps="$(jq -nc --arg c 'git push origin b' --arg cwd "$WORK" --arg o ' ab12cd3..ef
 check "push-sha names the branch and the CI lookup" "$(grep -c 'Pushed b = .* gh run list --commit' <<<"$ps")" "1"
 check "load-core injects the core rules" "$(bash "$(hp leo-load-core.sh)" | jq -r '.hookSpecificOutput.hookEventName')" "SessionStart"
 check "core rules name no team plugin" "$(grep -c 'sfiammer' "$ROOT/rules/leo-constitution.md")" "0"
-ts="$WORK/ts-core.ts"; printf '// previously this was a cast\nconst a = x as unknown as Foo;\nconst b = { k: undefined };\n' > "$ts"
-tsout="$(jq -nc --arg f "$ts" '{tool_input:{file_path:$f}}' | bash "$(hp leo-check-ts-core.sh)" 2>/dev/null | jq -r '.hookSpecificOutput.additionalContext // ""')"
-check "ts-core flags history in a comment" "$(grep -c 'History in a comment' <<<"$tsout")" "1"
-check "ts-core flags a cast" "$(grep -c "Possible 'as' cast" <<<"$tsout")" "1"
-check "ts-core flags assigning undefined" "$(grep -c 'Assigning undefined' <<<"$tsout")" "1"

@@ -77,8 +77,6 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-constitution.
 | PreToolUse | `Bash` | `leo-guard-aws-stripe-destructive.sh` | Asks before destructive aws verbs and Stripe live-mode/write calls (settings allow aws:* and stripe:* wholesale). | hook-only |
 | PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../leo-platform/skills/leo-platform-git-flow-release/references/branches-and-merges.md` |
 | PreToolUse | `Edit\|Write` | `leo-guard-lockfiles.sh` | Asks before Write/Edit touches a lockfile (regenerate via the package manager) or a tracked migration file. | hook-only |
-| PostToolUse | `Write\|Edit` | `leo-check-ts-core.sh` | PostToolUse hook: grep-level checks for TS-core preferences on the edited file. | `../leo-product/skills/leo-product-eng-typescript-rules/SKILL.md` |
 | PostToolUse | `Write\|Edit` | `leo-prereqs.py` |  | hook-only |
 | PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |
 | Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUs | `../leo-constitution/skills/leo-constitution-agent-behavior-rules/SKILL.md` |
-| Stop | `-` | `leo-report-dev-servers.sh` | Report-only: lists dev-server ports still listening. Never kills (other worktree sessions share these ports). | hook-only |

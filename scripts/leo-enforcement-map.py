@@ -79,7 +79,6 @@ HOOKS = {
     'leo-guard-pr-create.sh': ('leo-platform-git-flow-release', 'Check the PR base before opening it'),
     'leo-guard-force-push.sh': ('leo-platform-git-flow-release', 'Never force-push a shared long-lived branch'),
     'leo-merge-ci-gate.sh': ('leo-platform-git-flow-release', 'Wait for CI to finish before merging'),
-    'leo-check-ts-core.sh': ('leo-product-eng-typescript-rules', 'Zero by default'),
     'leo-require-ask-user-question.sh': ('leo-constitution-agent-behavior-rules', 'AskUserQuestion'),
 }
 # not stated in any skill on purpose; shown as lint-only or hook-only
@@ -108,7 +107,6 @@ NO_SOURCE = {
     'leo-report-push-sha.sh',
     'leo-check-italian-apostrophe.sh',
     'leo-plan-compact-reminder.sh',
-    'leo-report-dev-servers.sh',
     'leo-adhd-reminder.sh',
 }
 
