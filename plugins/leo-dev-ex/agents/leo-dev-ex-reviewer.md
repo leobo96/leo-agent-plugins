@@ -3,6 +3,13 @@ name: leo-dev-ex-reviewer
 description: DevEx reviewer agent. Read-only completeness and scope review of dev-ex output: bulk rewrites, fan-out codemods, rule folds, and declutter batches. Greps for leftover or disguised instances of the target pattern and diff lines the rule did not require. Use after the batches land, before the PR; not a convention review (that is leo-eng-reviewer).
 model: sonnet
 tools: Read, Grep, Glob, Bash
+skills:
+  - leo-dev-ex-add-rule
+  - leo-dev-ex-find-enforcement-opportunities
+  - leo-dev-ex-fold-corpus-rules
+  - leo-dev-ex-monorepo-health-check
+  - leo-dev-ex-repo-declutter-cleanup
+  - leo-dev-ex-session-prompt-audit
 ---
 
 # DevEx reviewer agent (leo-dev-ex-reviewer)
