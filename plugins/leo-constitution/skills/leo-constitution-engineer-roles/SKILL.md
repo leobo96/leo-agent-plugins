@@ -13,8 +13,14 @@ Product engineers are still responsible for building useful things for customers
 
 The difference is that they do this work **through the platform**: they put work into it from the tools they already use, such as Slack, Linear or Jira, and GitHub PR comments. All of that work lands in one central place where it is recorded.
 
-In this repo's flowcharts, the product engineer lane runs:
-**Entry points → PRD → Tracker work → Build → Test conventions → Hygiene gate → Ship → Promote → Analytics → Support**
+In this repo, the product engineer lane runs, with the owner of each step:
+- **Ideate and plan:** idea → PRD → tracker work (`leo-pm`, `leo-product-pm-*`)
+- **Design:** canvas specs, flows, prototypes (`leo-design`, reviewed by `leo-design-reviewer`)
+- **Build:** backend and frontend code (`leo-eng`, `leo-product-eng-*`, reviewed by `leo-eng-reviewer`)
+- **Verify:** test conventions, CI failures, bug-fix checks, sign-off (`leo-qa`, plus `leo-security` for risky changes)
+- **Operate and support:** error triage, Dependabot, hotfix, support articles, analytics audit (`leo-prodops`, `leo-dev-ex-analytics-tracking-audit`)
+
+`leo-ctpo` sizes the change and routes it down this lane; `leo-head-of-product` can carry a slice of it end to end.
 
 ## Platform engineer
 
@@ -35,21 +41,24 @@ Later he says the platform engineer or manager is the person who looks at produc
 
 They also use the **self-improvement loop**, in which agents propose pull requests to change the platform definition. The platform definition is stored in code.
 
-In this repo's flowcharts, the platform engineer lane runs:
-**Backend service → Serverless backend → DDD/CQRS → Frontend API layer → CI → Debug → Monorepo → SST ops → Schema migration**
+In this repo, the platform engineer lane runs, with the owner of each step:
+- **Improve the platform:** skills, rules, context, model mix, enforcement, session prompt audit (`leo-dev-ex`, reviewed by `leo-dev-ex-reviewer`)
+- **Codebase health:** monorepo health check, repo declutter (`leo-dev-ex-monorepo-health-check`, `leo-dev-ex-repo-declutter-cleanup`)
+- **Infrastructure and release tooling:** SST stage ops, persisted schema migration, release and promotion pipelines (`leo-platform`)
+- **Docs and wiki:** source-of-truth docs governance (`leo-librarian`)
 
 ## Shared
 
 Some work is reusable by both roles:
-- Preflight checks
-- Spec-driven build
-- Write tests
-- Pre-PR gate
-- Ship PR
-- Promote
+- Preflight checks (`leo-platform-preflight-checks`)
+- Spec-driven build (`leo-product-eng-coder-spec-driven`)
+- Test architecture (`leo-qa-test-architecture-rules`)
+- Pre-PR gate (`leo-platform-pr-hygiene-gate`)
+- Ship PR (`leo-platform-ship`)
+- Promote (`leo-platform-promote`)
 
-Shared skills set `disable-model-invocation: true` on user-invoked commands.
+The user-invoked commands in `plugins/leo-admin-commands/commands/` set `disable-model-invocation: true`.
 
 ## Key distinction
 
-The product engineer builds customer-facing features and fixes bugs through the platform. The platform engineer makes the platform itself better — improving skills, setting context, changing the model mix, and watching productivity metrics across the team. They are unrelated lanes: the platform engineer does not do product work, and the product engineer does not manage platform infrastructure.
+The product engineer builds customer-facing features and fixes bugs through the platform. The platform engineer makes the platform itself better — improving skills, setting context, changing the model mix, and watching productivity metrics across the team. They are separate lanes that meet only in the Shared skills: the platform engineer does not do product work, and the product engineer does not manage platform infrastructure.

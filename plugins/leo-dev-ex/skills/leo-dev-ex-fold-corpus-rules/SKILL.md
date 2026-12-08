@@ -49,4 +49,4 @@ Do not mention Plannix or any repo-specific product.
 
 ## Platform skill pattern
 
-This command itself is a **platform skill**: it produces rule docs rather than executing the rules directly. The platform engineer (`leo-platform-engineer`) can impersonate or spawn it to regenerate all rule docs from any corpus at any time.
+This command itself is a **platform skill**: it produces rule docs rather than executing the rules directly. The platform engineer's DevEx agent (`leo-dev-ex`) can impersonate or spawn it to regenerate all rule docs from any corpus at any time.

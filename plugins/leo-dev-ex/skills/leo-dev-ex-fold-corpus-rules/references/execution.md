@@ -90,4 +90,4 @@ Run `bash tests/run.sh` — all groups must pass. Run `python3 scripts/leo-enfor
 
 ## Platform skill invocation
 
-The platform engineer (`leo-platform-engineer`) can impersonate this command or spawn it as a subagent to regenerate all rule docs from any corpus at any time.
+The platform engineer's DevEx agent (`leo-dev-ex`) can impersonate this command or spawn it as a subagent to regenerate all rule docs from any corpus at any time.
