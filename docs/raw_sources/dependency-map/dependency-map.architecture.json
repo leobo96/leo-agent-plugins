@@ -3,7 +3,7 @@
  "diagram_type": "architecture",
  "meta": {
   "title": "Plugin Dependency Map",
-  "subtitle": "Bottom-up: leo-soft-skills (root) → leo-constitution → leo-librarian (tier 1, constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.",
+  "subtitle": "Bottom-up: leo-soft-skills (root) → leo-constitution → tier 1 (leo-librarian, leo-guardians: constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.",
   "animation": "none",
   "visual_preset": "blueprint",
   "quality_profile": "showcase",
@@ -106,6 +106,14 @@
    "sublabel": "root hub",
    "row": 4,
    "col": 4
+  },
+  {
+   "id": "leo-guardians",
+   "type": "messagebus",
+   "label": "leo-guardians",
+   "sublabel": "hooks, guards, lint",
+   "row": 3,
+   "col": 1
   }
  ],
  "boundaries": [
@@ -137,9 +145,10 @@
   },
   {
    "kind": "region",
-   "label": "Layer 1 — Librarian",
+   "label": "Layer 1 — Librarian, Guardians",
    "wraps": [
-    "leo-librarian"
+    "leo-librarian",
+    "leo-guardians"
    ]
   },
   {
@@ -262,12 +271,20 @@
    "from": "leo-admin-commands",
    "to": "leo-constitution",
    "label": "depends on",
-   "variant": "default"
+   "variant": "default",
+   "fromSide": "right"
   },
   {
    "id": "e16-constitution-soft-skills",
    "from": "leo-constitution",
    "to": "leo-soft-skills",
+   "label": "depends on",
+   "variant": "default"
+  },
+  {
+   "id": "e17-guardians-constitution",
+   "from": "leo-guardians",
+   "to": "leo-constitution",
    "label": "depends on",
    "variant": "default"
   }
@@ -320,11 +337,11 @@
   },
   {
    "dot": "cyan",
-   "title": "Librarian — Tier 1",
+   "title": "Librarian and Guardians — Tier 1",
    "items": [
-    "Docs governance and wiki curation",
-    "Depends only on leo-constitution",
-    "No role plugin and no tech lead depends on it"
+    "Librarian: docs governance and wiki curation",
+    "Guardians: session and tool hooks, workflow guards, Biome lint plugins; loads the constitution core",
+    "Each depends only on leo-constitution; no role plugin depends on either"
    ]
   }
  ]

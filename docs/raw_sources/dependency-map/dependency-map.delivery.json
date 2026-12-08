@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "97974717-12e6-4781-a96b-ca9618f88e87",
+  "receiptId": "47c2ec93-a9c6-4653-9fc1-88dc3a3bf08f",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
   "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
   "specification": {
-    "sha256": "9827a3b5859eca8668f674298f37231cd2140a28cf06a4c31a7fc3ac5cf82a0c",
-    "bytes": 6988
+    "sha256": "79263a1d725574afa9f6a778056010a075817d69e61ca5523e4b8639d8318515",
+    "bytes": 7484
   },
   "artifact": {
-    "sha256": "e0193173791091d31a5c1d955375c418ca0458cb6925c33028c295679d295d80",
-    "bytes": 960985
+    "sha256": "7719d133a1b9b4755694cf3a8667df7fb357cd64ee2e58cfd5a503b589e6c44f",
+    "bytes": 964247
   }
 }

@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
-    "sha256": "9827a3b5859eca8668f674298f37231cd2140a28cf06a4c31a7fc3ac5cf82a0c",
-    "bytes": 6988
+    "sha256": "79263a1d725574afa9f6a778056010a075817d69e61ca5523e4b8639d8318515",
+    "bytes": 7484
   },
   "artifact": {
     "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
-    "sha256": "e0193173791091d31a5c1d955375c418ca0458cb6925c33028c295679d295d80",
-    "bytes": 960985
+    "sha256": "7719d133a1b9b4755694cf3a8667df7fb357cd64ee2e58cfd5a503b589e6c44f",
+    "bytes": 964247
   },
   "gates": {
     "validate": "pass",
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 2735,
+  "durationMs": 2979,
   "browserCheck": {
     "requested": true,
     "ran": true
@@ -51,155 +51,112 @@
   "visualReviewRecommendation": {
     "action": "inspect-route-readability",
     "signals": {
-      "resolvedCrossovers": 9,
-      "routesOverSuggestedBends": 1
+      "resolvedCrossovers": 22,
+      "routesOverSuggestedBends": 4,
+      "routesOverSuggestedStretch": 2
     },
     "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
     "affectedRoutes": {
       "crossings": [
         {
           "left": {
-            "id": "e3-ctpo-platform",
+            "id": "e0-ctpo-product",
             "from": "leo-ctpo",
-            "to": "leo-platform",
+            "to": "leo-product",
             "label": "directs",
-            "collectionIndex": 3,
-            "artifactIndex": 4
+            "collectionIndex": 0,
+            "artifactIndex": 1
           },
           "right": {
-            "id": "e4-ctpo-prodops",
+            "id": "e1-ctpo-qa",
             "from": "leo-ctpo",
-            "to": "leo-prodops",
+            "to": "leo-qa",
             "label": "directs",
-            "collectionIndex": 4,
-            "artifactIndex": 5
-          },
-          "point": [
-            622,
-            272
-          ],
-          "sharedNode": "leo-ctpo"
-        },
-        {
-          "left": {
-            "id": "e3-ctpo-platform",
-            "from": "leo-ctpo",
-            "to": "leo-platform",
-            "label": "directs",
-            "collectionIndex": 3,
-            "artifactIndex": 4
-          },
-          "right": {
-            "id": "e5-ctpo-dev-ex",
-            "from": "leo-ctpo",
-            "to": "leo-dev-ex",
-            "label": "directs",
-            "collectionIndex": 5,
-            "artifactIndex": 6
-          },
-          "point": [
-            622,
-            228
-          ],
-          "sharedNode": "leo-ctpo"
-        },
-        {
-          "left": {
-            "id": "e3-ctpo-platform",
-            "from": "leo-ctpo",
-            "to": "leo-platform",
-            "label": "directs",
-            "collectionIndex": 3,
-            "artifactIndex": 4
-          },
-          "right": {
-            "id": "e15-admin-commands-constitution",
-            "from": "leo-admin-commands",
-            "to": "leo-constitution",
-            "label": "depends on",
-            "collectionIndex": 15,
-            "artifactIndex": 16
-          },
-          "point": [
-            532,
-            214
-          ]
-        },
-        {
-          "left": {
-            "id": "e4-ctpo-prodops",
-            "from": "leo-ctpo",
-            "to": "leo-prodops",
-            "label": "directs",
-            "collectionIndex": 4,
-            "artifactIndex": 5
-          },
-          "right": {
-            "id": "e15-admin-commands-constitution",
-            "from": "leo-admin-commands",
-            "to": "leo-constitution",
-            "label": "depends on",
-            "collectionIndex": 15,
-            "artifactIndex": 16
-          },
-          "point": [
-            532,
-            272
-          ]
-        },
-        {
-          "left": {
-            "id": "e5-ctpo-dev-ex",
-            "from": "leo-ctpo",
-            "to": "leo-dev-ex",
-            "label": "directs",
-            "collectionIndex": 5,
-            "artifactIndex": 6
-          },
-          "right": {
-            "id": "e15-admin-commands-constitution",
-            "from": "leo-admin-commands",
-            "to": "leo-constitution",
-            "label": "depends on",
-            "collectionIndex": 15,
-            "artifactIndex": 16
-          },
-          "point": [
-            532,
-            228
-          ]
-        },
-        {
-          "left": {
-            "id": "e7-product-constitution",
-            "from": "leo-product",
-            "to": "leo-constitution",
-            "label": "depends on",
-            "collectionIndex": 7,
-            "artifactIndex": 8
-          },
-          "right": {
-            "id": "e8-qa-constitution",
-            "from": "leo-qa",
-            "to": "leo-constitution",
-            "label": "depends on",
-            "collectionIndex": 8,
-            "artifactIndex": 9
+            "collectionIndex": 1,
+            "artifactIndex": 2
           },
           "point": [
             274,
-            372
+            228
           ],
-          "sharedNode": "leo-constitution"
+          "sharedNode": "leo-ctpo"
         },
         {
           "left": {
-            "id": "e7-product-constitution",
-            "from": "leo-product",
+            "id": "e3-ctpo-platform",
+            "from": "leo-ctpo",
+            "to": "leo-platform",
+            "label": "directs",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "e5-ctpo-dev-ex",
+            "from": "leo-ctpo",
+            "to": "leo-dev-ex",
+            "label": "directs",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            490,
+            266
+          ],
+          "sharedNode": "leo-ctpo"
+        },
+        {
+          "left": {
+            "id": "e3-ctpo-platform",
+            "from": "leo-ctpo",
+            "to": "leo-platform",
+            "label": "directs",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "e15-admin-commands-constitution",
+            "from": "leo-admin-commands",
             "to": "leo-constitution",
             "label": "depends on",
-            "collectionIndex": 7,
-            "artifactIndex": 8
+            "collectionIndex": 15,
+            "artifactIndex": 16
+          },
+          "point": [
+            532,
+            266
+          ]
+        },
+        {
+          "left": {
+            "id": "e4-ctpo-prodops",
+            "from": "leo-ctpo",
+            "to": "leo-prodops",
+            "label": "directs",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "e5-ctpo-dev-ex",
+            "from": "leo-ctpo",
+            "to": "leo-dev-ex",
+            "label": "directs",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            796,
+            276
+          ],
+          "sharedNode": "leo-ctpo"
+        },
+        {
+          "left": {
+            "id": "e4-ctpo-prodops",
+            "from": "leo-ctpo",
+            "to": "leo-prodops",
+            "label": "directs",
+            "collectionIndex": 4,
+            "artifactIndex": 5
           },
           "right": {
             "id": "e13-ctpo-constitution",
@@ -210,36 +167,140 @@
             "artifactIndex": 14
           },
           "point": [
-            346,
-            372
+            685,
+            228
           ],
-          "sharedNode": "leo-constitution"
+          "sharedNode": "leo-ctpo"
         },
         {
           "left": {
-            "id": "e8-qa-constitution",
-            "from": "leo-qa",
-            "to": "leo-constitution",
-            "label": "depends on",
-            "collectionIndex": 8,
-            "artifactIndex": 9
+            "id": "e4-ctpo-prodops",
+            "from": "leo-ctpo",
+            "to": "leo-prodops",
+            "label": "directs",
+            "collectionIndex": 4,
+            "artifactIndex": 5
           },
           "right": {
-            "id": "e14-librarian-constitution",
-            "from": "leo-librarian",
+            "id": "e15-admin-commands-constitution",
+            "from": "leo-admin-commands",
             "to": "leo-constitution",
             "label": "depends on",
-            "collectionIndex": 14,
-            "artifactIndex": 15
+            "collectionIndex": 15,
+            "artifactIndex": 16
           },
           "point": [
-            274,
-            526
+            532,
+            228
+          ]
+        },
+        {
+          "left": {
+            "id": "e5-ctpo-dev-ex",
+            "from": "leo-ctpo",
+            "to": "leo-dev-ex",
+            "label": "directs",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "e13-ctpo-constitution",
+            "from": "leo-ctpo",
+            "to": "leo-constitution",
+            "label": "depends on",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "point": [
+            685,
+            276
           ],
-          "sharedNode": "leo-constitution"
+          "sharedNode": "leo-ctpo"
+        },
+        {
+          "left": {
+            "id": "e5-ctpo-dev-ex",
+            "from": "leo-ctpo",
+            "to": "leo-dev-ex",
+            "label": "directs",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "e15-admin-commands-constitution",
+            "from": "leo-admin-commands",
+            "to": "leo-constitution",
+            "label": "depends on",
+            "collectionIndex": 15,
+            "artifactIndex": 16
+          },
+          "point": [
+            532,
+            276
+          ]
         }
       ],
       "detours": [
+        {
+          "relationship": {
+            "id": "e5-ctpo-dev-ex",
+            "from": "leo-ctpo",
+            "to": "leo-dev-ex",
+            "label": "directs",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "e9-security-constitution",
+            "from": "leo-security",
+            "to": "leo-constitution",
+            "label": "depends on",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 4,
+          "stretch": 1.683
+        },
+        {
+          "relationship": {
+            "id": "e11-prodops-constitution",
+            "from": "leo-prodops",
+            "to": "leo-constitution",
+            "label": "depends on",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "e13-ctpo-constitution",
+            "from": "leo-ctpo",
+            "to": "leo-constitution",
+            "label": "depends on",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "bends": 2,
+          "stretch": 2.188,
+          "directCorridorBlockers": [
+            {
+              "id": "leo-security",
+              "label": "leo-security",
+              "box": [
+                388,
+                288,
+                120,
+                60
+              ]
+            }
+          ]
+        },
         {
           "relationship": {
             "id": "e15-admin-commands-constitution",
@@ -278,14 +339,14 @@
       "truncated": true
     },
     "hints": [
-      "leo-ctpo → leo-platform and leo-ctpo → leo-prodops cross next to leo-ctpo: move node leo-platform or leo-prodops so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
+      "leo-ctpo → leo-product and leo-ctpo → leo-qa cross next to leo-ctpo: move node leo-product or leo-qa so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
       "leo-ctpo → leo-platform and leo-ctpo → leo-dev-ex cross next to leo-ctpo: move node leo-platform or leo-dev-ex so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
       "leo-ctpo → leo-platform crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "leo-ctpo → leo-prodops and leo-ctpo → leo-dev-ex cross next to leo-ctpo: move node leo-prodops or leo-dev-ex so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
+      "leo-ctpo → leo-prodops and leo-ctpo → leo-constitution cross next to leo-ctpo: move node leo-prodops or leo-constitution so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
       "leo-ctpo → leo-prodops crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
-      "leo-ctpo → leo-dev-ex crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
-      "leo-product → leo-constitution and leo-qa → leo-constitution cross next to leo-constitution: move node leo-product or leo-qa so the two reach leo-constitution from different sides (for example one level with it, one directly above or below it).",
-      "leo-product → leo-constitution and leo-ctpo → leo-constitution cross next to leo-constitution: move node leo-product or leo-ctpo so the two reach leo-constitution from different sides (for example one level with it, one directly above or below it).",
-      "leo-qa → leo-constitution and leo-librarian → leo-constitution cross next to leo-constitution: move node leo-qa or leo-librarian so the two reach leo-constitution from different sides (for example one level with it, one directly above or below it)."
+      "leo-ctpo → leo-dev-ex and leo-ctpo → leo-constitution cross next to leo-ctpo: move node leo-dev-ex or leo-constitution so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
+      "leo-ctpo → leo-dev-ex crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
     ],
     "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
   }

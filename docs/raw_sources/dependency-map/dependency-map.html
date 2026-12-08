@@ -6211,7 +6211,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="pulse-dot"></div>
         <h1>Plugin Dependency Map</h1>
       </div>
-      <p class="subtitle">Bottom-up: leo-soft-skills (root) → leo-constitution → leo-librarian (tier 1, constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.</p>
+      <p class="subtitle">Bottom-up: leo-soft-skills (root) → leo-constitution → tier 1 (leo-librarian, leo-guardians: constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.</p>
     </div>
 
 
@@ -6223,7 +6223,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
       <svg viewBox="0 0 1100 648" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="blueprint" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
         <title id="archify-diagram-title">Plugin Dependency Map</title>
-        <desc id="archify-diagram-description">Bottom-up: leo-soft-skills (root) → leo-constitution → leo-librarian (tier 1, constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.</desc>
+        <desc id="archify-diagram-description">Bottom-up: leo-soft-skills (root) → leo-constitution → tier 1 (leo-librarian, leo-guardians: constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6274,14 +6274,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="Layer 2 — Role Plugins" x="10" y="258" width="1050" height="110" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="3" data-composition-frame-label="Layer 1 — Librarian" x="10" y="362" width="180" height="110" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="3" data-composition-frame-label="Layer 1 — Librarian, Guardians" x="10" y="362" width="354" height="110" rx="12" class="c-region" stroke-width="1"/>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="4" data-composition-frame-label="Layer 0 — Root Hubs" x="358" y="466" width="528" height="110" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 388 200 L 108 200 Q 100 200 100 208 L 100 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-product" data-edge-label="directs" data-edge-key="0" data-edge-id="e0-ctpo-product" data-composition-points="388,200;100,200;100,288" data-composition-crossover="halo" data-composition-independent="true" d="M 388 200 L 108 200 Q 100 200 100 208 L 100 288" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 388 228 L 108 228 Q 100 228 100 236 L 100 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-product" data-edge-label="directs" data-edge-key="0" data-edge-id="e0-ctpo-product" data-composition-points="388,228;100,228;100,288" data-composition-crossover="halo" data-composition-independent="true" d="M 388 228 L 108 228 Q 100 228 100 236 L 100 288" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
           <path data-graph-role="automatic-crossover-underlay" d="M 388 214 L 282 214 Q 274 214 274 222 L 274 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -6292,60 +6292,64 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path data-edge-from="leo-ctpo" data-edge-to="leo-security" data-edge-label="directs" data-edge-key="2" data-edge-id="e2-ctpo-security" data-composition-points="448,244;448,288" data-composition-crossover="halo" data-composition-independent="true" d="M 448 244 L 448 288" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 508 214 L 614 214 Q 622 214 622 222 L 622 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-platform" data-edge-label="directs" data-edge-key="3" data-edge-id="e3-ctpo-platform" data-composition-points="508,214;622,214;622,288" data-composition-crossover="halo" data-composition-independent="true" d="M 508 214 L 614 214 Q 622 214 622 222 L 622 288" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 462 244 L 462 258 Q 462 266 470 266 L 614 266 Q 622 266 622 274 L 622 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-platform" data-edge-label="directs" data-edge-key="3" data-edge-id="e3-ctpo-platform" data-composition-points="462,244;462,266;622,266;622,288" data-composition-crossover="halo" data-composition-independent="true" d="M 462 244 L 462 258 Q 462 266 470 266 L 614 266 Q 622 266 622 274 L 622 288" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 492 244 L 492 264 Q 492 272 500 272 L 744 272 Q 752 272 752 280 L 752 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-prodops" data-edge-label="directs" data-edge-key="4" data-edge-id="e4-ctpo-prodops" data-composition-points="492,244;492,272;752,272;752,288" data-composition-crossover="halo" data-composition-independent="true" d="M 492 244 L 492 264 Q 492 272 500 272 L 744 272 Q 752 272 752 280 L 752 288" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 508 228 L 788 228 Q 796 228 796 236 L 796 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-prodops" data-edge-label="directs" data-edge-key="4" data-edge-id="e4-ctpo-prodops" data-composition-points="508,228;796,228;796,288" data-composition-crossover="halo" data-composition-independent="true" d="M 508 228 L 788 228 Q 796 228 796 236 L 796 288" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 508 228 L 962 228 Q 970 228 970 236 L 970 288" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-dev-ex" data-edge-label="directs" data-edge-key="5" data-edge-id="e5-ctpo-dev-ex" data-composition-points="508,228;970,228;970,288" data-composition-crossover="halo" data-composition-independent="true" d="M 508 228 L 962 228 Q 970 228 970 236 L 970 288" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 490 244 L 490 268 Q 490 276 498 276 L 878 276 Q 886 276 886 284 L 886 310 Q 886 318 894 318 L 910 318" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-dev-ex" data-edge-label="directs" data-edge-key="5" data-edge-id="e5-ctpo-dev-ex" data-composition-points="490,244;490,276;886,276;886,318;910,318" data-composition-crossover="halo" data-composition-independent="true" d="M 490 244 L 490 268 Q 490 276 498 276 L 878 276 Q 886 276 886 284 L 886 310 Q 886 318 894 318 L 910 318" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 455 184 L 455 140" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="6" data-edge-id="e6-ctpo-admin-commands" data-composition-points="455,184;455,140" data-composition-crossover="halo" data-composition-independent="true" d="M 455 184 L 455 140" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 448 184 L 448 140" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="6" data-edge-id="e6-ctpo-admin-commands" data-composition-points="448,184;448,140" data-composition-crossover="halo" data-composition-independent="true" d="M 448 184 L 448 140" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 100 348 L 100 364 Q 100 372 108 372 L 396 372 Q 404 372 404 380 L 404 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-product" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="7" data-edge-id="e7-product-constitution" data-composition-points="100,348;100,372;404,372;404,496" data-composition-crossover="halo" data-composition-independent="true" d="M 100 348 L 100 364 Q 100 372 108 372 L 396 372 Q 404 372 404 380 L 404 496" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 100 348 L 100 366 Q 100 374 108 374 L 396 374 Q 404 374 404 382 L 404 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-product" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="7" data-edge-id="e7-product-constitution" data-composition-points="100,348;100,374;404,374;404,496" data-composition-crossover="halo" data-composition-independent="true" d="M 100 348 L 100 366 Q 100 374 108 374 L 396 374 Q 404 374 404 382 L 404 496" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 274 348 L 274 532 Q 274 540 282 540 L 388 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-qa" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="8" data-edge-id="e8-qa-constitution" data-composition-points="274,348;274,540;388,540" data-composition-crossover="halo" data-composition-independent="true" d="M 274 348 L 274 532 Q 274 540 282 540 L 388 540" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 274 348 L 274 364 Q 274 372 282 372 L 410 372 Q 418 372 418 380 L 418 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-qa" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="8" data-edge-id="e8-qa-constitution" data-composition-points="274,348;274,372;418,372;418,496" data-composition-crossover="halo" data-composition-independent="true" d="M 274 348 L 274 364 Q 274 372 282 372 L 410 372 Q 418 372 418 380 L 418 496" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 427.7142857142857 348 L 427.7142857142857 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-security" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="9" data-edge-id="e9-security-constitution" data-composition-points="427.7142857142857,348;427.7142857142857,496" data-composition-crossover="halo" data-composition-independent="true" d="M 427.7142857142857 348 L 427.7142857142857 496" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 448 348 L 448 447 Q 448 455 456 455 L 503 455 Q 511 455 511 463 L 511 556 Q 511 564 503 564 L 452 564 Q 448 564 448 560 L 448 556" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-security" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="9" data-edge-id="e9-security-constitution" data-composition-points="448,348;448,455;511,455;511,564;448,564;448,556" data-composition-crossover="halo" data-composition-independent="true" d="M 448 348 L 448 447 Q 448 455 456 455 L 503 455 Q 511 455 511 463 L 511 556 Q 511 564 503 564 L 452 564 Q 448 564 448 560 L 448 556" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 622 348 L 622 414 Q 622 422 614 422 L 474.85714285714283 422 Q 466.85714285714283 422 466.85714285714283 430 L 466.85714285714283 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-platform" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="10" data-edge-id="e10-platform-constitution" data-composition-points="622,348;622,422;466.85714285714283,422;466.85714285714283,496" data-composition-crossover="halo" data-composition-independent="true" d="M 622 348 L 622 414 Q 622 422 614 422 L 474.85714285714283 422 Q 466.85714285714283 422 466.85714285714283 430 L 466.85714285714283 496" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 622 348 L 622 464 Q 622 472 614 472 L 473.42857142857144 472 Q 465.42857142857144 472 465.42857142857144 480 L 465.42857142857144 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-platform" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="10" data-edge-id="e10-platform-constitution" data-composition-points="622,348;622,472;465.42857142857144,472;465.42857142857144,496" data-composition-crossover="halo" data-composition-independent="true" d="M 622 348 L 622 464 Q 622 472 614 472 L 473.42857142857144 472 Q 465.42857142857144 472 465.42857142857144 480 L 465.42857142857144 496" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:11">
-          <path data-graph-role="automatic-crossover-underlay" d="M 736 332 L 720 332 Q 712 332 712 340 L 712 504 Q 712 512 704 512 L 508 512" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-prodops" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="11" data-edge-id="e11-prodops-constitution" data-composition-points="736,332;712,332;712,512;508,512" data-composition-crossover="halo" data-composition-independent="true" d="M 736 332 L 720 332 Q 712 332 712 340 L 712 504 Q 712 512 704 512 L 508 512" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 796 348 L 796 472 Q 796 480 788 480 L 540 480 Q 532 480 532 488 L 532 532 Q 532 540 524 540 L 508 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-prodops" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="11" data-edge-id="e11-prodops-constitution" data-composition-points="796,348;796,480;532,480;532,540;508,540" data-composition-crossover="halo" data-composition-independent="true" d="M 796 348 L 796 472 Q 796 480 788 480 L 540 480 Q 532 480 532 488 L 532 532 Q 532 540 524 540 L 508 540" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 970 348 L 970 580 Q 970 588 962 588 L 470 588 Q 462 588 462 580 L 462 556" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-dev-ex" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="12" data-edge-id="e12-dev-ex-constitution" data-composition-points="970,348;970,588;462,588;462,556" data-composition-crossover="halo" data-composition-independent="true" d="M 970 348 L 970 580 Q 970 588 962 588 L 470 588 Q 462 588 462 580 L 462 556" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 970 348 L 970 372 Q 970 380 962 380 L 500 380 Q 492 380 492 388 L 492 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-dev-ex" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="12" data-edge-id="e12-dev-ex-constitution" data-composition-points="970,348;970,380;492,380;492,496" data-composition-crossover="halo" data-composition-independent="true" d="M 970 348 L 970 372 Q 970 380 962 380 L 500 380 Q 492 380 492 388 L 492 496" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:13">
-          <path data-graph-role="automatic-crossover-underlay" d="M 388 228 L 354 228 Q 346 228 346 236 L 346 504 Q 346 512 354 512 L 388 512" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-ctpo" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="13" data-edge-id="e13-ctpo-constitution" data-composition-points="388,228;346,228;346,512;388,512" data-composition-crossover="halo" data-composition-independent="true" d="M 388 228 L 354 228 Q 346 228 346 236 L 346 504 Q 346 512 354 512 L 388 512" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 508 214 L 677 214 Q 685 214 685 222 L 685 504 Q 685 512 677 512 L 508 512" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-ctpo" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="13" data-edge-id="e13-ctpo-constitution" data-composition-points="508,214;685,214;685,512;508,512" data-composition-crossover="halo" data-composition-independent="true" d="M 508 214 L 677 214 Q 685 214 685 222 L 685 504 Q 685 512 677 512 L 508 512" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:14">
-          <path data-graph-role="automatic-crossover-underlay" d="M 100 452 L 100 518 Q 100 526 108 526 L 388 526" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-librarian" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="14" data-edge-id="e14-librarian-constitution" data-composition-points="100,452;100,526;388,526" data-composition-crossover="halo" data-composition-independent="true" d="M 100 452 L 100 518 Q 100 526 108 526 L 388 526" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 100 452 L 100 511 Q 100 519 108 519 L 388 519" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-librarian" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="14" data-edge-id="e14-librarian-constitution" data-composition-points="100,452;100,519;388,519" data-composition-crossover="halo" data-composition-independent="true" d="M 100 452 L 100 511 Q 100 519 108 519 L 388 519" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:15">
-          <path data-graph-role="automatic-crossover-underlay" d="M 508 110 L 524 110 Q 532 110 532 118 L 532 464 Q 532 472 524 472 L 449.7142857142857 472 Q 441.7142857142857 472 441.7142857142857 480 L 441.7142857142857 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="leo-admin-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="e15-admin-commands-constitution" data-composition-points="508,110;532,110;532,472;441.7142857142857,472;441.7142857142857,496" data-composition-crossover="halo" data-composition-independent="true" d="M 508 110 L 524 110 Q 532 110 532 118 L 532 464 Q 532 472 524 472 L 449.7142857142857 472 Q 441.7142857142857 472 441.7142857142857 480 L 441.7142857142857 496" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 508 110 L 524 110 Q 532 110 532 118 L 532 439 Q 532 447 524 447 L 449.7142857142857 447 Q 441.7142857142857 447 441.7142857142857 455 L 441.7142857142857 496" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-admin-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="e15-admin-commands-constitution" data-composition-points="508,110;532,110;532,447;441.7142857142857,447;441.7142857142857,496" data-composition-crossover="halo" data-composition-independent="true" d="M 508 110 L 524 110 Q 532 110 532 118 L 532 439 Q 532 447 524 447 L 449.7142857142857 447 Q 441.7142857142857 447 441.7142857142857 455 L 441.7142857142857 496" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:16">
           <path data-graph-role="automatic-crossover-underlay" d="M 508 526 L 736 526" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
           <path data-edge-from="leo-constitution" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="16" data-edge-id="e16-constitution-soft-skills" data-composition-points="508,526;736,526" data-composition-crossover="halo" data-composition-independent="true" d="M 508 526 L 736 526" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:17">
+          <path data-graph-role="automatic-crossover-underlay" d="M 274 452 L 274 525 Q 274 533 282 533 L 388 533" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leo-guardians" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="17" data-edge-id="e17-guardians-constitution" data-composition-points="274,452;274,533;388,533" data-composition-crossover="halo" data-composition-independent="true" d="M 274 452 L 274 525 Q 274 533 282 533 L 388 533" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
@@ -6441,8 +6445,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="970" y="332" class="t-muted" font-size="10.5" text-anchor="middle">DevEx</text>
         </g>
 
-        <g id="node-leo-librarian" data-node-id="leo-librarian" data-node-label="leo-librarian" tabindex="0" role="button" aria-label="Focus leo-librarian, docs and wiki, Layer 1 — Librarian" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="docs and wiki" data-node-context="Layer 1 — Librarian">
-          <title>leo-librarian · docs and wiki · Layer 1 — Librarian</title>
+        <g id="node-leo-librarian" data-node-id="leo-librarian" data-node-label="leo-librarian" tabindex="0" role="button" aria-label="Focus leo-librarian, docs and wiki, Layer 1 — Librarian, Guardians" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="docs and wiki" data-node-context="Layer 1 — Librarian, Guardians">
+          <title>leo-librarian · docs and wiki · Layer 1 — Librarian, Guardians</title>
           <rect x="40" y="392" width="120" height="60" rx="8" class="c-mask"/>
           <rect x="40" y="392" width="120" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 398) scale(0.6875)">
@@ -6477,74 +6481,92 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="796" y="540" class="t-muted" font-size="10.5" text-anchor="middle">root hub</text>
         </g>
 
+        <g id="node-leo-guardians" data-node-id="leo-guardians" data-node-label="leo-guardians" tabindex="0" role="button" aria-label="Focus leo-guardians, hooks, guards, lint, Layer 1 — Librarian, Guardians" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="hooks, guards, lint" data-node-context="Layer 1 — Librarian, Guardians">
+          <title>leo-guardians · hooks, guards, lint · Layer 1 — Librarian, Guardians</title>
+          <rect x="214" y="392" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="214" y="392" width="120" height="60" rx="8" class="c-messagebus" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(220 398) scale(0.6875)">
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+            <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
+            <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
+            <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="274" y="420" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">leo-guardians</text>
+        <text data-detail="context" x="274" y="436" class="t-muted" font-size="9.8" text-anchor="middle">hooks, guards, lint</text>
+        </g>
+
         <!-- Connection labels -->
         <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-product" data-edge-label="directs" data-edge-key="0" data-edge-id="e0-ctpo-product">
-          <rect x="78.2" y="224" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="100" y="234" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
+          <rect x="78.2" y="238" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="100" y="248" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
         <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-qa" data-edge-label="directs" data-edge-key="1" data-edge-id="e1-ctpo-qa">
-          <rect x="252.2" y="231" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="274" y="241" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
+          <rect x="309.2" y="194" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="331" y="204" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
         <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-security" data-edge-label="directs" data-edge-key="2" data-edge-id="e2-ctpo-security">
           <rect x="398.4" y="259" width="43.6" height="14" rx="3" class="c-mask"/>
           <text x="420.2" y="269" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
         <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-platform" data-edge-label="directs" data-edge-key="3" data-edge-id="e3-ctpo-platform">
-          <rect x="543.2" y="194" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="565" y="204" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
+          <rect x="560.2" y="238" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="582" y="248" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
         <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-prodops" data-edge-label="directs" data-edge-key="4" data-edge-id="e4-ctpo-prodops">
-          <rect x="684.2046511627913" y="272.99999999999955" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="706.0046511627912" y="282.99999999999955" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
+          <rect x="774.2" y="238" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="796" y="248" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
         <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-dev-ex" data-edge-label="directs" data-edge-key="5" data-edge-id="e5-ctpo-dev-ex">
-          <rect x="948.2" y="238" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="970" y="248" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
+          <rect x="692.1459459459454" y="261.054054054054" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="713.9459459459454" y="271.054054054054" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
         <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-admin-commands" data-edge-label="directs" data-edge-key="6" data-edge-id="e6-ctpo-admin-commands">
-          <rect x="405.4" y="144" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="427.2" y="154" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
+          <rect x="398.4" y="144" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="420.2" y="154" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">directs</text>
         </g>
         <g data-detail="context" data-edge-from="leo-product" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="7" data-edge-id="e7-product-constitution">
-          <rect x="147" y="352" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="176" y="362" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="147" y="354" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="176" y="364" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-qa" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="8" data-edge-id="e8-qa-constitution">
-          <rect x="210" y="437" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="239" y="447" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="317" y="352" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="346" y="362" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-security" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="9" data-edge-id="e9-security-constitution">
-          <rect x="433.7142857142857" y="378" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="462.7142857142857" y="388" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="513.02985074627" y="546.9999999999985" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="542.02985074627" y="556.9999999999985" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-platform" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="10" data-edge-id="e10-platform-constitution">
-          <rect x="558" y="378" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="587" y="388" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="558" y="403" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="587" y="413" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-prodops" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="11" data-edge-id="e11-prodops-constitution">
-          <rect x="683" y="402" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="712" y="412" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="732" y="407" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="761" y="417" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-dev-ex" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="12" data-edge-id="e12-dev-ex-constitution">
-          <rect x="791" y="560" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="820" y="570" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="692.3103448275874" y="380.97674418604777" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="721.3103448275874" y="390.97674418604777" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-ctpo" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="13" data-edge-id="e13-ctpo-constitution">
-          <rect x="285.62790697674455" y="382.0344827586214" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="314.62790697674455" y="392.0344827586214" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="567.5" y="194" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="596.5" y="204" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-librarian" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="14" data-edge-id="e14-librarian-constitution">
-          <rect x="36" y="482" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="65" y="492" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="36" y="478.5" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="65" y="488.5" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-admin-commands" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="15" data-edge-id="e15-admin-commands-constitution">
-          <rect x="538" y="148.25" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="567" y="158.25" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+          <rect x="468" y="145.125" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="497" y="155.125" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
         <g data-detail="context" data-edge-from="leo-constitution" data-edge-to="leo-soft-skills" data-edge-label="depends on" data-edge-key="16" data-edge-id="e16-constitution-soft-skills">
           <rect x="593" y="536" width="58" height="14" rx="3" class="c-mask"/>
           <text x="622" y="546" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
+        </g>
+        <g data-detail="context" data-edge-from="leo-guardians" data-edge-to="leo-constitution" data-edge-label="depends on" data-edge-key="17" data-edge-id="e17-guardians-constitution">
+          <rect x="210" y="485.5" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="239" y="495.5" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">depends on</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
@@ -6563,14 +6585,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-boundary-label="" x="112" y="281" class="t-cloud" font-size="9" font-weight="600">Layer 2 — Role Plugins</text>
         </g>
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="3" data-composition-frame-kind="region" data-composition-frame-label="Layer 1 — Librarian">
-          <rect data-graph-role="structural-frame-label-mask" x="14" y="372" width="112.6" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="18" y="385" class="t-cloud" font-size="9" font-weight="600">Layer 1 — Librarian</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="3" data-composition-frame-kind="region" data-composition-frame-label="Layer 1 — Librarian, Guardians">
+          <rect data-graph-role="structural-frame-label-mask" x="14" y="372" width="172" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="18" y="385" class="t-cloud" font-size="9" font-weight="600">Layer 1 — Librarian, Guardians</text>
         </g>
 
         <g data-graph-role="structural-frame-label" data-composition-frame-id="4" data-composition-frame-kind="region" data-composition-frame-label="Layer 0 — Root Hubs">
-          <rect data-graph-role="structural-frame-label-mask" x="474.85714285714283" y="476" width="112.6" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="478.85714285714283" y="489" class="t-cloud" font-size="9" font-weight="600">Layer 0 — Root Hubs</text>
+          <rect data-graph-role="structural-frame-label-mask" x="362" y="476" width="112.6" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="366" y="489" class="t-cloud" font-size="9" font-weight="600">Layer 0 — Root Hubs</text>
         </g>
 
         <!-- Legend -->
@@ -6859,12 +6881,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="card">
         <div class="card-header">
           <div class="card-dot cyan"></div>
-          <h3>Librarian — Tier 1</h3>
+          <h3>Librarian and Guardians — Tier 1</h3>
         </div>
         <ul>
-          <li>Docs governance and wiki curation</li>
-          <li>Depends only on leo-constitution</li>
-          <li>No role plugin and no tech lead depends on it</li>
+          <li>Librarian: docs governance and wiki curation</li>
+          <li>Guardians: session and tool hooks, workflow guards, Biome lint plugins; loads the constitution core</li>
+          <li>Each depends only on leo-constitution; no role plugin depends on either</li>
         </ul>
       </div>
     </div>
