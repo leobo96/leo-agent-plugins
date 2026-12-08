@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased: leo-product-pm-reviewer-prd-review
-New `leo-product` skill `leo-product-pm-reviewer-prd-review`: the PRD audit lane of `leo-product-pm-reviewer` (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases, P0 to P3 scale) as its own skill, which the reviewer now points to. Also: live instructions no longer name skills and agents from before the reorg (the CI failure fixer, the promotion PR and dev-servers skills, the three coder agents, the maintain agent and the install-prerequisites skill); the install hook message now points at `scripts/setup/leo-setup.py`, and the design critique feedback file is `~/.claude/leo-design-critique-review-feedback.jsonl`.
+New `leo-product` skill `leo-product-pm-reviewer-prd-review`: the PRD audit lane of `leo-product-pm-reviewer` (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases, P0 to P3 scale) as its own skill, which the reviewer now points to. Also: live instructions no longer name skills and agents from before the reorg (the CI failure fixer, the promotion PR and dev-servers skills, the three coder agents, the retired reviewer agent, the maintain agent and the install-prerequisites skill); the install hook message now points at `scripts/setup/leo-setup.py`, and the design critique feedback file is `~/.claude/leo-design-critique-review-feedback.jsonl`.
 
 ## Unreleased: two rules moved up from Plannix
 `leo-product-eng-better-auth` core reference: a Better Auth field change ships with its SQL migration. `leo-product-eng-frontend-craft-rules` performance reference: a skeleton is the component's own markup, not a copied layout.

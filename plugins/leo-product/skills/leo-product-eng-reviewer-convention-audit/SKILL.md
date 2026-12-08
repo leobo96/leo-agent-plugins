@@ -43,7 +43,7 @@ If the diff is empty, report that instead of a findings list.
 
 ## References
 
-- `references/reviewer-areas.md`: the per-area checklists (Backend, Copy, Secrets, E2E scoring, E2E coverage) that the `leo-reviewer` agent applies.
+- `references/reviewer-areas.md`: the per-area checklists (Backend, Copy, Secrets, E2E scoring, E2E coverage) that the `leo-eng-reviewer` agent applies.
 
 ## Also covers
 

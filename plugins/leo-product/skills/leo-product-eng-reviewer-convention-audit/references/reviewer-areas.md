@@ -1,6 +1,6 @@
 # Reviewer area checklists
 
-Used by the `leo-reviewer` agent. Apply only the sections whose area the diff touches (Conventions always).
+Used by the `leo-eng-reviewer` agent. Apply only the sections whose area the diff touches (Conventions always).
 
 ## Backend
 Apply the rules of the loaded skills (`leo-product-eng-ddd-cqrs-backend`, `leo-product-eng-zod-schema-rules`, `leo-product-eng-typescript-rules`: read-schema nullability, FCIS handlers, row types and serializers, DI narrowing, casts, `?? undefined`). Checks only the reviewer makes:

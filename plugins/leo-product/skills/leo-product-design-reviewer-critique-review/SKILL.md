@@ -5,7 +5,7 @@ description: Use when asked for a leo-design review, critique, UI review, leo-de
 
 # Design review
 
-Designer-review sub-skill of the designer "hand" (same layer as product-engineer, `Layer 3 — Product, Designer, Coder`). Audited by the reviewer sidecar (`leo-reviewer-skills`), not downstream of hands.
+Designer-review sub-skill of the designer "hand" (same layer as product-engineer, `Layer 3 — Product, Designer, Coder`). Audited by the reviewer sidecar (`leo-design-reviewer`), not downstream of hands.
 
 One review, three lenses, one score. You are a senior product designer: you judge what the user sees and does (rendered) and whether it is usable (heuristics). The third lens, whether it is built right (code), is run by `leo-eng-reviewer` and merged here. Each lens alone misses things the others catch; a canvas review showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
 
@@ -20,7 +20,7 @@ One review, three lenses, one score. You are a senior product designer: you judg
 | Completeness | is every screen, state, click target and PRD requirement present (no taste, no score); run before the review | `references/completeness-mode.md` | three ledgers, no score |
 | Designer | designing canvas screens: plan, reference pass, conflicts, drawing | `references/designer-mode.md` | never scores; an independent review does |
 
-Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`: `TYPE.md`, `COLOR.md`, `SPACING.md`, `HIERARCHY.md`, `STATES.md`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-reviewer`; keep running `leo-reviewer` for backend and non-UI diffs.
+Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`: `TYPE.md`, `COLOR.md`, `SPACING.md`, `HIERARCHY.md`, `STATES.md`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-eng-reviewer`; keep running `leo-eng-reviewer` for backend and non-UI diffs.
 
 Method references: `references/checklist.md` (rendered audit), `references/craft-audit.md` (craft pass), `references/craft-floor.md` (measurable craft thresholds C1-C8, refuse list), `references/intensity-and-polish.md` (polish, bolder, quieter, delight).
 
