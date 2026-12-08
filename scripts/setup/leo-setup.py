@@ -131,6 +131,15 @@ def install_plugins(names: list[str], dry_run: bool) -> list[str]:
     return log
 
 
+def install_global_settings(dry_run: bool) -> list[str]:
+    import subprocess
+
+    command = [sys.executable, str(Path(__file__).resolve().parent / "leo-install-settings.py"), *(["--dry-run"] if dry_run else [])]
+    proc = subprocess.run(command, capture_output=True, text=True, timeout=60)
+    lines = (proc.stdout + proc.stderr).strip().splitlines()
+    return lines if proc.returncode == 0 else [f"FAILED: {line}" for line in lines]
+
+
 def detect_package_manager(root: Path) -> str:
     for lock in ("pnpm-lock.yaml", "yarn.lock", "bun.lockb", "bun.lock", "package-lock.json"):
         if (root / lock).is_file():
@@ -873,6 +882,7 @@ def run_agent_mode(argv: list[str]) -> int:
     apply.add_argument("--ignore", action="append", default=[], metavar="ID", help="opt a prerequisite out in .claude/prereqs.json")
     apply.add_argument("--path", action="append", default=[], metavar="ID=PATH", help="real path for a prerequisite with a placeholder path")
     apply.add_argument("--install-plugin", action="append", default=[], metavar="NAME", help="leo-local plugin to install (repeatable); `all` installs every missing one")
+    apply.add_argument("--global-settings", action="store_true", help="also merge the settings template (default agent leo-ctpo, model, permissions) into ~/.claude/settings.json")
     apply.add_argument("--dry-run", action="store_true", help="report the diff and files without writing")
     args = parser.parse_args(argv)
     root = (args.root or find_repo_root()).resolve()
@@ -881,6 +891,8 @@ def run_agent_mode(argv: list[str]) -> int:
         return 0
     result = apply_setup(root, split_pairs(args.set, "--set"), args.install, args.ignore,
                          split_pairs(args.path, "--path"), args.dry_run, args.install_plugin)
+    if args.global_settings and not result.get("error"):
+        result["globalSettingsLog"] = install_global_settings(args.dry_run)
     print(json.dumps(result, indent=2))
     return 1 if result.get("error") else 0
 

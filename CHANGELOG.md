@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-ctpo as the default agent
+The settings template sets `agent: leo-ctpo`, and `leo-setup.py apply --global-settings` merges the template into `~/.claude/settings.json` (backup first, `--dry-run` shows the diff). Opt-in, because the template also sets model and permissions.
+
 ## Unreleased: leo-product-pm-reviewer-prd-review
 New `leo-product` skill `leo-product-pm-reviewer-prd-review`: the PRD audit lane of `leo-product-pm-reviewer` (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases, P0 to P3 scale) as its own skill, which the reviewer now points to. Also: live instructions no longer name skills and agents from before the reorg (the CI failure fixer, the promotion PR and dev-servers skills, the three coder agents, the retired reviewer agent, the maintain agent and the install-prerequisites skill); the install hook message now points at `scripts/setup/leo-setup.py`, the design critique feedback file is `~/.claude/leo-design-critique-review-feedback.jsonl`, and the tracker, PR-key and copy skills state their rules themselves instead of citing hooks that were pruned.
 
