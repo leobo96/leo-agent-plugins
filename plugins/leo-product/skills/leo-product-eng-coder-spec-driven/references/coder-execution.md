@@ -17,7 +17,7 @@ Commands and invocation mechanics behind the `leo-product-eng-coder-spec-driven`
 
 ## Superpowers invocation
 
-When `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion` is listed:
+When `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion` is listed (when not, use its stand-in in `leo-constitution-superpowers-stand-ins`):
 
 ```bash
 # Invoke the matching superpower skill

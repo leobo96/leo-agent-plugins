@@ -39,7 +39,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 - **S:** at most 3 files, one module, no new abstraction, dependency, schema, persisted shape or infra change, exact edit known. No plan doc, coder or reviewer: one-line plan, edit directly, run the narrow checks, report. A backend logic, schema or handler change is tier M.
 - **M:** one module or package, known approach. The 5-bullet plan, then one leo-eng coder, then one `leo-eng-reviewer` pass. A change crossing backend and frontend goes to `leo-eng`.
 - **L:** feature or open leo-design question. `superpowers:brainstorming`, then `superpowers:writing-plans`, then the user's "go", then implement; ships as one umbrella PR (read `references/tier-l.md`).
-- **Bugs and red tests:** `superpowers:systematic-debugging` first; report root causes and wait for the go before editing code.
+- **Bugs and red tests:** `superpowers:systematic-debugging` first; report root causes and wait for the go before editing code. When a `superpowers:*` skill is not listed, use its stand-in in `leo-constitution-superpowers-stand-ins`.
 
 **1. Plan first.** Tier M or L: 5 bullets (scope, architecture plus one alternative, behavior change, tests, PR split), then wait for "go" before any edit at tier L. Tier M with no destructive, shared-state or schema step: show the plan and proceed without waiting. Tier S: one line and proceed.
 
