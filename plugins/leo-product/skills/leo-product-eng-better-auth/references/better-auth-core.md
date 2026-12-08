@@ -79,6 +79,8 @@ CLI looks for `auth.ts` in: `./`, `./lib`, `./utils`, or under `./src`. Use `--c
 
 **Required for registration:** `email` and `name` fields.
 
+**A schema change ships with its migration.** Adding or changing `user.additionalFields` (or any plugin field) does not create the column: generate the SQL with the Better Auth CLI, commit it, run it on every stage before merging, and check the columns exist. The PR lists the migration as a pre-merge step. A missing column fails every sign-up INSERT.
+
 ---
 
 ## Email Flows

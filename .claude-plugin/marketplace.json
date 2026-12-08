@@ -44,7 +44,7 @@
       "name": "leo-product",
       "source": "./plugins/leo-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     },
     {
       "name": "leo-prodops",

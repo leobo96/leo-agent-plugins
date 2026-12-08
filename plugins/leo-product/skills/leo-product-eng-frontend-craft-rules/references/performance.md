@@ -142,6 +142,7 @@ Also avoid animating CSS variables in deep component trees — every variable ch
 
 - Hardcode dimensions on images and videos.
 - Reserve space for async content with skeletons.
+- A skeleton is the component rendering its own markup with loading leaves (same wrappers and spacing), never a separate copied layout: a copy drifts from the loaded one. A layout change updates the loading state in the same change.
 - Use `font-variant-numeric: tabular-nums` on numbers that change, so digits don't reflow.
 - Never change font weight on hover.
 - Preload fonts so text doesn't reflow when they land:

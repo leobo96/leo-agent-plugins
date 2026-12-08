@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: two rules moved up from Plannix
+`leo-product-eng-better-auth` core reference: a Better Auth field change ships with its SQL migration. `leo-product-eng-frontend-craft-rules` performance reference: a skeleton is the component's own markup, not a copied layout.
+
 ## Unreleased: six Grit rules move into leo-guardians
 `leo-no-vendor-sdk-in-modules`, `leo-no-sst-stage-branching-in-stack`, `leo-no-legacy-vocab-in-persistence-file`, `leo-no-handler-construction-in-route`, `leo-no-command-execute-payload` and `leo-no-card-secondary` now live in `plugins/leo-guardians/biome-plugins/` with bad and good fixtures (tier 2, path-scoped, not registered). `leo-no-owned-table-in-host` stays in the Plannix repo because it names wealth-es tables.
 
