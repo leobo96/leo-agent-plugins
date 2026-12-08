@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: add-skill-to-organization checks that a skill is generic
+`leo-dev-ex-add-skill-to-organization` gains step 2b and `references/generic-check.md`: before scoring, each skill goes through the vocabulary technique (product names become concept keys) and the policy/exec refactor (mechanics out of `SKILL.md`), and is classed generic, fixable or repo-specific. Repo-specific skills are not placed in a plugin.
+
 ## Unreleased: merge-gate placed in the organization
 `leo-platform-merge-gate` is preloaded by the `leo-platform` agent (it owns the ship lane that now depends on it) and listed in the agent's lanes.
 
