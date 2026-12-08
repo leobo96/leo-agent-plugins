@@ -8,17 +8,14 @@ A newcomer meets names, folders and roles that only make sense in the light of h
 
 ## How it is built
 
-```mermaid
-timeline
-  3 Nov : First commit
-  Undated : Personal rules imported
-          : Coverage audits
-  30 Nov : Skills stress test
-  1 Dec : Navigation cleanup
-  7 Dec : Role-based plugins
-        : Organigram target state
-  8 Dec : Harness portability and the wiki
-```
+| When | Step |
+|---|---|
+| 3 Nov | First commit |
+| Undated | Personal rules imported, then coverage audits |
+| 30 Nov | Skills stress test |
+| 1 Dec | Navigation cleanup |
+| 7 Dec | Role-based plugins and the organigram target state |
+| 8 Dec | Harness portability and the wiki |
 
 It started with an import. Leo's personal instructions, a Plannix rules file and 171 feedback memories were triaged into skills: 91 rules from the first import alone, ported with machine-specific detail trimmed. Rules tied to one app stayed in that app's repo.
 
