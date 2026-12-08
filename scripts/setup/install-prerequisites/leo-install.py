@@ -15,7 +15,7 @@ import subprocess
 import sys
 import tempfile
 
-# Prerequisites were consolidated into scripts/setup/prereqs/. Resolve relative to
+# Prerequisites were consolidated into plugins/leo-guardians/prereqs/. Resolve relative to
 # this plugin's repo root (walk up from this script to find .git).
 def _repo_root():
     path = os.path.abspath(__file__)
@@ -30,7 +30,7 @@ def _repo_root():
 
 PLUGIN = os.path.join(_repo_root(), "plugins", "leo-guardians")
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-PREREQS_DIR = os.path.join(_repo_root(), "scripts", "setup", "prereqs")
+PREREQS_DIR = os.path.join(_repo_root(), "plugins", "leo-guardians", "prereqs")
 TIER1 = ["leo-no-as-cast", "leo-no-undefined-assignment", "leo-no-single-letter-identifier", "leo-no-locale-string-methods",
          "leo-no-dynamodb-scan", "leo-no-console-log-warn", "leo-no-dynamic-error-message", "leo-no-state-reexposing-getter",
          "leo-no-static-async-method", "leo-no-switch-without-default", "leo-no-switch-default-without-never"]

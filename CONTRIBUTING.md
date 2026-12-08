@@ -81,7 +81,7 @@ Renaming the **plugin** touches more than the manifest:
 - `.claude-plugin/marketplace.json` (the name and the `source` path)
 - `plugins/<plugin>/.claude-plugin/plugin.json` (the name)
 - `tests/lib.sh` (`ROOT` points at the plugin folder; the whole suite breaks without it)
-- the vendored-copy detection in `scripts/setup/leo-prereqs.py` and `hooks/leo-lib.sh` (they match
+- the vendored-copy detection in `plugins/leo-guardians/hooks/leo-prereqs.py` and `hooks/leo-lib.sh` (they match
   on the plugin's name and on `.agent-catalog/plugins/<plugin>/`)
 - any other plugin that declares a dependency on it
 

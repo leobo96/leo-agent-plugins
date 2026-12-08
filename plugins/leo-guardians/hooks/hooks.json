@@ -10,7 +10,7 @@
           },
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/../../scripts/setup/leo-prereqs.py\" session",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-prereqs.py\" session",
             "timeout": 15
           }
         ]
@@ -80,7 +80,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/../../scripts/setup/leo-prereqs.py\" gate",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-prereqs.py\" gate",
             "timeout": 15
           }
         ]

@@ -23,7 +23,7 @@ For each source file in the corpus:
 
 | Corpus folder | Manifest file | Source pattern | Owner field |
 |---|---|---|---|
-| `scripts/setup/prereqs/inventory/` (folded — all ids now in owning skill `references/`) | `scripts/setup/prereqs/manifest.json` | → `references/<id>.md` | `skills[0]` |
+| `plugins/leo-guardians/prereqs/inventory/` (folded — all ids now in owning skill `references/`) | `plugins/leo-guardians/prereqs/manifest.json` | → `references/<id>.md` | `skills[0]` |
 | `plugins/*/skills/*/references/*.md` | skill's own `SKILL.md` | `references/<name>.md` | skill name |
 | `plugins/*/agents/*.md` | agent's own frontmatter | `agents/<name>.md` | agent name |
 | `plugins/leo-guardians/hooks/*.sh` | `plugins/leo-guardians/hooks/hooks.json` | `hooks/*.sh` | hook's mapped skill |

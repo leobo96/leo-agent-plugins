@@ -137,7 +137,7 @@ skills/leo-product-eng-ci-failure-fixer/
   script enforces a decision the policy already made.
 - **Renaming the plugin is not a manifest edit.** It also touches the marketplace entry,
   `tests/lib.sh` (the suite points at the plugin folder), the vendored-copy detection in
-  `scripts/setup/leo-prereqs.py` and `hooks/leo-lib.sh`, and any plugin that depends on it. The
+  `plugins/leo-guardians/hooks/leo-prereqs.py` and `hooks/leo-lib.sh`, and any plugin that depends on it. The
   row in `archive/leo-renames.tsv` makes the vendored copies in other repos update with
   one script run.
 - **The frontmatter constraint is a real constraint.** A colon in a description is not a

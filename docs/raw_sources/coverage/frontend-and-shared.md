@@ -2,7 +2,7 @@
 
 Source: plannix/.claude/rules/{frontend-guidelines (fg), codestyle-guidelines (cs), testing-guidelines (tg), testing-assertions (ta), ux-guidelines (ux), nextjs-guidelines (nx), tracking (tr), email-templates (em), sandbox (sb), skill-installation (si)}.md. The `source` column holds source line numbers.
 
-Plugin path abbreviations: RC = skills/react-components/references; other skill paths are relative to skills/. `rules/core.md` is the always-loaded core. Hook = scripts/check-ts-core.sh. Pack = the 10 default biome-plugins/*.grit. Prereq = scripts/setup/prereqs/templates grit rules installed on demand by the bootstrap skill, so ENFORCED only once installed.
+Plugin path abbreviations: RC = skills/react-components/references; other skill paths are relative to skills/. `rules/core.md` is the always-loaded core. Hook = scripts/check-ts-core.sh. Pack = the 10 default biome-plugins/*.grit. Prereq = plugins/leo-guardians/prereqs/templates grit rules installed on demand by the bootstrap skill, so ENFORCED only once installed.
 
 | id | source | rule | status | plugin location | note |
 |---|---|---|---|---|---|

@@ -44,10 +44,9 @@ from textual.widgets import (
 
 PLUGIN = Path(
     os.environ.get("CLAUDE_PLUGIN_ROOT")
-    or Path(__file__).resolve().parent
+    or Path(__file__).resolve().parents[2] / "plugins" / "leo-guardians"
 )
-# Prerequisites (manifest + templates) live in scripts/setup/prereqs/,
-# i.e. PLUGIN/prereqs/ when PLUGIN resolves to this scripts/setup folder.
+# Prerequisites (manifest + templates) live in plugins/leo-guardians/prereqs/.
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 MANIFEST_PATH = PLUGIN / "prereqs" / "manifest.json"
 TEMPLATES_DIR = PLUGIN / "prereqs" / "templates"

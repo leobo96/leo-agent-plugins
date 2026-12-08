@@ -8,7 +8,7 @@ import importlib.util, sys
 from pathlib import Path
 spec = importlib.util.spec_from_file_location("leo_setup", sys.argv[1])
 mod = importlib.util.module_from_spec(spec); sys.modules["leo_setup"] = mod; spec.loader.exec_module(mod)
-print(",".join(e["id"] for e in mod.missing_prereqs(Path(sys.argv[1]).parent, Path(sys.argv[2]))))
+print(",".join(e["id"] for e in mod.missing_prereqs(mod.PLUGIN, Path(sys.argv[2]))))
 PY
 }
 mk() { rm -rf "$1"; mkdir -p "$1"; git -C "$1" init -q -b main; echo '{"dependencies":{"hono":"4"}}' > "$1/package.json"; }

@@ -10,6 +10,6 @@
 
 
 ## Prerequisites
-`scripts/setup/prereqs/manifest.json` lists each util with a content-grep detector. At SessionStart the plugin reports what the repo lacks; when an edit relies on a missing one a PostToolUse gate tells Claude to create it first (once per session per id). The `leo-install-prerequisites` tool installs from `scripts/setup/prereqs/templates/<id>/` after one confirmation. `scripts/setup/prereqs/INVENTORY.md` documents where to place each, how to implement it, a usage example, and how to verify it.
+`plugins/leo-guardians/prereqs/manifest.json` lists each util with a content-grep detector. At SessionStart the plugin reports what the repo lacks; when an edit relies on a missing one a PostToolUse gate tells Claude to create it first (once per session per id). The `leo-install-prerequisites` tool installs from `plugins/leo-guardians/prereqs/templates/<id>/` after one confirmation. `plugins/leo-guardians/prereqs/INVENTORY.md` documents where to place each, how to implement it, a usage example, and how to verify it.
 
 Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "ignore": true } }`.

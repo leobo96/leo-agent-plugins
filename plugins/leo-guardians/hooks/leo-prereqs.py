@@ -22,10 +22,8 @@ import time
 
 PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-# Prerequisites were consolidated into scripts/setup/prereqs/. Resolve relative to
-# this plugin's repo root (plugins/ -> repo root).
+PREREQS_DIR = os.path.join(PLUGIN, "prereqs")
 REPO_ROOT = os.path.dirname(os.path.dirname(PLUGIN))
-PREREQS_DIR = os.path.join(REPO_ROOT, "scripts", "setup", "prereqs")
 def _vendored_duplicate():
     if "/.agent-catalog/plugins/leo-core-plugin/" not in os.path.abspath(__file__):
         return False

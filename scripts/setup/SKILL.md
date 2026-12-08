@@ -8,7 +8,7 @@ description: Use when setting up Leo plugin tooling in a target repo — configu
 One-time setup for Leo plugin tooling in a target repo:
 
 1. **Configure the vocabulary keys**: base branch, tracker, package manager, typecheck command, etc. Keys already in `CLAUDE.md` (`## Orchestrator`) stay there and are updated in place; every new key is written to `.claude/repo-values.json`, so CLAUDE.md does not grow by 100 lines loaded into every session.
-2. **Install missing prerequisites** from `scripts/setup/prereqs/templates/<id>/` into the target repo.
+2. **Install missing prerequisites** from `plugins/leo-guardians/prereqs/templates/<id>/` into the target repo.
 
 Run the TUI:
 

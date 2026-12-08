@@ -2,5 +2,5 @@
 
 ## Template
 
-scripts/setup/prereqs/templates/es-module-generator (keep templates in their original location; they are install artifacts)
+plugins/leo-guardians/prereqs/templates/es-module-generator (keep templates in their original location; they are install artifacts)
 
