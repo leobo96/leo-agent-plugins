@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: setup installs the leo-local plugins
+`leo-setup.py` reports `missingPlugins` in `scan`, installs them with `apply --install-plugin <name|all>` (dry-run lists them) and lists them on the TUI Apply screen, so the vocabulary table (`leo-constitution`) and the other plugins come with the guardians prerequisites.
+
 ## Unreleased: prerequisites moved into leo-guardians
 `scripts/setup/prereqs/` and `leo-prereqs.py` moved to `plugins/leo-guardians/prereqs/` and `plugins/leo-guardians/hooks/leo-prereqs.py`, so the session and gate hooks run from an installed copy of the plugin. The vocabulary warning finds the concept table in a sibling `leo-constitution` plugin (repo checkout or the plugin cache) and stays silent when it is absent. `leo-setup.py` and both `leo-install.py` copies, the tests and the docs follow the new paths.
 

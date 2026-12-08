@@ -44,3 +44,11 @@ P="$WORK/partial-repo"; rm -rf "$P"; mkdir -p "$P"; git -C "$P" init -q -b main
 printf '# Repo\n\n## Orchestrator\n\n- **Base branch:** staging\n' > "$P/CLAUDE.md"
 check "session start warns about undefined keys" "$(session_text "$P" | grep -c 'vocabulary key(s) have no value')" "1"
 check "the warning names a missing key" "$(session_text "$P" | grep -c 'Integration branch')" "1"
+FAKE="$WORK/fake-claude"; printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-guardians@leo-local\\"}]"; else echo "$@" >> "%s/claude-calls"; fi\n' "$WORK" > "$FAKE"; chmod +x "$FAKE"
+pscan="$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R")"
+check "scan lists the marketplace plugins not yet installed" "$(jq -r '.missingPlugins | index("leo-constitution") != null and index("leo-guardians") == null' <<<"$pscan")" "true"
+LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --dry-run --install-plugin all | jq -e '.pluginLog | length > 5' >/dev/null
+check "a dry run installs no plugin" "$(test -f "$WORK/claude-calls" && echo yes || echo no)" "no"
+LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >/dev/null
+check "apply installs each missing plugin and skips installed ones" "$(grep -c 'plugin install' "$WORK/claude-calls")" "$(jq '.missingPlugins | length' <<<"$pscan")"
+check "an installed plugin is not reinstalled" "$(grep -c 'leo-guardians@leo-local' "$WORK/claude-calls")" "0"

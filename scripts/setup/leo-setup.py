@@ -52,6 +52,46 @@ MANIFEST_PATH = PLUGIN / "prereqs" / "manifest.json"
 TEMPLATES_DIR = PLUGIN / "prereqs" / "templates"
 
 
+MARKETPLACE = "leo-local"
+
+
+def marketplace_plugins() -> list[str]:
+    manifest = load_json(PLUGIN.parents[1] / ".claude-plugin" / "marketplace.json", {"plugins": []})
+    return [entry["name"] for entry in manifest.get("plugins", [])]
+
+
+def claude_bin() -> str:
+    return os.environ.get("LEO_CLAUDE_BIN") or "claude"
+
+
+def installed_plugins() -> set[str]:
+    import subprocess
+
+    try:
+        out = subprocess.run([claude_bin(), "plugin", "list", "--json"], capture_output=True, text=True, timeout=60).stdout
+        return {item["id"].split("@")[0] for item in json.loads(out) if item.get("id", "").endswith(f"@{MARKETPLACE}")}
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        return set()
+
+
+def missing_plugins() -> list[str]:
+    have = installed_plugins()
+    return [name for name in marketplace_plugins() if name not in have]
+
+
+def install_plugins(names: list[str], dry_run: bool) -> list[str]:
+    import subprocess
+
+    log: list[str] = []
+    for name in names:
+        if dry_run:
+            log.append(f"would install {name}@{MARKETPLACE}")
+            continue
+        proc = subprocess.run([claude_bin(), "plugin", "install", f"{name}@{MARKETPLACE}"], capture_output=True, text=True, timeout=300)
+        log.append(f"{'installed' if proc.returncode == 0 else 'FAILED'} {name}@{MARKETPLACE}" + ("" if proc.returncode == 0 else f": {(proc.stderr or proc.stdout).strip()[:120]}"))
+    return log
+
+
 def detect_package_manager(root: Path) -> str:
     for lock in ("pnpm-lock.yaml", "yarn.lock", "bun.lockb", "bun.lock", "package-lock.json"):
         if (root / lock).is_file():
@@ -589,6 +629,10 @@ class SummaryScreen(Screen):
             lines.append("Prerequisites to install:")
             for pid in self.app.selected_prereqs:
                 lines.append(f"  - {pid}")
+        self.missing_plugins = missing_plugins()
+        if self.missing_plugins:
+            lines.append("Plugins to install:")
+            lines.extend(f"  - {name}@{MARKETPLACE}" for name in self.missing_plugins)
         if not lines:
             lines.append("No changes.")
         self.query_one("#lbl-summary", Label).update("\n".join(lines))
@@ -605,6 +649,7 @@ class SummaryScreen(Screen):
             write_values(root, cm, self.app.existing_keys, self.app.original_keys, self.app.in_md)
             for pid in self.app.selected_prereqs:
                 install_prereq(self.app.plugin_root, root, pid)
+            install_plugins(self.missing_plugins, dry_run=False)
             self.app.exit(result="applied")
         elif event.button.id == "back":
             self.app.pop_screen()
@@ -680,6 +725,7 @@ def scan_repo(root: Path) -> dict[str, Any]:
              "ignored": False}
             for entry in missing_prereqs(PLUGIN, root)
         ],
+        "missingPlugins": missing_plugins(),
         "ignoredPrereqs": sorted(k for k, v in overrides.items() if v.get("ignore")),
     }
 
@@ -695,7 +741,7 @@ def split_pairs(items: list[str], flag: str) -> dict[str, str]:
 
 
 def apply_setup(root: Path, sets: dict[str, str], installs: list[str], ignores: list[str],
-                paths: dict[str, str], dry_run: bool) -> dict[str, Any]:
+                paths: dict[str, str], dry_run: bool, plugins: list[str] | None = None) -> dict[str, Any]:
     import contextlib
     import difflib
     import io
@@ -742,6 +788,8 @@ def apply_setup(root: Path, sets: dict[str, str], installs: list[str], ignores: 
         for prereq_id in installs:
             install_prereq(PLUGIN, root, prereq_id, dry_run)
     result["installLog"] = log.getvalue().splitlines()
+    wanted = missing_plugins() if plugins == ["all"] else (plugins or [])
+    result["pluginLog"] = install_plugins(wanted, dry_run)
     return result
 
 
@@ -758,6 +806,7 @@ def run_agent_mode(argv: list[str]) -> int:
     apply.add_argument("--install", action="append", default=[], metavar="ID", help="prerequisite to install (repeatable)")
     apply.add_argument("--ignore", action="append", default=[], metavar="ID", help="opt a prerequisite out in .claude/prereqs.json")
     apply.add_argument("--path", action="append", default=[], metavar="ID=PATH", help="real path for a prerequisite with a placeholder path")
+    apply.add_argument("--install-plugin", action="append", default=[], metavar="NAME", help="leo-local plugin to install (repeatable); `all` installs every missing one")
     apply.add_argument("--dry-run", action="store_true", help="report the diff and files without writing")
     args = parser.parse_args(argv)
     root = (args.root or find_repo_root()).resolve()
@@ -765,7 +814,7 @@ def run_agent_mode(argv: list[str]) -> int:
         print(json.dumps(scan_repo(root), indent=2))
         return 0
     result = apply_setup(root, split_pairs(args.set, "--set"), args.install, args.ignore,
-                         split_pairs(args.path, "--path"), args.dry_run)
+                         split_pairs(args.path, "--path"), args.dry_run, args.install_plugin)
     print(json.dumps(result, indent=2))
     return 1 if result.get("error") else 0
 
