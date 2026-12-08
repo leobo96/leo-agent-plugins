@@ -22,7 +22,7 @@ One review, three lenses, one score. You are a senior product designer and a leo
 
 Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`: `TYPE.md`, `COLOR.md`, `SPACING.md`, `HIERARCHY.md`, `STATES.md`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-reviewer`; keep running `leo-reviewer` for backend and non-UI diffs.
 
-Method references: `references/checklist.md` (rendered audit), `references/craft-audit.md` (craft pass), `references/intensity-and-polish.md` (polish, bolder, quieter, delight).
+Method references: `references/checklist.md` (rendered audit), `references/craft-audit.md` (craft pass), `references/craft-floor.md` (measurable craft thresholds C1-C8, refuse list), `references/intensity-and-polish.md` (polish, bolder, quieter, delight).
 
 ## 1. Independence first
 
@@ -58,7 +58,7 @@ Then: the cognitive-load checklist (8 items; 0–1 fails low, 2–3 moderate, 4+
 
 ## 6. Code lens (is it built right)
 
-Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in references/code-review.md on sight. When a fix needs a precise value, cite the rule that owns it (WCAG, `leo-product-design-ui-motion-rules`, `leo-product-design-ux-rules` or the leo-design system) instead of inventing one.
+Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in references/code-review.md on sight. When a fix needs a precise value, cite the rule that owns it (WCAG, `leo-product-design-ui-motion-rules`, `leo-product-design-ux-rules` or the leo-design system) instead of inventing one. Check the craft-floor thresholds (`references/craft-floor.md`) by ID.
 
 State findings in implementation terms (selector, property, value, line). For a prototype, note prototype mechanics (placeholder payment steps, `href="#"` on out-of-scope links, runtime files) without flagging them, and turn behaviour the prototype can't express (focus traps, Escape on a sheet the canvas can't script) into acceptance criteria for the build, graded P2.
 
@@ -86,17 +86,8 @@ Write `leo-design-audit-<slug>.md` and `leo-design-baseline.json` (schema in ref
 8. **Regression** when an older baseline for the same target exists: score delta, per-category deltas, new and resolved findings.
 9. One-line summary: "Design review: <verdict>, score X/100 (U a%, C b%), AI slop G, N findings (p0/p1/p2/p3)."
 
-## 9. Feedback capture (feeds the evals)
-
-After the user acts on the report, append one line per finding to `evals/leo-product-design-reviewer-critique-review/feedback.jsonl` in the plugin's source checkout (an installed plugin's cache is lost on update; with no checkout use `~/.claude/leo-leo-design-critique-review-feedback.jsonl`): `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; references/evals.md says how the data is used.
-
-## 10. Fix loop (only with `--fix` or when the user asks after the report)
-
-1. Triage P0 → P1 → P2; P3 only if asked. Defer what needs a product decision, copy from the team, or contradicts a recorded decision.
-2. Per finding: locate the source, make the minimal fix (CSS before structure), touch only files tied to the finding, re-check with before/after evidence. Classify verified / best-effort / reverted.
-3. Risk check every 5 fixes or after a revert: start 0%; +15% per revert; +5% per markup/component file; +1% per fix after the 10th; +20% for unrelated files. Above 20%: stop and ask (AskUserQuestion). Cap 30 fixes.
-4. Follow the repo's git rules (commit only when they or the user say so). For a claude.ai artifact, edit per its type's instructions and republish.
-5. Re-run the review on the affected screens in a fresh subagent and report the score delta. A fix loop that never re-scores independently can't claim an improvement.
+## 9. Feedback capture and 10. Fix loop
+Read `references/feedback-and-fix-loop.md` before working on this topic: it covers logging outcomes to the evals and the `--fix` loop (triage, risk check, independent re-score).
 
 ## 11. Rules
 Read `references/rules.md` before working on this topic.

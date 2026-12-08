@@ -97,6 +97,7 @@ _Token contrast, focus rings, states, spacing/radius scales, motion timing and t
 - Instructions longer than one sentence mean the leo-design failed: flag both
 
 ## 9. AI slop
+Thresholds and the eyebrow rule (never earned back): `craft-floor.md`.
 The test: would a human designer at a respected studio ship this?
 - Purple/violet/indigo gradients, blue-to-purple schemes
 - The 3-column feature grid (icon-in-circle + bold title + 2 lines, ×3)
@@ -105,12 +106,12 @@ The test: would a human designer at a respected studio ship this?
 - One bubbly radius on everything
 - Decorative blobs, floating circles, wavy dividers
 - Emoji as leo-design elements
-- Colored left border on cards
+- Colored side border above 1px on cards, list items, callouts or alerts
 - Generic hero copy ("Welcome to…", "Unlock the power of…")
 - Cookie-cutter section rhythm (hero → 3 features → testimonials → pricing → CTA)
 - system-ui as the primary display/body face
 - Gradient text; cream default palette; nested cards; shape-assembled illustrations; dark-mode glow; radial halo/spotlight; logo marquee; icon tile above every heading; italic serif display; hero eyebrow chip; kicker/eyebrow above a heading; marketing buzzwords; aphoristic cadence; oversized h1; theater phrases; flat type hierarchy
-- Judgment tells: gradient primary buttons; stock or gray-box hero; stacked rounded shadow cards as the whole layout; fake testimonials; headline-left/screenshot-right hero; only "Get started"/"Learn more" CTAs; three big round numbers under the hero; equal boxes for unequal content; frosted glass everywhere; generated doodles/mascots; every secondary action in a modal; sparklines/rings/fake avatars as filler; light/dark chosen by category; only the happy path designed
+- Judgment tells: gradient primary buttons; stock or gray-box hero; stacked rounded shadow cards as the whole layout; fake testimonials; headline-left/screenshot-right hero; only "Get started"/"Learn more" CTAs; three big round numbers under the hero; the hero-metric template (big number, small label, supporting stats); same-size icon-heading-text cards as the page structure; equal boxes for unequal content; frosted glass everywhere; generated doodles/mascots; every secondary action in a modal; sparklines/rings/fake avatars as filler; light/dark chosen by category; only the happy path designed
 - Polish-level (note, don't grade): monotonous spacing, bounce easing, pulsing dot, numbered section labels, em-dash overuse, extreme negative tracking, thin border + wide shadow, stripe/grid backgrounds, image hover zoom, monospace as costume, unthemed browser surfaces
 
 ## 10. Performance as leo-design

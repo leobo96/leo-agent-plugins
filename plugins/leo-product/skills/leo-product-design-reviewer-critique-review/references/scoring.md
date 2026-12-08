@@ -32,6 +32,8 @@ Ten categories, each starts at A. Each P0 or P1 in the category drops one letter
 Letter → points: A 100 · A− 95 · B+ 90 · B 85 · B− 80 · C+ 75 · C 70 · C− 65 · D+ 60 · D 55 · F 40.
 (Half-letter steps: A → B+ is "half"; two halves make a letter.)
 
+Measurable thresholds for these categories are in `craft-floor.md` (C1-C8): a miss is P1 in its category, P2 when isolated to one element.
+
 | Category | Weight |
 |---|---|
 | Visual hierarchy & composition | 15% |
