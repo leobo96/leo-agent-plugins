@@ -3,9 +3,9 @@
 | Parameter | Default | Override |
 |---|---|---|
 | Target | ask (AskUserQuestion) if none | URL, localhost route, claude.ai Design canvas page, file or folder, diff/PR |
-| Lenses | all that the target allows | `--rendered`, `--code` |
+| Lenses | rendered and usability; code lens via `leo-eng-reviewer` when asked | `--rendered`, `--code` |
 | Depth | Full: 5–8 screens | `--quick` (main + 2), `--deep` (10–15, every flow) |
-| Mode | report only | `--fix`: also run section 10 |
+| Mode | report only | `--fix`: also hand fixes to `leo-eng` (section 10) |
 
 1. **Design system.** Read DESIGN.md (grep it when large) and the tokens the code ships (`:root` properties, tailwind config, theme files, a canvas's own CSS). A value the system defines is never a finding; a departure names the token. With neither, use universal principles.
 2. **Recorded decisions.** Read decision docs, vote pages, canvas notes, PRD rules. A finding against a recorded decision is reported under "Decided, not graded down" and costs no points. Respecting decisions is scored in the evals; overriding one is a defect of the review.

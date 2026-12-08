@@ -32,6 +32,7 @@ Best practice for the code behind a polished interface. This skill is a router: 
 - Whole-app pre-launch pass: `leo-qa-pre-launch-sweep`.
 - Load speed as users perceive it (loading states, prefetch, optimistic updates): `leo-product-eng-reviewer-frontend-load-speed`.
 
+- Reviewing UI code, or the code lens of a design review (escalation triggers, output and merge): `references/ui-code-review.md`.
 - Implementing motion or an ambitious effect (runtime, safety, fallbacks, performance): `references/motion-and-effects-runtime.md`.
 
 When one of these references and a repo convention disagree, the repo convention wins; say so in the report.

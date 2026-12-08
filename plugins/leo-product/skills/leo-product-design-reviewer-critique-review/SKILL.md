@@ -7,7 +7,7 @@ description: Use when asked for a leo-design review, critique, UI review, leo-de
 
 Designer-review sub-skill of the designer "hand" (same layer as product-engineer, `Layer 3 — Product, Designer, Coder`). Audited by the reviewer sidecar (`leo-reviewer-skills`), not downstream of hands.
 
-One review, three lenses, one score. You are a senior product designer and a leo-design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; a canvas review showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
+One review, three lenses, one score. You are a senior product designer: you judge what the user sees and does (rendered) and whether it is usable (heuristics). The third lens, whether it is built right (code), is run by `leo-eng-reviewer` and merged here. Each lens alone misses things the others catch; a canvas review showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
 
 
 ## Modes
@@ -30,7 +30,7 @@ Designer mode never scores its own work: hand the result to a fresh review (belo
 
 The review is only worth something if it is not anchored on the work. When this session built, fixed or already scored the target, run the whole review in ONE fresh subagent (general-purpose, strongest model) that has seen none of it. Brief it with: the target, the adversarial stance (section 1b), this skill's path, the depth, recorded decisions, and where to write the report. Never pass your own findings or scores. Relay its report; add at most a short "where I disagree" note with evidence.
 
-For a wide target (more than ~6 screens) you may split into two isolated subagents, **Rendered** (sections 4 and 5) and **Code** (section 6), then merge them yourself (section 8). Never let one see the other's output before merging.
+For a wide target (more than ~6 screens) you may split the rendered and usability lenses (sections 4 and 5) across isolated subagents, then merge them yourself (section 8). The code lens (section 6) is always a separate `leo-eng-reviewer` run; never let it see the rendered findings before merging.
 
 ## 1b. Adversarial stance
 Read `references/adversarial-stance.md` before working on this topic.
@@ -56,11 +56,11 @@ Score Nielsen's 10 heuristics 0–4 using the guide in references/usability.md. 
 
 Then: the cognitive-load checklist (8 items; 0–1 fails low, 2–3 moderate, 4+ high), any decision point with more than 4 visible options, the emotional journey (peak, end, valleys, reassurance at high-stakes moments such as paying, refunding, trusting a stranger's email), and 2–3 personas walked through the primary task with specific red flags (selection table in references/usability.md).
 
-## 6. Code lens (is it built right)
+## 6. Code lens (owned by the eng reviewer)
 
-Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in references/code-review.md on sight. When a fix needs a precise value, cite the rule that owns it (WCAG, `leo-product-design-ui-motion-rules`, `leo-product-design-ux-rules` or the leo-design system) instead of inventing one. Check the craft-floor thresholds (`references/craft-floor.md`) by ID.
+This skill does not judge code. When the target has code and the user wants it covered, brief a fresh `leo-eng-reviewer` with the target and `leo-product-eng-frontend-craft-rules` → `references/ui-code-review.md`, never with your findings, and merge its `C` findings in section 8 under the same P0-P3 scale and the craft-floor IDs (`references/craft-floor.md`). Without that run, report the code lens as "not run".
 
-State findings in implementation terms (selector, property, value, line). For a prototype, note prototype mechanics (placeholder payment steps, `href="#"` on out-of-scope links, runtime files) without flagging them, and turn behaviour the prototype can't express (focus traps, Escape on a sheet the canvas can't script) into acceptance criteria for the build, graded P2.
+What stays here: check the craft-floor thresholds by ID on the rendered result, write findings in implementation terms (selector, property, value) so `leo-eng` can act, and for a prototype note its mechanics (placeholder payment steps, `href="#"` on out-of-scope links, runtime files) without flagging them; turn behaviour the prototype can't express (focus traps, Escape on a sheet the canvas can't script) into acceptance criteria for the build, graded P2.
 
 ## 7. Scoring
 
@@ -86,8 +86,8 @@ Write `leo-design-audit-<slug>.md` and `leo-design-baseline.json` (schema in ref
 8. **Regression** when an older baseline for the same target exists: score delta, per-category deltas, new and resolved findings.
 9. One-line summary: "Design review: <verdict>, score X/100 (U a%, C b%), AI slop G, N findings (p0/p1/p2/p3)."
 
-## 9. Feedback capture and 10. Fix loop
-Read `references/feedback-and-fix-loop.md` before working on this topic: it covers logging outcomes to the evals and the `--fix` loop (triage, risk check, independent re-score).
+## 9. Feedback capture and 10. Fix handoff
+Read `references/feedback-and-fix-loop.md` before working on this topic: it covers logging outcomes to the evals and handing accepted findings to `leo-eng` (this skill never edits code).
 
 ## 11. Rules
 Read `references/rules.md` before working on this topic.
