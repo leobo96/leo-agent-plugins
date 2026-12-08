@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: setup enables the plugins in settings.local.json
+`leo-setup.py apply --install-plugin` (and the TUI Apply) also sets `enabledPlugins` for every `leo-local` plugin in the repo's `.claude/settings.local.json`, keeping its other content; `scan` reports `pluginsNotEnabledLocally`.
+
 ## Unreleased: setup verifies the hook wiring
 `leo-setup.py scan` reports `hooks`: whether `leo-guardians` is installed and enabled, and any hook entry in the repo's `.claude/settings.json` or `settings.local.json` that duplicates the plugin's hooks (it would fire twice). Setup writes no hook entries; the plugin's `hooks.json` is the single wiring.
 

@@ -59,3 +59,12 @@ check "a duplicate hook entry in settings.local.json is reported" "$(LEO_CLAUDE_
 rm "$R/.claude/settings.local.json"
 printf '#!/bin/bash\necho "[]"\n' > "$FAKE"
 check "a missing leo-guardians is reported" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.leoGuardians')" "missing"
+printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[]"; fi\n' > "$FAKE"
+echo '{"theme":"x","enabledPlugins":{"other@x":true}}' > "$R/.claude/settings.local.json"
+check "scan lists plugins not enabled in settings.local.json" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.pluginsNotEnabledLocally | length > 5')" "true"
+LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --dry-run --install-plugin all >/dev/null
+check "a dry run enables nothing locally" "$(jq -r '.enabledPlugins | length' "$R/.claude/settings.local.json")" "1"
+LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >/dev/null
+check "apply enables every leo-local plugin in settings.local.json" "$(jq -r '.enabledPlugins["leo-guardians@leo-local"]' "$R/.claude/settings.local.json")" "true"
+check "apply keeps other settings.local.json content" "$(jq -r '.theme + (.enabledPlugins["other@x"]|tostring)' "$R/.claude/settings.local.json")" "xtrue"
+check "a rescan has nothing left to enable" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.pluginsNotEnabledLocally | length')" "0"

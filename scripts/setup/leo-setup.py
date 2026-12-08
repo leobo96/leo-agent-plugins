@@ -74,6 +74,25 @@ def installed_plugins() -> set[str]:
         return set()
 
 
+def local_enabled_plugins(root: Path) -> dict[str, Any]:
+    wanted = [f"{name}@{MARKETPLACE}" for name in marketplace_plugins()]
+    have = (load_json(root / ".claude" / "settings.local.json", {}).get("enabledPlugins") or {})
+    return {"wanted": wanted, "notEnabled": [key for key in wanted if have.get(key) is not True]}
+
+
+def enable_plugins_locally(root: Path, dry_run: bool) -> list[str]:
+    path = root / ".claude" / "settings.local.json"
+    settings = load_json(path, {})
+    enabled = settings.setdefault("enabledPlugins", {})
+    todo = local_enabled_plugins(root)["notEnabled"]
+    if todo and not dry_run:
+        for key in todo:
+            enabled[key] = True
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(settings, indent=2) + "\n")
+    return [f"{'would enable' if dry_run else 'enabled'} {key} in .claude/settings.local.json" for key in todo]
+
+
 def guardians_hook_status(root: Path) -> dict[str, Any]:
     import subprocess
 
@@ -670,6 +689,7 @@ class SummaryScreen(Screen):
             for pid in self.app.selected_prereqs:
                 install_prereq(self.app.plugin_root, root, pid)
             install_plugins(self.missing_plugins, dry_run=False)
+            enable_plugins_locally(root, dry_run=False)
             self.app.exit(result="applied")
         elif event.button.id == "back":
             self.app.pop_screen()
@@ -747,6 +767,7 @@ def scan_repo(root: Path) -> dict[str, Any]:
         ],
         "missingPlugins": missing_plugins(),
         "hooks": guardians_hook_status(root),
+        "pluginsNotEnabledLocally": local_enabled_plugins(root)["notEnabled"],
         "ignoredPrereqs": sorted(k for k, v in overrides.items() if v.get("ignore")),
     }
 
@@ -811,6 +832,8 @@ def apply_setup(root: Path, sets: dict[str, str], installs: list[str], ignores: 
     result["installLog"] = log.getvalue().splitlines()
     wanted = missing_plugins() if plugins == ["all"] else (plugins or [])
     result["pluginLog"] = install_plugins(wanted, dry_run)
+    if plugins:
+        result["pluginLog"] += enable_plugins_locally(root, dry_run)
     return result
 
 
