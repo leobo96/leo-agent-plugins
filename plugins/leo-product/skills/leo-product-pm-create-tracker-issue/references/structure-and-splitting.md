@@ -23,8 +23,8 @@ Every issue description AND every substantive comment is split in two:
 
 **The agent part is a collapsible `+++ title` ... `+++` block, never `<details>`/`<summary>`.** Linear's editor
 turns `+++ Title` into a collapsible section (closed by `+++` on its own line), while raw HTML is stored verbatim
-and shows as literal text. The `leo-guard-linear-issue-body` hook denies a new issue without the `+++ ... AGENTS`
-(or `AGENTI`) block, and denies `<details>`/`<summary>`. A top-level `#` heading is not accepted in its place.
+and shows as literal text. A new issue needs the `+++ ... AGENTS`
+(or `AGENTI`) block, and `<details>`/`<summary>` are not allowed. A top-level `#` heading is not accepted in its place.
 
 **Part 1 is written for a software engineer keeping an eye on the codebase**, not for a
 stakeholder. It answers: what new files appear and where, which EXISTING files change and how

@@ -11,7 +11,7 @@ description: Use when writing or reviewing user-facing copy, translation/glossar
 - **Labels and actions use imperative verbs.** Button CTAs start with a verb (Continue, Save, Cancel, Review). Field labels are nouns (Email address, Shipping date), not questions.
 
 ## Italian copy
-- **Curly apostrophe in Italian copy** (`leo-check-italian-apostrophe`): when the repo's `Copy language` is Italian, a straight apostrophe between letters in glossary/locale copy should be curly (`’`). Ignore if it is code or a comment. Active only when `Copy language` is `italian`, `it` or `italiano`.
+- **Curly apostrophe in Italian copy:** when the repo's `Copy language` is Italian, a straight apostrophe between letters in glossary/locale copy should be curly (`’`). Ignore if it is code or a comment. Active only when `Copy language` is `italian`, `it` or `italiano`.
 - **Tone-sensitive sentences stay local.** Empty states, tooltips, legal copy — these are written per-language, not shared across modules.
 
 ## Visual review
