@@ -18,7 +18,7 @@ Run the checks in order. A hit in section 1 or 2 decides the verdict. Report eve
 - A `HOLD` label: the deploy gate must be confirmed met, then the developer removes the label.
 - Merge preconditions no hook checks: a dirty PR worktree, a bound secret not confirmed set on the target stages, other open PRs touching the same files.
 - The PR is a draft. When `CI skips drafts` is yes it has no check results: `STOP: draft -> mark ready to run CI`, with the developer's agreement.
-- Evidence missing from the PR body: screenshots a UI diff owes (per `UI PR screenshot policy`) or a body that says "pending" or "on request"; a sent-to-inbox check for an email diff; the walk result for a journey feature, or a walk with a broken row or an unwalked row on a payment, sign-up or redeem path. An umbrella PR owes the evidence of all its sub-PRs.
+- Evidence missing from the PR body: screenshots a UI diff owes (per `UI PR screenshot policy`) or a body that says "pending" or "on request"; a sent-to-inbox check for an email diff; the `Journey walk:` line of `leo-qa-journey-walk` for a journey feature, or a walk with a broken row or an unwalked row on a payment, sign-up or redeem path. An umbrella PR owes the evidence of all its sub-PRs.
 - A diff that changes a response shape or adds a route with no release-order line in the body, or a line saying the web needs a backend not yet deployed on the target.
 - No tracker issue key in the PR title or branch when `Tracker` is set: ask which issue it belongs to.
 - A title, body or branch that names a parent or series key plus child keys. Name only the issue this PR closes.
