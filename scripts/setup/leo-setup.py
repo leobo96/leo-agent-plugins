@@ -161,13 +161,16 @@ def find_repo_root() -> Path:
     return ROOT
 
 
-def find_claude_md(root: Path) -> Path | None:
-    """CLAUDE.md or .claude/CLAUDE.md, else None."""
-    for name in ("CLAUDE.md", ".claude/CLAUDE.md"):
+def find_instructions_file(root: Path) -> Path | None:
+    """AGENTS.md, else CLAUDE.md, else .claude/CLAUDE.md, else None."""
+    for name in ("AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md"):
         p = root / name
         if p.is_file():
             return p
     return None
+
+
+find_claude_md = find_instructions_file
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -780,13 +783,14 @@ def scan_repo(root: Path) -> dict[str, Any]:
     return {
         "root": str(root),
         "claudeMd": str(claude_md) if claude_md else None,
+        "instructionsFile": str(claude_md) if claude_md else None,
         "complete": not undefined_keys(vocab, existing),
         "undefinedKeys": undefined_keys(vocab, existing),
         "packageManager": detect_package_manager(root),
         "keys": [
             {"name": key.name, "concept": key.concept, "example": key.example,
              "value": existing.get(key.name, ""), "defined": bool(existing.get(key.name)),
-             "home": "CLAUDE.md" if key.name in in_md else ("repo-values.json" if key.name in in_file else None)}
+             "home": claude_md.name if claude_md and key.name in in_md else ("repo-values.json" if key.name in in_file else None)}
             for key in vocab
         ],
         "missingPrereqs": [
@@ -837,7 +841,7 @@ def apply_setup(root: Path, sets: dict[str, str], installs: list[str], ignores: 
         "keysChanged": sorted(routed["claudeMd"] + routed["repoValues"]),
         "writtenTo": routed,
         "keysOutsideVocabulary": sorted(name for name in sets if name not in vocabulary),
-        "claudeMdDiff": "".join(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), "CLAUDE.md", "CLAUDE.md")),
+        "claudeMdDiff": "".join(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), claude_md.name, claude_md.name)),
     }
     if missing and not dry_run:
         result["error"] = f"{len(missing)} vocabulary key(s) have no value; setup requires all of them. Nothing was written."
