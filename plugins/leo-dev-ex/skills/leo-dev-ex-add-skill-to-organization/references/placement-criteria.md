@@ -14,4 +14,4 @@ Score each skill on these, in order. Cite the evidence (a line from the skill) f
 
 Conflict triggers: two plugins within one criterion of each other; lane and actor disagree; the skill has two distinct jobs (propose a split).
 
-Misfit triggers: vendored third-party skill; product names in a generic skill; `name` differs from the folder; description lacks `Use when`.
+Vendoring triggers (third-party skill): foreign author or license; `name` differs from the folder; description lacks `Use when`; product names in a generic skill. Decide fold vs new skill: fold when an existing skill in the home plugin already covers the topic (the third-party content becomes a `references/` doc, concepts not product names, per `leo-constitution-repo-concepts`); otherwise a new skill renamed to the convention. Both options go to AskUserQuestion when close.
