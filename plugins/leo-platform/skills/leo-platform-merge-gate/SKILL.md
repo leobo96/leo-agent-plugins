@@ -34,4 +34,3 @@ Also: checks 12/12 green on abc1234; state CLEAN
 ```
 A `STOP` line names the blocker and the next action: `STOP: checks 11/12 (e2e-ui red) -> fix the failure`. An `AUTO-MERGE` line lists the facts that allowed it, then continue with `references/merge-steps.md`.
 
-Adapted from the SFIAMMER `merge-gate` skill (Plannix team plugin), generalized to the repo's vocabulary keys.
