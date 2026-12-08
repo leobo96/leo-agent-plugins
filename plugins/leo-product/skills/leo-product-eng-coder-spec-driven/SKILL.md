@@ -30,7 +30,7 @@ Read `references/checks.md` before working on this topic.
 Read `references/ui-specs.md` before working on this topic.
 
 ## Git
-- **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch (Orchestrator keys).
+- **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch (vocabulary keys).
 - When committing: stage explicit paths only (`leo-platform-git-flow-release` § Git safety), end each message with the attribution line the brief gives. see `references/coder-execution.md` for post-commit verification.
 - **Tests are advisory.** Never hold back a commit or ask before a push because UI specs have not run. Failures CI finds after the push are fixed in a second pass (`leo-product-eng-ci-failure-fixer`).
 

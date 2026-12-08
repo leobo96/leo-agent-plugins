@@ -17,7 +17,7 @@ This file is the policy: what must be true when the run ends. The mechanics live
 - **Fix only new failures.** A failure that is already red on the base branch is known: report its count, do not fix it here.
 - **Verification is CI-only.** Never run anything on the forbidden-runs list in `leo-product-eng-coder-spec-driven` -> Checks, and never a local production build or a long local suite to reproduce a CI failure (a full local build once orphaned turbopack workers and ballooned to 25 GB RAM). Push and read CI back instead.
 - **Locally allowed, one after another, in the foreground, under a strict `timeout`:**
-  - the failing test file, through the Orchestrator section's `Related-test command` narrowed to that file (e.g. `pnpm -C <package dir> exec vitest run <file>`)
+  - the failing test file, through the repo's `Related-test command` narrowed to that file (e.g. `pnpm -C <package dir> exec vitest run <file>`)
   - the package type check (`Typecheck command`), filtered to the package (never the unfiltered root check)
 - **Failing UI specs are not rerun by the fix-ci subagents or the coordinator.** They report "rerun proposed: <specs or context>"; the orchestrator may run it only through its consented proposal (`leo-qa-test-architecture-rules` -> E2E runs). A local run on a dev server cannot prove a fix for a failure that only appears on the deployed build; say so, and let CI be the check.
 

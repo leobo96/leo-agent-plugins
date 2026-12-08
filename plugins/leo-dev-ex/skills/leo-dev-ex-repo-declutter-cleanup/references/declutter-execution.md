@@ -10,7 +10,7 @@ see `references/prune-landed-branches.md`. Stale/held rows are reported, never d
 
 One message, ≤3 Sonnet scouts, strict output contracts, OPEN_QUESTIONS instead of questions:
 
-- **Dead code:** the repo's Dead-code command (Orchestrator key; e.g. `pnpm knip` + `pnpm sherif`); grep each hit in every source root, handler/entry-point strings and workflows. Bucket SAFE / SUSPECT.
+- **Dead code:** the repo's Dead-code command (vocabulary key; e.g. `pnpm knip` + `pnpm sherif`); grep each hit in every source root, handler/entry-point strings and workflows. Bucket SAFE / SUSPECT.
 - **Comments:**
   ```bash
   node <skill dir>/scripts/scan-comments.mjs <repo> <scratchpad>/comments.txt

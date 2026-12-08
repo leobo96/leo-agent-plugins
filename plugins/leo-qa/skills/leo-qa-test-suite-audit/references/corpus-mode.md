@@ -8,7 +8,7 @@ The outcome of a full pass:
 - **Run contexts regrouped** for runtime and cache.
 - **An audit artifact** that shows every layer with its tests, scores and the reason for each lost point.
 
-Repo values (spec root, context manifest, context command, timeouts module, critical tag) come from the repo's `## Orchestrator` E2E values.
+Repo values (spec root, context manifest, context command, timeouts module, critical tag) come from the repo's E2E values.
 
 Related rules, not restated here:
 - `leo-qa-test-architecture-rules`: E2E runs, plus the two context-run rules above it.

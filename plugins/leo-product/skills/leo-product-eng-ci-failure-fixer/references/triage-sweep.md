@@ -2,7 +2,7 @@
 
 Run it only when the user named no single target.
 
-Unless the user named one target (a PR number, a run URL, one branch, or one SHA), open with a triage list of the base branch and, when set, the integration branch (from the Orchestrator section), then fix every independent new failure without asking which to tackle.
+Unless the user named one target (a PR number, a run URL, one branch, or one SHA), open with a triage list of the base branch and, when set, the integration branch (from the repo's vocabulary), then fix every independent new failure without asking which to tackle.
 
 ```bash
 for BR in <base branch> <integration branch, if set>; do

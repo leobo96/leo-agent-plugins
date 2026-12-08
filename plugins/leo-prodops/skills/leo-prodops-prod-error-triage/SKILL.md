@@ -10,7 +10,7 @@ see `references/triage-sentry-prod-execution.md`.
 
 Input = `$ARGUMENTS` if given, else the findings already in this conversation (e.g. an error-monitoring triage output, an audit, a review). If there are none, list the unresolved error-monitoring issues of every `Prod environments` entry (`references/triage-errors.md`, prod scope; non-prod is `leo-prodops-nonprod-error-triage`) for the last 30 days and use those. **Read-only until the user approves** — no branch, worktree, PR, or code.
 
-Umbrella rule: multi-PR work that deploys independently gets one umbrella PR into the Base branch plus sub-PRs. "Ship" on a sub-PR = squash it into the umbrella, with no back-port (when the Orchestrator section sets an Integration branch). PRs that must deploy in order get `HOLD` and target the Base branch directly.
+Umbrella rule: multi-PR work that deploys independently gets one umbrella PR into the Base branch plus sub-PRs. "Ship" on a sub-PR = squash it into the umbrella, with no back-port (when the repo's vocabulary sets an Integration branch). PRs that must deploy in order get `HOLD` and target the Base branch directly.
 
 ## Steps
 

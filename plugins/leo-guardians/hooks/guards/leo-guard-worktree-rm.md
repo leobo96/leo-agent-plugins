@@ -19,7 +19,7 @@ rm -rf /path/to/worktrees/x &      # allowed (background)
 `plugins/leo-guardians/hooks/guards/leo-guard-worktree-rm.sh`
 
 ## Repo values
-None — reads no `## Orchestrator` keys.
+None — reads no vocabulary keys.
 
 ## Related
 - `plugins/leo-guardians/hooks/hooks.json` — hook registration

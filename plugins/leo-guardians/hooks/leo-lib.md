@@ -1,6 +1,6 @@
 # `leo-lib.sh`
 
-Shared library sourced by every guardian hook script. Reads repo values from CLAUDE.md's `## Orchestrator` section so hooks carry no repo names — branches, tracker keys, hosts, package manager, and typecheck command all come from the repo or inert fallbacks.
+Shared library sourced by every guardian hook script. Reads repo values from CLAUDE.md's `## Orchestrator` section, then `.claude/repo-values.json`, so hooks carry no repo names — branches, tracker keys, hosts, package manager, and typecheck command all come from the repo or inert fallbacks.
 
 Fires on nothing directly; sourced by:
 - `leo-guard-worktree-rm.sh` (via `leo_skip_vendored_dup`)
@@ -10,7 +10,7 @@ Fires on nothing directly; sourced by:
 
 - `leo_claude_md <root>` — paths of `CLAUDE.md` / `.claude/CLAUDE.md` under a root
 - `leo_root` — git toplevel of cwd, else `$CLAUDE_PROJECT_DIR` / `$PWD`
-- `leo_repo_value <Key> [root]` — value of `- **Key:** value` under `## Orchestrator` (trailing `(note)` ignored)
+- `leo_repo_value <Key> [root]` — value of `- **Key:** value` under `## Orchestrator`, else the key in `.claude/repo-values.json` (trailing `(note)` ignored)
 - `leo_repo_token <Key> [root]` — first backticked token of the value, else its first word
 - `leo_repo_command <Key> [root]` — first backticked token, else whole value (commands have spaces)
 - `leo_repo_list <Key> [root]` — every backticked token of the value, one per line
@@ -25,7 +25,7 @@ Fires on nothing directly; sourced by:
 - `leo_typecheck_cmd [root]` — Typecheck command key, else `<pkg_mgr> run check` from root `check` script
 - `leo_skip_vendored_dup "$0"` — steps aside when the repo vendors the same hooks and the plugin is enabled in personal settings (avoids double-firing)
 
-## Repo values (from `## Orchestrator` in CLAUDE.md)
+## Repo values (CLAUDE.md `## Orchestrator`, then `.claude/repo-values.json`)
 
 Base branch, Integration branch, Release branch, Tracker, Tracker key, Human-only statuses, Error monitoring, Analytics, Support inbox, Deploy host, Environments, Package manager, Typecheck command, Related-test command, Lint command, Dead-code command, Issue language, Copy language. An unset key means that category is not used here — hooks stay inert.
 

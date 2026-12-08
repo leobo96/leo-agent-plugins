@@ -6,11 +6,11 @@ Command mechanics behind the `leo-product-eng-pr-hygiene-gate` policy. `SKILL.md
 
 1. **Typecheck.** The repo's `Typecheck command`, all packages, from the root, never filtered. With `Typecheck policy` `pre-push hook`, skip it and say so.
 
-2. **Lint.** The repo's Lint command (Orchestrator key). If it autofixes (e.g. `pnpm lint`), run its check-only form instead (e.g. `pnpm exec biome check .`) so nothing is rewritten.
+2. **Lint.** The repo's Lint command (vocabulary key). If it autofixes (e.g. `pnpm lint`), run its check-only form instead (e.g. `pnpm exec biome check .`) so nothing is rewritten.
 
-3. **Dead-code.** The repo's Dead-code command (Orchestrator key; e.g. `pnpm knip` and `pnpm sherif`, one step each).
+3. **Dead-code.** The repo's Dead-code command (vocabulary key; e.g. `pnpm knip` and `pnpm sherif`, one step each).
 
-4. **Git state.** `git status --porcelain` (dirty?). Current branch vs `origin/<branch>`. Base is the repo's `Base branch` (Orchestrator key).
+4. **Git state.** `git status --porcelain` (dirty?). Current branch vs `origin/<branch>`. Base is the repo's `Base branch` (vocabulary key).
 
 ## PR body checks (when `$ARGUMENTS` names a PR number or body file)
 Read `references/pr-body.md` and run the checks there, adding one row per check to the table. With `$ARGUMENTS` and nothing else asked, run only those checks.

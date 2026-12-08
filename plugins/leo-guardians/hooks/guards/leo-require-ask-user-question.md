@@ -13,7 +13,7 @@ Inspects the conversation transcript. If the last assistant message ended on a q
 - Turns where `stop_hook_active` is `true`
 
 ## Repo values
-None — reads no `## Orchestrator` keys.
+None — reads no vocabulary keys.
 
 ## Where it lives
 `plugins/leo-guardians/hooks/guards/leo-require-ask-user-question.sh`

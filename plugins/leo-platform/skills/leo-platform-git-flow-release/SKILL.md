@@ -6,14 +6,14 @@ description: Use when committing, branching, rebasing, force-pushing, opening or
 # Git and release workflow
 
 ## Fallback flow (by roles)
-This flow applies unless the repo's CLAUDE.md specifies its own flow, or the user has a personal preference for the base (saved memory or personal CLAUDE.md), which wins. It is described by three roles, named by the `## Orchestrator` section of the repo's CLAUDE.md (`- **Key:** value` lines):
+This flow applies unless the repo's CLAUDE.md specifies its own flow, or the user has a personal preference for the base (saved memory or personal CLAUDE.md), which wins. It is described by three roles, named by the repo's vocabulary (`- **Key:** value` lines):
 - **Base branch:** where feature PRs land (the PR target).
 - **Integration branch (optional):** a long-lived branch that must receive every base-branch merge.
 - **Release branch (optional):** where production ships from.
 
 The concepts and keys the git-flow skills read (`leo-branch-promotion-pr`, `leo-platform-backport`, `leo-prodops-hotfix`, `leo-platform-ship`, `leo-product-eng-preflight-checks`) are defined in `leo-constitution-repo-concepts`.
 
-If `Base branch` has no value, ask the user once via AskUserQuestion and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the Orchestrator section sets it, and are skipped otherwise.
+If `Base branch` has no value, ask the user once via AskUserQuestion and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
 
 ## Branch and release flow
 Read `references/branches-and-merges.md` before working on this topic.

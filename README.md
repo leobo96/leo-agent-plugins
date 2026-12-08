@@ -19,7 +19,7 @@ A local-path marketplace serves the working tree, so uncommitted edits go live; 
 - [Contributing](CONTRIBUTING.md): how to work in this repo (add a skill, change a rule, rename, release)
 - [Layout and layers](docs/raw_sources/layout.md): what lives where (hooks, skills, agents, lint, prerequisites, tests)
 - [Skills and agents](docs/raw_sources/skills.md)
-- [Repo values (`## Orchestrator` keys)](docs/raw_sources/repo-values.md)
+- [Repo values (the vocabulary keys)](docs/raw_sources/repo-values.md)
 - [Settings installer](docs/raw_sources/settings.md)
 - [Companions and prerequisites](docs/raw_sources/companions.md)
 - [Authoring skills](docs/raw_sources/contributing/skill-skeletons.md) and [rule to enforcer map](docs/raw_sources/enforcement.md): see both before adding a rule, hook or skill

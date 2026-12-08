@@ -1,4 +1,4 @@
-Wipe stage `$ARGUMENTS` down to zero resources (no default: always name the stage). Keys come from the repo's `## Orchestrator` section (`leo-constitution-repo-concepts`): `Infra directory` (where SST commands run), `Cloud region`, `Cloud account check`. Never wipe a shared or production stage. "Full sweep" means
+Wipe stage `$ARGUMENTS` down to zero resources (no default: always name the stage). Keys come from the repo's vocabulary (`leo-constitution-repo-concepts`): `Infra directory` (where SST commands run), `Cloud region`, `Cloud account check`. Never wipe a shared or production stage. "Full sweep" means
 every stack AND every resource left behind by a `retain` removal policy or orphaned from
 a stack — not just what `sst remove` tears down.
 

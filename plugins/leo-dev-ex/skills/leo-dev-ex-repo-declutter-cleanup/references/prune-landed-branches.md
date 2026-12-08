@@ -28,7 +28,7 @@ may exist nowhere else. Only a positive landed proof authorizes deletion.
 
 - Absolute paths everywhere (`git -C <repo>`, where `<repo>` is the primary checkout root from `git worktree list`). Bash cwd
   reverts between calls — never trust an earlier `cd`.
-- **Never delete the long-lived branches** (the Orchestrator section's `Base branch`, `Integration branch` and `Release branch`, where set) — skip them without comment.
+- **Never delete the long-lived branches** (the repo's `Base branch`, `Integration branch` and `Release branch`, where set) — skip them without comment.
 - **Never delete a branch checked out in a worktree** — worktree first, branch second.
 - **Dirty worktree → HOLD**, always. Report it; never `--force` past uncommitted work
   on the audit's own initiative. Exception: deletions of tracked files that are all

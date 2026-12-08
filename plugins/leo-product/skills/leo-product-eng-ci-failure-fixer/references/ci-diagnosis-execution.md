@@ -17,7 +17,7 @@ skill's file path when the skill loads, Hermes reports the skill directory in th
    uses the check-runs API, which sees the runs at once.
 2. When the runs finish, read the pushed commit's results with `gh run view <id>
    --log-failed`; compare them to the base branch's latest run by hand (default: the
-   Orchestrator section's `Base branch`, or its `Integration branch` for a commit there).
+   the repo's `Base branch`, or its `Integration branch` for a commit there).
 3. For every failed job (UI specs, lint, types, units, bundle, API regression), list the
    failing check runs and compare against that base run.
 4. Fix only the new failures, with the steps below.

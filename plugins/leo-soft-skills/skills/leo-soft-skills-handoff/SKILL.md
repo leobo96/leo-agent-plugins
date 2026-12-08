@@ -22,7 +22,7 @@ In this order:
 5. **How to verify** — the commands or checks that confirm the current state, so they need not trust the note.
 6. **Gotchas** — traps hit during the session that they would otherwise repeat.
 
-Write for a colleague, not an agent: plain language, no skill names, no tool names. Use the language the conversation was held in with the team (the `Issue language` from the Orchestrator section, when set, for team-facing text) unless told otherwise.
+Write for a colleague, not an agent: plain language, no skill names, no tool names. Use the language the conversation was held in with the team (the `Issue language` from the repo's vocabulary, when set, for team-facing text) unless told otherwise.
 
 Redact API keys, tokens, passwords and personal data (emails, phone numbers). Say what was deliberately left out.
 

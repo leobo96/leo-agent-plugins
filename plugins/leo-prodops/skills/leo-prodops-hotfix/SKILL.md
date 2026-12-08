@@ -5,7 +5,7 @@ description: Use when a fix must reach production without waiting for the next i
 
 # Hotfix straight to the base branch
 
-Roles come from the repo's `## Orchestrator` section (`leo-constitution-repo-concepts`): `<base>` is `Base branch`, `<integ>` is `Integration branch`, `<release>` is `Release branch` when set. `$ARGUMENTS` is the issue keys or a short description. Use only when the developer says hotfix, base or prod; otherwise PRs go the normal route.
+Roles come from the repo's vocabulary (`leo-constitution-repo-concepts`): `<base>` is `Base branch`, `<integ>` is `Integration branch`, `<release>` is `Release branch` when set. `$ARGUMENTS` is the issue keys or a short description. Use only when the developer says hotfix, base or prod; otherwise PRs go the normal route.
 
 ## 1. Scope the divergence first
 

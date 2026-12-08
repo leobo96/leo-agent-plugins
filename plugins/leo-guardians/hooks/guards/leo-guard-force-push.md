@@ -1,6 +1,6 @@
 # `leo-guard-force-push.sh`
 
-Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys from `## Orchestrator`, plus `main`/`master`) and `--no-verify` (or `commit -n`) on commit/push, since `--no-verify` skips the pre-push type-check hook.
+Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys from the repo's vocabulary, plus `main`/`master`) and `--no-verify` (or `commit -n`) on commit/push, since `--no-verify` skips the pre-push type-check hook.
 
 Fires on `PreToolUse` (Bash matcher). Registered in `hooks/hooks.json`.
 
@@ -18,7 +18,7 @@ Fires on `PreToolUse` (Bash matcher). Registered in `hooks/hooks.json`.
 - `git push -n` (dry-run)
 
 ## Repo values
-- `Base branch`, `Integration branch`, `Release branch` — read from `## Orchestrator` in CLAUDE.md (via `plugins/leo-guardians/hooks/leo-lib.sh`)
+- `Base branch`, `Integration branch`, `Release branch` — read from the repo's vocabulary (CLAUDE.md `## Orchestrator`, then `.claude/repo-values.json`) (via `plugins/leo-guardians/hooks/leo-lib.sh`)
 - Falls back to `main|master` plus static `staging|dev|develop` when unset
 
 ## Where it lives

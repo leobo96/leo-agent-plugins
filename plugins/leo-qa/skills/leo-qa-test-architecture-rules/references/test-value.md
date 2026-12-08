@@ -1,6 +1,6 @@
 # Test value
 
-A test earns its CI minutes and upkeep only if its red catches a regression nobody would otherwise see. It follows refactors, protects a user outcome, and is never edited just to turn green. Repo values come from the repo's `## Orchestrator` section.
+A test earns its CI minutes and upkeep only if its red catches a regression nobody would otherwise see. It follows refactors, protects a user outcome, and is never edited just to turn green. Repo values come from the repo's vocabulary.
 
 1. **Classify a red before touching it:** regression, outdated, flaky or unclear, with evidence; the class goes in the commit (`Test-red: outdated by #123, note separator`). About half of reds are outdated tests and one in five is a real regression; an unclassified fix hides the regression.
 2. **Regression: fix the product, leave the test.** If the test must change with the product, the commit says so.

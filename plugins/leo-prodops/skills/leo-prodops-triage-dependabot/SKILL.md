@@ -10,7 +10,7 @@ see `references/triage-dependabot-execution.md`.
 
 Print one verdict per open Dependabot PR. `$ARGUMENTS` = PR numbers, or empty for all. **Report-only:** never merge, approve, close, rebase, push or post `@dependabot` comments. Each row ends with ONE suggested command, printed and not run.
 
-Values: the repo's `## Orchestrator` keys (`leo-constitution-repo-concepts`): `Base branch`, `Integration branch` (Dependabot may target it; use it as `<target>` when set, else the Base branch), `Package manager`. The repo slug comes from `gh repo view --json nameWithOwner`.
+Values: the repo's vocabulary keys (`leo-constitution-repo-concepts`): `Base branch`, `Integration branch` (Dependabot may target it; use it as `<target>` when set, else the Base branch), `Package manager`. The repo slug comes from `gh repo view --json nameWithOwner`.
 
 ## Guard rails
 

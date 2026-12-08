@@ -12,7 +12,7 @@ Prints `PR #<n> <head> <- <base> (ahead=N, behind=N)` for every open PR whose ba
 
 ## Step 1 — Rebase the LOWEST branch first
 
-The one based on the base or integration branch from the Orchestrator section.
+The one based on the base or integration branch from the repo's vocabulary.
 
 ## Step 2 — Rebase every branch stacked on it
 
