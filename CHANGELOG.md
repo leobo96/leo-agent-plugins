@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased: prerequisites moved into leo-guardians
-`scripts/setup/prereqs/` and `leo-prereqs.py` moved to `plugins/leo-guardians/prereqs/` and `plugins/leo-guardians/hooks/leo-prereqs.py`, so the session and gate hooks run from an installed copy of the plugin. The vocabulary warning still reads the concept table from a sibling `leo-constitution` plugin and stays silent when it is absent. `leo-setup.py` and both `leo-install.py` copies, the tests and the docs follow the new paths.
+`scripts/setup/prereqs/` and `leo-prereqs.py` moved to `plugins/leo-guardians/prereqs/` and `plugins/leo-guardians/hooks/leo-prereqs.py`, so the session and gate hooks run from an installed copy of the plugin. The vocabulary warning finds the concept table in a sibling `leo-constitution` plugin (repo checkout or the plugin cache) and stays silent when it is absent. `leo-setup.py` and both `leo-install.py` copies, the tests and the docs follow the new paths.
 
 ## Unreleased: ts-core and dev-servers hooks dropped
 `leo-check-ts-core` (grep heuristics the linter does better; cast, `undefined` and naming rules belong in Biome) and `leo-report-dev-servers` (report-only noise on every Stop; the `leo-soft-skills-dev-servers` skill covers it) are removed from `leo-guardians`. The other four ported guards stay.

@@ -142,8 +142,12 @@ def repo_defines_key(key):
 
 def vocabulary_keys():
     """Keys of the concept table, in table order; empty when the table is not found."""
-    pattern = os.path.join(REPO_ROOT, "plugins", "*", "skills", "leo-constitution-repo-concepts", "references", "concepts.md")
-    tables = glob.glob(pattern)
+    tail = os.path.join("skills", "leo-constitution-repo-concepts", "references", "concepts.md")
+    tables = (
+        glob.glob(os.path.join(REPO_ROOT, "plugins", "*", tail))
+        or glob.glob(os.path.join(os.path.dirname(os.path.dirname(PLUGIN)), "leo-constitution", "*", tail))
+        or glob.glob(os.path.join(os.path.dirname(PLUGIN), "leo-constitution", tail))
+    )
     if not tables:
         return []
     keys = []
