@@ -1,0 +1,6 @@
+language js
+
+// STAGE-derived values go in sst-config (static-config.ts / table-config.ts); scope this rule to infra/stacks via biome overrides.
+or { `process.env.SST_STAGE === $value`, `process.env.SST_STAGE !== $value` } as $check where {
+  register_diagnostic(span = $check, message = "[leo] No process.env.SST_STAGE comparison in a stack file; STAGE-derived values go in sst-config (static-config.ts / table-config.ts).", severity = "error")
+}

@@ -1,0 +1,7 @@
+language js
+
+// Migration vocabulary lives in the parallel <name>.sanitizer.ts; scope this rule to *.dao.ts, *.serializer.ts and *.model.ts via biome overrides.
+or { JsIdentifierBinding(), JsReferenceIdentifier(), JsName(), TsIdentifierBinding() } as $hit where {
+  $hit <: r"^(?:(?:Legacy|Deprecated)[A-Za-z0-9]\w*|LEGACY_[A-Za-z0-9]\w*)$",
+  register_diagnostic(span = $hit, message = "[leo] Legacy*/Deprecated*/LEGACY_* migration vocabulary belongs in the parallel <name>.sanitizer.ts, not in a .dao/.serializer/.model file; move it there and import it.", severity = "error")
+}

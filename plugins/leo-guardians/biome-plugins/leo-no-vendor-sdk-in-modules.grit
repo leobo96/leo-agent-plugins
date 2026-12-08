@@ -1,0 +1,6 @@
+language js
+
+JsModuleSource() as $source where {
+  $source <: r"^[\"'](?:stripe|resend|airtable|mixpanel|@anthropic-ai/sdk|svix)[\"']$",
+  register_diagnostic(span = $source, message = "[leo] A module or engine never imports a vendor SDK or its types: define a port in the module with domain types and map in `integrations/<vendor>/` (INTEGRATIONS_GUIDE.md).", severity = "warn")
+}

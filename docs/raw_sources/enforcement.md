@@ -15,6 +15,8 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-constitution.
 | `leo-no-bare-uuid-entity-id` | Entity ids carry a domain prefix: `prefix_${randomUUID()}`. | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
 | `leo-no-called-with-assertion` | Interaction assertion in a UI test; assert the visible result instead (scope this rule to UI test globs). Spies on boundary names (Slack, St | `../leo-qa/skills/leo-qa-test-architecture-rules/SKILL.md` |
 | `leo-no-camelcase-numeric-constant` | Exported numeric constants are SCREAMING_SNAKE_CASE (`MAX_RETRIES`). | `../leo-product/skills/leo-product-eng-typescript-rules/SKILL.md` |
+| `leo-no-card-secondary` | Card feedback="secondary" is the page grey: it hides a subtle panel inside it and blends into the page. Use the default paper card; group in | lint-only |
+| `leo-no-command-execute-payload` | A command's execute returns void or an object with a status field, never a payload; if it reads or derives, make it a query handler with a d | lint-only |
 | `leo-no-console-log-warn` | No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope  | `../leo-product/skills/leo-product-eng-serverless-backend/SKILL.md` |
 | `leo-no-declare-then-assign-constructor` | Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`). | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `leo-no-destructure-input` | Don't destructure the input parameter; read input.field so each field names the object it comes from. | `../leo-product/skills/leo-product-eng-typescript-rules/SKILL.md` |
@@ -25,10 +27,12 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-constitution.
 | `leo-no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/cqrs-and-fcis.md` |
 | `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../leo-product/skills/leo-product-eng-storybook-rules/SKILL.md` |
 | `leo-no-fields-update` | No useFieldArray fields.update(); it remounts the row. Use setValue on the item path. | lint-only |
+| `leo-no-handler-construction-in-route` | A route never builds a handler, service or repository inline; resolve it from the DependencyRegistry (registry.get) so wiring stays in one p | lint-only |
 | `leo-no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `leo-no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `leo-no-hex-color-literal` | Hex color literal; use a design token (exempt the token file via biome overrides). | `../leo-product/skills/leo-product-eng-react-component-rules/references/design-tokens-and-layout.md` |
 | `leo-no-inline-query-key` | Inline queryKey array; build keys in the feature's query-key factory (exempt *.qk.* via biome overrides). | lint-only |
+| `leo-no-legacy-vocab-in-persistence-file` | Legacy*/Deprecated*/LEGACY_* migration vocabulary belongs in the parallel <name>.sanitizer.ts, not in a .dao/.serializer/.model file; move i | lint-only |
 | `leo-no-link-onclick-without-href` | Link with onClick and no href is a button; use Button, or give Link an href. | lint-only |
 | `leo-no-list-by-method` | No list_by_x methods; filter through list options (a filter expression), or justify the extra method in one line. | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/repositories.md` |
 | `leo-no-literal-motion-duration` | Literal motion duration; use the motion duration tokens. | `../leo-product/skills/leo-product-eng-react-component-rules/SKILL.md` |
@@ -52,6 +56,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-constitution.
 | `leo-no-sentry-capture` | No Sentry.capture* in app code; report through the Logger port (the Logger adapter file itself is exempt). | `../leo-product/skills/leo-product-eng-serverless-backend/SKILL.md` |
 | `leo-no-silent-pass-catch` | Silent-pass guard: .catch(() => false/true/undefined) swallows the failure; assert the state instead. | `../leo-qa/skills/leo-qa-test-architecture-rules/SKILL.md` |
 | `leo-no-single-letter-identifier` | No single-letter names (`_` is allowed); name the value for what it is. | `../leo-product/skills/leo-product-eng-typescript-rules/SKILL.md` |
+| `leo-no-sst-stage-branching-in-stack` | No process.env.SST_STAGE comparison in a stack file; STAGE-derived values go in sst-config (static-config.ts / table-config.ts). | lint-only |
 | `leo-no-state-reexposing-getter` | Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field i | `../leo-product/skills/leo-product-eng-ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
 | `leo-no-static-async-method` | Candidate: static async method; prefer an injected instance method. | lint-only |
 | `leo-no-svg-import` | No ad hoc .svg imports; use the project's icon set. | `../leo-product/skills/leo-product-eng-react-component-rules/references/components.md` |
@@ -60,6 +65,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-constitution.
 | `leo-no-testing-library-render` | No new jsdom render tests: extract the pure logic, or cover the behavior in the UI suite. | `../leo-qa/skills/leo-qa-test-architecture-rules/SKILL.md` |
 | `leo-no-undefined-assignment` | Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }). | `../leo-product/skills/leo-product-eng-typescript-rules/SKILL.md` |
 | `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `../leo-qa/skills/leo-qa-test-architecture-rules/references/mocks-and-seams.md` |
+| `leo-no-vendor-sdk-in-modules` | A module or engine never imports a vendor SDK or its types: define a port in the module with domain types and map in `integrations/<vendor>/ | lint-only |
 | `leo-no-wait-for-timeout` | Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g | `../leo-qa/skills/leo-qa-test-architecture-rules/references/layers-and-e2e.md` |
 | `leo-prefer-array-methods` | Imperative loop or forEach; prefer array methods (reduce/filter/map/flatMap/some/every/find, Object.entries for objects). for...of is for aw | `../leo-product/skills/leo-product-eng-typescript-rules/SKILL.md` |
 

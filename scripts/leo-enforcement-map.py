@@ -83,6 +83,12 @@ HOOKS = {
 }
 # not stated in any skill on purpose; shown as lint-only or hook-only
 NO_SOURCE = {
+    'leo-no-card-secondary',
+    'leo-no-command-execute-payload',
+    'leo-no-handler-construction-in-route',
+    'leo-no-legacy-vocab-in-persistence-file',
+    'leo-no-sst-stage-branching-in-stack',
+    'leo-no-vendor-sdk-in-modules',
     'leo-no-fields-update',
     'leo-no-static-async-method',
     'leo-guard-lockfiles.sh',

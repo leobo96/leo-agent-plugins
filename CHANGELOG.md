@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: six Grit rules move into leo-guardians
+`leo-no-vendor-sdk-in-modules`, `leo-no-sst-stage-branching-in-stack`, `leo-no-legacy-vocab-in-persistence-file`, `leo-no-handler-construction-in-route`, `leo-no-command-execute-payload` and `leo-no-card-secondary` now live in `plugins/leo-guardians/biome-plugins/` with bad and good fixtures (tier 2, path-scoped, not registered). `leo-no-owned-table-in-host` stays in the Plannix repo because it names wealth-es tables.
+
 ## 0.3.1: feature map carries domain terms
 `leo-soft-skills-feature-map` entries gain a **Terms** field (at most 5 `term: meaning` lines) and an update rule: a renamed or new domain word updates its entry in the same PR. Replaces a separate glossary skill. Idea from Pocock's skills.
 

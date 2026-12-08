@@ -1,0 +1,10 @@
+language js
+
+or { JsxOpeningElement(name = JsxReferenceIdentifier() as $tag, attributes = $attributes), JsxSelfClosingElement(name = JsxReferenceIdentifier() as $tag, attributes = $attributes) } where {
+  $tag <: r"^Card$",
+  $attributes <: contains JsxAttribute(name = JsxName() as $name, initializer = $init) as $attribute where {
+    $name <: `feedback`,
+    $init <: contains r".*[\"']secondary[\"'].*"
+  },
+  register_diagnostic(span = $attribute, message = "[leo] Card feedback=\"secondary\" is the page grey: it hides a subtle panel inside it and blends into the page. Use the default paper card; group inside it with tone=\"subtle\".", severity = "error")
+}

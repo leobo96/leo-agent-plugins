@@ -1,0 +1,7 @@
+language js
+
+// A route is thin glue: it resolves handlers and composed views from the registry. Scope to *.routes.ts via biome overrides; routes that cannot reach the registry are excluded by path.
+`new $class($...)` as $construction where {
+  $class <: r"^[A-Z][A-Za-z]*(?:QueryHandler|CommandHandler|Service|Command|Repository|Repo)$",
+  register_diagnostic(span = $construction, message = "[leo] A route never builds a handler, service or repository inline; resolve it from the DependencyRegistry (registry.get) so wiring stays in one place.", severity = "error")
+}

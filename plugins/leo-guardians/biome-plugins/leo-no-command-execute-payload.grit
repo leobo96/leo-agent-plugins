@@ -1,0 +1,7 @@
+language js
+
+// A command never returns data (that is a query): execute resolves void or { status: "ok", command }. Scope to command handler files (*.ch.ts) via biome overrides.
+`async execute($...): Promise<$ret> { $... }` as $method where {
+  $ret <: not r"^(?:void|\{\s*status\b.*)$",
+  register_diagnostic(span = $method, message = "[leo] A command's execute returns void or an object with a status field, never a payload; if it reads or derives, make it a query handler with a dedicated POST route.", severity = "error")
+}
