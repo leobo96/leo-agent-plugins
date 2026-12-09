@@ -89,7 +89,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-dev-ex-monorepo-health-check` | leo-dev-ex | DevEx |
 | `leo-dev-ex-repo-declutter-cleanup` | leo-dev-ex | DevEx |
 | `leo-dev-ex-session-prompt-audit` | leo-dev-ex | DevEx |
-| `leo-router-manager-playbook` | leo-router | Soft skills |
+| `leo-shared-routing` | leo-shared | Soft skills |
 | `leo-router-manager-onboard` | leo-router | Soft skills |
 | `leo-shared-agent-behavior-rules` | leo-shared | Soft skills |
 | `leo-shared-engineer-roles` | leo-shared | Soft skills |
@@ -119,7 +119,7 @@ Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-
 - **Working style:** `leo-product-eng-coding-principles`, `leo-qa-debug-bug-fix-verification` (QA), `leo-shared-agent-behavior-rules`, `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-shared-engineer-roles`.
 - **Session:** capture learnings (see `leo-shared-agent-behavior-rules` for session reflection).
 - **Feature work:** `leo-product-design-ui-prototype-design` (after `leo-product-pm-idea-to-prd`, before `leo-product-pm-prd-to-tracker-work`).
-- **Orchestration and review:** `leo-router-manager-playbook` (long-form steps of the orchestrator agent), `leo-dev-ex-add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them).
+- **Orchestration and review:** `leo-shared-routing` (long-form steps of the orchestrator agent), `leo-dev-ex-add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them).
 - **Test corpus and strategy:** `leo-qa-test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
 - **Setup:** `scripts/setup/leo-setup.py` (vocabulary keys, prerequisites and plugins; a tool, not a plugin skill).
 - **Superpowers fallback:** `leo-shared-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).

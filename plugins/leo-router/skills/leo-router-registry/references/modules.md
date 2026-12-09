@@ -48,7 +48,6 @@ Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordina
 | skill | `leo-router-assign-issue` | when a set of issues or use-cases is owned by leo-router: size each one, decide which role one layer... |
 | skill | `leo-router-dependencies` | when you meet "the `<alias>` dependency" in the leo-router plugin and need the module and skill or... |
 | skill | `leo-router-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
-| skill | `leo-router-manager-playbook` | when the tech lead (`leo-router`) sizes a change (tier S, M, L), plans, routes or briefs coders, runs... |
 
 Depends on: `leo-shared`, `leo-dev-ex`, `leo-librarian`, `leo-platform`, `leo-prod-ops`, `leo-product`, `leo-qa`, `leo-security`, `leo-shared`
 
@@ -231,5 +230,6 @@ Soft skills that sit outside the role hierarchy and every agent can rely on: age
 | skill | `leo-shared-impersonate-role` | when a lead agent must carry a role's work itself instead of spawning it, when a brief says to act... |
 | skill | `leo-shared-whats-next` | when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs,... |
 | skill | `leo-shared-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
+| skill | `leo-shared-routing` | when a lead (the orchestrator or a team hub) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions. |
 
 Depends on: `leo-shared`

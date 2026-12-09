@@ -5,7 +5,7 @@ import subprocess, sys, os, re
 before, after = sys.argv[1], sys.argv[2]
 out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "arms")
 AGENT = "plugins/leo-router/agents/leo-router.md"
-REF = "plugins/leo-router/skills/leo-router-manager-playbook/references/%s.md"
+REF = "plugins/leo-shared/skills/leo-shared-routing/references/%s.md"
 def show(ref, path): return subprocess.run(["git", "show", f"{ref}:{path}"], check=True, capture_output=True, text=True).stdout
 for arm, ref in (("before", before), ("after", after)):
     body = re.sub(r"\A---\n.*?\n---\n+", "", show(ref, AGENT), flags=re.S)

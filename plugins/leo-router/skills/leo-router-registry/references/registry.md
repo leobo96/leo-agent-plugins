@@ -44,6 +44,8 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `registry` | knowledge | `leo-router` | `leo-router-registry` | required |
 | `repo-vocabulary` | knowledge | `leo-router` | `leo-router-repo-concepts` | required |
 | `role-playing` | knowledge | `leo-shared` | `leo-shared-impersonate-role` | optional |
+| `router` | capability | `leo-router` | - | optional |
+| `routing` | knowledge | `leo-shared` | `leo-shared-routing` | optional |
 | `satellite-app-handoff` | capability | `leo-platform` | - | optional |
 | `secure-coding` | knowledge | `leo-product` | `leo-product-eng-security-rules` | optional |
 | `security-assurance` | capability | `leo-security` | - | optional |
@@ -52,7 +54,6 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `shipping` | capability | `leo-platform` | - | optional |
 | `spec-driven-coding` | knowledge | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
 | `team-messaging` | knowledge | `leo-shared` | `leo-shared-write-team-messages` | optional |
-| `router` | capability | `leo-router` | - | optional |
 | `test-strategy` | knowledge | `leo-qa` | `leo-qa-test-architecture-rules` | optional |
 | `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | capability | `leo-prod-ops` | - | optional |

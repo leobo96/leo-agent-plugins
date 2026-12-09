@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-router-manager-playbook — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-shared-routing — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-router-manager-playbook"
+SKILL="leo-shared-routing"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

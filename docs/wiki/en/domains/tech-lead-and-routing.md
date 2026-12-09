@@ -48,6 +48,6 @@ Some repos have their own orchestrator rules. The leo-router-manager-onboard ski
 
 - `plugins/leo-router/agents/leo-router.md`: tiers, routing, budget and report
 - `plugins/leo-router/skills/leo-router-assign-issue/`: issue assignment
-- `plugins/leo-router/skills/leo-router-manager-playbook/references/`: one file per topic, from tiers to git, plus `registry.md`
+- `plugins/leo-shared/skills/leo-shared-routing/references/`: one file per topic, from tiers to git, plus `registry.md`
 - `plugins/leo-router/`: which plugin provides what
 - `scripts/setup/settings/leo-settings.template.json`: makes the tech lead the default agent

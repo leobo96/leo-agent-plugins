@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: leo-router-manager-playbook
+input_match: leo-shared-routing
 min: 1
 weight: 1
 ---

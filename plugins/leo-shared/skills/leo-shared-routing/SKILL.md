@@ -1,11 +1,11 @@
 ---
-name: leo-router-manager-playbook
-description: Use when the tech lead (`leo-router`) sizes a change (tier S, M, L), plans, routes or briefs coders, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the agents point to.
+name: leo-shared-routing
+description: Use when a lead (the orchestrator or a team hub) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the lead agents point to.
 ---
 
-# Orchestrator playbook
+# Routing method
 
-The tech lead agent keeps tiers, routing, the agent budget and the hard rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
+A lead agent (the orchestrator, or a team hub for its own roles) keeps its role-specific rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
 
 ## References
 
