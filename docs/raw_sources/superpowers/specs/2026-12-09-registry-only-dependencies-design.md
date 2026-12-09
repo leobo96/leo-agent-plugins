@@ -11,6 +11,7 @@ Dependency (what a plugin needs) is a separate question from control (who direct
 - One machine-readable table in `leo-composition-root` maps every alias to a plugin and a skill or agent.
 - Each plugin's dependencies skill has one required row, `registry`, and no other module.
 - Outside the registry, plugin text names no other plugin, skill or agent; it uses alias words.
+- The repo vocabulary (the concept keys such as `Base branch`) moves into `leo-composition-root`, so the one required alias, `repo-vocabulary`, resolves inside the registry plugin itself.
 - A test enforces both rules.
 
 ## Non-goals
@@ -23,7 +24,8 @@ Dependency (what a plugin needs) is a separate question from control (who direct
 
 ## Constraints (found in the repo)
 - 45 alias rows today, 27 distinct aliases, and no alias resolves to two different targets, so one global alias namespace works.
-- Constitution and soft-skills are reached through aliases (`repo-vocabulary`, `agent-conduct`, `workflow-fallbacks`, `handoff`, `role-playing`, `team-messaging`, `local-servers`); they stay required or optional as today.
+- Constitution and soft-skills are reached through aliases (`agent-conduct`, `workflow-fallbacks`, `handoff`, `role-playing`, `team-messaging`, `local-servers`); they stay required or optional as today. `repo-vocabulary` moves with the vocabulary into the registry plugin.
+- The vocabulary skill `leo-constitution-repo-concepts` (SKILL.md, `references/concepts.md`, `references/harness-mapping.md`, evals) is referenced by name in `scripts/setup/leo-setup.py`, `scripts/setup/leo-prereqs.py`, tests 24, 26 and 32, `tests/allowlist-claude-terms.txt`, `scripts/evals/cases.tsv`, the constitution's behavior-rules skill and docs. Plugins use only the alias.
 - `leo-admin` commands must name a concrete skill because a slash command needs a fixed target. They stay an explicit exception, listed in the registry.
 - Draft PR #160 merges `leo-admin-commands` and `leo-personal` into `leo-admin`. This work starts after it lands.
 - Test 33 and the star-layout tests assert the current shape and are rewritten, not deleted.
@@ -36,6 +38,7 @@ Dependency (what a plugin needs) is a separate question from control (who direct
 Chosen: A, because it is the only one with a single place to maintain and a test that can enforce the rule.
 
 ## Design
+0. **Vocabulary moves.** `git mv` the skill to `leo-composition-root` as `leo-composition-root-repo-concepts` (my call: skills carry their plugin's prefix). Its content is unchanged. The `repo-vocabulary` registry row targets it, required. The constitution loses the skill and keeps agent behavior rules, engineer roles and the stand-ins; it gets the same single `registry` row as every plugin.
 1. **Registry table.** `plugins/leo-composition-root/skills/leo-composition-root/references/registry.md`, columns `Alias | Kind | Target plugin | Target name | Need`. It holds the 27 aliases above plus a section for the `leo-admin` command exception. `modules.md` stays as the prose map.
 2. **Plugin dependencies skill.** Each of the 13 plugins keeps `<plugin>-dependencies` with one row: `registry | leo-composition-root | skill leo-composition-root | required`. The skill says: to resolve "the `<alias>` dependency", look it up in the registry. Need (optional or required) is read from the registry row.
 3. **Plugin text.** Replace direct plugin, skill and agent names with alias words ("the `coder` dependency"). Exact names stay only where the harness needs them (an agent's `skills:` preload, hooks, templates) and in the registry.
@@ -51,6 +54,9 @@ Chosen: A, because it is the only one with a single place to maintain and a test
 2. Registry table and composition-root changes, with the new test in report-only mode.
 3. Per-plugin migration, one PR per plugin or small batch: dependencies skill plus text, in the order soft-skills, constitution, roles, ctpo, dev-ex, admin.
 4. Turn the test on as a hard failure and remove the old star-layout assertions.
+
+## Calls I made
+- Skill renamed to `leo-composition-root-repo-concepts` rather than keeping its old name in a new plugin. Repos that name the old skill in their own CLAUDE.md need the new name; the setup scripts are updated, external repos are not.
 
 ## Left to the builder
 - Exact allowlist for harness-required names.
