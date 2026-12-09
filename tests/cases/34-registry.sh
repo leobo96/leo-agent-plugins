@@ -1,36 +1,50 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== registry"
 REG="$SRC/plugins/leo-composition-root/skills/leo-composition-root/references/registry.md"
-# prints one problem per line; empty output means the registry is complete and consistent
+# prints one problem per line; empty output means the registry and the Provides tables agree
 registry_problems() {
 python3 - "$SRC" <<'PY'
 import re,glob,os,sys
 src=sys.argv[1]; reg=src+'/plugins/leo-composition-root/skills/leo-composition-root/references/registry.md'
 if not os.path.isfile(reg): print("registry.md missing"); sys.exit()
+def target_ok(p,k,n):
+    base=f'{src}/plugins/{p}'
+    return (os.path.isdir(f'{base}/skills/{n}') or os.path.isdir(f'{base}/commands/{n}')) if k=='skill' else os.path.isfile(f'{base}/agents/{n}.md')
 rows={}
 for l in open(reg):
-    m=re.match(r'\| `([^`]+)` \| (skill|agent) \| `(leo-[^`]+)` \| `([^`]+)` \| (required|optional) \|',l)
+    m=re.match(r'\| `([^`]+)` \| (capability|knowledge) \| `(leo-[^`]+)` \| (`[^`]+`|-) \| (required|optional) \|',l)
     if m:
-        a,k,p,n,need=m.groups()
+        a,t,p,n,need=m.groups()
         if a in rows: print("alias twice: "+a)
-        rows[a]=(k,p,n,need)
-for a,(k,p,n,need) in rows.items():
-    base=f'{src}/plugins/{p}'
-    ok=(os.path.isdir(f'{base}/skills/{n}') or os.path.isdir(f'{base}/commands/{n}')) if k=='skill' else os.path.isfile(f'{base}/agents/{n}.md')
-    if not ok: print(f"target missing: {a} -> {p}/{n}")
+        rows[a]=(t,p,n.strip('`'),need)
+provides={}
+for f in glob.glob(src+'/plugins/*/skills/*-dependencies/SKILL.md')+glob.glob(src+'/plugins/*/commands/*-dependencies/SKILL.md'):
+    p=f.split('/plugins/')[1].split('/')[0]
+    sec=re.search(r'## Provides\n(.*?)(?=\n## |\Z)',open(f).read(),re.S)
+    if not sec: continue
+    for l in sec.group(1).split('\n'):
+        m=re.match(r'\| `([^`]+)` \| (skill|agent) \| `([^`]+)` \|',l)
+        if m: provides[(p,m.group(1))]=(m.group(2),m.group(3))
+for a,(t,p,n,need) in rows.items():
+    if t=='knowledge':
+        if n=='-' or not target_ok(p,'skill',n): print(f"target missing: {a} -> {p}/{n}")
+    else:
+        if n!='-': print(f"capability row names a skill: {a}")
+        pr=provides.get((p,a))
+        if not pr: print(f"no Provides row: {a} in {p}")
+        elif not target_ok(p,*pr): print(f"target missing: {a} -> {p}/{pr[1]}")
+for (p,a) in provides:
+    if a not in rows or rows[a][0]!='capability' or rows[a][1]!=p: print(f"Provides row without capability row: {a} in {p}")
 for f in glob.glob(src+'/plugins/*/skills/*-dependencies/SKILL.md')+glob.glob(src+'/plugins/*/commands/*-dependencies/SKILL.md'):
     for l in open(f):
         m=re.match(r'\| `([^`]+)` \| `(leo-[^`]+)` \| (skill|agent) `([^`]+)` \| (required|optional) \|',l)
-        if not m: continue
-        a,p,k,n,need=m.groups()
-        if a not in rows: print("alias not in registry: "+a)
-        elif rows[a]!=(k,p,n,need): print(f"row differs from {os.path.basename(os.path.dirname(f))}: {a}")
+        if m and m.group(1) not in rows: print("alias not in registry: "+m.group(1))
 PY
 }
 PROBLEMS="$(registry_problems)"
-check "registry lists every alias used by a dependencies skill and every row matches" "$(printf '%s\n' "$PROBLEMS" | grep -E '^(alias not in registry|row differs|registry.md missing)' | tr '\n' ';')" ""
-check "every registry target exists" "$(printf '%s\n' "$PROBLEMS" | grep -E '^target missing' | tr '\n' ';')" ""
-check "no alias resolves to two targets" "$(printf '%s\n' "$PROBLEMS" | grep -E '^alias twice' | tr '\n' ';')" ""
+check "registry and Provides tables agree" "$(printf '%s' "$PROBLEMS" | grep -vE '^(target missing|alias twice|$)' | tr '\n' ';')" ""
+check "every registry target exists" "$(printf '%s' "$PROBLEMS" | grep -E '^target missing' | tr '\n' ';')" ""
+check "no alias resolves to two targets" "$(printf '%s' "$PROBLEMS" | grep -E '^alias twice' | tr '\n' ';')" ""
 # the vocabulary lives in the registry plugin; its old name appears nowhere outside history
 check "vocabulary skill lives in the registry plugin" "$(test -d "$SRC/plugins/leo-composition-root/skills/leo-composition-root-repo-concepts" || echo missing)" ""
 check "the old vocabulary skill name is gone" "$(grep -rl 'leo-constitution-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(leo-renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""

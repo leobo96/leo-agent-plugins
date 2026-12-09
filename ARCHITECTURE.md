@@ -158,7 +158,7 @@ How the modules compose lives in one place, the `leo-composition-root` plugin
 depends on. It is installed with the others so skills and agents can read it at runtime, and
 this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that
 every plugin is described, every plugin has a dependencies skill that is the single `registry` row,
-every alias a plugin uses is defined in the registry table and every alias resolves to a skill or agent
+every alias a plugin uses is defined in the registry table, every capability alias has a `## Provides` row in its owning plugin, and every alias resolves to a skill or agent
 that exists (`tests/cases/34`), and no plugin outside the registry names another plugin. Exact names stay where
 the harness needs them: an agent's `skills:` preload, the aliases of `leo-admin`,
 hook scripts, templates and config values, and the tooling skills of `leo-dev-ex` that

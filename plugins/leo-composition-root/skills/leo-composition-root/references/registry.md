@@ -1,61 +1,64 @@
 # Registry
 
-The only place an alias is bound to a plugin and a skill or agent. A plugin's text says "the `<alias>` dependency"; this table says what that is and whether it is required.
+The only place an alias is bound to a plugin. A plugin's text says "the `<alias>` dependency"; this table says which plugin and whether it is required.
 
-| Alias | Kind | Plugin | Name | Need |
+- **capability**: another plugin does the work (an agent, a gate, a workflow). The row names the plugin only; that plugin's dependencies skill has a `## Provides` table mapping the capability to its own skill or agent.
+- **knowledge**: rules the caller loads into its own context. The row names the plugin and the exact skill.
+
+| Alias | Type | Plugin | Name | Need |
 |---|---|---|---|---|
-| `agent-conduct` | skill | `leo-constitution` | `leo-constitution-agent-behavior-rules` | optional |
-| `authentication` | skill | `leo-product` | `leo-product-eng-better-auth` | optional |
-| `backend-scaffolding` | skill | `leo-product` | `leo-product-eng-scaffold-backend-module` | optional |
-| `branch-retargeting` | skill | `leo-platform` | `leo-platform-retarget-branch` | optional |
-| `branch-workflow` | skill | `leo-platform` | `leo-platform-git-flow-release` | optional |
-| `bug-diagnosis` | skill | `leo-qa` | `leo-qa-debug-bug-fix-verification` | optional |
-| `change-propagation` | skill | `leo-platform` | `leo-platform-backport` | optional |
-| `code-reviewer` | agent | `leo-product` | `leo-eng-reviewer` | optional |
-| `coder` | agent | `leo-product` | `leo-eng` | optional |
-| `component-extraction` | skill | `leo-product` | `leo-product-eng-extract-components` | optional |
-| `convention-audit` | skill | `leo-product` | `leo-product-eng-reviewer-convention-audit` | optional |
-| `data-migration` | skill | `leo-platform` | `leo-platform-persisted-schema-migration` | optional |
-| `dependency-update-review` | skill | `leo-prod-ops` | `leo-prod-ops-triage-dependabot` | optional |
-| `design-critique` | skill | `leo-product` | `leo-product-design-reviewer-critique-review` | optional |
-| `developer-experience` | agent | `leo-dev-ex` | `leo-dev-ex` | optional |
-| `docs-policy` | skill | `leo-librarian` | `leo-librarian-docs-governance` | optional |
-| `engineer-roles` | skill | `leo-constitution` | `leo-constitution-engineer-roles` | optional |
-| `handoff` | skill | `leo-soft-skills` | `leo-soft-skills-handoff` | optional |
-| `interface-copy` | skill | `leo-product` | `leo-product-design-ui-copy-rules` | optional |
-| `issue-creation` | skill | `leo-product` | `leo-product-pm-create-tracker-issue` | optional |
-| `launch-readiness` | skill | `leo-product` | `leo-product-eng-pre-launch-sweep` | optional |
-| `local-servers` | skill | `leo-soft-skills` | `leo-soft-skills-dev-servers` | optional |
-| `maintainer` | agent | `leo-prod-ops` | `leo-product-maintain` | optional |
-| `owner-preferences` | skill | `leo-admin` | `leo-admin-preferences` | optional |
-| `pipeline-repair` | skill | `leo-qa` | `leo-qa-ci-failure-fixer` | optional |
-| `platform-operator` | agent | `leo-platform` | `leo-platform` | optional |
-| `pr-readiness` | skill | `leo-platform` | `leo-platform-pr-hygiene-gate` | optional |
-| `pre-work-checks` | skill | `leo-platform` | `leo-platform-preflight-checks` | optional |
-| `product-hub` | agent | `leo-product` | `leo-head-of-product` | optional |
-| `product-manager` | agent | `leo-product` | `leo-pm` | optional |
-| `production-error-handling` | skill | `leo-prod-ops` | `leo-prod-ops-prod-error-triage` | optional |
-| `promotion` | skill | `leo-platform` | `leo-platform-promote` | optional |
-| `quality-assurance` | agent | `leo-qa` | `leo-qa` | optional |
-| `quality-gate` | skill | `leo-qa` | `leo-qa-sign-off` | optional |
-| `registry` | skill | `leo-composition-root` | `leo-composition-root` | required |
-| `repo-vocabulary` | skill | `leo-composition-root` | `leo-composition-root-repo-concepts` | required |
-| `role-playing` | skill | `leo-soft-skills` | `leo-soft-skills-impersonate-role` | optional |
-| `satellite-app-handoff` | skill | `leo-platform` | `leo-platform-satellite-app-handoff` | optional |
-| `secure-coding` | skill | `leo-product` | `leo-product-eng-security-rules` | optional |
-| `security-assurance` | agent | `leo-security` | `leo-security` | optional |
-| `security-gate` | skill | `leo-security` | `leo-security-sign-off` | optional |
-| `serverless-hosting` | skill | `leo-product` | `leo-product-eng-serverless-backend` | optional |
-| `shipping` | skill | `leo-platform` | `leo-platform-ship` | optional |
-| `spec-driven-coding` | skill | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
-| `team-messaging` | skill | `leo-soft-skills` | `leo-soft-skills-write-team-messages` | optional |
-| `tech-lead` | agent | `leo-ctpo` | `leo-ctpo` | optional |
-| `test-strategy` | skill | `leo-qa` | `leo-qa-test-architecture-rules` | optional |
-| `typed-language-rules` | skill | `leo-product` | `leo-product-eng-typescript-rules` | optional |
-| `urgent-fix` | skill | `leo-prod-ops` | `leo-prod-ops-hotfix` | optional |
-| `user-journey-check` | skill | `leo-qa` | `leo-qa-journey-walk` | optional |
-| `wiki-curation` | skill | `leo-librarian` | `leo-librarian-curate-wiki` | optional |
-| `workflow-fallbacks` | skill | `leo-constitution` | `leo-constitution-superpowers-stand-ins` | optional |
+| `agent-conduct` | knowledge | `leo-constitution` | `leo-constitution-agent-behavior-rules` | optional |
+| `authentication` | knowledge | `leo-product` | `leo-product-eng-better-auth` | optional |
+| `backend-scaffolding` | capability | `leo-product` | - | optional |
+| `branch-retargeting` | capability | `leo-platform` | - | optional |
+| `branch-workflow` | capability | `leo-platform` | - | optional |
+| `bug-diagnosis` | knowledge | `leo-qa` | `leo-qa-debug-bug-fix-verification` | optional |
+| `change-propagation` | capability | `leo-platform` | - | optional |
+| `code-reviewer` | capability | `leo-product` | - | optional |
+| `coder` | capability | `leo-product` | - | optional |
+| `component-extraction` | capability | `leo-product` | - | optional |
+| `convention-audit` | capability | `leo-product` | - | optional |
+| `data-migration` | capability | `leo-platform` | - | optional |
+| `dependency-update-review` | capability | `leo-prod-ops` | - | optional |
+| `design-critique` | capability | `leo-product` | - | optional |
+| `developer-experience` | capability | `leo-dev-ex` | - | optional |
+| `docs-policy` | capability | `leo-librarian` | - | optional |
+| `engineer-roles` | knowledge | `leo-constitution` | `leo-constitution-engineer-roles` | optional |
+| `handoff` | knowledge | `leo-soft-skills` | `leo-soft-skills-handoff` | optional |
+| `interface-copy` | knowledge | `leo-product` | `leo-product-design-ui-copy-rules` | optional |
+| `issue-creation` | capability | `leo-product` | - | optional |
+| `launch-readiness` | capability | `leo-product` | - | optional |
+| `local-servers` | knowledge | `leo-soft-skills` | `leo-soft-skills-dev-servers` | optional |
+| `maintainer` | capability | `leo-prod-ops` | - | optional |
+| `owner-preferences` | knowledge | `leo-admin` | `leo-admin-preferences` | optional |
+| `pipeline-repair` | capability | `leo-qa` | - | optional |
+| `platform-operator` | capability | `leo-platform` | - | optional |
+| `pr-readiness` | capability | `leo-platform` | - | optional |
+| `pre-work-checks` | capability | `leo-platform` | - | optional |
+| `product-hub` | capability | `leo-product` | - | optional |
+| `product-manager` | capability | `leo-product` | - | optional |
+| `production-error-handling` | capability | `leo-prod-ops` | - | optional |
+| `promotion` | capability | `leo-platform` | - | optional |
+| `quality-assurance` | capability | `leo-qa` | - | optional |
+| `quality-gate` | capability | `leo-qa` | - | optional |
+| `registry` | knowledge | `leo-composition-root` | `leo-composition-root` | required |
+| `repo-vocabulary` | knowledge | `leo-composition-root` | `leo-composition-root-repo-concepts` | required |
+| `role-playing` | knowledge | `leo-soft-skills` | `leo-soft-skills-impersonate-role` | optional |
+| `satellite-app-handoff` | capability | `leo-platform` | - | optional |
+| `secure-coding` | knowledge | `leo-product` | `leo-product-eng-security-rules` | optional |
+| `security-assurance` | capability | `leo-security` | - | optional |
+| `security-gate` | capability | `leo-security` | - | optional |
+| `serverless-hosting` | knowledge | `leo-product` | `leo-product-eng-serverless-backend` | optional |
+| `shipping` | capability | `leo-platform` | - | optional |
+| `spec-driven-coding` | knowledge | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
+| `team-messaging` | knowledge | `leo-soft-skills` | `leo-soft-skills-write-team-messages` | optional |
+| `tech-lead` | capability | `leo-ctpo` | - | optional |
+| `test-strategy` | knowledge | `leo-qa` | `leo-qa-test-architecture-rules` | optional |
+| `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
+| `urgent-fix` | capability | `leo-prod-ops` | - | optional |
+| `user-journey-check` | capability | `leo-qa` | - | optional |
+| `wiki-curation` | capability | `leo-librarian` | - | optional |
+| `workflow-fallbacks` | knowledge | `leo-constitution` | `leo-constitution-superpowers-stand-ins` | optional |
 
 ## Exact-name exceptions
 

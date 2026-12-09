@@ -10,8 +10,8 @@ A **module is a plugin**. A module refers only to itself and depends only on thi
 This skill is the map of the whole: `references/modules.md` describes what every module provides, and `references/registry.md` resolves aliases. It holds no rule of its own about any module.
 
 ## How to resolve a dependency
-1. Open `references/registry.md` and find the alias.
-2. Load the skill or dispatch the agent its row names.
+1. Open `references/registry.md` and find the alias; its Type says how to resolve it.
+2. **capability**: the row names only the owning plugin. Open that plugin's dependencies skill, find the alias in its `## Provides` table, and dispatch the agent or load the skill it names. **knowledge**: the row names the skill; load it.
 3. Not installed: apply the row's Need (optional: say which dependency is missing, skip the step, continue; required: stop and ask).
 
 ## Rules

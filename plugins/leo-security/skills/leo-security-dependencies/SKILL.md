@@ -14,6 +14,14 @@ This plugin refers only to itself. Where it needs another module, its skills and
 
 To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-composition-root`); its row gives the target and whether it is required.
 
+## Provides
+Capabilities other plugins ask for through the registry, mapped to this plugin's own skill or agent.
+
+| Capability | Kind | Name |
+|---|---|---|
+| `security-assurance` | agent | `leo-security` |
+| `security-gate` | skill | `leo-security-sign-off` |
+
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
 
