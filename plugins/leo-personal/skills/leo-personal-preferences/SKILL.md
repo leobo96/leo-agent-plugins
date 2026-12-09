@@ -5,7 +5,7 @@ description: Use when about to ask the user for a confirmation, approval or go-a
 
 # Personal preferences
 
-The owner's own working style. These are not team rules: no other skill depends on them, and a repo that does not install this plugin does not get them. A preference never overrides a safety rule, a repo rule or an explicit instruction in the current request.
+The owner's own working style. These are not team rules, and a repo that does not install this plugin does not get them. Other skills may name this skill as the place a waiver of their default confirmation lives (preference 3); they work unchanged without it, and then they ask. A preference never overrides a safety rule, a repo rule or an explicit instruction in the current request.
 
 ## Preferences
 
