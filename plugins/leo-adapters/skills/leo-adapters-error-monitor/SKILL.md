@@ -20,7 +20,7 @@ A vendor-neutral set of operations on the repo's error-monitoring tool. Callers 
 Writes change state in the outside tool and always prompt; never pre-approve them.
 
 ## Choosing the adapter
-Read the repo's `Error monitoring` key (the `repo-vocabulary` dependency).
+Read the repo's `Error monitoring` key straight from its vocabulary (the `Repo values` section of CLAUDE.md); no other plugin is needed.
 
 | `Error monitoring` value | Adapter skill |
 |---|---|
