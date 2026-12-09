@@ -8,8 +8,7 @@ description: Use when writing, reviewing or restructuring tests - vitest, Playwr
 This skill is the only home of the test layer rules and of the e2e run policy; other files point here. Check commands and the forbidden-runs list: the `spec-driven-coding` dependency. Spec organization, locators, the 10/10 UI test rubric and the core, extra, other planning and scoring of e2e tests: `references/layers-and-e2e.md`. False greens, required-field e2e fallout, test invocation and harness traps: `references/test-traps.md`.
 
 ## Refactoring the test base
-- **Test-base refactors (re-locating, splitting, re-layering, tightening matchers): run tests only when the wave is finished, once, as the final check, and never apply TDD.** No red-first step and no edit-run loop: the production code is the oracle and the tests are what changes. Gate edits with static checks (Biome, type check, context checker) and commit as you go; details in `references/corpus/optimal-process.md`.
-- **Run by context past a threshold: more than 20 spec files or about 150 tests in one run means run by context** (the repo's context command, one context at a time, the repo's worker setting), never a hand-built file list on a dev server. File lists are for at most 20 files, the coder's own new or changed specs. A final wave check over a larger set is a context run, so it replays on CI from the cache and the reporter prints per-test progress; ask the user for the repo's build and run consent once, up front.
+Run tests once, as the final check, never TDD; past 20 files or about 150 tests, run by context. Read `references/refactoring-the-test-base.md` before working on this topic.
 
 ## Layers
 - **Static first.** If a type or a lint rule (tsc, Biome, a Grit plugin) can express the constraint, encode it there and write no test for it.
@@ -62,7 +61,7 @@ Read `references/test-value.md` before touching a failing or flaky test.
 
 ## Test invocation
 
-- **No watch-mode test runs** (`leo-guard-test-invocation`): `pnpm test-ct` never exits (watch mode). Run one-shot instead: `vitest run --project=<name> <file>` or `test-ct:ci`. Only repos that still have browser-mode CT define these scripts. Blocked outright.
+- **No watch-mode test runs** (blocked by `leo-guard-test-invocation`; `pnpm test-ct` never exits). Run one-shot: `vitest run --project=<name> <file>` or `test-ct:ci` (only repos with browser-mode CT define these).
 
 ## Also covers
 - **Convert interaction assertions to result assertions:** When converting one test file from call assertions to result assertions: read `references/convert-interaction-test.md`.

@@ -50,7 +50,7 @@
       "name": "leo-qa",
       "source": "./plugins/leo-qa",
       "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
-      "version": "0.6.3"
+      "version": "0.6.4"
     },
     {
       "name": "leo-security",

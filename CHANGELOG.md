@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-qa test-architecture skill back under budget
+The test-base refactor rules move from `SKILL.md` into `references/refactoring-the-test-base.md` (SKILL.md keeps a one-line summary and a pointer); the dangling `references/corpus/optimal-process.md` pointer is dropped. `leo-qa` 0.6.4.
+
 ## Unreleased: leo-guardians is independent
 Removed `leo-guardians-dependencies` (and its evals), the registry `modules.md` section and the stray `convention-audit` alias in a guard doc. The plugin is hooks and lint rules only: no registry entry, no alias, no other plugin named. Test 33 skips it, test 34 checks it stays independent. Version 0.4.3.
 
