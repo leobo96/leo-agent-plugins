@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate behavior-eval cases (plugins/<plugin>/evals/<skill>-{fires,skips}) from cases.tsv.
+"""Generate behavior-eval cases (plugins/<plugin>/evals/<skill>/{fires,skips}) from cases.tsv.
 
 Skills with disable-model-invocation get no fires case: the model cannot trigger them.
 Run: python3 -I scripts/evals/generate-cases.py
@@ -26,7 +26,7 @@ for line in (HERE / "cases.tsv").read_text().splitlines():
     ):
         if suffix == "fires" and user_invoked_only:
             continue
-        case = root / f"{skill}-{suffix}"
+        case = root / skill / suffix
         (case / "graders").mkdir(parents=True, exist_ok=True)
         (case / "prompt.md").write_text(prompt_tpl.format(prompt=prompt))
         (case / "graders" / grader_name).write_text(grader)
