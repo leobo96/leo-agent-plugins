@@ -56,7 +56,7 @@
       "name": "leo-qa",
       "source": "./plugins/leo-qa",
       "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
-      "version": "0.3.0"
+      "version": "0.3.1"
     },
     {
       "name": "leo-security",
@@ -68,7 +68,7 @@
       "name": "leo-platform",
       "source": "./plugins/leo-platform",
       "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
-      "version": "0.2.2"
+      "version": "0.2.3"
     },
     {
       "name": "leo-dev-ex",

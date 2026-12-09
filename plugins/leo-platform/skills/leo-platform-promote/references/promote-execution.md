@@ -49,8 +49,9 @@ When it merged more than 24h ago, ask which promotion is meant.
 ### Step 2 — Backend deploy
 **Backend:** when the promotion touched the repo's `Backend paths`, block on:
 ```bash
-gh run watch <id> --exit-status
+gh run watch <id> --exit-status --interval 120
 ```
+Run it in the background (`run_in_background`), every 2 minutes; the deploy run is a long workflow.
 for the deploy run named in `Release deploy checks` (the run carries the PR head SHA, not the merge SHA). No backend paths changed: no run is expected; say so. Key unset: say the check was skipped.
 
 ### Step 3 — Frontend deploy

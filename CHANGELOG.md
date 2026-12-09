@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: CI watches run in the background, every minute or every two
+`leo-platform` 0.2.3 and `leo-qa` 0.3.1: a CI watch is `gh run watch <id> --exit-status --interval <s>` with `run_in_background`, never in the foreground (a foreground watch blocked a turn for the full Bash timeout). PR Checks and other short workflows poll every minute (`--interval 60`); Pre-promotion, post-master E2E and other long workflows every 2 minutes (`--interval 120`). Changed: `leo-platform-git-flow-release/references/polling-and-ci-waits.md`, `leo-platform-promote/references/promote-execution.md`, `leo-qa-ci-failure-fixer/references/watch.md`.
+
 ## Unreleased: TYPE-003 keeps only the leading rule
 `leo-product` 0.3.4: `TYPE-003` (design corpus) no longer measures line length or asks to cap the container in characters, and the `corpus-conflict` with DESIGN.md's Column Measure Rule is gone: the column sets the width (Jimmy's vote of 14/11, PLA-554). The rule keeps leading of 1.4 or more for running text. The checklist line follows.
 
