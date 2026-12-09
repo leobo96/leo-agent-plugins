@@ -24,7 +24,7 @@ The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `St
 
 ## Install paths
 
-- **Claude Code:** `.claude-plugin/marketplace.json` and `claude plugin install <name>@leo-agent-plugins`; hooks come from each plugin's `hooks/hooks.json`.
+- **Claude Code:** `.claude-plugin/marketplace.json` and `claude plugin install <name>@leo-agent-plugins`; hooks come from each plugin's `hooks/hooks.settings.json`.
 - **Anything else:** read the plain `SKILL.md` files and the repo's `AGENTS.md` directly. Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/repo-values.json` (`leo-lib.sh`, `scripts/setup`). The guards are not wired; `plugins/leo-guardians/hooks/leo-guard-contract.md` says what each needs.
 - **Hermes:** each plugin carries an Agent Plugins v1 `plugin.json` at its root (`ARCHITECTURE.md`, Decision 3); `tests/cases/07` keeps its name and version in step with the Claude manifest. No Hermes install has been tested.
 

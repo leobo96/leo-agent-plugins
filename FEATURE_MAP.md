@@ -27,7 +27,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Guard hooks
 
 - **What:** hooks that block or ask before risky commands and report session state.
-- **Surfaces:** `SessionStart`, `PreToolUse`, `PostToolUse` and `Stop` hooks, wired in `plugins/leo-guardians/hooks/hooks.json`.
+- **Surfaces:** `SessionStart`, `PreToolUse`, `PostToolUse` and `Stop` hooks, wired in `plugins/leo-guardians/hooks/hooks.settings.json`.
 - **Backend:** `plugins/leo-guardians/hooks/guards/*.sh` (force-push, git footguns, lockfiles, AWS and Stripe, prod curl, worktree rm, merge CI gate, require-ask-user-question and more), `plugins/leo-guardians/hooks/leo-lib.sh`, `scripts/setup/leo-prereqs.py`.
 - **Data:** `.claude/repo-values.json`, `CLAUDE.md` `## Orchestrator`.
 - **Specs:** `tests/cases/11-git-and-workflow-guards.sh`, `tests/cases/12-shared-hook-scripts.sh`.
@@ -109,7 +109,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** every produced doc is saved under `docs/raw_sources/` as the source of truth; the wiki in `docs/wiki/` is curated from it, one approved page at a time, with a browser viewer.
 - **Surfaces:** `docs/wiki/index.html`, opened straight from disk; generated with the pages embedded.
-- **Backend:** `plugins/leo-librarian/skills/leo-librarian-docs-governance`, `plugins/leo-librarian/skills/leo-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py`, steps in `references/wiki-spa.md`).
+- **Backend:** `plugins/leo-librarian/skills/leo-librarian-docs-governance`, `plugins/leo-librarian/skills/leo-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
 - **Data:** `docs/raw_sources/*`, `docs/wiki/*`, the `Wiki ...` keys in `.claude/repo-values.json`.
 - **Specs:** `plugins/leo-librarian/skills/leo-librarian-curate-wiki/eval`.
 - **Terms:** raw source: an append-only human doc the wiki reads; curated page: a wiki article written only after approval.
