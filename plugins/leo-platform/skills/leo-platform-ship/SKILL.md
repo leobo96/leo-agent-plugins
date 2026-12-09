@@ -15,12 +15,12 @@ Invoking this skill **is** the merge consent. It is equally the consent to commi
 - **Umbrella sub-PRs ship into the umbrella.** A base that is none of those branches but is itself the head of an open PR into `<base>` is an umbrella branch: squash the sub-PR into it, never retarget it. Skip the back-port and promotion steps (the umbrella owes them on landing); step 8 documents the sub-PR but leaves its status alone. Never delete the umbrella branch or its worktree in step 6. After the merge, tick the sub-PR in the umbrella PR body and rebase the umbrella's other stacked sub-PRs (step 6b). Shipping the umbrella itself is a normal `<base>` ship.
 - **PRs open as drafts** unless told otherwise. Absolute paths everywhere; the shell's cwd reverts between calls.
 - **Never a bare force-push.** The only history rewrites are step 4's rebase and step 6b's sub-PR rebases, each pushed with `--force-with-lease=<branch>:<expected-sha>`. Branch and stash rules: `leo-platform-git-flow-release`, Git safety.
-- **Error-monitoring issues the shipped work fixes:** with a `Release branch`, leave them open and linked: `leo-platform-promote` resolves them once the release deploy is green. Without one, resolve them yourself now (resolved in next release, reason = PR and tracker ID) when `Error monitoring` is set (the `production-error-handling` dependency); the ship is the consent.
+- **Error-monitoring issues the shipped work fixes:** with a `Release branch`, leave them open and linked: `leo-platform-promote` resolves them once the release deploy is green. Without one, resolve them yourself now (resolved in next release, reason = PR and tracker ID) when `Error monitoring` is set (the production error handling); the ship is the consent.
 
 ## Steps
 - **1. Sweep every worktree** — see `references/ship-execution.md`.
 - **2. No open PR yet? Commit and open one first** — see `references/open-pr.md` and `references/ship-execution.md`.
-- **3. Local gates, including the `quality-gate` dependency verdict (tier M/L) and the `security-gate` dependency verdict for a security-relevant diff** — see `references/ship-execution.md`.
+- **3. Local gates, including the quality gate verdict (tier M/L) and the security gate verdict for a security-relevant diff** — see `references/ship-execution.md`.
 - **4. Resolve the PR and read its state** — see `references/ship-execution.md`.
 - **5. Wait for checks, then merge** — see `references/wait-and-merge.md`. The merge needs a verdict from `leo-platform-merge-gate` first: `STOP` or `HUMAN-REVIEW` (a domain owner, a missing green run on the head SHA, missing PR-body evidence) ends the run, and invoking this skill never overrides them.
 - **6. Clean up branch and worktree** — see `references/cleanup.md`.

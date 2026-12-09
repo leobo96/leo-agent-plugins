@@ -22,12 +22,12 @@ Sweeps a change or release against a security ship bar and hands what code readi
 ## Lanes (details and hunt lists in `references/lanes.md`)
 | Lane | Question | Owning skill for deep fixes |
 |---|---|---|
-| Ownership | Does every record load by a request id compare its owner with the session? | the `secure-coding` dependency |
-| Headers, CORS, errors | What is really set, on the deployed stage? | the `secure-coding` dependency |
-| Personal data and telemetry | Where does personal data go: logs, error context, analytics, vendors, exports? | the `secure-coding` dependency |
-| Dependencies and secrets | New packages, install scripts, audit, secrets in the diff or history | the `dependency-update-review` dependency |
+| Ownership | Does every record load by a request id compare its owner with the session? | the secure coding |
+| Headers, CORS, errors | What is really set, on the deployed stage? | the secure coding |
+| Personal data and telemetry | Where does personal data go: logs, error context, analytics, vendors, exports? | the secure coding |
+| Dependencies and secrets | New packages, install scripts, audit, secrets in the diff or history | the dependency update review |
 | Integrations | Webhook verify-first, dedupe, idempotency keys, no payloads in logs | the repo's integrations checklist |
-| Auth surface | Rate limits, session cookie flags, trusted origins | the `authentication` dependency |
+| Auth surface | Rate limits, session cookie flags, trusted origins | the authentication |
 
 ## Output
 Four parts, all required:

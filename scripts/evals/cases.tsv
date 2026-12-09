@@ -68,7 +68,7 @@ leo-qa	leo-qa-debug-bug-fix-verification	fix this bug: the total shows NaN when 
 leo-qa	leo-qa-journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
 leo-product	leo-product-eng-pre-launch-sweep	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies
 leo-qa	leo-qa-sign-off	sign off this PR before shipping to prod: is it tested and safe to release?	what is the largest country by area?
-leo-product	leo-product-eng-test-architecture-rules	restructure these vitest tests: choose the right layer and fix the mocks and spies	what is the plural of child?
+leo-qa	leo-qa-test-architecture-rules	restructure these vitest tests: choose the right layer and fix the mocks and spies	what is the plural of child?
 leo-qa	leo-qa-test-suite-audit	our test suite is slow and flaky, audit it and speed up CI	what is the capital of Peru?
 leo-security	leo-security-pre-launch-sweep	do a security sweep before ship: ownership checks, headers, personal data in logs, dependencies	what is the opposite of big?
 leo-security	leo-security-sign-off	sign off this release for security before shipping to prod	how many sides does a hexagon have?

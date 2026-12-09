@@ -30,7 +30,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `security-assurance` | `leo-security` | agent `leo-security` | optional |
 | `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
 | `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
-| `test-strategy` | `leo-product` | skill `leo-product-eng-test-architecture-rules` | optional |
+| `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
 | `wiki-curation` | `leo-librarian` | skill `leo-librarian-curate-wiki` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 

@@ -11,4 +11,4 @@
 6. **Keep physical-name moves in their own PR.**
 
 ## Recovery
-- Deadlock found (`UPDATE_ROLLBACK_COMPLETE` + `DEPENDENCY_FAILED`)? Follow the `serverless-hosting` dependency (CloudFormation failures); do not use `--resources-to-skip`.
+- Deadlock found (`UPDATE_ROLLBACK_COMPLETE` + `DEPENDENCY_FAILED`)? Follow the serverless hosting (CloudFormation failures); do not use `--resources-to-skip`.

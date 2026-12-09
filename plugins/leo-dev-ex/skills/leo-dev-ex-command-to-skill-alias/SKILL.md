@@ -106,19 +106,19 @@ Commit all changes together.
 
 | Command | Skill plugin | Alias command |
 |---|---|---|
-| the `shipping` dependency | the `platform-operator` dependency | the `shipping` dependency |
-| the `urgent-fix` dependency | `leo-prod-ops` | the `urgent-fix` dependency |
-| the `change-propagation` dependency | the `platform-operator` dependency | the `change-propagation` dependency |
-| the `branch-retargeting` dependency | the `platform-operator` dependency | the `branch-retargeting` dependency |
-| the `promotion` dependency | the `platform-operator` dependency | the `promotion` dependency |
-| the `issue-creation` dependency | `leo-product` | the `issue-creation` dependency |
-| the `backend-scaffolding` dependency | `leo-product` | the `backend-scaffolding` dependency |
-| the `component-extraction` dependency | `leo-product` | the `component-extraction` dependency |
-| the `dependency-update-review` dependency | `leo-prod-ops` | the `dependency-update-review` dependency |
+| the shipping | the platform operator | the shipping |
+| the urgent fix | `leo-prod-ops` | the urgent fix |
+| the change propagation | the platform operator | the change propagation |
+| the branch retargeting | the platform operator | the branch retargeting |
+| the promotion | the platform operator | the promotion |
+| the issue creation | `leo-product` | the issue creation |
+| the backend scaffolding | `leo-product` | the backend scaffolding |
+| the component extraction | `leo-product` | the component extraction |
+| the dependency update review | `leo-prod-ops` | the dependency update review |
 | `leo-triage-sentry-prod` | `leo-prod-ops` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-prod-ops` | `leo-triage-sentry-nonprod` |
 
-Skills that are agent-only (no command alias): the `pre-work-checks` dependency, the `pr-readiness` dependency, the `test-strategy` dependency.
+Skills that are agent-only (no command alias): the pre work checks, the pr readiness, the test strategy.
 
 ## Commands that stay as commands (no skill)
 

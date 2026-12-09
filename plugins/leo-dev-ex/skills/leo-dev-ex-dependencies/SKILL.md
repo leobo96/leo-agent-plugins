@@ -10,26 +10,8 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `backend-scaffolding` | `leo-product` | skill `leo-product-eng-scaffold-backend-module` | optional |
-| `branch-retargeting` | `leo-platform` | skill `leo-platform-retarget-branch` | optional |
-| `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
-| `change-propagation` | `leo-platform` | skill `leo-platform-backport` | optional |
-| `code-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
-| `component-extraction` | `leo-product` | skill `leo-product-eng-extract-components` | optional |
-| `dependency-update-review` | `leo-prod-ops` | skill `leo-prod-ops-triage-dependabot` | optional |
-| `issue-creation` | `leo-product` | skill `leo-product-pm-create-tracker-issue` | optional |
 | `local-servers` | `leo-soft-skills` | skill `leo-soft-skills-dev-servers` | optional |
-| `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
-| `platform-operator` | `leo-platform` | agent `leo-platform` | optional |
-| `pr-readiness` | `leo-platform` | skill `leo-platform-pr-hygiene-gate` | optional |
-| `pre-work-checks` | `leo-platform` | skill `leo-platform-preflight-checks` | optional |
-| `promotion` | `leo-platform` | skill `leo-platform-promote` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
-| `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
-| `test-strategy` | `leo-product` | skill `leo-product-eng-test-architecture-rules` | optional |
-| `typed-language-rules` | `leo-product` | skill `leo-product-eng-typescript-rules` | optional |
-| `urgent-fix` | `leo-prod-ops` | skill `leo-prod-ops-hotfix` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

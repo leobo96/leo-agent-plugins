@@ -70,7 +70,6 @@ skill	leo-plannix:leo-px-refactor-wealth-pillar	leo:leo-ddd-cqrs-backend	word
 skill	leo-pb	leo-rank-next-actions	word
 skill	leo-add-coding-rule	add-rule	word
 skill	leo-design-refs	leo-ui-prototype-design	word
-skill	leo-convert-interaction-test	leo-test-architecture-rules	word
 skill	leo-rebase-pr-stack	retarget-branch	word
 skill	leo-unattended-workflows	leo-agent-behavior-rules	word
 skill	leo-skill-installation	leo-agent-behavior-rules	word
@@ -155,4 +154,3 @@ marketplace	leo-local	leo-agent-plugins	word
 skill	leo-soft-skills-manager-onboard	leo-ctpo-manager-onboard	word
 skill	leo-soft-skills-manager-playbook	leo-ctpo-manager-playbook	word
 skill	leo-qa-pre-launch-sweep	leo-product-eng-pre-launch-sweep	word
-skill	leo-qa-test-architecture-rules	leo-product-eng-test-architecture-rules	word

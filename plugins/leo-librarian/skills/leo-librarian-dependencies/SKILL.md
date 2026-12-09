@@ -10,8 +10,6 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `design-critique` | `leo-product` | skill `leo-product-design-reviewer-critique-review` | optional |
-| `interface-copy` | `leo-product` | skill `leo-product-design-ui-copy-rules` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 
 ## When a dependency is not installed

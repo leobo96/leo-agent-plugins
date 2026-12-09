@@ -7,18 +7,18 @@ disable-model-invocation: true
 
 # QA sign-off gate
 
-Independent QA verification that runs before the merge step merges a PR to prod. QA does not write code — it verifies that the `coder` dependency's work is complete, tested, and safe to release.
+Independent QA verification that runs before the merge step merges a PR to prod. QA does not write code — it verifies that the coder's work is complete, tested, and safe to release.
 
 ## Role
 
-QA is independent of the `coder` dependency. The coder writes code and self-tests; QA verifies independently before anything ships to prod.
+QA is independent of the coder. The coder writes code and self-tests; QA verifies independently before anything ships to prod.
 
 ## Sign-off checklist
 
 Before signing off, QA verifies each item:
 
 1. **Verification complete:** `leo-qa-debug-bug-fix-verification` has been run — root cause found, fix verified, failing test written first
-2. **Test layers correct:** `leo-product-eng-test-architecture-rules` layer rules followed — static → unit → UI, one layer per behavior, no component tests over stories
+2. **Test layers correct:** `leo-qa-test-architecture-rules` layer rules followed — static → unit → UI, one layer per behavior, no component tests over stories
 3. **E2E coverage:** Critical journeys have Playwright specs; UI changes update or add e2e specs that cover them
 4. **No flaky tests:** No silent-pass guards, no `toHaveBeenCalledWith` on UI tests, no observability spying
 5. **CI green:** `leo-qa-ci-failure-fixer` has resolved any CI failures; no red checks remain
@@ -31,11 +31,11 @@ Before signing off, QA verifies each item:
 
 QA never merges, never pushes, never marks a PR ready. The sign-off is advisory; the merge step (platform) makes the merge decision.
 
-For a launch or a release that ships UI, run the `launch-readiness` dependency first and attach its verdict to the sign-off.
+For a launch or a release that ships UI, run the launch readiness first and attach its verdict to the sign-off.
 
 A feature with a purchase, redeem, sign-up, invite or transactional email also needs `leo-qa-journey-walk`; attach its `Journey walk:` line to the sign-off, and BLOCK on a broken row or an unwalked payment, sign-up or redeem row.
 
-A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs the `security-gate` dependency (plugin the `security-assurance` dependency); QA does not check those.
+A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs the security gate (plugin the security assurance); QA does not check those.
 
 
 ## References

@@ -10,12 +10,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `coder` | `leo-product` | agent `leo-eng` | optional |
-| `launch-readiness` | `leo-product` | skill `leo-product-eng-pre-launch-sweep` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `security-assurance` | `leo-security` | agent `leo-security` | optional |
-| `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
-| `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 
 ## When a dependency is not installed
