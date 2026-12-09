@@ -7,19 +7,19 @@ It is the only skill here that crosses every other one, and it goes an inch deep
 
 | Lane | File | Owning skill for deep fixes |
 | --- | --- | --- |
-| A. Accessibility | [accessibility.md](accessibility.md) | the `frontend-quality` dependency, the `color-principles` dependency |
-| B. Performance | [performance.md](performance.md) | the `frontend-quality` dependency |
-| C. Mobile | [mobile.md](mobile.md) | the `frontend-quality` dependency |
-| D. Forms | [forms.md](forms.md) | the `frontend-quality` dependency |
-| E. Stability & states | [stability-and-states.md](stability-and-states.md) | the `visual-principles` dependency, the `visual-principles` dependency |
-| F. Motion | [motion.md](motion.md) | the `motion-principles` dependency |
-| G. Theming | [theming.md](theming.md) | the `visual-principles` dependency, the `color-principles` dependency |
-| H. Content & leftovers | [content-and-leftovers.md](content-and-leftovers.md) | the `type-principles` dependency, the `frontend-quality` dependency, the `design-critique` dependency |
-| I. Marketing & SEO | [marketing.md](marketing.md) | the `visual-principles` dependency |
+| A. Accessibility | [accessibility.md](accessibility.md) | `leo-product-eng-frontend-craft-rules`, `leo-product-design-color-rules` |
+| B. Performance | [performance.md](performance.md) | `leo-product-eng-frontend-craft-rules` |
+| C. Mobile | [mobile.md](mobile.md) | `leo-product-eng-frontend-craft-rules` |
+| D. Forms | [forms.md](forms.md) | `leo-product-eng-frontend-craft-rules` |
+| E. Stability & states | [stability-and-states.md](stability-and-states.md) | `leo-product-design-visual-foundations-rules`, `leo-product-design-visual-foundations-rules` |
+| F. Motion | [motion.md](motion.md) | `leo-product-design-ui-motion-rules` |
+| G. Theming | [theming.md](theming.md) | `leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules` |
+| H. Content & leftovers | [content-and-leftovers.md](content-and-leftovers.md) | `leo-product-design-typography-rules`, `leo-product-eng-frontend-craft-rules`, `leo-product-design-reviewer-critique-review` |
+| I. Marketing & SEO | [marketing.md](marketing.md) | `leo-product-design-visual-foundations-rules` |
 
 Each lane file is a catalog of checks with what to hunt for, why it matters, and the exact fix. Load a lane file when you sweep that lane and when you write a fix from it. [baseline.md](baseline.md) holds the global meta tags and root CSS that resolve a dozen findings at once. Never approximate a value that appears in these files; copy it.
 
-How this differs from the `design-critique` dependency: review judges one diff against a craft bar and **reports**. This skill sweeps the **whole app** against a ship bar and **fixes**. Review asks "is this good?". This asks "what breaks in the first hour?".
+How this differs from `leo-product-design-reviewer-critique-review`: review judges one diff against a craft bar and **reports**. This skill sweeps the **whole app** against a ship bar and **fixes**. Review asks "is this good?". This asks "what breaks in the first hour?".
 
 ## Operating Posture
 

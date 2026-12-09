@@ -1,5 +1,5 @@
 ---
-name: leo-qa-pre-launch-sweep
+name: leo-product-eng-pre-launch-sweep
 description: Use when a web app is about to launch or a release needs a pre-launch sweep across accessibility, performance, mobile, forms, states, motion, theming, content and marketing, fixing what a diff can fix and listing what needs a device or a human.
 ---
 
@@ -22,15 +22,15 @@ Sweeps the whole app against a ship bar, fixes what a diff can fix, and hands th
 ## Lanes
 | Lane | Load | Owning skill for deep fixes |
 |---|---|---|
-| Accessibility | `references/accessibility.md` | the `frontend-quality` dependency, the `color-principles` dependency |
-| Performance | `references/performance.md` | the `frontend-quality` dependency |
-| Mobile | `references/mobile.md` | the `frontend-quality` dependency |
-| Forms | `references/forms.md` | the `frontend-quality` dependency |
-| Stability and states | `references/stability-and-states.md` | the `visual-principles` dependency |
-| Motion | `references/motion.md` | the `motion-principles` dependency |
-| Theming | `references/theming.md` | the `visual-principles` dependency, the `color-principles` dependency |
-| Content and leftovers | `references/content-and-leftovers.md` | the `type-principles` dependency |
-| Marketing and SEO | `references/marketing.md` | the `visual-principles` dependency |
+| Accessibility | `references/accessibility.md` | `leo-product-eng-frontend-craft-rules`, `leo-product-design-color-rules` |
+| Performance | `references/performance.md` | `leo-product-eng-frontend-craft-rules` |
+| Mobile | `references/mobile.md` | `leo-product-eng-frontend-craft-rules` |
+| Forms | `references/forms.md` | `leo-product-eng-frontend-craft-rules` |
+| Stability and states | `references/stability-and-states.md` | `leo-product-design-visual-foundations-rules` |
+| Motion | `references/motion.md` | `leo-product-design-ui-motion-rules` |
+| Theming | `references/theming.md` | `leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules` |
+| Content and leftovers | `references/content-and-leftovers.md` | `leo-product-design-typography-rules` |
+| Marketing and SEO | `references/marketing.md` | `leo-product-design-visual-foundations-rules` |
 
 `references/baseline.md` holds the global meta tags and root CSS that resolve a dozen findings at once.
 
@@ -38,7 +38,7 @@ Sweeps the whole app against a ship bar, fixes what a diff can fix, and hands th
 Four parts, all required: **Verdict**, **Findings tables** (fixed and open), **Needs a device or a human** (with the exact check), **Verification** (what ran). Use the exact format in `references/sweep-method.md`.
 
 ## Related
-- One diff judged against a craft bar, report only: the `design-critique` dependency's code-review lens.
+- One diff judged against a craft bar, report only: `leo-product-design-reviewer-critique-review`'s code-review lens.
 - Sign-off before shipping: `leo-qa-sign-off`.
 
 

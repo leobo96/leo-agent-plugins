@@ -12,19 +12,13 @@ This plugin refers only to itself. Where it needs another module, its skills and
 |---|---|---|---|
 | `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
 | `coder` | `leo-product` | agent `leo-eng` | optional |
-| `color-principles` | `leo-product` | skill `leo-product-design-color-rules` | optional |
-| `design-critique` | `leo-product` | skill `leo-product-design-reviewer-critique-review` | optional |
-| `frontend-quality` | `leo-product` | skill `leo-product-eng-frontend-craft-rules` | optional |
+| `launch-readiness` | `leo-product` | skill `leo-product-eng-pre-launch-sweep` | optional |
 | `merge-decision` | `leo-platform` | skill `leo-platform-merge-gate` | optional |
-| `motion-principles` | `leo-product` | skill `leo-product-design-ui-motion-rules` | optional |
-| `prototyping` | `leo-product` | skill `leo-product-design-ui-prototype-design` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 | `security-assurance` | `leo-security` | agent `leo-security` | optional |
 | `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
 | `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 | `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
-| `type-principles` | `leo-product` | skill `leo-product-design-typography-rules` | optional |
-| `visual-principles` | `leo-product` | skill `leo-product-design-visual-foundations-rules` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 | `workspace-health` | `leo-dev-ex` | skill `leo-dev-ex-monorepo-health-check` | optional |
 

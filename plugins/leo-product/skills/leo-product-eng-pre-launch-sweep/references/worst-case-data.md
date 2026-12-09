@@ -13,7 +13,7 @@ Distilled from gstack (MIT) `qa/references/worst-case-values.md`; a rewrite, not
 | Missing optionals | null avatar (initials or placeholder); broken avatar URL (404); null family name; empty string vs null; null role in a row that expects one |
 
 ## Common causes behind worst-case breaks
-Owning skills for the fix: the `frontend-quality` dependency (code), the `type-principles` dependency (type and wrapping).
+Owning skills for the fix: `leo-product-eng-frontend-craft-rules` (code), `leo-product-design-typography-rules` (type and wrapping).
 - A flex or grid child holding text has no `min-width: 0`: long text widens the row.
 - An avatar, icon or badge lacks `flex-shrink: 0` and squeezes.
 - A fixed width fits only today's longest value.

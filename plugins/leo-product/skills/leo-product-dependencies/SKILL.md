@@ -16,7 +16,6 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `companion-app-setup` | `leo-platform` | skill `leo-platform-satellite-app-handoff` | optional |
 | `data-migration` | `leo-platform` | skill `leo-platform-persisted-schema-migration` | optional |
 | `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
-| `launch-readiness` | `leo-qa` | skill `leo-qa-pre-launch-sweep` | optional |
 | `maintainer` | `leo-prodops` | agent `leo-product-maintain` | optional |
 | `management-practice` | `leo-ctpo` | skill `leo-ctpo-manager-playbook` | optional |
 | `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |

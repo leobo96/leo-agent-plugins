@@ -177,6 +177,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | skill | `leo-product-eng-extract-components` | when extracting reusable components or leo-design tokens from an app codebase, consolidating... |
 | skill | `leo-product-eng-frontend-api-layer` | when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for... |
 | skill | `leo-product-eng-frontend-craft-rules` | when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and... |
+| skill | `leo-product-eng-pre-launch-sweep` | when a web app is about to launch or a release needs a pre-launch sweep across accessibility,... |
 | skill | `leo-product-eng-react-component-rules` | when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages,... |
 | skill | `leo-product-eng-reviewer-convention-audit` | when auditing the current git diff against this repo's committed conventions (CLAUDE.md,... |
 | skill | `leo-product-eng-reviewer-frontend-load-speed` | when building or reviewing frontend screens for perceived speed (loading states, prefetching,... |
@@ -207,7 +208,6 @@ Quality assurance skills: independent verification before completion, test archi
 | skill | `leo-qa-debug-bug-fix-verification` | when asked to fix or investigate a bug or failing test, to prove something exists, is still used or... |
 | skill | `leo-qa-dependencies` | when you meet "the `<alias>` dependency" in the leo-qa plugin and need the module and skill or... |
 | skill | `leo-qa-journey-walk` | when a feature with a purchase, redeem, sign-up, invite or transactional email is planned, finished... |
-| skill | `leo-qa-pre-launch-sweep` | when a web app is about to launch or a release needs a pre-launch sweep across accessibility,... |
 | skill | `leo-qa-sign-off` | when asked to sign off a PR before shipping to prod — independent QA verification that the change... |
 | skill | `leo-qa-test-architecture-rules` | when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks,... |
 | skill | `leo-qa-test-suite-audit` | when auditing or speeding up a test suite (strategy, CI speed, flaky tests, import-time slowness,... |

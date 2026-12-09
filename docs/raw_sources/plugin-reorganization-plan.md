@@ -56,10 +56,10 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-coding-principles | leo-product-eng-coding-principles |
 | leo-scaffold-backend-module | leo-product-eng-scaffold-backend-module |
 | leo-extract-components | leo-product-eng-extract-components |
-| leo-satellite-app-handoff | leo-product-eng-satellite-app-handoff |
-| leo-ci-failure-fixer | leo-product-eng-ci-failure-fixer |
-| leo-preflight-checks | leo-product-eng-preflight-checks |
-| leo-pr-hygiene-gate | leo-product-eng-pr-hygiene-gate |
+| leo-satellite-app-handoff | leo-platform-satellite-app-handoff |
+| leo-ci-failure-fixer | leo-qa-ci-failure-fixer |
+| leo-preflight-checks | leo-platform-preflight-checks |
+| leo-pr-hygiene-gate | leo-platform-pr-hygiene-gate |
 | leo-convention-audit | leo-product-eng-reviewer-convention-audit |
 | leo-frontend-load-speed | leo-product-eng-reviewer-frontend-load-speed |
 | leo-debug-bug-fix-verification | leo-qa-debug-bug-fix-verification |
@@ -84,8 +84,8 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-nonprod-error-triage | leo-prodops-nonprod-error-triage |
 | leo-triage-dependabot | leo-prodops-triage-dependabot |
 | leo-write-support-articles | leo-prodops-write-support-articles |
-| leo-orchestrator-playbook-steps | leo-soft-skills-manager-playbook |
-| leo-orchestrator-sync-personal | leo-soft-skills-manager-onboard |
+| leo-orchestrator-playbook-steps | leo-ctpo-manager-playbook |
+| leo-orchestrator-sync-personal | leo-ctpo-manager-onboard |
 | leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |
 | leo-repo-concepts | leo-constitution-repo-concepts |
 | leo-agent-behavior-rules | leo-constitution-agent-behavior-rules |

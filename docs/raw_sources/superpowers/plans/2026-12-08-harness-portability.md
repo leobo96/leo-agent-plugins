@@ -78,7 +78,7 @@
 ### Task 3: Docs and skills name the instructions file, not only `CLAUDE.md`
 
 **Files:**
-- Modify: `docs/raw_sources/repo-values.md`, `plugins/leo-constitution/skills/leo-constitution-repo-concepts/SKILL.md` (line 11 and line 17), `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`, `plugins/leo-guardians/hooks/leo-lib.md`, `scripts/setup/SKILL.md`, `scripts/setup/README.md`, `plugins/leo-soft-skills/skills/leo-soft-skills-manager-onboard/` files that cite `CLAUDE.md` `## Orchestrator`, and the remaining files `grep -rl 'CLAUDE.md `## Orchestrator`' plugins docs scripts` lists.
+- Modify: `docs/raw_sources/repo-values.md`, `plugins/leo-constitution/skills/leo-constitution-repo-concepts/SKILL.md` (line 11 and line 17), `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`, `plugins/leo-guardians/hooks/leo-lib.md`, `scripts/setup/SKILL.md`, `scripts/setup/README.md`, `plugins/leo-soft-skills/skills/leo-ctpo-manager-onboard/` files that cite `CLAUDE.md` `## Orchestrator`, and the remaining files `grep -rl 'CLAUDE.md `## Orchestrator`' plugins docs scripts` lists.
 - Test: `tests/cases/28-agents-md-lookup.sh` (add one case)
 
 **Interfaces:**
@@ -129,7 +129,7 @@
 ### Task 6: Optional `superpowers:` dependency
 
 **Files:**
-- Modify: `plugins/leo-product/skills/leo-product-eng-coder-spec-driven/references/coder-execution.md`, `plugins/leo-soft-skills/skills/leo-soft-skills-manager-playbook/references/tiers.md`, `.../agent-budget.md`, `.../tier-l.md`, `plugins/leo-qa/skills/leo-qa-debug-bug-fix-verification/SKILL.md`, `plugins/leo-ctpo/agents/leo-ctpo.md`
+- Modify: `plugins/leo-product/skills/leo-product-eng-coder-spec-driven/references/coder-execution.md`, `plugins/leo-soft-skills/skills/leo-ctpo-manager-playbook/references/tiers.md`, `.../agent-budget.md`, `.../tier-l.md`, `plugins/leo-qa/skills/leo-qa-debug-bug-fix-verification/SKILL.md`, `plugins/leo-ctpo/agents/leo-ctpo.md`
 - Keep as is: `plugins/leo-constitution/skills/leo-constitution-superpowers-stand-ins/SKILL.md`
 - Create: `tests/cases/31-superpowers-optional.sh`
 

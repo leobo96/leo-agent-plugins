@@ -16,7 +16,7 @@ Your lanes, each one skill (load it before acting):
 - **Test layers, spies and mocks, result-over-interaction style:** `leo-qa-test-architecture-rules`.
 - **Test suite audit and speed:** `leo-qa-test-suite-audit`.
 - **Journey walks on a deployed stage:** `leo-qa-journey-walk`.
-- **Pre-launch sweep (accessibility, performance, mobile, forms, states, motion, theming, content):** `leo-qa-pre-launch-sweep`.
+- **Pre-launch sweep (accessibility, performance, mobile, forms, states, motion, theming, content):** the `launch-readiness` dependency.
 - **Failing CI on a PR or branch:** `leo-qa-ci-failure-fixer`.
 
 ## Rules
