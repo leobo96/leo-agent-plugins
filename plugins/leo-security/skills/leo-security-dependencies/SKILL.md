@@ -8,7 +8,9 @@ description: Use when you meet "the `<alias>` dependency" in the leo-security pl
 This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and this skill is the single entry point that defines each alias. The composition of all modules is in `leo-composition-root`.
 
 ## Dependencies
-None: this plugin depends on no other module.
+| Alias | Module | Resolves to | Need |
+|---|---|---|---|
+| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

@@ -13,7 +13,7 @@ Sweeps a change or release against a security ship bar and hands what code readi
 3. **No policy invented in a sweep.** Retention, deletion and consent choices are raised with their owners, never decided here.
 
 ## Workflow
-1. **Recon:** the diff or release range, the entry points it adds or changes (routes, listeners, imports, jobs), the data it stores or sends, the dependencies it adds.
+1. **Recon:** the diff or release range (its base comes from the repo's vocabulary, the `repo-vocabulary` dependency), the entry points it adds or changes (routes, listeners, imports, jobs), the data it stores or sends, the dependencies it adds.
 2. **Sweep:** one lane at a time from `references/lanes.md`, only the lanes the change touches (say which were skipped and why).
 3. **Vet:** drop false positives; prove each remaining finding with the line and the path that reaches it.
 4. **Fix** the mechanical ones, small and local, each with a test where the lane says so.
