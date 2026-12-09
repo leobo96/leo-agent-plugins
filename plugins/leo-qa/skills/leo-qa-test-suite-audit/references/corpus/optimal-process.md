@@ -86,7 +86,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
   - Rows still below target go to one more apply pass with the scorer's current reason. The pass covers only those rows, and it must read the current file.
   - Stop at the target, or after the N iterations from step 0.
   - Then sort what is still below target by cause:
-    - needs a product change (an accessible name, a landmark);
+    - needs a product change (an accessible name, a role, a landmark, a `data-testid`): make the small behavior-neutral edit in the same PR, then re-run the spec; do not leave the row parked;
     - an external hand-off with no landmark of ours (Stripe, booking);
     - needs a fixture change;
     - belongs to another layer.
