@@ -1,21 +1,25 @@
 # sourced by tests/run.sh; uses its helpers and variables
-echo "== composition root: modules are plugins"
+echo "== modules are plugins; each reaches others only through its dependencies skill"
 MOD="$SRC/plugins/leo-composition-root/skills/leo-composition-root/references/modules.md"
 plugins=$(ls "$SRC/plugins" | grep '^leo-' | sort)
 described=$(grep -oE '^## `leo-[a-z-]+`' "$MOD" | grep -oE 'leo-[a-z-]+' | sort)
 check "every plugin is described in the composition root" "$(comm -23 <(printf '%s\n' "$plugins") <(printf '%s\n' "$described") | tr '\n' ' ')" ""
-named=$(grep -rhoE '`leo-[a-z-]+` module' "$SRC/plugins" --include=*.md 2>/dev/null | grep -oE 'leo-[a-z-]+' | sort -u)
-check "every module a plugin names is a plugin" "$(comm -13 <(printf '%s\n' "$plugins") <(printf '%s\n' "$named") | tr '\n' ' ')" ""
-bad_short=$(grep -rhoE '`leo-[a-z-]+` module \([a-z0-9/-]+\)' "$SRC/plugins" --include=*.md 2>/dev/null | sort -u | while IFS= read -r m; do
-  plugin=$(printf '%s' "$m" | grep -oE 'leo-[a-z-]+' | head -1); short=$(printf '%s' "$m" | sed -E 's/.*\(([a-z0-9/-]+)\)/\1/')
-  for cand in "$plugin-$short" "$short"; do
-    find "$SRC/plugins/$plugin" \( -path "*/skills/$cand" -o -path "*/commands/$cand" -o -path "*/agents/$cand.md" \) -print -quit 2>/dev/null | grep -q . && continue 2
-  done
-  printf '%s ' "$m"
-done)
-check "every skill or agent named in parentheses exists in its module" "$bad_short" ""
 nodeps=$(for p in "$SRC"/plugins/leo-*; do n="$(basename "$p")"; find "$p" \( -path "*/skills/$n-dependencies" -o -path "*/commands/$n-dependencies" \) -print -quit | grep -q . || printf '%s ' "$n"; done)
 check "every plugin has a dependencies skill" "$nodeps" ""
-bad_dep=$(for f in "$SRC"/plugins/*/skills/*-dependencies/SKILL.md "$SRC"/plugins/*/commands/*-dependencies/SKILL.md; do [[ -f "$f" ]] || continue; for m in $(grep -oE '^\| `leo-[a-z-]+` \|' "$f" | grep -oE 'leo-[a-z-]+'); do [[ -d "$SRC/plugins/$m" ]] || printf '%s:%s ' "$(basename "$(dirname "$f")")" "$m"; done; done)
-check "every module a dependencies skill lists is a plugin" "$bad_dep" ""
+bad=""
+for p in "$SRC"/plugins/leo-*; do
+  n="$(basename "$p")"; [[ "$n" == leo-composition-root ]] && continue; dep="$(find "$p" \( -path "*/skills/$n-dependencies" -o -path "*/commands/$n-dependencies" \) -print -quit)/SKILL.md"
+  [[ -f "$dep" ]] || continue
+  defined=$(grep -oE '^\| `[a-z0-9-]+` \|' "$dep" | grep -oE '[a-z0-9-]+' | sort -u)
+  used=$(find "$p" -name '*.md' -not -path '*/evals/*' -not -path '*/eval/*' -not -path "*-dependencies/*" -print0 2>/dev/null | xargs -0 grep -hoE '`[a-z0-9-]+` dependenc(y|ies)' 2>/dev/null | grep -oE '`[a-z0-9-]+`' | tr -d '`' | sort -u)
+  undefined=$(comm -13 <(printf '%s\n' "$defined") <(printf '%s\n' "$used") | tr '\n' ' ')
+  [[ -z "$undefined" ]] || bad="$bad$n:$undefined"
+done
+check "every dependency alias a plugin uses is defined in its dependencies skill" "$bad" ""
+bad_target=$(for f in "$SRC"/plugins/*/skills/*-dependencies/SKILL.md "$SRC"/plugins/*/commands/*-dependencies/SKILL.md; do [[ -f "$f" ]] || continue; grep -E '^\| `[a-z0-9-]+` \| `leo-[a-z-]+` \| (skill|agent) `' "$f" | while IFS= read -r row; do
+  plugin=$(printf '%s' "$row" | grep -oE '`leo-[a-z-]+`' | head -1 | tr -d '`'); kind=$(printf '%s' "$row" | grep -oE '\| (skill|agent) ' | grep -oE 'skill|agent'); name=$(printf '%s' "$row" | grep -oE '(skill|agent) `[^`]+`' | grep -oE '`[^`]+`' | tr -d '`')
+  [[ -d "$SRC/plugins/$plugin" ]] || { printf '%s ' "$plugin"; continue; }
+  find "$SRC/plugins/$plugin" \( -path "*/skills/$name" -o -path "*/commands/$name" -o -path "*/agents/$name.md" \) -print -quit | grep -q . || printf '%s/%s ' "$plugin" "$name"
+done; done)
+check "every dependency a dependencies skill resolves to exists" "$bad_target" ""
 ok

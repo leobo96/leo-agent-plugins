@@ -7,13 +7,13 @@ disable-model-invocation: true
 
 # Security sign-off gate
 
-Independent security verification that runs before the `leo-platform` module (ship) merges a security-relevant PR to prod. Security does not write code: it verifies that the `leo-product` module (leo-eng)'s change was checked against the `leo-product` module (eng-security-rules) and that nothing in it is unsafe to release. It checks what the `leo-qa` module (sign-off) does not and never repeats QA's items (tests, layers, CI, typecheck).
+Independent security verification that runs before the `ship` dependency merges a security-relevant PR to prod. Security does not write code: it verifies that the `eng` dependency's change was checked against the `eng-security-rules` dependency and that nothing in it is unsafe to release. It checks what the `sign-off` dependency does not and never repeats QA's items (tests, layers, CI, typecheck).
 
 ## When it is required
 The change touches auth or sessions, a handler or view that loads a record by an id, stored or sent personal data, headers or CORS, a vendor integration or webhook, or adds or upgrades a dependency. A change that touches none of these is signed off as "not applicable" in one line.
 
 ## Role
-Independent of the `leo-product` module (leo-eng). The coder follows the `leo-product` module (eng-security-rules) while writing; security verifies from the diff and, where the sweep says so, from a deployed stage.
+Independent of the `eng` dependency. The coder follows the `eng-security-rules` dependency while writing; security verifies from the diff and, where the sweep says so, from a deployed stage.
 
 ## Sign-off checklist
 1. **Ownership:** each handler, listener or view that loads by an id compares its owner with the caller from the session; a denied test exists for each.
@@ -25,10 +25,10 @@ Independent of the `leo-product` module (leo-eng). The coder follows the `leo-pr
 7. **Open decisions are not silently decided:** retention, deletion and consent policy appear as open items with an owner, never as a choice made in the diff.
 
 ## Output
-- **PASS:** security signs off; the `leo-platform` module (ship) may proceed.
-- **BLOCK:** lists concrete defects as `path:line | kind | one-line fix`; the `leo-product` module (leo-eng) fixes and requests sign-off again.
+- **PASS:** security signs off; the `ship` dependency may proceed.
+- **BLOCK:** lists concrete defects as `path:line | kind | one-line fix`; the `eng` dependency fixes and requests sign-off again.
 - **PASS WITH OPEN ITEMS:** the change is safe to ship; the listed decisions or deployed-stage checks have owners and are tracked.
 
-Security never merges, never pushes, never marks a PR ready. The sign-off is advisory; the `leo-platform` module (ship) makes the merge decision.
+Security never merges, never pushes, never marks a PR ready. The sign-off is advisory; the `ship` dependency makes the merge decision.
 
 For a launch or a release, run `leo-security-pre-launch-sweep` first and attach its verdict.

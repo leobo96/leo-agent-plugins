@@ -22,12 +22,12 @@ Sweeps a change or release against a security ship bar and hands what code readi
 ## Lanes (details and hunt lists in `references/lanes.md`)
 | Lane | Question | Owning skill for deep fixes |
 |---|---|---|
-| Ownership | Does every record load by a request id compare its owner with the session? | the `leo-product` module (eng-security-rules) |
-| Headers, CORS, errors | What is really set, on the deployed stage? | the `leo-product` module (eng-security-rules) |
-| Personal data and telemetry | Where does personal data go: logs, error context, analytics, vendors, exports? | the `leo-product` module (eng-security-rules) |
-| Dependencies and secrets | New packages, install scripts, audit, secrets in the diff or history | the `leo-prodops` module (triage-dependabot) |
+| Ownership | Does every record load by a request id compare its owner with the session? | the `eng-security-rules` dependency |
+| Headers, CORS, errors | What is really set, on the deployed stage? | the `eng-security-rules` dependency |
+| Personal data and telemetry | Where does personal data go: logs, error context, analytics, vendors, exports? | the `eng-security-rules` dependency |
+| Dependencies and secrets | New packages, install scripts, audit, secrets in the diff or history | the `triage-dependabot` dependency |
 | Integrations | Webhook verify-first, dedupe, idempotency keys, no payloads in logs | the repo's integrations checklist |
-| Auth surface | Rate limits, session cookie flags, trusted origins | the `leo-product` module (eng-better-auth) |
+| Auth surface | Rate limits, session cookie flags, trusted origins | the `eng-better-auth` dependency |
 
 ## Output
 Four parts, all required:
@@ -40,4 +40,4 @@ Forced `Critical`: data of another user readable or changeable, a secret in the 
 
 ## Related
 - `leo-security-sign-off` consumes this verdict.
-- Review-time categories: the `leo-product` module (eng-reviewer-convention-audit).
+- Review-time categories: the `eng-reviewer-convention-audit` dependency.

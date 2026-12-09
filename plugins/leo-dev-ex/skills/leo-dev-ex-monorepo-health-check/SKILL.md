@@ -14,7 +14,7 @@ see `references/monorepo-execution.md`.
 
 ## Faster tsc
 
-See the `leo-product` module (eng-typescript-rules) (per-symbol exports, flattened sub-barrels, measure 10 cold runs).
+See the `eng-typescript-rules` dependency (per-symbol exports, flattened sub-barrels, measure 10 cold runs).
 
 ## Biome and Grit plugins
 

@@ -1,19 +1,21 @@
 ---
 name: leo-composition-root
-description: Use when a skill or agent refers to a module (a plugin it depends on, such as the `leo-platform` module) and you must know what that module provides and which modules compose with it, or when changing how plugins compose.
+description: Use when you need to see how the modules (plugins) compose: what each provides and which modules it depends on, or when changing how plugins compose.
 ---
 
 # Composition root
 
-A **module is a plugin**. Plugins are independent units: a plugin reaches another only through a dependency it declares in its own `<plugin>-dependencies` skill, and in text says "the `<plugin>` module" with the skill or agent it needs in parentheses, for example "the `leo-platform` module (git-flow-release)". This skill describes how the modules compose: what each one provides and which modules it depends on. It holds no rule of its own about the modules.
+A **module is a plugin**. A module refers only to itself. When one of its skills or agents needs something from another module, it says "the `<alias>` dependency", and the alias is defined in exactly one place: that module's own `<plugin>-dependencies` skill, its single entry point for dependencies. That skill maps the alias to the other module and the skill or agent used, says whether it is required or optional, and what to do when it is not installed.
 
-## How to resolve
-1. Find the module in `references/modules.md` and read what it provides (agents and skills, by short name).
-2. The parenthesised name is the short name. Try the plugin name plus `-` plus it first (`git-flow-release` in `leo-platform` is the skill `leo-platform-git-flow-release`), then the name itself (`leo-head-of-product` in `leo-product` is the agent of that name). No parentheses means the module's own agent, named like the module.
-3. Load a skill, dispatch an agent. A module that is not installed is **unbound**: say so, apply the fallback the asking plugin's dependencies skill gives, and continue without it.
+This skill is the map of the whole: `references/modules.md` describes what every module provides and which modules it depends on. It holds no rule of its own about any module.
+
+## How to resolve a dependency
+1. In the asking module, open its `<plugin>-dependencies` skill and find the alias.
+2. Load the skill or dispatch the agent it names in the other module.
+3. Not installed: apply the fallback in that row (optional: say which dependency is missing, skip the step, continue; required: stop and ask).
 
 ## Rules
-- **Declare before use.** A plugin names a module in text only if its dependencies skill lists it; the dependencies skill is the plugin's whole contract with the others.
-- **Replace a module here, once.** To swap an implementation, install the plugin that provides the same short names under the same module, and bind it in `references/modules.md`.
+- **Refer to yourself only.** Outside its dependencies skill, a plugin's text names no other plugin, skill or agent; it uses aliases.
+- **One entry point.** A dependency is declared in the dependencies skill or not at all; a new alias is added there first.
 - **Hierarchy stays in the architecture doc.** Who directs whom (the tech lead's direct reports, the product hub's roles) is in `ARCHITECTURE.md`; this skill only describes composition.
 - **Exact names stay where the harness needs them:** an agent's `skills:` preload, the aliases of `leo-admin-commands`, hook scripts, templates and config values.

@@ -1,6 +1,6 @@
 # Fix a missing or unbound secret
 
-Keys: `Error monitoring`, `Secret store`, `Secret set command`, `Secret binding` (where a function's secrets are bound), `Secret read modes` (how to tell an eager read from a lazy one). One undefined: the `leo-constitution` module (repo-concepts). `$ARGUMENTS` is an issue URL or short id, or a secret name and stage.
+Keys: `Error monitoring`, `Secret store`, `Secret set command`, `Secret binding` (where a function's secrets are bound), `Secret read modes` (how to tell an eager read from a lazy one). One undefined: the `repo-concepts` dependency. `$ARGUMENTS` is an issue URL or short id, or a secret name and stage.
 
 A secret failure is almost always **two independent bugs wearing one error message**. Diagnose both before writing any fix: shipping one alone leaves the error identical and looks like the fix did not work.
 
@@ -22,7 +22,7 @@ Read these from the issue's event tags; never infer them:
 Find how the code reads the secret (`Secret read modes`). An eager read needs the secret bound (bug B applies). A lazy read fetches at runtime and needs no binding: investigate permissions on the store instead. A client usually needs a base id or URL beside the token: check where that comes from (compiled in needs no wiring; from the environment needs its own entry).
 
 ## 3. Check the binding (bug B) and the value (bug A)
-Grep the accessor form of the secret, not only its constant name (nested secrets are bound by accessor path; a constant-name grep reports a false "bound nowhere"). Map each hit to its enclosing function. Before concluding a value is missing, confirm account and region and print the exact path queried (the `leo-qa` module (debug-bug-fix-verification)). Repo commands: the repo overlay's secret runbook.
+Grep the accessor form of the secret, not only its constant name (nested secrets are bound by accessor path; a constant-name grep reports a false "bound nowhere"). Map each hit to its enclosing function. Before concluding a value is missing, confirm account and region and print the exact path queried (the `debug-bug-fix-verification` dependency). Repo commands: the repo overlay's secret runbook.
 
 ## 4. Fix A, then B
 Run `Secret set command` and verify the value landed. Edit the binding through the normal PR flow (the user-invoked `leo-platform-ship`, which cannot be loaded as a skill) and deploy. Never imply the issue is resolved before the deploy.

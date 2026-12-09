@@ -41,10 +41,10 @@ Read `references/data-and-headers.md` when a change stores, exports, deletes or 
 
 ## Dependencies
 - **A new dependency is reviewed before install:** maintainer and release age, install scripts, the lockfile diff, and a look for typosquats (a one-character difference from a popular name). Audits only match known advisories.
-- **Run the package manager's audit against the committed lockfile before a release;** triage by reachability, never apply forced fixes automatically. Dependabot work: the `leo-prodops` module (triage-dependabot).
+- **Run the package manager's audit against the committed lockfile before a release;** triage by reachability, never apply forced fixes automatically. Dependabot work: the `triage-dependabot` dependency.
 
 ## Model output
 Model-generated text is untrusted input: never into a query, shell, path or HTML without validation. Model-output trust boundary and prompt-injection review: `leo-product-eng-reviewer-convention-audit`.
 
 ## Review and sign-off
-Before ship, the `leo-security` module (pre-launch-sweep) and the `leo-security` module (sign-off) verify these rules independently. The reviewer applies the ownership category in `leo-product-eng-reviewer-convention-audit`; a missing denied test is a finding.
+Before ship, the `security-pre-launch-sweep` dependency and the `sign-off` dependency verify these rules independently. The reviewer applies the ownership category in `leo-product-eng-reviewer-convention-audit`; a missing denied test is a finding.
