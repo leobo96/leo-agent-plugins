@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: documented rule for leo-shared use
+The registry and ARCHITECTURE now say that plugins using knowledge aliases that resolve into `leo-shared` is expected, optional and not a declared dependency. No behaviour change. `leo-router` patch bump.
+
 ## Unreleased: leo-pm-reviewer agent and mandatory reporting
 New agent `leo-pm-reviewer` in `leo-product` (preloads `leo-product-pm-reviewer` and `leo-product-pm-reviewer-prd-review`); `leo-head-of-product` directs it as a sixth product role and sends every leo-pm output to it. Every agent file now carries a `**Reports to:**` line stating that reporting is mandatory (outcome first, what changed, checks run, what is unverified); `tests/cases/35-agents-report.sh` fails when an agent lacks it.
 

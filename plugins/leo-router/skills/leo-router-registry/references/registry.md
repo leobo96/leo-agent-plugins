@@ -3,7 +3,7 @@
 The only place an alias is bound to a plugin. A plugin's text says "the `<alias>` dependency"; this table says which plugin and whether it is required.
 
 - **capability**: another plugin does the work (an agent, a gate, a workflow). The row names the plugin only; that plugin's dependencies skill has a `## Provides` table mapping the capability to its own skill or agent.
-- **knowledge**: rules the caller loads into its own context. The row names the plugin and the exact skill.
+- **knowledge**: rules the caller loads into its own context. The row names the plugin and the exact skill. Most knowledge aliases resolve into `leo-shared` (conduct, handoff, routing, role-playing and more) and ten of eleven plugins use some of them. That is expected and is not a declared dependency: a plugin declares only its `registry` row, uses an alias by name, and the registry can rebind it.
 
 | Alias | Type | Plugin | Name | Need |
 |---|---|---|---|---|
