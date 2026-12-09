@@ -6,7 +6,7 @@
       "mode": "AUTO",
       "skills": [
         "leo-product-eng-typescript-rules",
-        "leo-qa-test-architecture-rules"
+        "leo-product-eng-test-architecture-rules"
       ],
       "rule": "Mechanical TS rules (no casts, no undefined assignment, no single-letter names...) run as Biome plugins",
       "path": "biome-plugins/",
@@ -97,7 +97,7 @@
       "mode": "AUTO",
       "skills": [
         "leo-product-eng-serverless-backend",
-        "leo-qa-test-architecture-rules"
+        "leo-product-eng-test-architecture-rules"
       ],
       "rule": "Log through an injected Logger port; tests assert on a RecordingLogger",
       "path": "src/shared/logging/logger.port.ts",
@@ -178,7 +178,7 @@
       "kind": "test-double",
       "mode": "AUTO",
       "skills": [
-        "leo-qa-test-architecture-rules"
+        "leo-product-eng-test-architecture-rules"
       ],
       "rule": "Repository tests use a fake client, never vi.mock of the cloud SDK",
       "path": "src/shared/testing/fake-document-client.ts",
@@ -238,7 +238,7 @@
       "kind": "test-double",
       "mode": "AUTO",
       "skills": [
-        "leo-qa-test-architecture-rules"
+        "leo-product-eng-test-architecture-rules"
       ],
       "rule": "The UI suite mocks the network layer through one fixture",
       "path": "e2e/_fixtures/mock-api.ts",
@@ -268,7 +268,7 @@
       "kind": "lint-config",
       "mode": "AUTO",
       "skills": [
-        "leo-qa-test-architecture-rules"
+        "leo-product-eng-test-architecture-rules"
       ],
       "rule": "Never spy on observability",
       "path": "biome-plugins/no-observability-assertions.grit",
@@ -552,7 +552,7 @@
       "kind": "lint-config",
       "mode": "ASK",
       "skills": [
-        "leo-qa-test-architecture-rules"
+        "leo-product-eng-test-architecture-rules"
       ],
       "rule": "Don't vi.mock your own modules",
       "path": "biome-plugins/no-mock-own-modules.grit",
@@ -638,7 +638,7 @@
       "mode": "ASK",
       "skills": [
         "leo-product-design-ui-copy-rules",
-        "leo-qa-test-architecture-rules"
+        "leo-product-eng-test-architecture-rules"
       ],
       "rule": "Copy lives in typed glossaries; tests read assertions from them",
       "path": "<module>/glossary.ts",
@@ -662,7 +662,7 @@
       "kind": "config",
       "mode": "ASK",
       "skills": [
-        "leo-qa-test-architecture-rules"
+        "leo-product-eng-test-architecture-rules"
       ],
       "rule": "Node and browser-mode vitest configs split by filename",
       "path": "vitest.config.ts + vitest.browser.config.ts",

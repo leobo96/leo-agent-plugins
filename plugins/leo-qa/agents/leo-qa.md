@@ -13,7 +13,7 @@ You do not write product code. You prove or disprove that a change works, and yo
 Your lanes, each one skill (load it before acting):
 - **Sign-off gate before ship:** `leo-qa-sign-off`. Blocks the ship until QA signs off.
 - **Verification before completion, bug and failing-test investigation:** `leo-qa-debug-bug-fix-verification`.
-- **Test layers, spies and mocks, result-over-interaction style:** `leo-qa-test-architecture-rules`.
+- **Test layers, spies and mocks, result-over-interaction style:** `leo-product-eng-test-architecture-rules`.
 - **Test suite audit and speed:** `leo-qa-test-suite-audit`.
 - **Journey walks on a deployed stage:** `leo-qa-journey-walk`.
 - **Pre-launch sweep (accessibility, performance, mobile, forms, states, motion, theming, content):** the `launch-readiness` dependency.
