@@ -21,7 +21,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-constitution/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch; stand-in: a skill replacing a missing superpowers skill.
-- **Entry points:** `plugins/leo-constitution/skills/leo-constitution-repo-concepts/SKILL.md`, `plugins/leo-constitution/skills/leo-constitution-agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/leo-constitution/skills/leo-composition-root-repo-concepts/SKILL.md`, `plugins/leo-constitution/skills/leo-constitution-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks

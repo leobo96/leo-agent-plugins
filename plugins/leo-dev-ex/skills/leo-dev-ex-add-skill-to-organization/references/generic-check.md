@@ -3,7 +3,7 @@
 Run on every skill before it is scored for placement. A skill that fails is made generic first, or flagged repo-specific. Report each finding as `file:line | kind | fix`.
 
 ## 1. Vocabulary technique (concepts, not products)
-Source of truth: `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`.
+Source of truth: `plugins/leo-constitution/skills/leo-composition-root-repo-concepts/references/concepts.md`.
 1. List the keys the skill already uses (backticked concept names) and check each exists in the table.
 2. Grep `SKILL.md` and `references/` for product and tool names, repo-specific branches and paths, tracker and team names, person names, hosts and ids. Map each hit to a concept key. No key fits: propose a new row (second consumer rule: add it when a second skill needs it, else keep the value in the repo's overlay skill).
 3. Replace the hit by its key in backticks. Move the example to the concept table, never into the skill.

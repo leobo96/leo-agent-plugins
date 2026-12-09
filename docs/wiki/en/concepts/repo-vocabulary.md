@@ -40,7 +40,7 @@ It stops, asks the user once, saves the answer to the repo's values and carries 
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`: the concept table
+- `plugins/leo-constitution/skills/leo-composition-root-repo-concepts/references/concepts.md`: the concept table
 - `plugins/leo-guardians/hooks/leo-lib.sh`: the helpers hooks use to read values
 - `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup
 - `tests/cases/19-repo-values-orchestrator-keys.sh` and `tests/cases/26-vocabulary.sh`: the checks

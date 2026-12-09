@@ -11,7 +11,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
 | `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
-| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `repo-vocabulary` | `leo-composition-root` | skill `leo-composition-root-repo-concepts` | required |
 | `role-playing` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
 | `team-messaging` | `leo-soft-skills` | skill `leo-soft-skills-write-team-messages` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |

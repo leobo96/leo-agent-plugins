@@ -94,7 +94,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-ctpo-manager-onboard` | leo-soft-skills | Soft skills |
 | `leo-constitution-agent-behavior-rules` | leo-constitution | Soft skills |
 | `leo-constitution-engineer-roles` | leo-constitution | Soft skills |
-| `leo-constitution-repo-concepts` | leo-constitution | Soft skills |
+| `leo-composition-root-repo-concepts` | leo-constitution | Soft skills |
 | `leo-constitution-superpowers-stand-ins` | leo-constitution | Soft skills |
 | `leo-soft-skills-dev-servers` | leo-soft-skills | Soft skills |
 | `leo-soft-skills-feature-map` | leo-soft-skills | Soft skills |
@@ -108,12 +108,12 @@ Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-
 
 ## Skill notes
 
-- **Vocabulary:** `leo-constitution-repo-concepts` (every concept a skill may name, its vocabulary key, and the stop-ask-save protocol for an undefined key).
+- **Vocabulary:** `leo-composition-root-repo-concepts` (every concept a skill may name, its vocabulary key, and the stop-ask-save protocol for an undefined key).
 - **Language and schemas:** `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`.
 - **Frontend:** `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-storybook-rules`, `leo-product-design-ui-copy-rules`, `leo-product-eng-app-routing-rules`, `leo-product-design-ux-rules`, `leo-product-eng-reviewer-frontend-load-speed` (leo-eng-reviewer), `leo-qa-test-architecture-rules` (QA).
 - **Backend:** `leo-product-eng-ddd-cqrs-backend`, `leo-product-eng-serverless-backend`.
 - **Context and CI:** `leo-constitution-agent-behavior-rules` (weigh per-session token cost; also scheduled, headless and cloud-run work), `leo-qa-ci-failure-fixer` (parallel CI diagnose-and-fix).
-- **Git flow by repo roles:** `leo-platform-preflight-checks` (report-only checks before a ticket), `leo-prod-ops-hotfix`, `leo-platform-backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `leo-constitution-repo-concepts`).
+- **Git flow by repo roles:** `leo-platform-preflight-checks` (report-only checks before a ticket), `leo-prod-ops-hotfix`, `leo-platform-backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `leo-composition-root-repo-concepts`).
 - **Generalized:** `leo-platform-ship` (ship a PR end to end by repo roles), `leo-prod-ops-prod-error-triage`, `leo-prod-ops-nonprod-error-triage`, `leo-prod-ops-triage-dependabot`, `leo-dev-ex-analytics-tracking-audit`, `leo-product-pm-idea-to-prd`, `leo-product-pm-prd-to-tracker-work`, `leo-prod-ops-write-support-articles`, `leo-qa-test-suite-audit`, `leo-platform-persisted-schema-migration` (also PR split and release sequencing), `leo-platform-sst-stage-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
 - **New apps:** `leo-platform-satellite-app-handoff`.
 - **Shell and environment:** `plugins/leo-guardians/hooks/guards/` (`leo-guard-prod-curl-pkill.sh`, `leo-guard-aws-stripe-destructive.sh`, `leo-guard-lockfiles.sh`, `leo-guard-worktree-rm.sh`, `leo-guard-test-invocation.sh`).
@@ -132,14 +132,14 @@ Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-
 - **Typed skills and utilities:** `leo-soft-skills-handoff` (note for a teammate taking over), `leo-platform-pr-hygiene-gate` (pre-PR hygiene gate and PR body lint), `leo-platform-persisted-schema-migration` (platform; when a change must split into separate PRs), `leo-platform-sst-stage-ops` (missing or unbound secret), `leo-dev-ex-repo-declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
 - **Design motion and method:** `leo-product-design-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion).
 - **Generalized from repo rules:** `leo-product-eng-reviewer-frontend-load-speed` (perceived speed), `leo-product-eng-react-component-rules` → `references/loading-states.md`, `leo-qa-test-architecture-rules` → `references/test-value.md`.
-- **Stack skills from repo style guides:** `leo-product-eng-app-routing-rules` (code-based routes, layout guards, typed navigation, the link wrapper); the `Formatter settings` key is in `leo-constitution-repo-concepts`.
+- **Stack skills from repo style guides:** `leo-product-eng-app-routing-rules` (code-based routes, layout guards, typed navigation, the link wrapper); the `Formatter settings` key is in `leo-composition-root-repo-concepts`.
 - **Moved out:** the resume/cover-letter skills live in the separate `leo-personal-life-plugin` repository.
 
 ## Skills by phase
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `leo-soft-skills-create-slides-artifact`, `leo-soft-skills-handoff`, `leo-constitution-superpowers-stand-ins`, `leo-soft-skills-write-team-messages`, `leo-constitution-repo-concepts`, `leo-soft-skills-whats-next`
+- **0-core:** `leo-soft-skills-create-slides-artifact`, `leo-soft-skills-handoff`, `leo-constitution-superpowers-stand-ins`, `leo-soft-skills-write-team-messages`, `leo-composition-root-repo-concepts`, `leo-soft-skills-whats-next`
 - **1-specify:** `leo-product-pm-idea-to-prd`, `leo-product-design-ui-prototype-design`, `leo-prod-ops-write-support-articles`, `leo-product-design-ux-rules`
 - **2-plan:** `leo-product-pm-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-pm-prd-to-tracker-work`, `leo-prod-ops-prod-error-triage`, `leo-prod-ops-nonprod-error-triage`, `leo-platform-preflight-checks`, `leo-platform-persisted-schema-migration` (platform)
 - **3-implement:** `leo-product-eng-serverless-backend`, `leo-product-eng-coder-spec-driven`, `leo-product-eng-ddd-cqrs-backend`, `leo-product-design-ui-motion-rules`, `leo-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-app-routing-rules`, `leo-product-eng-storybook-rules`, `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`

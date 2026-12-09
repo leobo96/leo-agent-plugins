@@ -11,7 +11,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
 | `handoff` | `leo-soft-skills` | skill `leo-soft-skills-handoff` | optional |
-| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `repo-vocabulary` | `leo-composition-root` | skill `leo-composition-root-repo-concepts` | required |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

@@ -244,7 +244,7 @@ FALLBACK_KEYS = [
     "Lint command", "Dead-code command", "Issue language", "Copy language",
 ]
 
-CONCEPTS_RELATIVE = Path("skills") / "leo-constitution-repo-concepts" / "references" / "concepts.md"
+CONCEPTS_RELATIVE = Path("skills") / "leo-composition-root-repo-concepts" / "references" / "concepts.md"
 
 
 @dataclass(frozen=True)
@@ -263,7 +263,7 @@ def find_concepts_file() -> Path | None:
     cache = Path.home() / ".claude" / "plugins"
     if cache.is_dir():
         for found in cache.rglob("concepts.md"):
-            if found.parent.parent.name == "leo-constitution-repo-concepts":
+            if found.parent.parent.name == "leo-composition-root-repo-concepts":
                 return found
     return None
 

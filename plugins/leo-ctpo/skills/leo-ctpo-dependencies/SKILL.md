@@ -25,7 +25,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `product-manager` | `leo-product` | agent `leo-pm` | optional |
 | `quality-assurance` | `leo-qa` | agent `leo-qa` | optional |
 | `quality-gate` | `leo-qa` | skill `leo-qa-sign-off` | optional |
-| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `repo-vocabulary` | `leo-composition-root` | skill `leo-composition-root-repo-concepts` | required |
 | `role-playing` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
 | `security-assurance` | `leo-security` | agent `leo-security` | optional |
 | `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
