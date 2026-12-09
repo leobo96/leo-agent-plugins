@@ -56,6 +56,6 @@ The tech lead names exactly one role per issue, loads that role's skills, and ch
 - `plugins/leo-product/agents/leo-head-of-product.md`: the hub
 - `plugins/leo-product/agents/`: the six product roles
 - `plugins/leo-router/skills/leo-router-assign-issue/references/role-assignment.md`: which skills each role loads
-- `plugins/leo-router/skills/leo-router-registry/references/registry.md`: the role word to skill table
+- `plugins/leo-registry/skills/leo-registry/references/registry.md`: the role word to skill table
 - `plugins/leo-router/`: the list of modules and each plugin's dependencies
 - `ARCHITECTURE.md`, "Org model" and "Dependency layers" sections, and the raw source `docs/raw_sources/communication.md`

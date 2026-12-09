@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-registry",
+  "version": "0.1.0",
+  "description": "Registry and repo vocabulary: the alias table that binds every dependency alias to a plugin, the modules map, and the repo concepts and keys. Depends on nothing; every other plugin depends on it.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

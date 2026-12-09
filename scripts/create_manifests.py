@@ -11,6 +11,11 @@ plugins = {
         'description': "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
         'skills': []
     },
+    'leo-registry': {
+        'name': 'leo-registry',
+        'description': 'Registry and repo vocabulary: the alias table that binds every dependency alias to a plugin, the modules map, and the repo concepts and keys. Depends on nothing; every other plugin depends on it.',
+        'skills': ['./skills/']
+    },
     'leo-librarian': {
         'name': 'leo-librarian',
         'description': 'Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.',

@@ -1,6 +1,6 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== modules are plugins; each reaches others only through its dependencies skill"
-MOD="$SRC/plugins/leo-router/skills/leo-router-registry/references/modules.md"
+MOD="$SRC/plugins/leo-registry/skills/leo-registry/references/modules.md"
 plugins=$(ls "$SRC/plugins" | grep '^leo-' | sort)
 described=$(grep -oE '^## `leo-[a-z-]+`' "$MOD" | grep -oE 'leo-[a-z-]+' | sort)
 check "every plugin is described in the composition root" "$(comm -23 <(printf '%s\n' "$plugins") <(printf '%s\n' "$described") | tr '\n' ' ')" ""
@@ -8,9 +8,9 @@ nodeps=$(for p in "$SRC"/plugins/leo-*; do n="$(basename "$p")"; find "$p" \( -p
 check "every plugin has a dependencies skill" "$nodeps" ""
 bad=""
 for p in "$SRC"/plugins/leo-*; do
-  n="$(basename "$p")"; [[ "$n" == leo-router ]] && continue; dep="$(find "$p" \( -path "*/skills/$n-dependencies" -o -path "*/commands/$n-dependencies" \) -print -quit)/SKILL.md"
+  n="$(basename "$p")"; [[ "$n" == leo-registry ]] && continue; dep="$(find "$p" \( -path "*/skills/$n-dependencies" -o -path "*/commands/$n-dependencies" \) -print -quit)/SKILL.md"
   [[ -f "$dep" ]] || continue
-  defined=$(grep -oE '^\| `[a-z0-9-]+` \|' "$SRC/plugins/leo-router/skills/leo-router-registry/references/registry.md" | grep -oE '[a-z0-9-]+' | sort -u)
+  defined=$(grep -oE '^\| `[a-z0-9-]+` \|' "$SRC/plugins/leo-registry/skills/leo-registry/references/registry.md" | grep -oE '[a-z0-9-]+' | sort -u)
   used=$(find "$p" -name '*.md' -not -path '*/evals/*' -not -path '*/eval/*' -not -path "*-dependencies/*" -print0 2>/dev/null | xargs -0 grep -hoE '`[a-z0-9-]+` dependenc(y|ies)' 2>/dev/null | grep -oE '`[a-z0-9-]+`' | tr -d '`' | sort -u)
   undefined=$(comm -13 <(printf '%s\n' "$defined") <(printf '%s\n' "$used") | grep -v '^$' | tr '\n' ' ')
   [[ -z "$undefined" ]] || bad="$bad$n:$undefined"

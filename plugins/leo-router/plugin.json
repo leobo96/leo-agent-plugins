@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-router",
-  "version": "0.6.3",
-  "description": "Router and composition layer: the registry (alias to plugin), the repo vocabulary, and the orchestrator that sizes changes (tier S/M/L), routes and briefs work and coordinates code review.",
+  "version": "0.7.0",
+  "description": "Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.",
   "author": {
     "name": "Leo"
   },

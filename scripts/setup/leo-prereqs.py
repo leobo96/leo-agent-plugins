@@ -146,7 +146,7 @@ def repo_defines_key(key):
 
 def vocabulary_keys():
     """Keys of the concept table, in table order; empty when the table is not found."""
-    tail = os.path.join("skills", "leo-router-repo-concepts", "references", "concepts.md")
+    tail = os.path.join("skills", "leo-registry-repo-concepts", "references", "concepts.md")
     tables = (
         glob.glob(os.path.join(REPO_ROOT, "plugins", "*", tail))
     )

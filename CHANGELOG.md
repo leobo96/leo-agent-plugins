@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: registry split out of the router (11 plugins become 12)
+New plugin `leo-registry` holds the registry (`leo-registry` skill: alias table and modules map) and the repo vocabulary (`leo-registry-repo-concepts`); it depends on nothing. Every other plugin, the router included, has one required `registry` row pointing at it, so the router is a peer and not the root. `leo-router` keeps the agent, `leo-router-assign-issue` and `leo-router-manager-onboard`. Migration: install `leo-registry`; repos naming `leo-router-repo-concepts` or `leo-router-registry` need `leo-registry-repo-concepts` and `leo-registry`. Every plugin patch-bumped; the router minor.
+
 ## Unreleased: documented rule for leo-shared use
 The registry and ARCHITECTURE now say that plugins using knowledge aliases that resolve into `leo-shared` is expected, optional and not a declared dependency. No behaviour change. `leo-router` patch bump.
 

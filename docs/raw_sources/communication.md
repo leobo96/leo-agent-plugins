@@ -55,7 +55,7 @@ sequenceDiagram
     P-->>M: report: PR carries PASS, merged
 ```
 
-The lookup table is `plugins/leo-router/skills/leo-router-registry/references/registry.md`.
+The lookup table is `plugins/leo-registry/skills/leo-registry/references/registry.md`.
 
 If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-shared-agent-behavior-rules/references/subagents.md`.
 
