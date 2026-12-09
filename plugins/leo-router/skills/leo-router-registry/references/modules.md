@@ -11,7 +11,7 @@ Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote,
 | skill | `leo-admin-dependencies` | when you meet "the `<alias>` dependency" in the leo-admin plugin and need the module and... |
 | skill | `leo-admin-preferences` | when about to ask the user for a confirmation, approval or go-ahead, or when choosing how much to... |
 
-Depends on: `leo-constitution`
+Depends on: `leo-shared`
 
 ## `leo-router`
 
@@ -25,16 +25,16 @@ Composition root: describes how the modules (plugins) compose: what each provide
 
 Depends on: no other module.
 
-## `leo-constitution`
+## `leo-shared`
 
 Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.
 
 | Kind | Provides | Use when |
 |---|---|---|
-| skill | `leo-constitution-agent-behavior-rules` | when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents,... |
-| skill | `leo-constitution-dependencies` | when you meet "the `<alias>` dependency" in the leo-constitution plugin and need the module and... |
-| skill | `leo-constitution-engineer-roles` | when the user asks about product engineer vs platform engineer roles, what each does, or how work... |
-| skill | `leo-constitution-superpowers-stand-ins` | when planning, executing, reviewing or finishing a non-trivial change and the matching... |
+| skill | `leo-shared-agent-behavior-rules` | when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents,... |
+| skill | `leo-shared-dependencies` | when you meet "the `<alias>` dependency" in the leo-shared plugin and need the module and... |
+| skill | `leo-shared-engineer-roles` | when the user asks about product engineer vs platform engineer roles, what each does, or how work... |
+| skill | `leo-shared-superpowers-stand-ins` | when planning, executing, reviewing or finishing a non-trivial change and the matching... |
 
 Depends on: no other module.
 
@@ -50,7 +50,7 @@ Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordina
 | skill | `leo-router-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
 | skill | `leo-router-manager-playbook` | when the tech lead (`leo-router`) sizes a change (tier S, M, L), plans, routes or briefs coders, runs... |
 
-Depends on: `leo-constitution`, `leo-dev-ex`, `leo-librarian`, `leo-platform`, `leo-prod-ops`, `leo-product`, `leo-qa`, `leo-security`, `leo-soft-skills`
+Depends on: `leo-shared`, `leo-dev-ex`, `leo-librarian`, `leo-platform`, `leo-prod-ops`, `leo-product`, `leo-qa`, `leo-security`, `leo-shared`
 
 ## `leo-dev-ex`
 
@@ -73,7 +73,7 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 | skill | `leo-dev-ex-session-prompt-audit` | when asked to audit session logs for prompts the user always answers the same way, or to make the... |
 | skill | `leo-dev-ex-skill-policy-exec-refactor` | when asked to split a skill's policy (rules, output contract) from its execution (commands,... |
 
-Depends on: `leo-constitution`, `leo-soft-skills`
+Depends on: `leo-shared`, `leo-shared`
 
 ## `leo-guardians`
 
@@ -95,7 +95,7 @@ Librarian skills: docs governance — every doc produced is saved in docs/raw_so
 | skill | `leo-librarian-dependencies` | when you meet "the `<alias>` dependency" in the leo-librarian plugin and need the module and skill... |
 | skill | `leo-librarian-docs-governance` | when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/... |
 
-Depends on: `leo-constitution`
+Depends on: `leo-shared`
 
 ## `leo-platform`
 
@@ -117,7 +117,7 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 | skill | `leo-platform-ship` | when asked to ship or merge and clean up a PR - opens the PR if none exists, runs the local gates,... |
 | skill | `leo-platform-sst-stage-ops` | when a change removes a CloudFormation export (two-wave plan), when an error-monitoring issue is a... |
 
-Depends on: `leo-constitution`
+Depends on: `leo-shared`
 
 ## `leo-prod-ops`
 
@@ -133,7 +133,7 @@ Product operate & support skills: analytics tracking audit, support articles, er
 | skill | `leo-prod-ops-triage-dependabot` | when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK)... |
 | skill | `leo-prod-ops-write-support-articles` | when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring... |
 
-Depends on: `leo-constitution`
+Depends on: `leo-shared`
 
 ## `leo-product`
 
@@ -185,7 +185,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | skill | `leo-product-pm-reviewer` | when reviewing PM output — PRD quality, tracker completeness, acceptance criteria clarity. Sidecar... |
 | skill | `leo-product-pm-reviewer-prd-review` | when auditing a PRD page written by leo-pm, checking problem statement, success metrics, acceptance... |
 
-Depends on: `leo-constitution`, `leo-soft-skills`
+Depends on: `leo-shared`, `leo-shared`
 
 ## `leo-qa`
 
@@ -202,7 +202,7 @@ Quality assurance skills: independent verification before completion, test archi
 | skill | `leo-qa-test-architecture-rules` | when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks,... |
 | skill | `leo-qa-test-suite-audit` | when auditing or speeding up a test suite (strategy, CI speed, flaky tests, import-time slowness,... |
 
-Depends on: `leo-constitution`
+Depends on: `leo-shared`
 
 ## `leo-security`
 
@@ -217,19 +217,19 @@ Security verification skills: pre-launch security sweep, independent security si
 
 Depends on: no other module.
 
-## `leo-soft-skills`
+## `leo-shared`
 
 Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.
 
 | Kind | Provides | Use when |
 |---|---|---|
-| skill | `leo-soft-skills-create-slides-artifact` | when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle... |
-| skill | `leo-soft-skills-dependencies` | when you meet "the `<alias>` dependency" in the leo-soft-skills plugin and need the module and... |
-| skill | `leo-soft-skills-dev-servers` | when starting the dev servers or Storybook for the current worktree, after checking the gitignored... |
-| skill | `leo-soft-skills-feature-map` | when starting work in a repo and a feature map exists or is missing, before planning or briefing a... |
-| skill | `leo-soft-skills-handoff` | when writing a handoff note for a human teammate taking over this work - TL;DR, what is done,... |
-| skill | `leo-soft-skills-impersonate-role` | when a lead agent must carry a role's work itself instead of spawning it, when a brief says to act... |
-| skill | `leo-soft-skills-whats-next` | when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs,... |
-| skill | `leo-soft-skills-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
+| skill | `leo-shared-create-slides-artifact` | when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle... |
+| skill | `leo-shared-dependencies` | when you meet "the `<alias>` dependency" in the leo-shared plugin and need the module and... |
+| skill | `leo-shared-dev-servers` | when starting the dev servers or Storybook for the current worktree, after checking the gitignored... |
+| skill | `leo-shared-feature-map` | when starting work in a repo and a feature map exists or is missing, before planning or briefing a... |
+| skill | `leo-shared-handoff` | when writing a handoff note for a human teammate taking over this work - TL;DR, what is done,... |
+| skill | `leo-shared-impersonate-role` | when a lead agent must carry a role's work itself instead of spawning it, when a brief says to act... |
+| skill | `leo-shared-whats-next` | when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs,... |
+| skill | `leo-shared-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
 
-Depends on: `leo-constitution`
+Depends on: `leo-shared`

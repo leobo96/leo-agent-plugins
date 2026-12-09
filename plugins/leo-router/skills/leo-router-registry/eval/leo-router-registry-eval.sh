@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-router — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-router-registry — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-router"
+SKILL="leo-router-registry"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

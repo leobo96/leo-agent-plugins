@@ -7,7 +7,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 
 | Alias | Type | Plugin | Name | Need |
 |---|---|---|---|---|
-| `agent-conduct` | knowledge | `leo-constitution` | `leo-constitution-agent-behavior-rules` | optional |
+| `agent-conduct` | knowledge | `leo-shared` | `leo-shared-agent-behavior-rules` | optional |
 | `authentication` | knowledge | `leo-product` | `leo-product-eng-better-auth` | optional |
 | `backend-scaffolding` | capability | `leo-product` | - | optional |
 | `branch-retargeting` | capability | `leo-platform` | - | optional |
@@ -23,12 +23,12 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `design-critique` | capability | `leo-product` | - | optional |
 | `developer-experience` | capability | `leo-dev-ex` | - | optional |
 | `docs-policy` | capability | `leo-librarian` | - | optional |
-| `engineer-roles` | knowledge | `leo-constitution` | `leo-constitution-engineer-roles` | optional |
-| `handoff` | knowledge | `leo-soft-skills` | `leo-soft-skills-handoff` | optional |
+| `engineer-roles` | knowledge | `leo-shared` | `leo-shared-engineer-roles` | optional |
+| `handoff` | knowledge | `leo-shared` | `leo-shared-handoff` | optional |
 | `interface-copy` | knowledge | `leo-product` | `leo-product-design-ui-copy-rules` | optional |
 | `issue-creation` | capability | `leo-product` | - | optional |
 | `launch-readiness` | capability | `leo-product` | - | optional |
-| `local-servers` | knowledge | `leo-soft-skills` | `leo-soft-skills-dev-servers` | optional |
+| `local-servers` | knowledge | `leo-shared` | `leo-shared-dev-servers` | optional |
 | `maintainer` | capability | `leo-prod-ops` | - | optional |
 | `owner-preferences` | knowledge | `leo-admin` | `leo-admin-preferences` | optional |
 | `pipeline-repair` | capability | `leo-qa` | - | optional |
@@ -43,7 +43,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `quality-gate` | capability | `leo-qa` | - | optional |
 | `registry` | knowledge | `leo-router` | `leo-router-registry` | required |
 | `repo-vocabulary` | knowledge | `leo-router` | `leo-router-repo-concepts` | required |
-| `role-playing` | knowledge | `leo-soft-skills` | `leo-soft-skills-impersonate-role` | optional |
+| `role-playing` | knowledge | `leo-shared` | `leo-shared-impersonate-role` | optional |
 | `satellite-app-handoff` | capability | `leo-platform` | - | optional |
 | `secure-coding` | knowledge | `leo-product` | `leo-product-eng-security-rules` | optional |
 | `security-assurance` | capability | `leo-security` | - | optional |
@@ -51,14 +51,14 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `serverless-hosting` | knowledge | `leo-product` | `leo-product-eng-serverless-backend` | optional |
 | `shipping` | capability | `leo-platform` | - | optional |
 | `spec-driven-coding` | knowledge | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
-| `team-messaging` | knowledge | `leo-soft-skills` | `leo-soft-skills-write-team-messages` | optional |
+| `team-messaging` | knowledge | `leo-shared` | `leo-shared-write-team-messages` | optional |
 | `router` | capability | `leo-router` | - | optional |
 | `test-strategy` | knowledge | `leo-qa` | `leo-qa-test-architecture-rules` | optional |
 | `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | capability | `leo-prod-ops` | - | optional |
 | `user-journey-check` | capability | `leo-qa` | - | optional |
 | `wiki-curation` | capability | `leo-librarian` | - | optional |
-| `workflow-fallbacks` | knowledge | `leo-constitution` | `leo-constitution-superpowers-stand-ins` | optional |
+| `workflow-fallbacks` | knowledge | `leo-shared` | `leo-shared-superpowers-stand-ins` | optional |
 
 ## Exact-name exceptions
 

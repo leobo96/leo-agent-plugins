@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-shared",
+  "version": "0.7.0",
+  "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, superpowers stand-ins, handoff and team messaging, impersonating a role, dev servers, feature map, slides artifacts.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  }
+}
