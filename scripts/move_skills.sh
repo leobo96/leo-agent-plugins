@@ -13,8 +13,8 @@ echo "=== Moving skills from leo-orchestrator-skills/skills/ ==="
 git mv plugins/leo-orchestrator-skills/skills/leo-product-pm-idea-to-prd plugins/leo-product/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-product-pm-prd-to-tracker-work plugins/leo-product/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-product-eng-coder-spec-driven plugins/leo-product/skills/
-git mv plugins/leo-orchestrator-skills/skills/leo-soft-skills-manager-playbook plugins/leo-ctpo/skills/
-git mv plugins/leo-orchestrator-skills/skills/leo-soft-skills-manager-onboard plugins/leo-ctpo/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-ctpo-manager-playbook plugins/leo-ctpo/skills/
+git mv plugins/leo-orchestrator-skills/skills/leo-ctpo-manager-onboard plugins/leo-ctpo/skills/
 git mv plugins/leo-orchestrator-skills/skills/leo-dev-ex-skill-policy-exec-refactor plugins/leo-ctpo/skills/
 
 echo "=== Moving skills from leo-designer-skills/skills/ → leo-designer/skills/ ==="
@@ -35,7 +35,7 @@ git mv plugins/leo-coder-skills/skills/leo-product-eng-app-routing-rules plugins
 # → leo-product/skills/
 git mv plugins/leo-coder-skills/skills/leo-qa-debug-bug-fix-verification plugins/leo-product/skills/
 # → leo-orchestrator-review/skills/
-git mv plugins/leo-coder-skills/skills/leo-product-eng-preflight-checks plugins/leo-orchestrator-review/skills/
+git mv plugins/leo-coder-skills/skills/leo-platform-preflight-checks plugins/leo-orchestrator-review/skills/
 # → leo-prodops/skills/
 git mv plugins/leo-coder-skills/skills/leo-prodops-write-support-articles plugins/leo-prodops/skills/
 # → leo-admin-commands/commands/
@@ -50,13 +50,13 @@ git mv plugins/leo-coder-skills/skills/leo-soft-skills-shell-command-safety plug
 git mv plugins/leo-coder-skills/skills/leo-soft-skills-superpowers-stand-ins plugins/leo-admin-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-soft-skills-write-team-messages plugins/leo-admin-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-product-eng-zod-schema-rules plugins/leo-admin-commands/commands/
-git mv plugins/leo-coder-skills/skills/leo-product-eng-satellite-app-handoff plugins/leo-admin-commands/commands/
+git mv plugins/leo-coder-skills/skills/leo-platform-satellite-app-handoff plugins/leo-admin-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-ui-copy-storybook plugins/leo-admin-commands/commands/
 
 echo "=== Moving skills from leo-reviewer-skills/skills/ ==="
 # → leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-product-eng-reviewer-convention-audit plugins/leo-reviewer/skills/
-git mv plugins/leo-reviewer-skills/skills/leo-product-eng-ci-failure-fixer plugins/leo-reviewer/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-qa-ci-failure-fixer plugins/leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-product-eng-reviewer-frontend-load-speed plugins/leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-monorepo-health-check plugins/leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-qa-test-suite-audit plugins/leo-reviewer/skills/
@@ -76,7 +76,7 @@ echo "=== Moving commands from leo-admin-commands/commands/ → stays in leo-adm
 # leo-soft-skills-handoff, leo-soft-skills-write-team-messages
 
 # → leo-orchestrator-review/skills/ (from commands)
-git mv plugins/leo-admin-commands/commands/leo-product-eng-pr-hygiene-gate plugins/leo-orchestrator-review/skills/
+git mv plugins/leo-admin-commands/commands/leo-platform-pr-hygiene-gate plugins/leo-orchestrator-review/skills/
 
 echo "=== All moves complete ==="
 find plugins -name SKILL.md -not -path '*/.claude-plugin/*' -not -path '*/node_modules/*' -not -path '*/evals/*' | sort

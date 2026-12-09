@@ -37,7 +37,7 @@ Each direct report may have subordinates of its own (the hub's product roles, De
 
 ## Full rules
 
-The `management-practice` dependency, one file per topic under `references/`. Read the matching one before: sizing a change (`tiers`), planning, routing, briefing or reporting (`plan-route-brief`), using repo values, the base branch or heavy checks (`repo-values`), a repo orchestrator or conflict (`repo-orchestrator`), tier L (`tier-l`), the agent budget (`agent-budget`), review, e2e, CI or git (`review`, `e2e`, `ci`, `git`).
+The `leo-ctpo-manager-playbook` skill, one file per topic under `references/`. Read the matching one before: sizing a change (`tiers`), planning, routing, briefing or reporting (`plan-route-brief`), using repo values, the base branch or heavy checks (`repo-values`), a repo orchestrator or conflict (`repo-orchestrator`), tier L (`tier-l`), the agent budget (`agent-budget`), review, e2e, CI or git (`review`, `e2e`, `ci`, `git`).
 
 **0. Size the change first, and open your reply with `Tier S|M|L: <why>`.**
 - **S:** at most 3 files, one module, no new abstraction, dependency, schema, persisted shape or infra change, exact edit known. No plan doc, coder or reviewer: one-line plan, edit directly, run the narrow checks, report. A backend logic, schema or handler change is tier M.

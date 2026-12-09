@@ -91,8 +91,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-dev-ex-monorepo-health-check` | leo-dev-ex | DevEx |
 | `leo-dev-ex-repo-declutter-cleanup` | leo-dev-ex | DevEx |
 | `leo-dev-ex-session-prompt-audit` | leo-dev-ex | DevEx |
-| `leo-soft-skills-manager-playbook` | leo-soft-skills | Soft skills |
-| `leo-soft-skills-manager-onboard` | leo-soft-skills | Soft skills |
+| `leo-ctpo-manager-playbook` | leo-soft-skills | Soft skills |
+| `leo-ctpo-manager-onboard` | leo-soft-skills | Soft skills |
 | `leo-constitution-agent-behavior-rules` | leo-constitution | Soft skills |
 | `leo-constitution-engineer-roles` | leo-constitution | Soft skills |
 | `leo-constitution-repo-concepts` | leo-constitution | Soft skills |
@@ -121,7 +121,7 @@ Every command in `plugins/leo-admin-commands/commands/` is a thin alias of a ski
 - **Working style:** `leo-product-eng-coding-principles`, `leo-qa-debug-bug-fix-verification` (QA), `leo-constitution-agent-behavior-rules`, `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-constitution-engineer-roles`.
 - **Session:** capture learnings (see `leo-constitution-agent-behavior-rules` for session reflection).
 - **Feature work:** `leo-product-design-ui-prototype-design` (after `leo-product-pm-idea-to-prd`, before `leo-product-pm-prd-to-tracker-work`).
-- **Orchestration and review:** `leo-soft-skills-manager-playbook` (long-form steps of the orchestrator agent), `leo-dev-ex-add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them).
+- **Orchestration and review:** `leo-ctpo-manager-playbook` (long-form steps of the orchestrator agent), `leo-dev-ex-add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them).
 - **Test corpus and strategy:** `leo-qa-test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
 - **Setup:** `scripts/setup/leo-setup.py` (vocabulary keys, prerequisites and plugins; a tool, not a plugin skill).
 - **Superpowers fallback:** `leo-constitution-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
@@ -129,7 +129,7 @@ Every command in `plugins/leo-admin-commands/commands/` is a thin alias of a ski
 - **Craft rules (vendored from the emil-* skills, Emil Kowalski's design-engineering practice):** `leo-product-eng-frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `leo-product-design-visual-foundations-rules` (hierarchy, spacing, states, surfaces, polish, marketing pages), `leo-product-design-color-rules`, `leo-product-design-typography-rules`, `leo-qa-pre-launch-sweep` (QA). Merged into existing skills as references: component API into `leo-product-eng-react-component-rules`, animation guide into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules`, live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`.
 - **Design references:** `leo-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
 - **Wiki curation:** `leo-librarian-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `leo-curate-wiki`; governed by `leo-librarian-docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
-- **Ported from `~/.claude`:** `leo-product-eng-extract-components` (extract, set up and audit a component library; long detail in references); the `leo-soft-skills-manager-onboard` skill (in `leo-soft-skills`) layers a personal orchestrator on a repo's own one.
+- **Ported from `~/.claude`:** `leo-product-eng-extract-components` (extract, set up and audit a component library; long detail in references); the `leo-ctpo-manager-onboard` skill (in `leo-soft-skills`) layers a personal orchestrator on a repo's own one.
 - **Typed skills and utilities:** `leo-soft-skills-handoff` (note for a teammate taking over), `leo-platform-pr-hygiene-gate` (pre-PR hygiene gate and PR body lint), `leo-platform-persisted-schema-migration` (platform; when a change must split into separate PRs), `leo-platform-sst-stage-ops` (missing or unbound secret), `leo-dev-ex-repo-declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
 - **Design motion and method:** `leo-product-design-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion).
 - **Generalized from repo rules:** `leo-product-eng-reviewer-frontend-load-speed` (perceived speed), `leo-product-eng-react-component-rules` → `references/loading-states.md`, `leo-qa-test-architecture-rules` → `references/test-value.md`.
