@@ -5,14 +5,10 @@ description: Use when you meet "the `<alias>` dependency" in the leo-adapters pl
 
 # leo-adapters dependencies
 
-This plugin refers only to itself. Where it needs another module, its skills say "the `<alias>` dependency", and the registry (`leo-registry`) defines each alias.
+This plugin is independent: it depends on no other module and names none. It only provides ports that other plugins reach through the registry. The vendor is chosen by the repo's own vocabulary key, not by a dependency.
 
 ## Dependencies
-| Alias | Module | Resolves to | Need |
-|---|---|---|---|
-| `registry` | `leo-registry` | skill `leo-registry` | required |
-
-To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-registry`); its row gives the target and whether it is required.
+None: this plugin depends on no other module.
 
 ## Provides
 Capabilities other plugins ask for through the registry, mapped to this plugin's own skill or agent.
@@ -24,7 +20,7 @@ Capabilities other plugins ask for through the registry, mapped to this plugin's
 | `tracker` | skill | `leo-adapters-tracker` |
 
 ## When a dependency is not installed
-Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
+This plugin has no dependencies. Callers that use its ports follow the registry's optional rule when it is not installed.
 
 ## Keeping this current
-Add the alias to the registry first, then use it in text. A new port gets a port skill (operations and the key-value to adapter table) and one adapter skill per product; MCP tool names live only in adapter skills.
+Do not add a dependency here. A new port gets a port skill (operations and the key-value to adapter table) and one adapter skill per product; MCP tool names live only in adapter skills.

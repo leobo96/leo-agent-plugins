@@ -3,6 +3,8 @@
 How a skill reaches an outside tool (issue tracker, support inbox, error monitor) without naming the vendor or its MCP tools.
 
 ## The idea
+`leo-adapters` is independent: it depends on no module and names none. The registry only points callers at it; the vendor is injected by the repo's vocabulary key.
+
 - A **port** is a vendor-neutral set of operations, such as `tracker`: get-issue, list-issues, save-issue, save-comment and so on. A skill says "the `tracker` dependency" and uses those operation names.
 - An **adapter** binds one port to one product's MCP tools (Linear for `tracker`, Intercom for `support-inbox`, Sentry for `error-monitor`). The adapter is the only place MCP tool names, connection steps and vendor quirks live.
 - The repo chooses the adapter through the vocabulary key it already has (`Tracker`, `Support inbox`, `Error monitoring`). Swapping vendor means one new adapter skill and one changed key; no role skill changes.
@@ -11,7 +13,7 @@ How a skill reaches an outside tool (issue tracker, support inbox, error monitor
 1. A role skill says "the `tracker` dependency" (a capability alias, optional).
 2. The registry row for `tracker` names the plugin `leo-adapters` (the registry never names a skill for a capability).
 3. `leo-adapters-dependencies` has a `## Provides` table that maps `tracker` to the port skill `leo-adapters-tracker`.
-4. The port skill lists the operations and a table "`Tracker` value to adapter skill". It reads the repo's `Tracker` key through the `repo-vocabulary` dependency.
+4. The port skill lists the operations and a table "`Tracker` value to adapter skill". It reads the repo's `Tracker` key straight from the repo's vocabulary (CLAUDE.md `Repo values`), so the plugin needs no other module.
 5. The adapter skill (for example `leo-adapters-linear`) maps each operation to a tool and carries `allowed-tools` for the read-only ones.
 
 If no adapter is bound (key unset, vendor not listed, plugin not installed), the skill follows the registry's optional rule: say which dependency is missing, skip the step, and work from the data the user pastes.

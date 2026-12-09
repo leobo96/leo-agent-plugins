@@ -21,7 +21,7 @@ A vendor-neutral set of operations on the repo's support inbox. Callers say "the
 Writes change state in the outside tool and always prompt; never pre-approve them.
 
 ## Choosing the adapter
-Read the repo's `Support inbox` key (the `repo-vocabulary` dependency).
+Read the repo's `Support inbox` key straight from its vocabulary (the `Repo values` section of CLAUDE.md); no other plugin is needed.
 
 | `Support inbox` value | Adapter skill |
 |---|---|

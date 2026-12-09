@@ -16,7 +16,7 @@ Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error 
 | skill | `leo-adapters-intercom` | when the repo's Support inbox is Intercom: tool mapping, permissions and Intercom API notes. |
 | skill | `leo-adapters-sentry` | when the repo's Error monitoring is Sentry: tool mapping and permissions. |
 
-Depends on: `leo-registry`
+Depends on: none (independent; callers reach its ports through the registry)
 
 ## `leo-admin`
 

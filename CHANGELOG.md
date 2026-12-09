@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-adapters is independent
+`leo-adapters` no longer has a registry row: its dependencies skill says it depends on no module and keeps only the `## Provides` table. Port skills read the repo's `Tracker`, `Support inbox` and `Error monitoring` keys straight from the repo vocabulary instead of the `repo-vocabulary` alias. Test 34 checks it stays independent; `modules.md` and `docs/raw_sources/adapters.md` say so. `leo-adapters` and `leo-registry` 0.1.1.
+
 ## Unreleased: leo-qa test-architecture skill back under budget
 The test-base refactor rules move from `SKILL.md` into `references/refactoring-the-test-base.md` (SKILL.md keeps a one-line summary and a pointer); the dangling `references/corpus/optimal-process.md` pointer is dropped. `leo-qa` 0.6.4.
 
