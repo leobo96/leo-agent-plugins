@@ -269,13 +269,13 @@ def find_concepts_file() -> Path | None:
 
 
 def parse_concept_table(text: str) -> list[VocabKey]:
-    """Rows of `| Concept | `Key`, `Key 2` | `example`, `example 2` | Used by |`."""
+    """Rows of `| Concept | `Key`, `Key 2` | `example`, `example 2` |`."""
     found: list[VocabKey] = []
     for line in text.splitlines():
         if line.startswith("## Optional"):
             break
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) < 4 or not line.lstrip().startswith("|"):
+        if len(cells) < 3 or not line.lstrip().startswith("|"):
             continue
         names = re.findall(r"`([^`]+)`", cells[1])
         if not names or cells[0] in ("Concept", "---") or set(cells[0]) <= {"-"}:

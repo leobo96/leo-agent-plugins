@@ -158,7 +158,7 @@ def vocabulary_keys():
             if line.startswith("## Optional"):
                 break
             cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-            if len(cells) >= 4 and line.lstrip().startswith("|") and cells[0] != "Concept" and not set(cells[0]) <= {"-"}:
+            if len(cells) >= 3 and line.lstrip().startswith("|") and cells[0] != "Concept" and not set(cells[0]) <= {"-"}:
                 keys += [name for name in re.findall(r"`([^`]+)`", cells[1]) if name not in keys]
     return keys
 
