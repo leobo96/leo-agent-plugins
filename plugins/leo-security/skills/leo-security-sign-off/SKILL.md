@@ -16,6 +16,8 @@ The change touches auth or sessions, a handler or view that loads a record by an
 Independent of the author. The coder follows the secure coding while writing; security verifies from the diff and, where the sweep says so, from a deployed stage.
 
 ## Sign-off checklist
+Repo values (the diff base, the integrations checklist, the audit command) come from the repo's vocabulary (the `repo-vocabulary` dependency); a missing key means say so and stop.
+
 1. **Ownership:** each handler, listener or view that loads by an id compares its owner with the caller from the session; a denied test exists for each.
 2. **Ask-first items were asked:** a new auth flow, a new category of stored personal or payment data, a new vendor receiving personal data, a CORS or rate-limit change, a new role. Each has the user's recorded answer in the PR.
 3. **Personal data:** no personal data in logs, error context, tags or free analytics properties; new fields classified and present in export and deletion, or the gap is on the open list with an owner.
