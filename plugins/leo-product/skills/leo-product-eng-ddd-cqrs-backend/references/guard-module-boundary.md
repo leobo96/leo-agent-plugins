@@ -24,3 +24,5 @@ set the `TODO(ask)` constants in `guard-config.ts`; change the sibling-guard imp
 
 `Test runner run module-boundary`, then plant a deep import in a scratch file and confirm red.
 
+## Flows for cross-module data
+When a use case needs another module's data mid-way, it is a flow in `_shared/flows`: the module exposes plain-data steps (prepare, then finish), the flow loads what the other modules know between them and passes it in as values. A flow never hands a module a callback or a `*Ports` object to reach back out.

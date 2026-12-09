@@ -48,7 +48,7 @@ Compare each wiki page's `last curated` marker (or file mtime) against the mtime
 1. **Scope.** `leo-curate-wiki` with no argument lists the wiki and index; skims `docs/raw_sources/`; proposes which page to curate.
 2. **Gather.** Read the current wiki page, the raw_source files for the domain, and external-source facts.
 3. **Diff.** Find what is new, changed, contradicted or stale in `docs/raw_sources/` vs the wiki page.
-4. **Propose.** Show article edits (before/after) and any index-file path update.
-5. **Approve, then write.** After explicit approval, write the article and update the index file.
+4. **Write.** Apply the article edits and any index-file path update.
+5. **Report.** Summarize before and after per page.
 
 The curate-wiki agent never writes into `docs/raw_sources/`; it only reads from it. It never reads from `.docs/` — only committed docs enter the wiki.
