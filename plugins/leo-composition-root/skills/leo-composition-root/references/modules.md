@@ -49,7 +49,7 @@ Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordina
 | skill | `leo-ctpo-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
 | skill | `leo-ctpo-manager-playbook` | when the tech lead (`leo-ctpo`) sizes a change (tier S, M, L), plans, routes or briefs coders, runs... |
 
-Depends on: `leo-constitution`, `leo-dev-ex`, `leo-librarian`, `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-security`, `leo-soft-skills`
+Depends on: `leo-constitution`, `leo-dev-ex`, `leo-librarian`, `leo-platform`, `leo-prod-ops`, `leo-product`, `leo-qa`, `leo-security`, `leo-soft-skills`
 
 ## `leo-dev-ex`
 
@@ -72,7 +72,7 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 | skill | `leo-dev-ex-session-prompt-audit` | when asked to audit session logs for prompts the user always answers the same way, or to make the... |
 | skill | `leo-dev-ex-skill-policy-exec-refactor` | when asked to split a skill's policy (rules, output contract) from its execution (commands,... |
 
-Depends on: `leo-constitution`, `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-soft-skills`
+Depends on: `leo-constitution`, `leo-platform`, `leo-prod-ops`, `leo-product`, `leo-qa`, `leo-soft-skills`
 
 ## `leo-guardians`
 
@@ -127,21 +127,21 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 | skill | `leo-platform-ship` | when asked to ship or merge and clean up a PR - opens the PR if none exists, runs the local gates,... |
 | skill | `leo-platform-sst-stage-ops` | when a change removes a CloudFormation export (two-wave plan), when an error-monitoring issue is a... |
 
-Depends on: `leo-constitution`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-security`
+Depends on: `leo-constitution`, `leo-prod-ops`, `leo-product`, `leo-qa`, `leo-security`
 
-## `leo-prodops`
+## `leo-prod-ops`
 
 Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.
 
 | Kind | Provides | Use when |
 |---|---|---|
 | agent | `leo-product-maintain` | Maintainer hand: error tracker triage, Dependabot, customer-support-facing ops. Receives... |
-| skill | `leo-prodops-dependencies` | when you meet "the `<alias>` dependency" in the leo-prodops plugin and need the module and skill or... |
-| skill | `leo-prodops-hotfix` | when a fix must reach production without waiting for the next integration-to-base promotion,... |
-| skill | `leo-prodops-nonprod-error-triage` | when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal... |
-| skill | `leo-prodops-prod-error-triage` | when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact), or when... |
-| skill | `leo-prodops-triage-dependabot` | when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK)... |
-| skill | `leo-prodops-write-support-articles` | when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring... |
+| skill | `leo-prod-ops-dependencies` | when you meet "the `<alias>` dependency" in the leo-prod-ops plugin and need the module and skill or... |
+| skill | `leo-prod-ops-hotfix` | when a fix must reach production without waiting for the next integration-to-base promotion,... |
+| skill | `leo-prod-ops-nonprod-error-triage` | when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal... |
+| skill | `leo-prod-ops-prod-error-triage` | when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact), or when... |
+| skill | `leo-prod-ops-triage-dependabot` | when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK)... |
+| skill | `leo-prod-ops-write-support-articles` | when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring... |
 
 Depends on: `leo-constitution`
 
@@ -225,7 +225,7 @@ Security verification skills: pre-launch security sweep, independent security si
 | skill | `leo-security-pre-launch-sweep` | when a release or a security-relevant change needs a security sweep before ship: ownership checks,... |
 | skill | `leo-security-sign-off` | when asked to sign off a PR or release for security before shipping to prod: independent... |
 
-Depends on: `leo-prodops`, `leo-product`
+Depends on: `leo-prod-ops`, `leo-product`
 
 ## `leo-soft-skills`
 

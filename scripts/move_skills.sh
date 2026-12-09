@@ -36,8 +36,8 @@ git mv plugins/leo-coder-skills/skills/leo-product-eng-app-routing-rules plugins
 git mv plugins/leo-coder-skills/skills/leo-qa-debug-bug-fix-verification plugins/leo-product/skills/
 # → leo-orchestrator-review/skills/
 git mv plugins/leo-coder-skills/skills/leo-platform-preflight-checks plugins/leo-orchestrator-review/skills/
-# → leo-prodops/skills/
-git mv plugins/leo-coder-skills/skills/leo-prodops-write-support-articles plugins/leo-prodops/skills/
+# → leo-prod-ops/skills/
+git mv plugins/leo-coder-skills/skills/leo-prod-ops-write-support-articles plugins/leo-prod-ops/skills/
 # → leo-admin-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-install-prerequisites plugins/leo-admin-commands/commands/
 git mv plugins/leo-coder-skills/skills/leo-product-eng-extract-components plugins/leo-admin-commands/commands/
@@ -64,14 +64,14 @@ git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-session-prompt-audit plugin
 git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-repo-declutter-cleanup plugins/leo-reviewer/skills/
 # → leo-orchestrator-review/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-product-eng-test-architecture-rules plugins/leo-orchestrator-review/skills/
-# → leo-prodops/skills/
-git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-analytics-tracking-audit plugins/leo-prodops/skills/
+# → leo-prod-ops/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-analytics-tracking-audit plugins/leo-prod-ops/skills/
 
 echo "=== Moving commands from leo-admin-commands/commands/ → stays in leo-admin-commands/commands/ ==="
 # These already in the right place, no move needed
 # leo-dev-ex-add-rule, leo-branch-promotion-pr,
 # leo-dev-ex-find-enforcement-opportunities,
-# leo-platform-backport, leo-prodops-hotfix, leo-soft-skills-whats-next,
+# leo-platform-backport, leo-prod-ops-hotfix, leo-soft-skills-whats-next,
 # leo-product-eng-scaffold-backend-module, leo-platform-ship, leo-platform-sst-stage-ops,
 # leo-soft-skills-handoff, leo-soft-skills-write-team-messages
 

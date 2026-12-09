@@ -58,7 +58,7 @@
 ### Task 6: Generic vs Plannix git skills (item 4)
 **Files:** Read first: `leo-{promote,hotfix,backport,preflight}` vs `leo-px-{promote,hotfix-to-staging,backport-staging-dev,preflight}`
 - [ ] Report per pair: shared steps, Plannix-only values. Wait for Leo's go on the result.
-- [ ] If overlap: keep the generic skill; make the `px` skill a short override that names the generic one and only lists Plannix values. Update evals (`leo-prodops-hotfix`).
+- [ ] If overlap: keep the generic skill; make the `px` skill a short override that names the generic one and only lists Plannix values. Update evals (`leo-prod-ops-hotfix`).
 - [ ] `bash tests/run.sh && bash tests/eval-plannix.sh` Expected: PASS.
 
 ### Task 7: Skill merges (item 5)

@@ -11,7 +11,7 @@ Audit every skill, command, and agent for role mismatches — where a skill's na
 | leo-qa | Independent QA |
 | leo-platform | Platform / DevOps (release manager) |
 | leo-dev-ex | DevEx (agent capabilities, codebase health) |
-| leo-prodops | Product Ops / SRE |
+| leo-prod-ops | Product Ops / SRE |
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) |
 | leo-soft-skills | Soft skills (outside role hierarchy) |
 | leo-constitution | Cross-cutting infrastructure |

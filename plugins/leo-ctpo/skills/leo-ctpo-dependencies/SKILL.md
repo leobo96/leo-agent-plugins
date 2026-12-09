@@ -18,7 +18,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `design-critique` | `leo-product` | skill `leo-product-design-reviewer-critique-review` | optional |
 | `developer-experience` | `leo-dev-ex` | agent `leo-dev-ex` | optional |
 | `docs-policy` | `leo-librarian` | skill `leo-librarian-docs-governance` | optional |
-| `maintainer` | `leo-prodops` | agent `leo-product-maintain` | optional |
+| `maintainer` | `leo-prod-ops` | agent `leo-product-maintain` | optional |
 | `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
 | `platform-operator` | `leo-platform` | agent `leo-platform` | optional |
 | `product-hub` | `leo-product` | agent `leo-head-of-product` | optional |

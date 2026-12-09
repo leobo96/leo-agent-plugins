@@ -150,9 +150,9 @@
         },
         {
           "left": {
-            "id": "e4-ctpo-prodops",
+            "id": "e4-ctpo-prod-ops",
             "from": "leo-ctpo",
-            "to": "leo-prodops",
+            "to": "leo-prod-ops",
             "label": "directs",
             "collectionIndex": 4,
             "artifactIndex": 5
@@ -173,9 +173,9 @@
         },
         {
           "left": {
-            "id": "e4-ctpo-prodops",
+            "id": "e4-ctpo-prod-ops",
             "from": "leo-ctpo",
-            "to": "leo-prodops",
+            "to": "leo-prod-ops",
             "label": "directs",
             "collectionIndex": 4,
             "artifactIndex": 5
@@ -196,9 +196,9 @@
         },
         {
           "left": {
-            "id": "e4-ctpo-prodops",
+            "id": "e4-ctpo-prod-ops",
             "from": "leo-ctpo",
-            "to": "leo-prodops",
+            "to": "leo-prod-ops",
             "label": "directs",
             "collectionIndex": 4,
             "artifactIndex": 5
@@ -267,8 +267,8 @@
         },
         {
           "relationship": {
-            "id": "e11-prodops-constitution",
-            "from": "leo-prodops",
+            "id": "e11-prod-ops-constitution",
+            "from": "leo-prod-ops",
             "to": "leo-constitution",
             "label": "depends on",
             "collectionIndex": 11,
@@ -367,9 +367,9 @@
       "leo-ctpo → leo-qa crosses leo-security → leo-product: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
       "leo-ctpo → leo-platform and leo-ctpo → leo-dev-ex cross next to leo-ctpo: move node leo-platform or leo-dev-ex so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
       "leo-ctpo → leo-platform crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
-      "leo-ctpo → leo-prodops and leo-ctpo → leo-dev-ex cross next to leo-ctpo: move node leo-prodops or leo-dev-ex so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
-      "leo-ctpo → leo-prodops and leo-ctpo → leo-constitution cross next to leo-ctpo: move node leo-prodops or leo-constitution so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
-      "leo-ctpo → leo-prodops crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "leo-ctpo → leo-prod-ops and leo-ctpo → leo-dev-ex cross next to leo-ctpo: move node leo-prod-ops or leo-dev-ex so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
+      "leo-ctpo → leo-prod-ops and leo-ctpo → leo-constitution cross next to leo-ctpo: move node leo-prod-ops or leo-constitution so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it).",
+      "leo-ctpo → leo-prod-ops crosses leo-admin-commands → leo-constitution: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
       "leo-ctpo → leo-dev-ex and leo-ctpo → leo-constitution cross next to leo-ctpo: move node leo-dev-ex or leo-constitution so the two reach leo-ctpo from different sides (for example one level with it, one directly above or below it)."
     ],
     "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."

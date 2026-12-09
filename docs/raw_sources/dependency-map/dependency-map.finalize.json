@@ -301,9 +301,9 @@
               },
               {
                 "left": {
-                  "id": "e4-ctpo-prodops",
+                  "id": "e4-ctpo-prod-ops",
                   "from": "leo-ctpo",
-                  "to": "leo-prodops",
+                  "to": "leo-prod-ops",
                   "label": "directs",
                   "collectionIndex": 4,
                   "artifactIndex": 5
@@ -324,9 +324,9 @@
               },
               {
                 "left": {
-                  "id": "e4-ctpo-prodops",
+                  "id": "e4-ctpo-prod-ops",
                   "from": "leo-ctpo",
-                  "to": "leo-prodops",
+                  "to": "leo-prod-ops",
                   "label": "directs",
                   "collectionIndex": 4,
                   "artifactIndex": 5
@@ -347,9 +347,9 @@
               },
               {
                 "left": {
-                  "id": "e4-ctpo-prodops",
+                  "id": "e4-ctpo-prod-ops",
                   "from": "leo-ctpo",
-                  "to": "leo-prodops",
+                  "to": "leo-prod-ops",
                   "label": "directs",
                   "collectionIndex": 4,
                   "artifactIndex": 5
@@ -445,8 +445,8 @@
                   "artifactIndex": 10
                 },
                 "right": {
-                  "id": "e11-prodops-constitution",
-                  "from": "leo-prodops",
+                  "id": "e11-prod-ops-constitution",
+                  "from": "leo-prod-ops",
                   "to": "leo-constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
@@ -575,8 +575,8 @@
               },
               {
                 "left": {
-                  "id": "e11-prodops-constitution",
-                  "from": "leo-prodops",
+                  "id": "e11-prod-ops-constitution",
+                  "from": "leo-prod-ops",
                   "to": "leo-constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
@@ -598,8 +598,8 @@
               },
               {
                 "left": {
-                  "id": "e11-prodops-constitution",
-                  "from": "leo-prodops",
+                  "id": "e11-prod-ops-constitution",
+                  "from": "leo-prod-ops",
                   "to": "leo-constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
@@ -621,8 +621,8 @@
               },
               {
                 "left": {
-                  "id": "e11-prodops-constitution",
-                  "from": "leo-prodops",
+                  "id": "e11-prod-ops-constitution",
+                  "from": "leo-prod-ops",
                   "to": "leo-constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
@@ -762,8 +762,8 @@
               },
               {
                 "relationship": {
-                  "id": "e11-prodops-constitution",
-                  "from": "leo-prodops",
+                  "id": "e11-prod-ops-constitution",
+                  "from": "leo-prod-ops",
                   "to": "leo-constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
@@ -901,9 +901,9 @@
                 "artifactIndex": 4
               },
               "otherRelationship": {
-                "id": "e4-ctpo-prodops",
+                "id": "e4-ctpo-prod-ops",
                 "from": "leo-ctpo",
-                "to": "leo-prodops",
+                "to": "leo-prod-ops",
                 "label": "directs",
                 "collectionIndex": 4,
                 "artifactIndex": 5
@@ -916,7 +916,7 @@
                 "width": 43.6,
                 "height": 14
               },
-              "detail": "Label \"directs\" is closer to relationship id \"e4-ctpo-prodops\" (\"leo-ctpo\" -> \"leo-prodops\") than to its own route."
+              "detail": "Label \"directs\" is closer to relationship id \"e4-ctpo-prod-ops\" (\"leo-ctpo\" -> \"leo-prod-ops\") than to its own route."
             }
           ]
         },

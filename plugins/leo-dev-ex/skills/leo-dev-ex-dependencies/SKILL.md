@@ -16,7 +16,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `change-propagation` | `leo-platform` | skill `leo-platform-backport` | optional |
 | `code-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
 | `component-extraction` | `leo-product` | skill `leo-product-eng-extract-components` | optional |
-| `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
+| `dependency-update-review` | `leo-prod-ops` | skill `leo-prod-ops-triage-dependabot` | optional |
 | `issue-creation` | `leo-product` | skill `leo-product-pm-create-tracker-issue` | optional |
 | `local-servers` | `leo-soft-skills` | skill `leo-soft-skills-dev-servers` | optional |
 | `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
@@ -29,7 +29,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
 | `test-strategy` | `leo-product` | skill `leo-product-eng-test-architecture-rules` | optional |
 | `typed-language-rules` | `leo-product` | skill `leo-product-eng-typescript-rules` | optional |
-| `urgent-fix` | `leo-prodops` | skill `leo-prodops-hotfix` | optional |
+| `urgent-fix` | `leo-prod-ops` | skill `leo-prod-ops-hotfix` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

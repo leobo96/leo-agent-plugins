@@ -180,7 +180,7 @@ directs all Tier 3 pillars.
 | Tier 3 | `leo-qa` | Independent verification, sign-off gate. |
 | Tier 3 | `leo-security` | Independent security verification, sign-off gate after QA. Outside `leo-product`, like QA. |
 | Tier 3 | `leo-platform` | CI/CD, git flow, SST ops, release & infra. |
-| Tier 3 | `leo-prodops` | Triage, Dependabot, Sentry, live product ops (`leo-product-maintain` agent). |
+| Tier 3 | `leo-prod-ops` | Triage, Dependabot, Sentry, live product ops (`leo-product-maintain` agent). |
 
 ### Product team sub-hierarchy (under leo-head-of-product)
 
@@ -220,4 +220,4 @@ consumed by the doer. Report verdict to `leo-head-of-product` when review is com
 
 
 ### Dependency layers
-The module graph has no cycles (tested). `leo-constitution` depends on nothing; `leo-soft-skills`, `leo-personal`, `leo-guardians`, `leo-admin-commands` and `leo-prodops` sit directly above it. From the top: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prodops` and `leo-librarian`; `leo-dev-ex` names platform, QA and product tooling; `leo-platform` gates on QA and security; `leo-qa` and `leo-security` check against `leo-product` rules; `leo-product` depends only on soft-skills. An edge never points back up: a lower plugin states the rule it needs in its own words instead.
+The module graph has no cycles (tested). `leo-constitution` depends on nothing; `leo-soft-skills`, `leo-personal`, `leo-guardians`, `leo-admin-commands` and `leo-prod-ops` sit directly above it. From the top: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`; `leo-dev-ex` names platform, QA and product tooling; `leo-platform` gates on QA and security; `leo-qa` and `leo-security` check against `leo-product` rules; `leo-product` depends only on soft-skills. An edge never points back up: a lower plugin states the rule it needs in its own words instead.
