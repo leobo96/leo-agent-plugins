@@ -9,7 +9,7 @@ disable-model-invocation: true
 ## Modes
 - **Remove a CloudFormation export:** When a change removes a cross-stack reference: read `references/remove-cfn-export.md`.
 - **Fix a missing or unbound secret:** When an error-monitoring issue is a missing or unbound secret: read `references/fix-secret-issue.md`.
-- **Fully wipe a stage:** When fully wiping a personal or throwaway SST stage (irreversible): read `references/full-wipe-stage.md`.
+- **Fully wipe a stage:** When fully wiping a personal or throwaway SST stage (irreversible): read `references/full-wipe-stage.md`. Before any deletion, print the stage name and the account, then require the user to type exactly `WIPE <stage>` in chat. Any other reply (including "yes") stops the wipe. Never wipe a shared, staging or production stage. No saved preference waives this.
 - **Failures and retries:** When a deploy fails with NAME_CONFLICT or AlreadyExists, or before a retry: read `references/failures-and-retries.md`.
 - **Non-stack resource sweep:** When a stack-only sweep may miss resources: read `references/non-stack-sweep.md`.
 Short-lived resources (owner, TTL, reaping): `references/ephemeral-resource-hygiene.md`.

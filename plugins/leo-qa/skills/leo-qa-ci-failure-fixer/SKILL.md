@@ -35,6 +35,7 @@ Finish with a compact table, one row per shard:
 ## Guardrails
 - **Root cause, not suppression.** Never `--no-verify`, never delete or skip a test to make CI pass, never add a silent-pass guard (`leo-qa-test-architecture-rules`, plus the repo's own test rules). A flaky test is quarantined or fixed per `leo-qa-test-architecture-rules` → Flaky tests.
 - **Check scope before pushing.** Print staged files; unstage unrelated files and commits, push only the in-scope ones, and report what was left out.
+- **Commit locally, ask before the push.** Show the diff stat and the in-scope commit list, then ask once via ask-user before `git push`. The user's saved preferences may waive the ask (`leo-personal-preferences`); an own feature branch still gets `--force-with-lease` only, never a bare force-push.
 - **Don't "fix" the intentional.** Leave what the repo's CLAUDE.md marks as intentional.
 - **Handler files aren't unit-tested.** If a test targets a Lambda handler file, fix the underlying domain service or repo instead (`leo-qa-test-architecture-rules` → Don't test wiring).
 - **Subagents never edit files or run builds or tests.** They return diffs and explanations only; the coordinator is the sole writer.

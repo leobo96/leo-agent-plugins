@@ -15,6 +15,10 @@ The request rarely names a target ("go wild" still doesn't). Before any investig
 | Stale comments | 1–2 h | same or 2nd draft PR |
 | Claude setup + memory | ~30 min | proposals → approval → apply |
 
+## Dry-run before any deletion
+
+Before deleting a branch, worktree or file, or writing a backup, list every item with its proof (landed, backup target) and delete nothing. Show the list, then ask once via ask-user to apply it. Delete only what was shown and approved; anything unlanded is backed up first (`references/delete-and-backup.md`).
+
 ## 1. Branches
 
 see `references/declutter-execution.md`.

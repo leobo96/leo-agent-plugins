@@ -16,6 +16,13 @@ This skill documents how to refactor any `SKILL.md` so that **policy** (what mus
 
 **The rule of thumb:** if you can write it as a rule, it belongs in `SKILL.md`. If it is a command, a flag, a query or an id, it belongs in `references/` or `scripts/`.
 
+## Dry-run first, ask before applying
+
+The refactor rewrites other skills' `SKILL.md` and `references/`, so it never runs live in one step.
+1. **Dry-run:** audit the skill (step 1 below) and show the planned moves: what leaves `SKILL.md`, the new `references/` and `scripts/` files, with a diff of each. Write nothing.
+2. **Ask:** ask once via ask-user to apply the shown plan; on a no or an edit request, stop and revise.
+3. **Apply live:** only after a yes, make exactly the shown changes. Edit files only: never stage or commit. Moving mechanics must not change what the skill does.
+
 ## Refactor steps
 
 1. **Audit** the skill: flag every line containing shell invocations (`python3`, `bash`, `gh`, `jq`, `git`), inline file paths (`references/`, `scripts/`, `bin/`), `${HERMES_SKILL_DIR}`, or imperative execution words (`Run`, `Execute`, `Call`, `Invoke`) followed by command-looking text.

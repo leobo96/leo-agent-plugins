@@ -47,5 +47,6 @@ Unset the hand-off env var on the main app and redeploy; the redirect disappears
 - A skipped deployment ("commit did not affect this project") leaves the satellite behind the main app; turn off the skip-unaffected setting when stages must match.
 - Never print or commit secret values; copy env through a scratch file outside the repo and delete it.
 - A change that makes a stage live (hand-off var, OAuth, CORS) goes one stage at a time, staging first.
+- **Production needs its own yes.** Finish and verify staging (and dev) first. Before creating the production satellite address, scoping its env, setting the main app's production hand-off var, or asking for production OAuth redirects and CORS origins, list those changes and ask once via ask-user; a yes for staging never covers production. No saved preference waives this.
 
 Hosting steps and commands: `references/vercel.md`. The repo's own names, addresses and env vars for its satellite apps live in its `leo-working-with-<repo>` skill; read it first, and add the new app there when you finish.
