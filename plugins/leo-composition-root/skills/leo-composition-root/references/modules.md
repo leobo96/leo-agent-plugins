@@ -46,6 +46,8 @@ Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordina
 | agent | `leo-ctpo` | Tech Lead / EM for code changes in the main session (org-wide orchestrator). Sizes each change... |
 | skill | `leo-ctpo-assign-issue` | when a set of issues or use-cases is owned by leo-ctpo: size each one, decide which role one layer... |
 | skill | `leo-ctpo-dependencies` | when you meet "the `<alias>` dependency" in the leo-ctpo plugin and need the module and skill or... |
+| skill | `leo-ctpo-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
+| skill | `leo-ctpo-manager-playbook` | when the tech lead (`leo-ctpo`) sizes a change (tier S, M, L), plans, routes or briefs coders, runs... |
 
 Depends on: `leo-constitution`, `leo-dev-ex`, `leo-librarian`, `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-security`, `leo-soft-skills`
 
@@ -70,7 +72,7 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 | skill | `leo-dev-ex-session-prompt-audit` | when asked to audit session logs for prompts the user always answers the same way, or to make the... |
 | skill | `leo-dev-ex-skill-policy-exec-refactor` | when asked to split a skill's policy (rules, output contract) from its execution (commands,... |
 
-Depends on: `leo-constitution`, `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-soft-skills`
+Depends on: `leo-constitution`, `leo-ctpo`, `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-soft-skills`
 
 ## `leo-guardians`
 
@@ -237,9 +239,7 @@ Soft skills that sit outside the role hierarchy and every agent can rely on: age
 | skill | `leo-soft-skills-feature-map` | when starting work in a repo and a feature map exists or is missing, before planning or briefing a... |
 | skill | `leo-soft-skills-handoff` | when writing a handoff note for a human teammate taking over this work - TL;DR, what is done,... |
 | skill | `leo-soft-skills-impersonate-role` | when a lead agent must carry a role's work itself instead of spawning it, when a brief says to act... |
-| skill | `leo-soft-skills-manager-onboard` | when the `tech-lead` dependency is stale (SessionStart says so), a repo's orchestrator changed, or... |
-| skill | `leo-soft-skills-manager-playbook` | when the `tech-lead` dependency or the `product-hub` dependency sizes a change (tier S, M, L),... |
 | skill | `leo-soft-skills-whats-next` | when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs,... |
 | skill | `leo-soft-skills-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
 
-Depends on: `leo-constitution`, `leo-ctpo`, `leo-platform`, `leo-product`, `leo-qa`
+Depends on: `leo-constitution`

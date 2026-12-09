@@ -11,7 +11,7 @@ One file maps each user-facing feature to its routes, backend modules, data, eve
 - **Missing map:** tell the developer and offer to build it before any planning or code. Never build it silently inside another task. If they decline, search the repo as usual and do not ask again this session.
 - **One entry per user-facing feature**, in product words. Paths only, no code. Every entry records the commit it was verified at.
 - **Stale entry:** an entry whose paths changed since its commit is stale. Re-verify it before relying on it.
-- **Brief from the map:** every plan and coder brief names the entry, so the `coder` dependency searches its paths, not the whole repo.
+- **Brief from the map:** every plan and coder brief names the entry, so whoever implements it searches its paths, not the whole repo.
 - **The map narrows the search, the code stays the truth.** When they disagree, read the code and fix the entry.
 - **A PR that adds, moves or removes a mapped path updates that entry in the same PR.** A reviewer flags a diff that does not.
 - **Build is read-only.** The only file written is the map. The build uses parallel exploring agents, so the agent budget is asked first (the `agent-conduct` dependency).

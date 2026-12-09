@@ -24,4 +24,5 @@ done; done)
 check "every dependency a dependencies skill resolves to exists" "$bad_target" ""
 # layering: the base plugin depends on nothing
 check "leo-constitution depends on no other module" "$(grep -cE '^\| `[a-z0-9-]+` \| `leo-' "$SRC/plugins/leo-constitution/skills/leo-constitution-dependencies/SKILL.md")" "0"
+check "leo-soft-skills depends only on leo-constitution" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$SRC/plugins/leo-soft-skills/skills/leo-soft-skills-dependencies/SKILL.md" | grep -vc '`leo-constitution`')" "0"
 ok

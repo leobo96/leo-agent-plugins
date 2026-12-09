@@ -18,7 +18,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
 | `launch-readiness` | `leo-qa` | skill `leo-qa-pre-launch-sweep` | optional |
 | `maintainer` | `leo-prodops` | agent `leo-product-maintain` | optional |
-| `management-practice` | `leo-soft-skills` | skill `leo-soft-skills-manager-playbook` | optional |
+| `management-practice` | `leo-ctpo` | skill `leo-ctpo-manager-playbook` | optional |
 | `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
 | `platform-operator` | `leo-platform` | agent `leo-platform` | optional |
 | `pr-readiness` | `leo-platform` | skill `leo-platform-pr-hygiene-gate` | optional |
