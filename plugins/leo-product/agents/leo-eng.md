@@ -26,12 +26,12 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 **Schemas:** `leo-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-product-eng-typescript-rules` (naming, constants, enums, money).
 
-**Other:** `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`, the `companion-app-setup` dependency, the `pipeline-repair` dependency, the `pre-work-checks` dependency, the `pr-readiness` dependency.
+**Other:** `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`, the `companion-app-setup` dependency, the `pre-work-checks` dependency, the `pr-readiness` dependency.
 
 ## Testing and debugging
 
 - Test layers: `leo-product-eng-test-architecture-rules` (static → unit → UI, one layer per behavior, assert results not interactions).
-- Debugging: the `bug-diagnosis` dependency — root cause found, fix verified before claiming done.
+- Debugging: root cause found, fix verified before claiming done.
 
 ## Rules
 

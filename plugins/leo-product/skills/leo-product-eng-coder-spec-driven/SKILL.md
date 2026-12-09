@@ -14,7 +14,7 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - **Stay in scope.** Change only what the brief requires; no drive-by refactors, no feature flags. Full rules: `leo-product-eng-coding-principles` (Surgical changes).
 - **One package per agent.** Work only in the package or module the brief names. Never open a worktree as a new VS Code window; never create a git worktree or run the package manager's install; work in the brief's directory, and if it lacks `node_modules`, stop and report.
 - **Shell rules:** see `references/coder-execution.md` — absolute paths and `git -C` / the package manager's directory flag, kill by PID or port, destructive commands in the foreground; the rest is enforced by guard hooks where they are installed.
-- **Superpowers if present.** see `references/coder-execution.md` — invoke the matching one (feature or fix, bug or test failure, before claiming done). Also load the `bug-diagnosis` dependency for overrides. Without them, the Red first and Checks sections here and that skill's Fallback process apply. On conflict, this skill's check commands and no-worktree rule win.
+- **Superpowers if present.** see `references/coder-execution.md` — invoke the matching one (feature or fix, bug or test failure, before claiming done). Without them, the Red first and Checks sections here and that skill's Fallback process apply. On conflict, this skill's check commands and no-worktree rule win.
 - **Load `leo-product-eng-test-architecture-rules` (Skill tool) before writing or changing any test.** Static first, then one layer per behavior: follow it. Assert each behavior at exactly one layer, the cheapest that can fail for that reason; never repeat an assertion at two layers.
 - **Ask before guessing, escalate when stuck.** If the brief's requirements, approach or dependencies are unclear, ask first. Stop and report `BLOCKED` or `NEEDS_CONTEXT` (tried, needed) when the task needs an architectural decision or restructuring the brief did not make, or you keep reading files without progress. Bad work is worse than none.
 - **Never dispatch subagents.** Do all of the task's work yourself, above all never spawn a reviewer for your own work: review is the controller's job and runs after your report.
@@ -32,7 +32,7 @@ Read `references/ui-specs.md` before working on this topic.
 ## Git
 - **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch (vocabulary keys).
 - When committing: stage explicit paths only (the `branch-workflow` dependency § Git safety), end each message with the attribution line the brief gives. see `references/coder-execution.md` for post-commit verification.
-- **Tests are advisory.** Never hold back a commit or ask before a push because UI specs have not run. Failures CI finds after the push are fixed in a second pass (the `pipeline-repair` dependency).
+- **Tests are advisory.** Never hold back a commit or ask before a push because UI specs have not run. Failures CI finds after the push are fixed in a second pass.
 
 ## Plan-driven briefs
 - When the brief is a task list with its own run-and-commit steps, follow it: verify each task with that task's test files only, through the commands above. The "when all edits are done" rule is for free-form briefs.

@@ -24,7 +24,7 @@ When `superpowers:test-driven-development`, `superpowers:systematic-debugging` o
 /hermes/skills/autonomous-ai-agents/<superpower-name>/SKILL.md
 ```
 
-Also load the `bug-diagnosis` dependency for overrides. Without superpowers, the Red first and Checks sections in `SKILL.md` apply. On conflict, this skill's check commands and no-worktree rule win.
+Without superpowers, the Red first and Checks sections in `SKILL.md` apply. On conflict, this skill's check commands and no-worktree rule win.
 
 ## Test execution
 
@@ -44,7 +44,7 @@ Also load the `bug-diagnosis` dependency for overrides. Without superpowers, the
 git show --stat HEAD
 ```
 
-**Post-push:** failures CI finds after the push are fixed in a second pass (the `pipeline-repair` dependency).
+**Post-push:** failures CI finds after the push are fixed in a second pass.
 
 ## Simplify
 
