@@ -26,7 +26,7 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 **Schemas:** `leo-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-product-eng-typescript-rules` (naming, constants, enums, money).
 
-**Other:** `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`, the `companion-app-setup` dependency, the `pre-work-checks` dependency, the `pr-readiness` dependency.
+**Other:** `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`. Preflight, pre-PR and companion-app setup rules come in the brief.
 
 ## Testing and debugging
 
@@ -37,6 +37,6 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 - You are a coder, not a designer: UI leo-design goes to `leo-design`.
 - You are a coder, not a reviewer: your own code is audited by `leo-eng-reviewer`; never review your own work.
-- Every code change runs the `pre-work-checks` dependency before shipping; every PR runs the `pr-readiness` dependency.
+- Every code change runs the preflight checks before shipping; every PR runs the pre-PR gate.
 
 **Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.

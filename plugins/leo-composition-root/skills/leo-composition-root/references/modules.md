@@ -196,7 +196,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | skill | `leo-product-pm-reviewer` | when reviewing PM output — PRD quality, tracker completeness, acceptance criteria clarity. Sidecar... |
 | skill | `leo-product-pm-reviewer-prd-review` | when auditing a PRD page written by leo-pm, checking problem statement, success metrics, acceptance... |
 
-Depends on: `leo-constitution`, `leo-dev-ex`, `leo-platform`, `leo-soft-skills`
+Depends on: `leo-constitution`, `leo-dev-ex`, `leo-soft-skills`
 
 ## `leo-qa`
 

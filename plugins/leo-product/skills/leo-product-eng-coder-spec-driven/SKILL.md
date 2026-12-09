@@ -31,7 +31,7 @@ Read `references/ui-specs.md` before working on this topic.
 
 ## Git
 - **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch (vocabulary keys).
-- When committing: stage explicit paths only (the `branch-workflow` dependency § Git safety), end each message with the attribution line the brief gives. see `references/coder-execution.md` for post-commit verification.
+- When committing: stage explicit paths only, end each message with the attribution line the brief gives. see `references/coder-execution.md` for post-commit verification.
 - **Tests are advisory.** Never hold back a commit or ask before a push because UI specs have not run. Failures CI finds after the push are fixed in a second pass.
 
 ## Plan-driven briefs
