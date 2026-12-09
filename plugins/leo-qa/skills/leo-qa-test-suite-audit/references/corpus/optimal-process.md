@@ -82,6 +82,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
   2. Rescore only the specs that changed since their last score: the read-pass brief in rescore mode.
   3. Merge once per iteration.
   4. Publish the artifact.
+- **Bulk mechanical families run as codemod + chunked verify (about 10x faster than one spec at a time):** when one cause spans many specs (non-exact `getByText`, retyped waits, regex routes), script the edit, apply it to a chunk of about 12 spec files, then run the whole chunk in ONE Playwright invocation (one dev-server start, 2 workers), and revert only the files that appear in the failure list. Per-spec runs spend most of their time on the server start and cold compile, not on the tests. A chunk with no pass summary is reverted whole. Before a run, check that nothing from an earlier killed run still holds the dev ports (3000 and 3100: `lsof -iTCP:<port> -sTCP:LISTEN`) and kill only your own leftovers by PID, or every chunk fails to start. Commit the passing files in one commit per batch. Do not raise workers above 2 until the wave is done: the machine, not the worker count, is usually the limit.
 - **Residuals:**
   - Rows still below target go to one more apply pass with the scorer's current reason. The pass covers only those rows, and it must read the current file.
   - Stop at the target, or after the N iterations from step 0.
