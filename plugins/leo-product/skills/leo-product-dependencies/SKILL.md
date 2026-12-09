@@ -11,16 +11,8 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
 | `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
-| `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
-| `companion-app-setup` | `leo-platform` | skill `leo-platform-satellite-app-handoff` | optional |
-| `data-migration` | `leo-platform` | skill `leo-platform-persisted-schema-migration` | optional |
-| `platform-operator` | `leo-platform` | agent `leo-platform` | optional |
-| `pr-readiness` | `leo-platform` | skill `leo-platform-pr-hygiene-gate` | optional |
-| `pre-work-checks` | `leo-platform` | skill `leo-platform-preflight-checks` | optional |
-| `promotion` | `leo-platform` | skill `leo-platform-promote` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 | `role-playing` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
-| `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 | `team-messaging` | `leo-soft-skills` | skill `leo-soft-skills-write-team-messages` | optional |
 | `tracking-audit` | `leo-dev-ex` | skill `leo-dev-ex-analytics-tracking-audit` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |

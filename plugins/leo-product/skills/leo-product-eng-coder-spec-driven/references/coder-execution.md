@@ -38,7 +38,7 @@ Without superpowers, the Red first and Checks sections in `SKILL.md` apply. On c
 
 **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch.
 
-**When committing:** stage explicit paths only (the `branch-workflow` dependency § Git safety), end each message with the attribution line the brief gives, and check afterwards:
+**When committing:** stage explicit paths only, end each message with the attribution line the brief gives, and check afterwards:
 
 ```bash
 git show --stat HEAD
