@@ -40,4 +40,3 @@ Forced `Critical`: data of another user readable or changeable, a secret in the 
 
 ## Related
 - `leo-security-sign-off` consumes this verdict.
-- Review-time categories: the `convention-review` dependency.

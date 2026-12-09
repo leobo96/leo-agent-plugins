@@ -94,7 +94,7 @@ Librarian skills: docs governance — every doc produced is saved in docs/raw_so
 | skill | `leo-librarian-dependencies` | when you meet "the `<alias>` dependency" in the leo-librarian plugin and need the module and skill... |
 | skill | `leo-librarian-docs-governance` | when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/... |
 
-Depends on: `leo-constitution`, `leo-prodops`, `leo-product`
+Depends on: `leo-constitution`, `leo-product`
 
 ## `leo-personal`
 
@@ -143,7 +143,7 @@ Product operate & support skills: analytics tracking audit, support articles, er
 | skill | `leo-prodops-triage-dependabot` | when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK)... |
 | skill | `leo-prodops-write-support-articles` | when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring... |
 
-Depends on: `leo-constitution`, `leo-dev-ex`, `leo-platform`, `leo-product`, `leo-qa`
+Depends on: `leo-constitution`, `leo-platform`
 
 ## `leo-product`
 
@@ -225,7 +225,7 @@ Security verification skills: pre-launch security sweep, independent security si
 | skill | `leo-security-pre-launch-sweep` | when a release or a security-relevant change needs a security sweep before ship: ownership checks,... |
 | skill | `leo-security-sign-off` | when asked to sign off a PR or release for security before shipping to prod: independent... |
 
-Depends on: `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`
+Depends on: `leo-prodops`, `leo-product`
 
 ## `leo-soft-skills`
 

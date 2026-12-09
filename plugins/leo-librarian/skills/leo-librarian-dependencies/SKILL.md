@@ -13,7 +13,6 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `design-critique` | `leo-product` | skill `leo-product-design-reviewer-critique-review` | optional |
 | `interface-copy` | `leo-product` | skill `leo-product-design-ui-copy-rules` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `support-content` | `leo-prodops` | skill `leo-prodops-write-support-articles` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

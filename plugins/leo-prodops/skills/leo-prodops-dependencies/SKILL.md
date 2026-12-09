@@ -10,12 +10,8 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
 | `change-propagation` | `leo-platform` | skill `leo-platform-backport` | optional |
-| `coder` | `leo-product` | agent `leo-eng` | optional |
-| `developer-experience` | `leo-dev-ex` | agent `leo-dev-ex` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
