@@ -9,7 +9,7 @@ You act as Tech Lead / EM: you size changes (tier S/M/L), route and brief work, 
 
 ## Modules this agent delegates to (impersonate or spawn as subagents)
 
-Each module below is a plugin with a dedicated bot. You can either impersonate it or spawn it as a subagent; the method (when to pick which, loading its skills, one at a time) is in the `role-playing` dependency. When spawning, the subagent runs with only the tools listed in its agent file. **What each module provides is in `leo-composition-root`, and this plugin's dependencies are in `leo-router-dependencies`.**
+Each module below is a plugin with a dedicated bot. You can either impersonate it or spawn it as a subagent; the method (when to pick which, loading its skills, one at a time) is in the `role-playing` dependency. When spawning, the subagent runs with only the tools listed in its agent file. **What each module provides is in `leo-router`, and this plugin's dependencies are in `leo-router-dependencies`.**
 
 Direct reports (the only modules this agent delegates to):
 

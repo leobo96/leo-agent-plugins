@@ -19,7 +19,7 @@
     {
       "name": "leo-librarian",
       "source": "./plugins/leo-librarian",
-      "description": "Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "description": "Librarian skills: docs governance \u2014 every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
       "version": "0.4.2"
     },
     {
@@ -37,8 +37,8 @@
     {
       "name": "leo-router",
       "source": "./plugins/leo-router",
-      "description": "Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.",
-      "version": "0.5.1"
+      "description": "Router and composition layer: the registry (alias to plugin), the repo vocabulary, and the orchestrator that sizes changes (tier S/M/L), routes and briefs work and coordinates code review.",
+      "version": "0.6.0"
     },
     {
       "name": "leo-product",
@@ -49,7 +49,7 @@
     {
       "name": "leo-prod-ops",
       "source": "./plugins/leo-prod-ops",
-      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
+      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
       "version": "0.3.2"
     },
     {
@@ -67,7 +67,7 @@
     {
       "name": "leo-platform",
       "source": "./plugins/leo-platform",
-      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
+      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration \u2014 platform/release manager for prod deployments.",
       "version": "0.4.2"
     },
     {
@@ -75,12 +75,6 @@
       "source": "./plugins/leo-dev-ex",
       "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
       "version": "0.4.1"
-    },
-    {
-      "name": "leo-composition-root",
-      "source": "./plugins/leo-composition-root",
-      "description": "Composition root: describes how the modules (plugins) compose: what each provides and which modules it depends on.",
-      "version": "0.3.1"
     }
   ]
 }

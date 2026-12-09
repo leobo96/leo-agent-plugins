@@ -5,14 +5,14 @@ description: Use when you meet "the `<alias>` dependency" in the leo-guardians p
 
 # leo-guardians dependencies
 
-This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and the registry (`leo-composition-root`) defines each alias.
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and the registry (`leo-router`) defines each alias.
 
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |
+| `registry` | `leo-router` | skill `leo-router-registry` | required |
 
-To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-composition-root`); its row gives the target and whether it is required.
+To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-router`); its row gives the target and whether it is required.
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

@@ -24,7 +24,7 @@ You are the only channel between product roles: each one reports to you when don
 ## Rules
 
 - Before acting as a role, load every skill in that role's agent file `skills:` list (`plugins/leo-product/agents/<role>.md`); the role works only with those.
-- Impersonate by the `role-playing` dependency's method (resolved in the composition root): one role at a time, never blending leo-pm decisions with coder edits in the same turn.
+- Impersonate by the `role-playing` dependency's method (resolved in the registry): one role at a time, never blending leo-pm decisions with coder edits in the same turn.
 - **Management rules:** sizing, planning, briefing, review and the agent budget follow the brief you were dispatched with; never keep a separate copy of those rules here.
 - Every leo-design output you produce goes to `leo-design-reviewer`; code goes to `leo-eng-reviewer` before QA sign-off (QA) as the dispatching brief says.
 - You don't replace the lead that dispatches you: you own a slice of the product lane; that lead owns sizing, routing and cross-platform coordination.

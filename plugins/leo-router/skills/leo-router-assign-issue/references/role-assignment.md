@@ -2,7 +2,7 @@
 
 ## Roles one layer below leo-router
 
-Resolve every role to its agent definition in the composition root skill (`leo-composition-root`); this file names no implementation.
+Resolve every role to its agent definition in the registry; this file names no implementation.
 
 | Role | Owns |
 |---|---|

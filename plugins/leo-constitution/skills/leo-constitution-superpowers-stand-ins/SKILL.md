@@ -27,7 +27,7 @@ The `superpowers` plugin is a recommended companion of `leo`, not a hard depende
 | `using-git-worktrees` | the installed git-flow release skill (worktrees) |
 | `using-superpowers`, `diagnosing-superpowers` | none needed |
 
-Which plugin provides each "installed ... skill" and agent named here is resolved in the composition root skill (`leo-composition-root`); this plugin names none of them.
+Which plugin provides each "installed ... skill" and agent named here is resolved in the registry; this plugin names none of them.
 
 ## 1. Brainstorm (feature or behavior change, before the 5-bullet plan)
 

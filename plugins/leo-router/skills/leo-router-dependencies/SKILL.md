@@ -5,14 +5,10 @@ description: Use when you meet "the `<alias>` dependency" in the leo-router plug
 
 # leo-router dependencies
 
-This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and the registry (`leo-composition-root`) defines each alias.
+This plugin is the registry: every other plugin depends on it and it depends on no other module. Its skills and agents say "the `<alias>` dependency" for the aliases `leo-router-registry` defines.
 
 ## Dependencies
-| Alias | Module | Resolves to | Need |
-|---|---|---|---|
-| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |
-
-To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-composition-root`); its row gives the target and whether it is required.
+None: this plugin depends on no other module.
 
 ## Provides
 Capabilities other plugins ask for through the registry, mapped to this plugin's own skill or agent.

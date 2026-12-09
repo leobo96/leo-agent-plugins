@@ -18,7 +18,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Don't ask for confirmation the harness would auto-approve in auto mode** (running a command, writing a file, picking among independent targets; adding a new dependency is not covered). Ask only for real ambiguity, destructive or outward actions, and the explicit gates (the 5-bullet plan then a go-ahead, merge or push to a shared branch, report-then-wait on bugs). Every gate is an `ask-user` confirmation, never a "go" typed in chat.
 - **For a topic spanning subsystems, read the plan or doc named in the request before choosing a target**; a truncated `ls` can hide it.
 - **Check the skill list before a task and invoke the matching skill**, never the underlying MCP or CLI: house style lives in the skill.
-- **New rules go to the personal config file by default** (vocabulary keys follow `leo-composition-root-repo-concepts`: repo CLAUDE.md by default). A rule enters a plugin only on an explicit request to add a rule, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
+- **New rules go to the personal config file by default** (vocabulary keys follow the `repo-vocabulary` dependency: repo CLAUDE.md by default). A rule enters a plugin only on an explicit request to add a rule, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
 
 ## Output and documents
 - **Chat replies:** the output shape is one file, `references/reader-friendly-output.md` (result first, themed headings, short, closing ask-user).
@@ -51,7 +51,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
 - **Personal config stays out of team repos** (skills, hooks, scripts) unless asked; the team's own plugin is fine.
 - **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means ask-user.
-- **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through `leo-composition-root-repo-concepts`; never guess a tool.
+- **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through the `repo-vocabulary` dependency; never guess a tool.
 - **Output shape: every reply follows `references/reader-friendly-output.md`** until the user says "stop adhd mode" or "normal mode".
 
 - **Work ethos** (complete the requirement, honest work, attack the premise): `references/work-ethos.md`.

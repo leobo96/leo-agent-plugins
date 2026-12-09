@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-router",
-  "version": "0.5.1",
-  "description": "Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.",
+  "version": "0.6.0",
+  "description": "Router and composition layer: the registry (alias to plugin), the repo vocabulary, and the orchestrator that sizes changes (tier S/M/L), routes and briefs work and coordinates code review.",
   "author": {
     "name": "Leo"
   },
