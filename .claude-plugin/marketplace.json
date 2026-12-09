@@ -32,7 +32,7 @@
       "name": "leo-router",
       "source": "./plugins/leo-router",
       "description": "Router and composition layer: the registry (alias to plugin), the repo vocabulary, and the orchestrator that sizes changes (tier S/M/L), routes and briefs work and coordinates code review.",
-      "version": "0.6.2"
+      "version": "0.6.3"
     },
     {
       "name": "leo-product",
