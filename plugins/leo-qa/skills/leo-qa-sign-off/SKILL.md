@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # QA sign-off gate
 
-Independent QA verification that runs before `leo-platform-ship` merges a PR to prod. QA does not write code — it verifies that the coder's work is complete, tested, and safe to release.
+Independent QA verification that runs before the ship skill merges a PR to prod. QA does not write code — it verifies that the coder's work is complete, tested, and safe to release.
 
 ## Role
 
@@ -26,16 +26,16 @@ Before signing off, QA verifies each item:
 
 ## Output
 
-- **PASS:** QA signs off — `leo-platform-ship` may proceed to merge and promote
+- **PASS:** QA signs off — the ship skill may proceed to merge and promote
 - **BLOCK:** QA blocks — lists concrete defects as `path:line | kind | one-line fix`, coder fixes and re-requests sign-off
 
-QA never merges, never pushes, never marks a PR ready. The sign-off is advisory; `leo-platform-ship` (platform) makes the merge decision.
+QA never merges, never pushes, never marks a PR ready. The sign-off is advisory; the ship skill (platform) makes the merge decision.
 
 For a launch or a release that ships UI, run `leo-qa-pre-launch-sweep` first and attach its verdict to the sign-off.
 
 A feature with a purchase, redeem, sign-up, invite or transactional email also needs `leo-qa-journey-walk`; attach its `Journey walk:` line to the sign-off, and BLOCK on a broken row or an unwalked payment, sign-up or redeem row.
 
-A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs `leo-security-sign-off` (plugin `leo-security`); QA does not check those.
+A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs the security sign-off (plugin the Security agent); QA does not check those.
 
 
 ## References

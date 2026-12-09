@@ -2,7 +2,7 @@
 
 Leo's agent plugins: role agents (tech lead, product, platform, QA, security, prodops, DevEx), the skills they load, guard hooks and Biome GritQL lint rules.
 
-Twelve plugins in one marketplace (`leo-agent-plugins`), each in `plugins/<name>/`: `leo-constitution`, `leo-guardians`, `leo-librarian`, `leo-ctpo`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`, `leo-prodops`, `leo-dev-ex`, `leo-soft-skills`, `leo-admin-commands`. What each one holds: [FEATURE_MAP.md](FEATURE_MAP.md). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-constitution-repo-concepts`.
+Fourteen plugins in one marketplace (`leo-agent-plugins`), each in `plugins/<name>/`: `leo-constitution`, `leo-guardians`, `leo-librarian`, `leo-ctpo`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`, `leo-prodops`, `leo-dev-ex`, `leo-soft-skills`, `leo-admin-commands`, `leo-composition-root`, `leo-personal`. What each one holds: [FEATURE_MAP.md](FEATURE_MAP.md). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-constitution-repo-concepts`.
 
 ## Install from the local checkout
 ```

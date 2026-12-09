@@ -27,7 +27,7 @@ Three tiers. Pick the closest match; never split one domain's copy across tiers.
 - **Every page/container gets `.stories.tsx`.** No API calls: mock data only, and mock data uses valid enum members.
 - **Typesafe `defaultProps` object**; each story spreads it and overrides.
 - **Check the Storybook preview config before adding a local Provider wrapper.** The global decorator already supplies the shared providers; don't redeclare.
-- **No new component tests over stories** (rules and the one exception: `leo-qa-test-architecture-rules`). Stories hold args/render only.
+- **No new component tests over stories** (rules and the one exception: the test-architecture skill). Stories hold args/render only.
 - **Test behaviors, not renders**: validation gates, conditional visibility; assert the visible result, not geometry or callback spies. One layer per behavior. A routed page's behavior goes in e2e; an existing component test keeps only validation gates and component-only states. A `play` function only drives a story into a UI state (open an overlay, advance a step) and never asserts.
 - **No `title:` in story meta.** Let Storybook auto-title from the file path so the sidebar mirrors the folder tree; a story sits next to the component it renders.
 - **One story per state, at the highest level that shows it.** When a parent's stories already render a child's states (a share section rendering every slot state), the child gets no story; give a child one only for states its parent cannot reach.

@@ -59,6 +59,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-prodops-write-support-articles` | leo-prodops | Product Ops |
 | `leo-platform-ship` | leo-platform | platform |
 | `leo-personal-preferences` | leo-personal | Personal |
+| `leo-composition-root` | leo-composition-root | Composition |
+| `leo-soft-skills-impersonate-role` | leo-soft-skills | Soft skills |
 | `leo-platform-merge-gate` | leo-platform | platform |
 | `leo-platform-promote` | leo-platform | platform |
 | `leo-platform-git-flow-release` | leo-platform | platform |

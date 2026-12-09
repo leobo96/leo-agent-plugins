@@ -7,7 +7,7 @@
 - **After the first async-agent death at a session restart, do that work in the foreground** (inline or a synchronous agent). Don't re-queue a long async agent hoping the next window is longer.
 - **Never skip the whole-branch final review in task-by-task execution.** Per-task reviews see one diff and miss regressions from how tasks compose, e.g. consolidating two calls silently widens which failures propagate vs get swallowed. Name that seam in the reviewer brief and run the review on the most capable model.
 - **Before flipping swallow to propagate at a shared seam, enumerate every caller**; a batch job calling the same save may need its own per-item catch first.
-- **Subagents sharing one working tree** need the no-stash/no-checkout brief in `leo-platform-git-flow-release` (worktree isolation, commits held until all finish).
+- **Subagents sharing one working tree** need the no-stash/no-checkout brief in the git-flow release skill (worktree isolation, commits held until all finish).
 
 ## Parallel dispatch (2+ agents, multi-module audits, migration fan-outs)
 Parallel scouts/implementers: send in one message, give a strict output contract, forbid clarifying questions (ambiguity goes into an `OPEN_QUESTIONS` section of the agent's output, never back to the user as a blocking prompt). Read-only scouts stay read-only: no edits, commits, or branches. This governs shape once a fan-out is warranted; the token-discipline rule in `leo-constitution-agent-behavior-rules` (Token discipline) still minimizes fan-out.

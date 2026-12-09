@@ -15,7 +15,7 @@ Run each command bare, in the foreground, with a long timeout, one at a time —
 
 see `references/pre-pr-execution.md`.
 
-Then dispatch one `leo-eng-reviewer` (strong model, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
+Then dispatch one engineering reviewer (strong model, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
 
 Output a table: step | pass/fail | first failing line (`error TS…`, `Failed:`, `ELIFECYCLE`). If something could not run, say why and what stays unverified. End with the single first fix.
 

@@ -6,4 +6,4 @@ When the work already sits on top of `<integ>`:
 - `git push --force-with-lease origin fix/<slug>`, then `gh pr edit <N> --base <base>`.
 - `gh pr view <N> --json baseRefName,commits` to confirm base and commit count.
 
-Re-verify after the rebase (step 3) and grep that your changes survived it. Force-push rule: `leo-platform-git-flow-release`, Git safety.
+Re-verify after the rebase (step 3) and grep that your changes survived it. Force-push rule: the git-flow release skill, Git safety.

@@ -14,7 +14,7 @@ One file maps each user-facing feature to its routes, backend modules, data, eve
 - **Brief from the map:** every plan and coder brief names the entry, so the coder searches its paths, not the whole repo.
 - **The map narrows the search, the code stays the truth.** When they disagree, read the code and fix the entry.
 - **A PR that adds, moves or removes a mapped path updates that entry in the same PR.** A reviewer flags a diff that does not.
-- **Build is read-only.** The only file written is the map. The build uses parallel exploring agents, so the agent budget is asked first (`leo-constitution-agent-behavior-rules`).
+- **Build is read-only.** The only file written is the map. The build uses parallel exploring agents, so the agent budget is asked first (the agent-behavior-rules skill).
 
 ## References
 - Before building the map, read `references/build.md`.

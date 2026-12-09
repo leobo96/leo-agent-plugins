@@ -78,6 +78,6 @@ If any step breaks tests:
 
 Refactor in this order to minimize breakage:
 
-1. **Leaf skills** (no other skills reference them) — `leo-qa-ci-failure-fixer`, `leo-soft-skills-dev-servers`, `leo-platform-retarget-branch`
-2. **Shared skills** (other skills reference them) — `leo-dev-ex-add-rule`, `leo-product-eng-coder-spec-driven`
-3. **Orchestrator skills** — `leo-soft-skills-manager-playbook`, `leo-soft-skills-manager-onboard`, `leo-dev-ex-skill-policy-exec-refactor`
+1. **Leaf skills** (no other skills reference them) — the CI failure fixer skill, the dev-servers skill, the branch-retargeting skill
+2. **Shared skills** (other skills reference them) — `leo-dev-ex-add-rule`, the coder spec-driven skill
+3. **Orchestrator skills** — the management playbook skill, the manager-onboard skill, `leo-dev-ex-skill-policy-exec-refactor`

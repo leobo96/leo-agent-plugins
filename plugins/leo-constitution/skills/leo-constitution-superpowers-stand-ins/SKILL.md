@@ -20,12 +20,14 @@ The `superpowers` plugin is a recommended companion of `leo`, not a hard depende
 | `receiving-code-review` | §5 below |
 | `finishing-a-development-branch` | §6 below |
 | `writing-skills` | §7 below |
-| `test-driven-development` | `leo-product-eng-coder-spec-driven` (Red first) |
-| `systematic-debugging` | `leo-qa-debug-bug-fix-verification` → Fallback process |
-| `verification-before-completion` | `leo-qa-debug-bug-fix-verification` → Verification standard |
-| `dispatching-parallel-agents` | orchestrator → Agent budget (the user picks the cap; disjoint file sets) |
-| `using-git-worktrees` | `leo-platform-git-flow-release` (worktrees) |
+| `test-driven-development` | the installed coder spec-driven skill (Red first) |
+| `systematic-debugging` | the installed debug-and-verification skill → Fallback process |
+| `verification-before-completion` | the installed debug-and-verification skill → Verification standard |
+| `dispatching-parallel-agents` | the orchestrator's Agent budget (the user picks the cap; disjoint file sets) |
+| `using-git-worktrees` | the installed git-flow release skill (worktrees) |
 | `using-superpowers`, `diagnosing-superpowers` | none needed |
+
+Which plugin provides each "installed ... skill" and agent named here is resolved in the composition root skill (`leo-composition-root`); this plugin names none of them.
 
 ## 1. Brainstorm (feature or behavior change, before the 5-bullet plan)
 
@@ -37,7 +39,7 @@ The `superpowers` plugin is a recommended companion of `leo`, not a hard depende
 
 ## 2. Write the plan (after the leo-design is approved)
 
-A task list a coder with no context can follow. Start with the Summary (`leo-product-eng-coding-principles`) and a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
+A task list a coder with no context can follow. Start with the Summary (the coding-principles skill) and a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
 
 - exact file paths to create or edit;
 - the failing test first (name and what it asserts), the run command, the expected failure;
@@ -45,14 +47,14 @@ A task list a coder with no context can follow. Start with the Summary (`leo-pro
 - the narrow, per-package run command and expected pass (never the full suite or a root check);
 - a commit step with explicit paths.
 
-Slice vertically (one complete path through schema, API and UI per task), not by layer. Put the riskiest or least known task first so it fails early, and add a checkpoint (checks green, scope re-read) after every 2-3 tasks. A task touching more than about 5 files or carrying more than 3 acceptance bullets is split. Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from `leo-prodops-prod-error-triage` keep that skill's own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's go-ahead (via `ask-user`); after it, run the tasks in order without asking between them.
+Slice vertically (one complete path through schema, API and UI per task), not by layer. Put the riskiest or least known task first so it fails early, and add a checkpoint (checks green, scope re-read) after every 2-3 tasks. A task touching more than about 5 files or carrying more than 3 acceptance bullets is split. Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from the error-triage skill keep its own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's go-ahead (via `ask-user`); after it, run the tasks in order without asking between them.
 
 ## 3. Implement: choose the mode, then run it (after the plan has the user's go-ahead (via `ask-user`))
 Read `references/implement.md` before working on this topic.
 
 ## 4. Request a review (after the last task, before opening the PR)
 
-1. One whole-branch `leo-eng-reviewer` pass on the strong model over the whole diff against the spec: it applies the backend, copy and secrets checklists the diff needs.
+1. One whole-branch pass by the engineering reviewer agent on the strong model over the whole diff against the spec: it applies the backend, copy and secrets checklists the diff needs.
 2. Give it the diff and the stated requirement (and the plan/spec path), not your conclusion, so the read is not anchored on yours.
 3. Fix or answer every finding before opening the PR; list what you skipped and why.
 
@@ -64,7 +66,7 @@ Read `references/implement.md` before working on this topic.
 4. Fix one item at a time and re-run the affected tests. No performative agreement ("great catch") and no drive-by changes beyond what was raised.
 
 ## 6. Finish the branch (work done, checks green)
-One owner: `leo-platform-git-flow-release` (consent for shared branches only, one consent per merge, draft PRs, squash, cleanup and back-port after a merge). Confirm the filtered checks and affected tests passed in this session first, then follow that skill.
+One owner: the installed git-flow release skill (consent for shared branches only, one consent per merge, draft PRs, squash, cleanup and back-port after a merge). Confirm the filtered checks and affected tests passed in this session first, then follow that skill.
 
 ## 7. Write or change a skill
 

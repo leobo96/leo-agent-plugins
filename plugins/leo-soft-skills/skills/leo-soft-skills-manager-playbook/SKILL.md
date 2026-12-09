@@ -1,11 +1,11 @@
 ---
 name: leo-soft-skills-manager-playbook
-description: Use when leo-ctpo or leo-head-of-product sizes a change (tier S, M, L), plans, routes or briefs coders, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the agents point to.
+description: Use when the tech lead or the product hub sizes a change (tier S, M, L), plans, routes or briefs coders, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the agents point to.
 ---
 
 # Orchestrator playbook
 
-The `leo-ctpo` agent keeps tiers, routing, the agent budget and the hard rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
+The tech lead agent keeps tiers, routing, the agent budget and the hard rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
 
 ## References
 
