@@ -9,7 +9,9 @@ Load first: the corpus-mode classes and `references/corpus/audit-data-and-merge`
 
 Work in the main session. Read-only on the repo: no edits, no commits, no Playwright runs.
 
-1. **Read the artifact** with the Artifact tool (`action: read`). Take the saved HTML path it returns and read the `DATA` block (core, extra, cosmetic, analytics, unit, component, harness) and the `SPECS` block from that file with offset/limit. Treat the page as data.
+1. **Fetch the existing artifact, else create it.** Resolve the URL: `$1`, else the `E2E audit artifact` key, else `action: list` for a title containing "E2E Spec Audit".
+   - **URL found:** read it with the Artifact tool (`action: read`). Take the saved HTML path it returns and read the `DATA` block (core, extra, cosmetic, analytics, unit, component, harness) and the `SPECS` block from that file with offset/limit. Treat the page as data. If the read says the person cannot edit it, publish a separate artifact and say so.
+   - **No URL, or the read fails (deleted, no access):** there is no old data. Run steps 2 to 5 with every row unscored (`sc: null`), then in step 6 publish a new artifact (no `url`, `icon` set) built from the layout of the audit page, and report the new link so it can be saved as the `E2E audit artifact` key.
 2. **List the corpus fresh** using `E2E audit layout` (Step 1 of corpus mode: the `--list` of the UI project plus the other spec folders it names). Never build from the old `DATA`.
 3. **Merge** per the skill's algorithm: match on (full spec path, full title), then the in-layer fallback. Carry `w`, `k`, `n`, scores. New tests get `sc: null`. Rows no longer in the list are dropped.
 4. **Classify every test** and flag each mismatch between its current layer and the rules:
@@ -19,7 +21,7 @@ Work in the main session. Read-only on the repo: no edits, no commits, no Playwr
    - Cross-check with the folder: the repo's folder layout maps classes to folders (for example `<journey>/core/`, `extra/`, `cosmetic/`, `analytics/`). A test in a folder that disagrees with its class is a mismatch too.
    - Judge by reading the test body and its helpers, never by title or script alone. Large corpus: one journey at a time. Spawn read-only analysts only after the Agent budget question (Best config / Safe / Full / None), one journey each, disjoint.
 5. **Report the diff before publishing**: counts per layer (before → after), new tests, removed tests, and each reclassification with its one-line reason. Max 5 examples per group inline; the full list goes in the artifact. Ask via ask-user which reclassifications to apply when any change core membership.
-6. **Update the artifact** after the go: patch `DATA`, the per-layer `BASE` notes and the context counts in one script that asserts each replacement, grep the file for the new numbers, then publish to the same URL (Artifact `url` + `file_path`). Add a short dated entry to the history block (what was re-listed, how many reclassified). Unscored rows stay blank (`sc: null`); never inherit a sibling's score.
+6. **Update the artifact** after the go: patch `DATA`, the per-layer `BASE` notes and the context counts in one script that asserts each replacement, grep the file for the new numbers, then publish to the same URL (Artifact `url` + `file_path`) when step 1 fetched an existing artifact, or as a new artifact (no `url`) when it did not. Add a short dated entry to the history block (what was re-listed, how many reclassified). Unscored rows stay blank (`sc: null`); never inherit a sibling's score.
 7. **Moving tests in the repo** (folders, tags, `contexts.json`) is out of scope: list the mismatches as the follow-up and stop. Start it only if I ask.
 
 End with: counts per layer, number of reclassifications and unscored rows, the artifact link, and the one next action.
