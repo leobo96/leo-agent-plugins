@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: dependencies removed batch by batch
+Batches 2 to 8. `leo-soft-skills` (0.6.0) depends only on the constitution; the manager playbook and onboard skills moved to `leo-ctpo` (0.5.0) as `leo-ctpo-manager-playbook` and `leo-ctpo-manager-onboard`. `leo-prodops`, `leo-security` and `leo-librarian` (0.3.1, 0.3.1, 0.4.1) inlined or dropped pointer-only dependencies. The pre-launch sweep and the test-architecture rules moved from `leo-qa` (0.6.0) to `leo-product` (0.6.0) as `leo-product-eng-pre-launch-sweep` and `leo-product-eng-test-architecture-rules`; QA reaches them through the `launch-readiness` and `test-strategy` aliases. Tests enforce that the base plugins depend at most on the constitution; the remaining cycles live in the product, QA, platform, DevEx and tech-lead cluster (see `ARCHITECTURE.md`).
+
 ## Unreleased: master is never back-ported to dev when staging sits between
 `leo-platform` 0.4.1: `leo-platform-backport` always merges the `Base branch` (staging) into the integration branch, never the `Release branch` (master); a request to back-port the release branch stops. Changed: `leo-platform-backport/SKILL.md` and `references/backport-execution.md`.
 
