@@ -30,7 +30,7 @@ explains why.
 3. Name concepts, not products, and keep the generic skills free of repo-specific values
    (`tests/cases/24` scans for product names; `tests/cases/26` checks the vocabulary).
 4. Add the skill to `docs/raw_sources/skills.md` (`tests/cases/20`).
-5. Add `evals/<skill>-fires/` and `evals/<skill>-skips/` trigger cases in the plugin (see [Evals](#evals)).
+5. Add `evals/<skill>/fires/` and `evals/<skill>/skips/` trigger cases in the plugin (see [Evals](#evals)).
 6. Run `bash tests/run.sh`. Every check must pass.
 
 ## Changing a rule
@@ -109,8 +109,9 @@ any non-zero exit, so add an eval for every new skill and keep it in step with t
 mechanics.
 
 Separately, each plugin's `evals/` folder holds behavior cases for `claude plugin eval`:
-`<skill>-fires/` (a prompt that must load the skill) and `<skill>-skips/` (one that must not),
-each with a `prompt.md` and graders.
+`<skill>/fires/` (a prompt that must load the skill) and `<skill>/skips/` (one that must not),
+each with a `prompt.md` and graders. Cases are grouped one folder per skill because
+`claude plugin eval` reads a single `evals/` directory per plugin.
 
 ## Releasing
 

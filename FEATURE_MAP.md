@@ -140,4 +140,4 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Marketplace manifest:** `.claude-plugin/marketplace.json`.
 
 ## Unmapped
-- `plugins/*/evals`: per-skill trigger and no-trigger eval cases (`<skill>-fires`, `<skill>-skips`), referenced from entries but not part of any feature.
+- `plugins/*/evals`: per-skill trigger and no-trigger eval cases (`<skill>/fires`, `<skill>/skips`), referenced from entries but not part of any feature.

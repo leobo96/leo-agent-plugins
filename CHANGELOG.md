@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: eval cases grouped by skill
+Behavior cases moved from `plugins/<plugin>/evals/<skill>-<kind>/` to `plugins/<plugin>/evals/<skill>/<kind>/` (`fires`, `skips`, `quality`), so each skill's cases sit in one folder. `claude plugin eval` reads a single `evals/` per plugin (no per-skill roots, no `..` in `--eval-dir`), so the folders stay under the plugin's `evals/`. `scripts/evals/generate-cases.py` and `CONTRIBUTING.md` follow the new layout.
+
 ## Unreleased: star layout, workers report to a manager
 `leo-product`, `leo-platform`, `leo-qa`, `leo-security`, `leo-dev-ex`, `leo-prod-ops` and `leo-librarian` now depend only on `leo-constitution` and `leo-soft-skills` (tested). Where a worker needs another role's rule or gate it says it in plain words and the manager's brief supplies the skill (`leo-ctpo-manager-playbook/references/role-words.md` maps each word); the rule is in `leo-constitution-agent-behavior-rules/references/subagents.md`. The test-architecture rules are back in `leo-qa`. Plugin renamed `leo-prodops` to `leo-prod-ops`.
 
