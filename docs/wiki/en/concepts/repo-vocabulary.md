@@ -12,7 +12,7 @@ A value of `n/a - <reason>` means the concept does not apply here; this plugin r
 
 ```mermaid
 flowchart TD
-  table["Concept table (leo-constitution)"] -->|defines keys| repo
+  table["Concept table (leo-shared)"] -->|defines keys| repo
   subgraph repo["One repo"]
     hot["Instructions file, Orchestrator section"]
     cold[".claude/repo-values.json"]
@@ -24,7 +24,7 @@ flowchart TD
 
 Values live in two places. The few keys every session needs sit as `- **Key:** value` lines under `## Orchestrator` in the repo's instructions file. The rest go in `.claude/repo-values.json`, which is not loaded into context. When both define a key the instructions file wins, and the files are read in the order `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`.
 
-The concept table in leo-constitution lists every key with an example; it does not name the skills that read it, so the constitution knows no other plugin. Adding a key means adding its row in the same change; a test fails on a cited key with no row. Personal values, such as an AWS profile, personal stage names or the production host pattern, live in personal settings and never in a repo. A few optional keys rename the harness capability words for one repo.
+The concept table in leo-shared lists every key with an example; it does not name the skills that read it, so the constitution knows no other plugin. Adding a key means adding its row in the same change; a test fails on a cited key with no row. Personal values, such as an AWS profile, personal stage names or the production host pattern, live in personal settings and never in a repo. A few optional keys rename the harness capability words for one repo.
 
 ## Flows
 
@@ -40,7 +40,7 @@ It stops, asks the user once, saves the answer to the repo's values and carries 
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-constitution/skills/leo-composition-root-repo-concepts/references/concepts.md`: the concept table
+- `plugins/leo-router/skills/leo-router-repo-concepts/references/concepts.md`: the concept table
 - `plugins/leo-guardians/hooks/leo-lib.sh`: the helpers hooks use to read values
 - `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup
 - `tests/cases/19-repo-values-orchestrator-keys.sh` and `tests/cases/26-vocabulary.sh`: the checks

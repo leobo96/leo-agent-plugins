@@ -18,10 +18,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Core behavior rules
 
 - **What:** the always-on rules every agent follows: behavior, engineer roles, repo vocabulary, superpowers stand-ins.
-- **Backend:** `plugins/leo-constitution/skills/*` (4 skills).
+- **Backend:** `plugins/leo-shared/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch; stand-in: a skill replacing a missing superpowers skill.
-- **Entry points:** `plugins/leo-constitution/skills/leo-router-repo-concepts/SKILL.md`, `plugins/leo-constitution/skills/leo-constitution-agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/leo-router/skills/leo-router-repo-concepts/SKILL.md`, `plugins/leo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks
@@ -119,8 +119,8 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Soft skills
 
 - **What:** helpers outside the role hierarchy: feature map, slides artifact, dev servers, handoff, what's next, team messages.
-- **Backend:** `plugins/leo-soft-skills/skills/*` (9 skills, including impersonating a role).
-- **Entry points:** `plugins/leo-soft-skills/skills/leo-soft-skills-feature-map/SKILL.md`, `plugins/leo-soft-skills/skills/leo-soft-skills-create-slides-artifact/SKILL.md`.
+- **Backend:** `plugins/leo-shared/skills/*` (9 skills, including impersonating a role).
+- **Entry points:** `plugins/leo-shared/skills/leo-shared-feature-map/SKILL.md`, `plugins/leo-shared/skills/leo-shared-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Router, registry and personal preferences

@@ -16,11 +16,11 @@ flowchart TD
   router -->|directs| hop["Head of product (hub)"]
   router -->|directs| pillars["QA, security, platform, product ops"]
   hop <-->|"directs, hears back"| product["PM, design, design reviewer,<br/>eng, eng reviewer"]
-  const["leo-constitution"] -.->|shared rules| hop
+  const["leo-shared"] -.->|shared rules| hop
   const -.-> pillars
 ```
 
-The org has three tiers. The base tier is shared by everyone: leo-constitution carries the always-on rules and the repo vocabulary and depends on nothing, leo-soft-skills holds helpers every role uses, leo-guardians carries the hooks and lint rules, and leo-composition-root lists which plugin provides what. Nothing depends on guardians or personal.
+The org has three tiers. The base tier is shared by everyone: leo-shared carries the always-on rules and the repo vocabulary and depends on nothing, leo-shared holds helpers every role uses, leo-guardians carries the hooks and lint rules, and leo-router lists which plugin provides what. Nothing depends on guardians or personal.
 
 The second tier is the tech lead, leo-router, which sizes each change as tier S, M or L and routes it. The third tier is the product hub plus the independent workers: QA, security, platform, product ops, DevEx and the librarian. QA and security stay outside the product team, so the team that builds a change never signs it off.
 
@@ -56,6 +56,6 @@ The tech lead names exactly one role per issue, loads that role's skills, and ch
 - `plugins/leo-product/agents/leo-head-of-product.md`: the hub
 - `plugins/leo-product/agents/`: the five product roles
 - `plugins/leo-router/skills/leo-router-assign-issue/references/role-assignment.md`: which skills each role loads
-- `plugins/leo-composition-root/skills/leo-composition-root/references/registry.md`: the role word to skill table
-- `plugins/leo-composition-root/`: the list of modules and each plugin's dependencies
+- `plugins/leo-router/skills/leo-router-registry/references/registry.md`: the role word to skill table
+- `plugins/leo-router/`: the list of modules and each plugin's dependencies
 - `ARCHITECTURE.md`, "Org model" and "Dependency layers" sections, and the raw source `docs/raw_sources/communication.md`

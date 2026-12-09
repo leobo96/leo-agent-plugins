@@ -47,7 +47,7 @@ check "every registry target exists" "$(printf '%s' "$PROBLEMS" | grep -E '^targ
 check "no alias resolves to two targets" "$(printf '%s' "$PROBLEMS" | grep -E '^alias twice' | tr '\n' ';')" ""
 # the vocabulary lives in the registry plugin; its old name appears nowhere outside history
 check "vocabulary skill lives in the registry plugin" "$(test -d "$SRC/plugins/leo-router/skills/leo-router-repo-concepts" || echo missing)" ""
-check "the old vocabulary skill name is gone" "$(grep -rl 'leo-constitution-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(leo-renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
+check "the old vocabulary skill name is gone" "$(grep -rl 'leo-shared-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(leo-renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
 # every plugin depends on the registry and on nothing else; the registry depends on nothing
 for pdir in "$SRC"/plugins/leo-*; do
   pl="$(basename "$pdir")"; dep="$(find "$pdir" \( -path "*/skills/$pl-dependencies" -o -path "*/commands/$pl-dependencies" \) -print -quit)/SKILL.md"

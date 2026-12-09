@@ -25,7 +25,7 @@ On 30 November a stress test read 48 skills and found contradictions, and drift 
 
 On 7 December the skills were grouped into seven clusters, then split into plugins that mirror company roles: product, QA, security, platform, product ops, DevEx, the librarian and soft skills. Every skill name now carries its plugin. The same day, the organigram set the target state: the tech lead at tier 2, and the head of product as the only channel inside the product team ([Org model](org-model.md)). A gap analysis mapped each step of the use-case flowchart to a skill as covered, partial or missing, which drove new skills such as PM review and the merge gate.
 
-On 9 December the plugins were made independent. A plugin is a module and names only itself; what it needs from another it declares in a dependencies skill, with generic aliases. leo-constitution depends on nothing, the workers depend only on it and on leo-soft-skills, and only the tech lead knows them all. leo-composition-root lists which plugin provides what, a test rules out cycles, and leo-prodops became leo-prod-ops.
+On 9 December the plugins were made independent. A plugin is a module and names only itself; what it needs from another it declares in a dependencies skill, with generic aliases. leo-shared depends on nothing, the workers depend only on it and on leo-shared, and only the tech lead knows them all. leo-router lists which plugin provides what, a test rules out cycles, and leo-prodops became leo-prod-ops.
 
 ## Flows
 

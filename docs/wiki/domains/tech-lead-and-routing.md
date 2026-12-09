@@ -49,5 +49,5 @@ Alcuni repo hanno regole di orchestrazione proprie. La skill leo-router-manager-
 - `plugins/leo-router/agents/leo-router.md`: tier, smistamento, budget e report
 - `plugins/leo-router/skills/leo-router-assign-issue/`: assegnazione delle issue
 - `plugins/leo-router/skills/leo-router-manager-playbook/references/`: un file per argomento, dai tier a git, più `registry.md`
-- `plugins/leo-composition-root/`: quale plugin offre cosa
+- `plugins/leo-router/`: quale plugin offre cosa
 - `scripts/setup/settings/leo-settings.template.json`: rende il tech lead l’agente predefinito

@@ -20,9 +20,9 @@ Role: infrastructure. Lives at `plugins/leo-core-plugin/skills/`
 
 | SKILL.md name | Folder name | What it does (from SKILL.md description) |
 |--------------|-------------|------------------------------------------|
-| `leo-constitution-repo-concepts` | `leo-constitution-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
+| `leo-shared-repo-concepts` | `leo-shared-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
 | `leo-product-eng-typescript-rules` | `leo-product-eng-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
-| `leo-constitution-agent-behavior-rules` | `leo-constitution-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
+| `leo-shared-agent-behavior-rules` | `leo-shared-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
 | `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |
 
 Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`, `settings/`, `scripts/setup/prereqs/`, `biome-plugins/`, `evals/`.
@@ -39,14 +39,14 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 | `leo-platform-backport` | `leo-platform-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
 | `leo-librarian-curate-wiki` | `leo-librarian-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-dev-ex-find-enforcement-opportunities` | `leo-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
-| `leo-soft-skills-handoff` | `leo-soft-skills-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
+| `leo-shared-handoff` | `leo-shared-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `leo-prod-ops-hotfix` | `leo-prod-ops-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `leo-platform-pr-hygiene-gate` | `leo-platform-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `leo-ship-feature-pr-feature-pr` | `leo-ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
 | `leo-platform-sst-stage-ops` | `leo-platform-sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
-|| `leo-soft-skills-whats-next` | `leo-soft-skills-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
+|| `leo-shared-whats-next` | `leo-shared-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
 
 ---
 
@@ -86,9 +86,9 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-platform-git-flow-release` | `leo-platform-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `leo-platform-retarget-branch` | `leo-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
-|| `leo-constitution-superpowers-stand-ins` | `leo-constitution-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
+|| `leo-shared-superpowers-stand-ins` | `leo-shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `leo-prod-ops-write-support-articles` | `leo-prod-ops-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
-| `leo-soft-skills-write-team-messages` | `leo-soft-skills-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
+| `leo-shared-write-team-messages` | `leo-shared-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
 ---

@@ -16,11 +16,11 @@ flowchart TD
   router -->|dirige| hop["Head of product (hub)"]
   router -->|dirige| pillars["QA, sicurezza, piattaforma, product ops"]
   hop <-->|"dirige, riceve i report"| product["PM, design, revisore design,<br/>eng, revisore eng"]
-  const["leo-constitution"] -.->|regole condivise| hop
+  const["leo-shared"] -.->|regole condivise| hop
   const -.-> pillars
 ```
 
-L’organizzazione ha tre livelli. Il livello base è condiviso da tutti: leo-constitution contiene le regole sempre attive e il vocabolario del repo e non dipende da nessuno, leo-soft-skills contiene gli strumenti usati da ogni ruolo, leo-guardians contiene gli hook e le regole lint e leo-composition-root l’elenco di quale plugin offre cosa. Niente dipende da guardians e personal.
+L’organizzazione ha tre livelli. Il livello base è condiviso da tutti: leo-shared contiene le regole sempre attive e il vocabolario del repo e non dipende da nessuno, leo-shared contiene gli strumenti usati da ogni ruolo, leo-guardians contiene gli hook e le regole lint e leo-router l’elenco di quale plugin offre cosa. Niente dipende da guardians e personal.
 
 Il secondo livello è il tech lead, leo-router, che dimensiona ogni modifica come tier S, M o L e la smista. Il terzo livello è l’hub di prodotto più i collaboratori indipendenti: QA, sicurezza, piattaforma, product ops, DevEx e librarian. QA e sicurezza restano fuori dal team di prodotto, così il team che costruisce una modifica non la approva mai.
 
@@ -56,6 +56,6 @@ Il tech lead indica esattamente un ruolo per issue, carica le skill di quel ruol
 - `plugins/leo-product/agents/leo-head-of-product.md`: l’hub
 - `plugins/leo-product/agents/`: i cinque ruoli di prodotto
 - `plugins/leo-router/skills/leo-router-assign-issue/references/role-assignment.md`: quali skill carica ogni ruolo
-- `plugins/leo-composition-root/skills/leo-composition-root/references/registry.md`: la tabella parola-ruolo → skill
-- `plugins/leo-composition-root/`: l’elenco dei moduli e delle dipendenze di ogni plugin
+- `plugins/leo-router/skills/leo-router-registry/references/registry.md`: la tabella parola-ruolo → skill
+- `plugins/leo-router/`: l’elenco dei moduli e delle dipendenze di ogni plugin
 - `ARCHITECTURE.md`, sezioni “Org model” e “Dependency layers” e le fonti grezze `docs/raw_sources/communication.md` e `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md`

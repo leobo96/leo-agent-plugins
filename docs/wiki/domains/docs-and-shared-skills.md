@@ -8,9 +8,9 @@ Alcune conoscenze non sono un ruolo. Come deve comportarsi un agente (chiedere p
 
 ## Come è fatto
 
-La costituzione, leo-constitution, ha quattro skill. Le regole di comportamento dell’agente coprono ambiguità, risposte in chat, agenti di supporto, costi, lavoro pianificato e quando aggiungere una regola. Repo concepts è il vocabolario descritto in [Vocabolario del repo](../concepts/repo-vocabulary.md). Engineer roles spiega gli ingegneri di prodotto e di piattaforma, e i sostituti di superpowers prendono il posto di quel plugin quando manca.
+La costituzione, leo-shared, ha quattro skill. Le regole di comportamento dell’agente coprono ambiguità, risposte in chat, agenti di supporto, costi, lavoro pianificato e quando aggiungere una regola. Repo concepts è il vocabolario descritto in [Vocabolario del repo](../concepts/repo-vocabulary.md). Engineer roles spiega gli ingegneri di prodotto e di piattaforma, e i sostituti di superpowers prendono il posto di quel plugin quando manca.
 
-Le soft skill, leo-soft-skills, sono sette. Ogni plugin porta inoltre una skill generata che elenca le sue dipendenze, che questi conteggi non includono. La skill della mappa delle funzionalità mantiene `FEATURE_MAP.md` nella radice del repo, con route, moduli, dati, specifiche e termini di ogni funzionalità. Le altre sono passaggio di consegne, prossimi passi, presentazioni, server di sviluppo, messaggi al team e come impersonare un ruolo invece di avviarlo come sotto-agente. Il manager playbook e il manager onboarding, con le procedure più lunghe del tech lead, ora stanno in leo-router.
+Le soft skill, leo-shared, sono sette. Ogni plugin porta inoltre una skill generata che elenca le sue dipendenze, che questi conteggi non includono. La skill della mappa delle funzionalità mantiene `FEATURE_MAP.md` nella radice del repo, con route, moduli, dati, specifiche e termini di ogni funzionalità. Le altre sono passaggio di consegne, prossimi passi, presentazioni, server di sviluppo, messaggi al team e come impersonare un ruolo invece di avviarlo come sotto-agente. Il manager playbook e il manager onboarding, con le procedure più lunghe del tech lead, ora stanno in leo-router.
 
 Il bibliotecario, leo-librarian, ha due skill, e decidono dove sta ogni documento:
 
@@ -35,6 +35,6 @@ La governance della documentazione mette ogni documento in `docs/raw_sources/`, 
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-constitution/skills/`, `plugins/leo-soft-skills/skills/` e `plugins/leo-librarian/skills/`: i tre plugin
+- `plugins/leo-shared/skills/`, `plugins/leo-shared/skills/` e `plugins/leo-librarian/skills/`: i tre plugin
 - `plugins/leo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: la build del visualizzatore
 - `FEATURE_MAP.md`, `docs/raw_sources/` e `docs/wiki/`: ciò che mantengono

@@ -19,23 +19,23 @@ flowchart TD
     HOP --> DR[design reviewer]
     HOP --> ENG[coder]
     HOP --> ER[code reviewer]
-    CONST[(leo-constitution<br/>shared rules, vocabulary)]
+    CONST[(leo-shared<br/>shared rules, vocabulary)]
     QA & SEC & PLAT & PROD & DEX & LIB & HOP -.reads.-> CONST
 ```
 
 - Solid arrows are work going down and a report coming back up.
-- Dotted arrows are the only dependency a worker has: the constitution (shared rules and the repo vocabulary) and `leo-soft-skills`.
+- Dotted arrows are the only dependency a worker has: the constitution (shared rules and the repo vocabulary) and `leo-shared`.
 - Workers never point at each other. A test (`tests/cases/33-composition-root-modules.sh`) fails if a worker's dependencies skill names another worker.
 
 ## 2. Who knows what
 
 | Plugin | Knows |
 |---|---|
-| `leo-constitution` | nothing |
-| `leo-soft-skills` | the constitution |
+| `leo-shared` | nothing |
+| `leo-shared` | the constitution |
 | `leo-product`, `leo-platform`, `leo-qa`, `leo-security`, `leo-dev-ex`, `leo-prod-ops`, `leo-librarian` | the constitution and soft-skills only |
 | `leo-router` | every worker (its `<plugin>-dependencies` skill maps each alias) |
-| `leo-composition-root` | the full list of modules and what each provides |
+| `leo-router` | the full list of modules and what each provides |
 
 Inside `leo-product`, the PM, designer, design reviewer, coder and code reviewer name only the head of product. They refer to one another by role words ("the coder", "the code reviewer").
 
@@ -55,9 +55,9 @@ sequenceDiagram
     P-->>M: report: PR carries PASS, merged
 ```
 
-The lookup table is `plugins/leo-composition-root/skills/leo-composition-root/references/registry.md`.
+The lookup table is `plugins/leo-router/skills/leo-router-registry/references/registry.md`.
 
-If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-constitution-agent-behavior-rules/references/subagents.md`.
+If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-shared-agent-behavior-rules/references/subagents.md`.
 
 ## 4. Example: a feature end to end
 
@@ -101,14 +101,14 @@ The designer never hands a spec to the coder. It reports to the head of product,
 
 ## 6. Example: a missing dependency
 
-The user installs only `leo-platform` and `leo-constitution`. Platform's ship skill says "check the quality gate verdict". No manager briefed it, so it does not know a QA skill. It says: "the brief did not name the quality gate, so I did not check for a verdict", skips that step, and reports.
+The user installs only `leo-platform` and `leo-shared`. Platform's ship skill says "check the quality gate verdict". No manager briefed it, so it does not know a QA skill. It says: "the brief did not name the quality gate, so I did not check for a verdict", skips that step, and reports.
 
 Every worker's own `<plugin>-dependencies` skill states what happens when something it relies on is absent: optional means skip and continue, required means stop and ask.
 
 ## 7. Adding a new worker
 
-1. Create the plugin. Its dependencies skill lists at most `leo-constitution` and `leo-soft-skills`.
+1. Create the plugin. Its dependencies skill lists at most `leo-shared` and `leo-shared`.
 2. In its skills, name other roles by plain words only.
 3. In `leo-router`, add the worker to its `leo-router-dependencies` table and add each new role word to `registry.md`.
-4. Add the worker to `leo-composition-root`.
+4. Add the worker to `leo-router`.
 5. Run `bash tests/run.sh`. The layering test fails if the worker names another worker.

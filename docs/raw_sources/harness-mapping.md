@@ -10,7 +10,7 @@ Skill, agent and rule text names capabilities, not one vendor's tools. Each harn
 | `standard` model | Integration work, per-task review | `sonnet` | unmapped |
 | `strong` model | Architecture, whole-branch review | `opus` | unmapped |
 
-The Claude Code column is carried in the `leo-router` agent prompt (always loaded when it is the default agent) and in `plugins/leo-constitution/skills/leo-composition-root-repo-concepts/references/harness-mapping.md`, so Claude still sees the explicit tool and model names.
+The Claude Code column is carried in the `leo-router` agent prompt (always loaded when it is the default agent) and in `plugins/leo-router/skills/leo-router-repo-concepts/references/harness-mapping.md`, so Claude still sees the explicit tool and model names.
 
 ## Overriding the names per repo
 

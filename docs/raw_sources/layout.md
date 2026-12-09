@@ -24,9 +24,9 @@
 
 | Part | Role | Where |
 |---|---|---|
-| Vocabulary key | `Feature map` names the map file; fallback `FEATURE_MAP.md`, `n/a` means the repo has none | `leo-composition-root-repo-concepts/references/concepts.md`, repo instructions file (`AGENTS.md`, else `CLAUDE.md`) `## Orchestrator` |
+| Vocabulary key | `Feature map` names the map file; fallback `FEATURE_MAP.md`, `n/a` means the repo has none | `leo-router-repo-concepts/references/concepts.md`, repo instructions file (`AGENTS.md`, else `CLAUDE.md`) `## Orchestrator` |
 | Setup (report only) | `scan` returns `featureMap` (`present` with entry count, `missing`, `n/a`); the TUI Apply screen shows it and points to the skill when missing. Setup never builds or edits the map | `scripts/setup/leo-setup.py` (`feature_map_status`), `scripts/setup/README.md` |
-| Skill (rules and build) | When to read the map, how to update it when a PR adds, moves or removes a mapped path, how to build it | `plugins/leo-soft-skills/skills/leo-soft-skills-feature-map/` (`references/format.md`, `update.md`, `build.md`) |
+| Skill (rules and build) | When to read the map, how to update it when a PR adds, moves or removes a mapped path, how to build it | `plugins/leo-shared/skills/leo-shared-feature-map/` (`references/format.md`, `update.md`, `build.md`) |
 | Users | `leo-router` reads it before planning and briefing and keeps it current; coders get the relevant entries in the brief and do not load the skill | `leo-router` agent, briefs |
 
 Flow: setup `scan` shows `missing` → an agent runs the skill's `build.md` → later PRs follow `update.md` → `scan` shows `present` and the entry count.

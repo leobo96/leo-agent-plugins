@@ -21,7 +21,7 @@ L’head of product non ha skill proprie. Agisce come uno qualsiasi dei ruoli so
 
 I moduli backend seguono DDD e CQRS con iniezione tramite costruttore: aggregati, serializzatori, repository e handler di comandi e query. Lo strato serverless usa Lambda, SST, Hono e DynamoDB, interrogato con query e mai con scan. Il frontend è React 19, TypeScript e Tailwind, con TanStack Query per lo strato API, storie Storybook e regole di routing per TanStack Router e il Pages Router di Next.js.
 
-I cinque ruoli non si conoscono: si citano solo con parole semplici (“il programmatore”, “il revisore eng”) e riportano soltanto all’head of product. Il plugin dipende solo da leo-constitution e leo-soft-skills. Le regole di altri collaboratori, come i livelli di test di QA o i controlli git della piattaforma, arrivano nell’istruzione del manager e non sono nominate qui.
+I cinque ruoli non si conoscono: si citano solo con parole semplici (“il programmatore”, “il revisore eng”) e riportano soltanto all’head of product. Il plugin dipende solo da leo-shared e leo-shared. Le regole di altri collaboratori, come i livelli di test di QA o i controlli git della piattaforma, arrivano nell’istruzione del manager e non sono nominate qui.
 
 Le regole presuppongono alcune piccole utility condivise, come una primitiva per gli importi, una porta per il logger e provider per i test. Il setup le installa da modelli.
 

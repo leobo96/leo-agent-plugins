@@ -11,10 +11,10 @@
       "version": "0.4.1"
     },
     {
-      "name": "leo-constitution",
-      "source": "./plugins/leo-constitution",
-      "description": "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
-      "version": "0.3.2"
+      "name": "leo-shared",
+      "source": "./plugins/leo-shared",
+      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, superpowers stand-ins, handoff and team messaging, impersonating a role, dev servers, feature map, slides artifacts.",
+      "version": "0.7.0"
     },
     {
       "name": "leo-librarian",
@@ -27,12 +27,6 @@
       "source": "./plugins/leo-admin",
       "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
       "version": "0.4.1"
-    },
-    {
-      "name": "leo-soft-skills",
-      "source": "./plugins/leo-soft-skills",
-      "description": "Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.",
-      "version": "0.6.1"
     },
     {
       "name": "leo-router",

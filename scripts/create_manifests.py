@@ -1,8 +1,8 @@
 import json, os
 
 plugins = {
-    'leo-constitution': {
-        'name': 'leo-constitution',
+    'leo-shared': {
+        'name': 'leo-shared',
         'description': "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
         'skills': ['./skills/']
     },
@@ -21,8 +21,8 @@ plugins = {
         'description': "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
         'skills': ['./commands/', './skills/']
     },
-    'leo-soft-skills': {
-        'name': 'leo-soft-skills',
+    'leo-shared': {
+        'name': 'leo-shared',
         'description': 'Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.',
         'skills': ['./skills/']
     },

@@ -153,8 +153,8 @@ dependency", and the alias is defined in exactly one place: that module's own
 alias to the other module and the skill or agent used, says whether it is required or
 optional, and what to do when it is not installed.
 
-How the modules compose lives in one place, the `leo-composition-root` plugin
-(`plugins/leo-composition-root/`): for every plugin, what it provides and which modules it
+How the modules compose lives in one place, the `leo-router` plugin
+(`plugins/leo-router/`): for every plugin, what it provides and which modules it
 depends on. It is installed with the others so skills and agents can read it at runtime, and
 this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that
 every plugin is described, every plugin has a dependencies skill that is the single `registry` row,
@@ -174,8 +174,8 @@ directs all Tier 3 pillars.
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
-| Tier 1 | `leo-librarian` | Docs governance and wiki curation. Depends only on `leo-constitution`; no role depends on it. |
-| Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Depends only on `leo-constitution`; no role depends on it. |
+| Tier 1 | `leo-librarian` | Docs governance and wiki curation. Depends only on `leo-shared`; no role depends on it. |
+| Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Depends only on `leo-shared`; no role depends on it. |
 | Tier 2 | `leo-router` | Routes org-wide roles, impersonates each. Directs Tier 3 pillars. |
 | Tier 3 | `leo-head-of-product` | Sub-tier 1. Sole communication hub for the product team. |
 | Tier 3 | `leo-qa` | Independent verification, sign-off gate. |
@@ -200,7 +200,7 @@ directly to leo-design-reviewer, etc. All internal product-team communication ro
 step, including its tier M `leo-eng` → `leo-eng-reviewer` loop, goes to the hub acting as that role. The
 hub impersonates the role and loads its skills, because a subagent cannot spawn another subagent.
 
-Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-soft-skills`
+Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-shared`
 (helpers every role uses) and `leo-admin` (user-only command aliases).
 
 ### Sidecar reviewers
@@ -221,4 +221,4 @@ consumed by the doer. Report verdict to `leo-head-of-product` when review is com
 
 
 ### Dependency layers
-The module graph is a star: every plugin depends on `leo-composition-root` and on nothing else, and the registry depends on nothing (tested). Dependency is separate from control. Who directs whom is unchanged: `leo-router` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`, and `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills are ordinary plugins reached through registry aliases.
+The module graph is a star: every plugin depends on `leo-router` and on nothing else, and the registry depends on nothing (tested). Dependency is separate from control. Who directs whom is unchanged: `leo-router` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`, and `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills are ordinary plugins reached through registry aliases.
