@@ -8,9 +8,9 @@ Some knowledge is not a role. How an agent should behave (ask before costly work
 
 ## How it is built
 
-The constitution, leo-constitution, has four skills. The agent behavior rules cover ambiguity, chat replies, helper agents, cost, scheduled work, and when to add a rule. Repo concepts is the vocabulary described in [Repo vocabulary](../concepts/repo-vocabulary.md). Engineer roles explains product and platform engineers, and the superpowers stand-ins cover for that plugin when it is absent.
+The constitution, leo-shared, has four skills. The agent behavior rules cover ambiguity, chat replies, helper agents, cost, scheduled work, and when to add a rule. Repo concepts is the vocabulary described in [Repo vocabulary](../concepts/repo-vocabulary.md). Engineer roles explains product and platform engineers, and the superpowers stand-ins cover for that plugin when it is absent.
 
-Soft skills, leo-soft-skills, has seven. Every plugin also carries a generated skill that lists its dependencies, which these counts leave out. The feature map skill maintains `FEATURE_MAP.md` at the repo root, listing each feature's routes, modules, data, specs and terms. The rest are handoff, what's next, slide decks, dev servers, team messages and how to impersonate a role instead of spawning it. The manager playbook and manager onboarding, with the tech lead's longer procedures, now live in leo-ctpo.
+Soft skills, leo-shared, has seven. Every plugin also carries a generated skill that lists its dependencies, which these counts leave out. The feature map skill maintains `FEATURE_MAP.md` at the repo root, listing each feature's routes, modules, data, specs and terms. The rest are handoff, what's next, slide decks, dev servers, team messages and how to impersonate a role instead of spawning it. The manager playbook and manager onboarding, with the tech lead's longer procedures, now live in leo-router.
 
 The librarian, leo-librarian, has two skills, and they decide where every document lives:
 
@@ -35,6 +35,6 @@ Docs governance puts every document in `docs/raw_sources/`, which is committed, 
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-constitution/skills/`, `plugins/leo-soft-skills/skills/` and `plugins/leo-librarian/skills/`: the three plugins
+- `plugins/leo-shared/skills/`, `plugins/leo-shared/skills/` and `plugins/leo-librarian/skills/`: the three plugins
 - `plugins/leo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build
 - `FEATURE_MAP.md`, `docs/raw_sources/` and `docs/wiki/`: what they maintain

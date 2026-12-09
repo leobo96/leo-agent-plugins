@@ -9,5 +9,5 @@ plugins/leo-dev-ex/skills/leo-dev-ex-add-skill-to-organization/references/apply-
 plugins/leo-dev-ex/skills/leo-dev-ex-fold-corpus-rules/SKILL.md|leo-guardians
 plugins/leo-dev-ex/skills/leo-dev-ex-fold-corpus-rules/references/execution.md|leo-guardians
 # installed-catalog layout: a path the harness fixes.
-plugins/leo-dev-ex/skills/leo-dev-ex-add-rule/SKILL.md|leo-constitution
-plugins/leo-dev-ex/skills/leo-dev-ex-add-rule/references/add-rule-execution.md|leo-constitution
+plugins/leo-dev-ex/skills/leo-dev-ex-add-rule/SKILL.md|leo-shared
+plugins/leo-dev-ex/skills/leo-dev-ex-add-rule/references/add-rule-execution.md|leo-shared

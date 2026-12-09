@@ -25,9 +25,10 @@ if os.path.isfile(af):
         l=l.strip()
         if l and not l.startswith('#'): allow.add(l)
 for p in plugins:
-    if p=='leo-composition-root' or (only and p not in only): continue
+    if only and p not in only: continue
     for dp,dn,fs in os.walk(os.path.join(pdir,p)):
         if re.search(r'(^|/)evals?(/|$)',os.path.relpath(dp,pdir)) or os.path.relpath(dp,pdir).startswith("leo-admin/commands"): continue
+        if p=='leo-router' and re.search(r'skills/leo-router-(registry|repo-concepts)', os.path.relpath(dp,pdir)): continue
         if dp.endswith('-dependencies'): continue
         for f in fs:
             if not f.endswith(('.md','.sh','.py','.json','.tsv')): continue
@@ -35,5 +36,5 @@ for p in plugins:
             for i,l in enumerate(open(path,errors='ignore'),1):
                 for m in pat.finditer(l):
                     n=m.group(1); o=n if n in plugins else owner[n]
-                    if o==p or o=="leo-composition-root" or f"{rel}|{n}" in allow: continue
+                    if o==p or f"{rel}|{n}" in allow: continue
                     print(f"{p}\t{rel}:{i}\t{n}\t{o}")

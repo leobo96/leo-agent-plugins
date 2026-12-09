@@ -40,14 +40,14 @@ The tech lead delegates only to its direct reports: the head of product (which a
 4. If a name is missing, platform skips the check and says so in its report, and the tech lead decides how to go on.
 
 ### Onboarding a repo's own orchestrator
-Some repos have their own orchestrator rules. The leo-ctpo-manager-onboard skill finds conflicts between those and the personal rules, asks how to resolve each one, and saves the answers in the repo's own skill.
+Some repos have their own orchestrator rules. The leo-router-manager-onboard skill finds conflicts between those and the personal rules, asks how to resolve each one, and saves the answers in the repo's own skill.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-ctpo/agents/leo-ctpo.md`: tiers, routing, budget and report
-- `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: issue assignment
-- `plugins/leo-ctpo/skills/leo-ctpo-manager-playbook/references/`: one file per topic, from tiers to git, plus `registry.md`
-- `plugins/leo-composition-root/`: which plugin provides what
+- `plugins/leo-router/agents/leo-router.md`: tiers, routing, budget and report
+- `plugins/leo-router/skills/leo-router-assign-issue/`: issue assignment
+- `plugins/leo-router/skills/leo-router-manager-playbook/references/`: one file per topic, from tiers to git, plus `registry.md`
+- `plugins/leo-router/`: which plugin provides what
 - `scripts/setup/settings/leo-settings.template.json`: makes the tech lead the default agent

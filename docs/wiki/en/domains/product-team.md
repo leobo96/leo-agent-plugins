@@ -21,7 +21,7 @@ The head of product has no skills of its own. It acts as any role above and load
 
 Backend modules follow DDD and CQRS with constructor injection: aggregates, serializers, repositories, and command and query handlers. The serverless glue is Lambda, SST, Hono and DynamoDB, which is queried and never scanned. The frontend is React 19, TypeScript and Tailwind, with TanStack Query for the API layer, Storybook stories, and routing rules for TanStack Router and the Next.js Pages Router.
 
-The five roles do not know each other: they cite one another only in plain words ("the coder", "the eng reviewer") and report only to the head of product. The plugin depends only on leo-constitution and leo-soft-skills. Rules from other workers, such as QA's test layers or platform's git checks, arrive in the manager's brief and are not named here.
+The five roles do not know each other: they cite one another only in plain words ("the coder", "the eng reviewer") and report only to the head of product. The plugin depends only on leo-shared and leo-shared. Rules from other workers, such as QA's test layers or platform's git checks, arrive in the manager's brief and are not named here.
 
 The rules assume a few small shared utilities exist, such as a money primitive, a logger port and test providers. Setup installs them from templates.
 

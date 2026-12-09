@@ -4,14 +4,14 @@ Command mechanics behind the `leo-dev-ex-add-rule` policy. `SKILL.md` carries th
 
 ## SCRIPT
 
-`SCRIPT` = `scripts/leo-dev-ex-add-rule.py` when the plugin is installed, else `.agent-catalog/plugins/leo-constitution/commands/leo-dev-ex-add-rule/scripts/leo-dev-ex-add-rule.py` (the vendored copy in this repo).
+`SCRIPT` = `scripts/leo-dev-ex-add-rule.py` when the plugin is installed, else `.agent-catalog/plugins/leo-shared/commands/leo-dev-ex-add-rule/scripts/leo-dev-ex-add-rule.py` (the vendored copy in this repo).
 
 ## Step 1 — List the skills
 
 ```bash
 find <skill dir>/../skills -name SKILL.md
 ```
-or `.agent-catalog/plugins/leo-constitution/skills` and `.agent-catalog/skills` when running from the vendored copy.
+or `.agent-catalog/plugins/leo-shared/skills` and `.agent-catalog/skills` when running from the vendored copy.
 
 ## Steps
 

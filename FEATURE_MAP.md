@@ -18,10 +18,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Core behavior rules
 
 - **What:** the always-on rules every agent follows: behavior, engineer roles, repo vocabulary, superpowers stand-ins.
-- **Backend:** `plugins/leo-constitution/skills/*` (4 skills).
+- **Backend:** `plugins/leo-shared/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch; stand-in: a skill replacing a missing superpowers skill.
-- **Entry points:** `plugins/leo-constitution/skills/leo-composition-root-repo-concepts/SKILL.md`, `plugins/leo-constitution/skills/leo-constitution-agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/leo-router/skills/leo-router-repo-concepts/SKILL.md`, `plugins/leo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks
@@ -57,10 +57,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Manager and routing
 
 - **What:** the Tech Lead agent sizes a change (tier S, M, L), briefs coders, coordinates review and QA.
-- **Backend:** `plugins/leo-ctpo/agents/leo-ctpo.md`, `plugins/leo-ctpo/skills/leo-ctpo-assign-issue`, `plugins/leo-ctpo/skills/leo-ctpo-manager-playbook`, `plugins/leo-ctpo/skills/leo-ctpo-manager-onboard`.
-- **Specs:** `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/eval`.
+- **Backend:** `plugins/leo-router/agents/leo-router.md`, `plugins/leo-router/skills/leo-router-assign-issue`, `plugins/leo-router/skills/leo-router-manager-playbook`, `plugins/leo-router/skills/leo-router-manager-onboard`.
+- **Specs:** `plugins/leo-router/skills/leo-router-assign-issue/eval`.
 - **Terms:** tier S/M/L: change size that decides how much planning and review it gets.
-- **Entry points:** `plugins/leo-ctpo/agents/leo-ctpo.md`, `plugins/leo-ctpo/skills/leo-ctpo-manager-playbook/SKILL.md`.
+- **Entry points:** `plugins/leo-router/agents/leo-router.md`, `plugins/leo-router/skills/leo-router-manager-playbook/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Product team
@@ -119,16 +119,16 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Soft skills
 
 - **What:** helpers outside the role hierarchy: feature map, slides artifact, dev servers, handoff, what's next, team messages.
-- **Backend:** `plugins/leo-soft-skills/skills/*` (9 skills, including impersonating a role).
-- **Entry points:** `plugins/leo-soft-skills/skills/leo-soft-skills-feature-map/SKILL.md`, `plugins/leo-soft-skills/skills/leo-soft-skills-create-slides-artifact/SKILL.md`.
+- **Backend:** `plugins/leo-shared/skills/*` (9 skills, including impersonating a role).
+- **Entry points:** `plugins/leo-shared/skills/leo-shared-feature-map/SKILL.md`, `plugins/leo-shared/skills/leo-shared-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
-## Composition root and personal preferences
+## Router, registry and personal preferences
 
-- **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the composition root, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
-- **Backend:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `plugins/leo-admin/skills/leo-admin-preferences/SKILL.md`.
-- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the registry table (`references/registry.md`); composition root: what each module provides and depends on; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
-- **Entry points:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `ARCHITECTURE.md` (Composition root).
+- **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the router, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
+- **Backend:** `plugins/leo-router/skills/leo-router-registry/SKILL.md`, `plugins/leo-admin/skills/leo-admin-preferences/SKILL.md`.
+- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the registry table (`references/registry.md`); router: what each module provides and depends on; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
+- **Entry points:** `plugins/leo-router/skills/leo-router-registry/SKILL.md`, `ARCHITECTURE.md` (Router and registry).
 - **Verified:** not yet verified
 
 ## Shared

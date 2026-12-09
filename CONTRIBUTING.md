@@ -6,7 +6,7 @@ How to work in this repo. For *why* it is shaped the way it is, see
 
 ## The repo
 
-One marketplace (`leo-agent-plugins`) of thirteen Claude Code plugins under `plugins/<name>/`,
+One marketplace (`leo-agent-plugins`) of eleven Claude Code plugins under `plugins/<name>/`,
 each also packaged for Hermes (a second `plugin.json` at the plugin root). What each plugin
 holds is in [FEATURE_MAP.md](FEATURE_MAP.md); repo-wide tooling is in `scripts/` and `tests/`.
 

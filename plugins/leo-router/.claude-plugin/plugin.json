@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-router",
+  "version": "0.6.0",
+  "description": "Router and composition layer: the registry (alias to plugin), the repo vocabulary, and the orchestrator that sizes changes (tier S/M/L), routes and briefs work and coordinates code review.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

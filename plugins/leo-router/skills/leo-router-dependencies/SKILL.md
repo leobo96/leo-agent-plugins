@@ -1,0 +1,24 @@
+---
+name: leo-router-dependencies
+description: Use when you meet "the `<alias>` dependency" in the leo-router plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency to this plugin.
+---
+
+# leo-router dependencies
+
+This plugin is the registry: every other plugin depends on it and it depends on no other module. Its skills and agents say "the `<alias>` dependency" for the aliases `leo-router-registry` defines.
+
+## Dependencies
+None: this plugin depends on no other module.
+
+## Provides
+Capabilities other plugins ask for through the registry, mapped to this plugin's own skill or agent.
+
+| Capability | Kind | Name |
+|---|---|---|
+| `router` | agent | `leo-router` |
+
+## When a dependency is not installed
+Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
+
+## Keeping this current
+Add the alias to the registry first, then use it in text. Do not name another plugin, skill or agent anywhere in this plugin.
