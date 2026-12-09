@@ -38,7 +38,7 @@ Il plugin di piattaforma ha undici skill, ognuna chiamata `leo-platform-` più i
 
 ### Rilasciare una PR
 1. Controlli preliminari, poi il controllo di igiene.
-2. Approvazione QA, e approvazione di sicurezza quando serve.
+2. Approvazione QA, e approvazione di sicurezza quando serve. Le skill di sign-off non sono note alla piattaforma: le nomina il manager nell’istruzione.
 3. Il merge gate dà il suo verdetto, e la skill di rilascio fa il merge.
 4. Back-port, apertura della PR di promozione in bozza, aggiornamento del tracker.
 

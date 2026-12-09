@@ -10,7 +10,7 @@ Alcune conoscenze non sono un ruolo. Come deve comportarsi un agente (chiedere p
 
 La costituzione, leo-constitution, ha quattro skill. Le regole di comportamento dell’agente coprono ambiguità, risposte in chat, agenti di supporto, costi, lavoro pianificato e quando aggiungere una regola. Repo concepts è il vocabolario descritto in [Vocabolario del repo](../concepts/repo-vocabulary.md). Engineer roles spiega gli ingegneri di prodotto e di piattaforma, e i sostituti di superpowers prendono il posto di quel plugin quando manca.
 
-Le soft skill, leo-soft-skills, sono otto. La skill della mappa delle funzionalità mantiene `FEATURE_MAP.md` nella radice del repo, con route, moduli, dati, specifiche e termini di ogni funzionalità. Il manager playbook e il manager onboarding contengono le procedure più lunghe del tech lead. Le altre sono passaggio di consegne, prossimi passi, presentazioni, server di sviluppo e messaggi al team.
+Le soft skill, leo-soft-skills, sono otto, compresa la skill che elenca le sue dipendenze. La skill della mappa delle funzionalità mantiene `FEATURE_MAP.md` nella radice del repo, con route, moduli, dati, specifiche e termini di ogni funzionalità. Le altre sono passaggio di consegne, prossimi passi, presentazioni, server di sviluppo, messaggi al team e come impersonare un ruolo invece di avviarlo come sotto-agente. Il manager playbook e il manager onboarding, con le procedure più lunghe del tech lead, ora stanno in leo-ctpo.
 
 Il bibliotecario, leo-librarian, ha due skill, e decidono dove sta ogni documento:
 

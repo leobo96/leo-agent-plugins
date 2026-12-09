@@ -1,12 +1,12 @@
 # leo-agent-plugins
 
-Twelve plugins that make a coding agent work like a small software company. A tech lead sizes and routes each change, a product team designs and builds it, and independent checkers sign it off before it ships.
+Fourteen plugins that make a coding agent work like a small software company. A tech lead sizes and routes each change, a product team designs and builds it, and independent checkers sign it off before it ships.
 
 The plugins serve several repos at once, so skills speak in concepts and each repo supplies its own facts. Hooks block the few mistakes that are too costly to leave to memory. This wiki is curated from `docs/raw_sources/` and the plugins' own skills and agents.
 
 ## Start here
 
-If you read only three pages, read these. [Org model](concepts/org-model.md) explains who does what and why product roles never talk to each other directly. [Tech lead and routing](domains/tech-lead-and-routing.md) shows what happens to a request, from sizing to shipping. [Repo vocabulary](concepts/repo-vocabulary.md) explains how one set of skills fits many repos.
+If you read only three pages, read these. [Org model](concepts/org-model.md) explains who does what and why workers do not know each other and all report to a manager. [Tech lead and routing](domains/tech-lead-and-routing.md) shows what happens to a request, from sizing to shipping. [Repo vocabulary](concepts/repo-vocabulary.md) explains how one set of skills fits many repos.
 
 ## Concepts
 1. [Org model](concepts/org-model.md)
