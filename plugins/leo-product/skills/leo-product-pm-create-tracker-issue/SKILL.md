@@ -1,6 +1,7 @@
 ---
 name: leo-product-pm-create-tracker-issue
 description: Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with Linear MCP specifics when the Tracker is Linear.
+allowed-tools: 'mcp__linear__get_issue, mcp__linear__list_issues, mcp__linear__list_comments, mcp__linear__list_projects, mcp__linear__list_teams, mcp__linear__list_issue_statuses, mcp__linear__list_issue_labels, mcp__linear__get_attachment, mcp__linear__extract_images'
 ---
 
 # Create Issue
@@ -62,3 +63,6 @@ Read `references/structure-and-splitting.md` before working on this topic.
 ## Updating an existing issue
 
 Read `references/updating-issues.md` before changing any existing issue.
+
+## Tool permissions
+The read-only Linear calls (`get_issue`, `list_issues`, `list_comments`, `list_projects`, `list_teams`, `list_issue_statuses`, `list_issue_labels`, `get_attachment`, `extract_images`) are allowlisted in this skill's `allowed-tools`. The mutating calls (`save_issue`, `save_comment` and any create or update call) are intentionally not allowlisted: they change tracker state and always prompt. Tool names carry the tracker server's prefix; a workspace's actual names carry its server id, so adjust the allowlist if auto-approval does not take effect.

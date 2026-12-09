@@ -17,6 +17,13 @@ For each source file in the corpus:
 4. **Replaces** the source file with a one-line pointer: "Rule folded into `<owner-skill>/references/<id>.md`."
 5. **Updates** `scripts/leo-enforcement-map.py` if needed (GRIT/HOOKS mapping already points at skills, not core).
 
+## Dry-run first, ask before applying
+
+The fold rewrites other skills' `references/` and replaces source files, so it never runs live in one step.
+1. **Dry-run:** compute every write and replacement without touching a file; show the list (source, owner skill, target `references/<id>.md`, pointer replacement) and a diff of each target.
+2. **Ask:** ask once via ask-user to apply the shown set; on a no or an edit request, stop and revise the plan.
+3. **Apply live:** only after a yes, write exactly the shown set. Edit files only: never stage or commit. See `references/execution.md` for the mechanics.
+
 ## Supported corpora
 
 | Corpus folder | Manifest file | Source pattern | Owner field |
