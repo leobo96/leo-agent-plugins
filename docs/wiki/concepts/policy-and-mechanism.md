@@ -28,7 +28,7 @@ La divisione esiste perché una modifica alla policy non possa rompere gli strum
 
 La regola pratica è semplice. Se puoi scriverlo come regola, va in `SKILL.md`. Se è un comando, un flag, una query o un id, va in `references/` o `scripts/`. Gli script stanno nella cartella `scripts/` della skill, non in un `bin/` condiviso, così i loro percorsi sono relativi alla skill e funzionano allo stesso modo in ogni harness.
 
-Alcuni vincoli tengono le skill oneste. Quando due file sembrano aver bisogno della stessa regola, uno dei due deve essere un rimando, e un test lo verifica per le regole principali. Il frontmatter è rigido: `name` coincide con la cartella, e `description` inizia con “Use when” e non è mai tra virgolette, quindi un due punti al suo interno va riformulato. Un `SKILL.md` resta intorno alle 100 righe; il materiale lungo o condizionale passa in `references/`, a un solo livello di profondità.
+Alcuni vincoli tengono le skill oneste. Quando due file sembrano aver bisogno della stessa regola, uno dei due deve essere un rimando, e un test lo verifica per le regole principali. Il frontmatter è rigido: `name` coincide con la cartella, e `description` inizia con “Use when” e non è mai tra virgolette, quindi un due punti al suo interno va riformulato. Un `SKILL.md` resta intorno alle 100 righe e sotto i 9,5 KB, un limite verificato da un test; il materiale lungo o condizionale passa in `references/`, a un solo livello di profondità. Lo stesso principio vale tra plugin: una skill non nomina mai la skill di un altro plugin, ma usa parole semplici, e ogni plugin elenca ciò che gli serve in una skill delle dipendenze generata.
 
 ## Flussi
 

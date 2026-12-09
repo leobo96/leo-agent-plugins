@@ -28,7 +28,7 @@ The split exists so that a policy edit cannot break tooling, and a tooling edit 
 
 The rule of thumb is simple. If you can write it as a rule, it goes in `SKILL.md`. If it is a command, flag, query or id, it goes in `references/` or `scripts/`. Scripts live in the skill's own `scripts/` folder rather than a shared `bin/`, so their paths are relative to the skill and work the same in every harness.
 
-A few constraints keep skills honest. When two files seem to need the same rule, one of them should be a pointer, and a test checks this for the core rules. The frontmatter is strict: `name` matches the folder, and `description` starts with "Use when" and is never quoted, so a colon in it gets reworded. A `SKILL.md` stays near 100 lines; long or conditional material moves to `references/`, one level deep.
+A few constraints keep skills honest. When two files seem to need the same rule, one of them should be a pointer, and a test checks this for the core rules. The frontmatter is strict: `name` matches the folder, and `description` starts with "Use when" and is never quoted, so a colon in it gets reworded. A `SKILL.md` stays near 100 lines and under 9.5 KB, a limit a test checks; long or conditional material moves to `references/`, one level deep. The same principle holds between plugins: a skill never names another plugin's skill, it uses plain words, and each plugin lists what it needs in a generated dependencies skill.
 
 ## Flows
 
