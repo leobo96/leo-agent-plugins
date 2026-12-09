@@ -1,11 +1,11 @@
 ---
 name: leo-soft-skills-manager-onboard
-description: Use when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to layer his personal orchestrator on a repo's. Finds conflicts, asks how to resolve each, saves answers in the repo's `leo-` + `working-with-<repo>` skill.
+description: Use when the `tech-lead` module is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to layer his personal orchestrator on a repo's. Finds conflicts, asks how to resolve each, saves answers in the repo's `leo-` + `working-with-<repo>` skill.
 ---
 
 # Orchestrator sync
 
-Works for any repo whose `.claude/settings.json` `agent` key names its own orchestrator (a plugin agent like `plannix:orchestrator`, or a project agent). The result is a generated, gitignored `<repo>/.claude/agents/personal-leo-ctpo.md`; the project file (its `name` is the tech lead) overrides the `leo-constitution` plugin's generic the tech lead by name. Never edit the repo orchestrator or the generated file by hand.
+Works for any repo whose `.claude/settings.json` `agent` key names its own orchestrator (a plugin agent like `plannix:orchestrator`, or a project agent). The result is a generated, gitignored `<repo>/.claude/agents/personal-leo-ctpo.md`; the project file (its `name` is the `tech-lead` module) overrides the `leo-constitution` plugin's generic the `tech-lead` module by name. Never edit the repo orchestrator or the generated file by hand.
 
 ## Steps
 

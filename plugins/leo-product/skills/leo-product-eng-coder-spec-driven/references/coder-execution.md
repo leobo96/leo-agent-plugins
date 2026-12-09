@@ -17,34 +17,34 @@ Commands and invocation mechanics behind the `leo-product-eng-coder-spec-driven`
 
 ## Superpowers invocation
 
-When `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion` is listed (when not, use its stand-in in the superpowers stand-ins skill (`leo-composition-root` resolves it) (`leo-composition-root` resolves it)):
+When `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion` is listed (when not, use its stand-in in the `superpowers-fallback` module (`leo-composition-root` resolves it) (`leo-composition-root` resolves it)):
 
 ```bash
 # Invoke the matching superpower skill
 /hermes/skills/autonomous-ai-agents/<superpower-name>/SKILL.md
 ```
 
-Also load the debug-and-verification skill for overrides. Without superpowers, the Red first and Checks sections in `SKILL.md` apply. On conflict, this skill's check commands and no-worktree rule win.
+Also load the `verification` module (debug-and-verify) for overrides. Without superpowers, the Red first and Checks sections in `SKILL.md` apply. On conflict, this skill's check commands and no-worktree rule win.
 
 ## Test execution
 
 **Red first:** run each new test and see it fail for the stated reason before implementing; report the failure line. A test that passes before the implementation is vacuous: fix the fixture. (A Playwright spec is the exception: see UI specs.)
 
-**E2E tests:** written to their planned score. Each e2e test has a class (core, extra, other) and a target from the plan. Core is 10/10 (one claim, visible outcome, role locators, no poll, hermetic). Split a test, don't stack assertions. Self-score every test with the test-architecture skill before reporting.
+**E2E tests:** written to their planned score. Each e2e test has a class (core, extra, other) and a target from the plan. Core is 10/10 (one claim, visible outcome, role locators, no poll, hermetic). Split a test, don't stack assertions. Self-score every test with the `test-practice` module (architecture) before reporting.
 
-**Flaky tests:** quarantine, owner and deadline rules are in the test-architecture skill; never mask a flake with retries.
+**Flaky tests:** quarantine, owner and deadline rules are in the `test-practice` module (architecture); never mask a flake with retries.
 
 ## Git
 
 **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch.
 
-**When committing:** stage explicit paths only (the git-flow release skill § Git safety), end each message with the attribution line the brief gives, and check afterwards:
+**When committing:** stage explicit paths only (the `branch-flow` module (git-flow) § Git safety), end each message with the attribution line the brief gives, and check afterwards:
 
 ```bash
 git show --stat HEAD
 ```
 
-**Post-push:** failures CI finds after the push are fixed in a second pass (the CI failure fixer skill).
+**Post-push:** failures CI finds after the push are fixed in a second pass (the `ci-repair` module).
 
 ## Simplify
 

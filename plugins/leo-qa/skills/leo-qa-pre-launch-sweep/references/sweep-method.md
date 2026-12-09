@@ -7,19 +7,19 @@ It is the only skill here that crosses every other one, and it goes an inch deep
 
 | Lane | File | Owning skill for deep fixes |
 | --- | --- | --- |
-| A. Accessibility | [accessibility.md](accessibility.md) | the frontend-craft skill, the color-rules skill |
-| B. Performance | [performance.md](performance.md) | the frontend-craft skill |
-| C. Mobile | [mobile.md](mobile.md) | the frontend-craft skill |
-| D. Forms | [forms.md](forms.md) | the frontend-craft skill |
-| E. Stability & states | [stability-and-states.md](stability-and-states.md) | the visual-foundations skill, the visual-foundations skill |
-| F. Motion | [motion.md](motion.md) | the UI-motion skill |
-| G. Theming | [theming.md](theming.md) | the visual-foundations skill, the color-rules skill |
-| H. Content & leftovers | [content-and-leftovers.md](content-and-leftovers.md) | the typography-rules skill, the frontend-craft skill, the design-critique skill |
-| I. Marketing & SEO | [marketing.md](marketing.md) | the visual-foundations skill |
+| A. Accessibility | [accessibility.md](accessibility.md) | the `frontend-standards` module (frontend-craft), the `design` module (color-rules) |
+| B. Performance | [performance.md](performance.md) | the `frontend-standards` module (frontend-craft) |
+| C. Mobile | [mobile.md](mobile.md) | the `frontend-standards` module (frontend-craft) |
+| D. Forms | [forms.md](forms.md) | the `frontend-standards` module (frontend-craft) |
+| E. Stability & states | [stability-and-states.md](stability-and-states.md) | the `design` module (visual-foundations), the `design` module (visual-foundations) |
+| F. Motion | [motion.md](motion.md) | the `design` module (ui-motion) |
+| G. Theming | [theming.md](theming.md) | the `design` module (visual-foundations), the `design` module (color-rules) |
+| H. Content & leftovers | [content-and-leftovers.md](content-and-leftovers.md) | the `design` module (typography-rules), the `frontend-standards` module (frontend-craft), the `design-review` module (critique) |
+| I. Marketing & SEO | [marketing.md](marketing.md) | the `design` module (visual-foundations) |
 
 Each lane file is a catalog of checks with what to hunt for, why it matters, and the exact fix. Load a lane file when you sweep that lane and when you write a fix from it. [baseline.md](baseline.md) holds the global meta tags and root CSS that resolve a dozen findings at once. Never approximate a value that appears in these files; copy it.
 
-How this differs from the design-critique skill: review judges one diff against a craft bar and **reports**. This skill sweeps the **whole app** against a ship bar and **fixes**. Review asks "is this good?". This asks "what breaks in the first hour?".
+How this differs from the `design-review` module (critique): review judges one diff against a craft bar and **reports**. This skill sweeps the **whole app** against a ship bar and **fixes**. Review asks "is this good?". This asks "what breaks in the first hour?".
 
 ## Operating Posture
 

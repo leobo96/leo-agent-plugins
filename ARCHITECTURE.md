@@ -147,11 +147,18 @@ skills/leo-qa-ci-failure-fixer/
 ## Composition root
 
 Plugins are independent: a plugin never names another plugin, its paths or its scripts. It
-names a role. The mapping from each role to the agent, skill or plugin that implements it
-lives in one place, the `leo-composition-root` plugin (`plugins/leo-composition-root/`), which
-is installed with the others so skills and agents can read it at runtime. A plugin can be
-installed, changed or removed by editing that one table. This file does not repeat it
-(a rule has one home).
+depends on **modules**: named capability contracts such as `branch-flow`, `engineering-review`
+or `qa-gate`. Each plugin lists the modules it needs, what each is used for and what to do
+when one is unbound in its own `<plugin>-dependencies` skill, and says "the `<module>` module"
+(with an operation in parentheses when the module has several) wherever it needs one.
+
+The binding from each module to the agent, skill or plugin that implements it lives in one
+place, the `leo-composition-root` plugin (`plugins/leo-composition-root/`), installed with the
+others so skills and agents can read it at runtime. An implementation can be swapped, added or
+removed by editing that one table. This file does not repeat it (a rule has one home), and a
+test (`tests/cases/33`) checks that every module a plugin names is bound and every bound
+implementation exists. Hard exceptions that keep exact names: the `skills:` preload of an
+agent, the aliases of `leo-admin-commands`, hook scripts, templates and config values.
 
 ## Org model: tiered roles with leo-head-of-product routing
 

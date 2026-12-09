@@ -1,6 +1,6 @@
 # Hosting, scheduling and store gotchas
 
-Keys: `Deploy host`, `Data store` (the repo-concepts skill).
+Keys: `Deploy host`, `Data store` (the `repo-vocabulary` module).
 
 ## Scheduled CI workflows
 - **The CI scheduler drops most `schedule` runs.** A cron of every 30 minutes can run only a few times a day. List the workflow's runs before designing anything that assumes the cron cadence.

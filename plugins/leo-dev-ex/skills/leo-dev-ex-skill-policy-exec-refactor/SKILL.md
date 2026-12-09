@@ -47,4 +47,4 @@ This skill documents how to refactor any `SKILL.md` so that **policy** (what mus
 
 ## Result
 
-After the refactor, `SKILL.md` shrinks (e.g. the CI failure fixer skill 9.6 KB → 5.5 KB), the model reads pure policy, and the mechanics are testable scripts with exit codes.
+After the refactor, `SKILL.md` shrinks (e.g. the `ci-repair` module 9.6 KB → 5.5 KB), the model reads pure policy, and the mechanics are testable scripts with exit codes.

@@ -9,7 +9,7 @@ The owner's own working style. These are not team rules: no other skill depends 
 
 ## Preferences
 
-1. **Do not ask for confirmation the harness would auto-approve in bypass mode.** Bypass mode is the owner's own setting; The shared rule in the agent-behavior-rules skill says auto mode, the safe default for everyone else; for the owner it extends to bypass mode. When a step is one that bypass mode would run without a prompt (an ordinary edit, a read, a local command, a draft PR), do it and report. Still ask for what bypass mode does not cover: a destructive or shared-state action the repo or a skill says needs consent, the agent budget question, and a real decision only the user can make.
+1. **Do not ask for confirmation the harness would auto-approve in bypass mode.** Bypass mode is the owner's own setting; The shared rule in the `agent-conduct` module (behavior-rules) says auto mode, the safe default for everyone else; for the owner it extends to bypass mode. When a step is one that bypass mode would run without a prompt (an ordinary edit, a read, a local command, a draft PR), do it and report. Still ask for what bypass mode does not cover: a destructive or shared-state action the repo or a skill says needs consent, the agent budget question, and a real decision only the user can make.
 2. **Never commit plan, spec or leo-design markdown.** Write the file, skip any skill step that says to commit it, and do not ask. It does not cover other docs, which follow the repo's own rules (for example `docs/raw_sources/`).
 
 ## Adding a preference
