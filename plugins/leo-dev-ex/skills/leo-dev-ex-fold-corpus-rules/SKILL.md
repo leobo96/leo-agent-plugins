@@ -5,7 +5,7 @@ description: Use when folding a corpus of rules from any source into their ownin
 
 # Fold corpus rules into skill references
 
-This skill folds rules from any corpus into their owning skill's `references/` as generic rule docs, using the **vocabulary technique** (concepts, not products — see the `repo-concepts` dependency). It follows the **policy/exec refactor** pattern: `SKILL.md` carries policy, `references/` carries the exec steps.
+This skill folds rules from any corpus into their owning skill's `references/` as generic rule docs, using the **vocabulary technique** (concepts, not products — see the `repo-vocabulary` dependency). It follows the **policy/exec refactor** pattern: `SKILL.md` carries policy, `references/` carries the exec steps.
 
 ## What it does
 
@@ -28,4 +28,4 @@ For each source file in the corpus:
 
 ## Vocabulary
 
-Write concept keys, not product names (`Error monitoring`, `Database`, `Linter`, `Test runner`). The key list lives in the `repo-concepts` dependency (its concepts reference); add a missing key there, not here. Do not mention Plannix or any repo-specific product.
+Write concept keys, not product names (`Error monitoring`, `Database`, `Linter`, `Test runner`). The key list lives in the `repo-vocabulary` dependency (its concepts reference); add a missing key there, not here. Do not mention Plannix or any repo-specific product.

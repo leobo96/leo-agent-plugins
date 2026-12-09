@@ -10,20 +10,20 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `agent-behavior-rules` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
-| `ci-failure-fixer` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
-| `ctpo` | `leo-ctpo` | agent `leo-ctpo` | optional |
-| `debug-bug-fix-verification` | `leo-qa` | skill `leo-qa-debug-bug-fix-verification` | optional |
-| `design-reviewer-critique-review` | `leo-product` | skill `leo-product-design-reviewer-critique-review` | optional |
-| `eng` | `leo-product` | agent `leo-eng` | optional |
-| `eng-coder-spec-driven` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
-| `eng-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
-| `git-flow-release` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
-| `head-of-product` | `leo-product` | agent `leo-head-of-product` | optional |
-| `persisted-schema-migration` | `leo-platform` | skill `leo-platform-persisted-schema-migration` | optional |
-| `repo-concepts` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `superpowers-stand-ins` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
-| `test-architecture-rules` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
+| `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
+| `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
+| `bug-diagnosis` | `leo-qa` | skill `leo-qa-debug-bug-fix-verification` | optional |
+| `code-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
+| `coder` | `leo-product` | agent `leo-eng` | optional |
+| `data-migration` | `leo-platform` | skill `leo-platform-persisted-schema-migration` | optional |
+| `design-critique` | `leo-product` | skill `leo-product-design-reviewer-critique-review` | optional |
+| `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
+| `product-hub` | `leo-product` | agent `leo-head-of-product` | optional |
+| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
+| `tech-lead` | `leo-ctpo` | agent `leo-ctpo` | optional |
+| `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
+| `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

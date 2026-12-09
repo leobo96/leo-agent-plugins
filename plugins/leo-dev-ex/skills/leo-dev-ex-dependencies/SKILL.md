@@ -10,28 +10,28 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `backport` | `leo-platform` | skill `leo-platform-backport` | optional |
-| `ci-failure-fixer` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
-| `dev-servers` | `leo-soft-skills` | skill `leo-soft-skills-dev-servers` | optional |
-| `eng-coder-spec-driven` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
-| `eng-extract-components` | `leo-product` | skill `leo-product-eng-extract-components` | optional |
-| `eng-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
-| `eng-scaffold-backend-module` | `leo-product` | skill `leo-product-eng-scaffold-backend-module` | optional |
-| `eng-typescript-rules` | `leo-product` | skill `leo-product-eng-typescript-rules` | optional |
-| `git-flow-release` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
-| `hotfix` | `leo-prodops` | skill `leo-prodops-hotfix` | optional |
-| `manager-onboard` | `leo-soft-skills` | skill `leo-soft-skills-manager-onboard` | optional |
-| `manager-playbook` | `leo-soft-skills` | skill `leo-soft-skills-manager-playbook` | optional |
-| `platform` | `leo-platform` | agent `leo-platform` | optional |
-| `platform-retarget-branch` | `leo-platform` | skill `leo-platform-retarget-branch` | optional |
-| `pm-create-tracker-issue` | `leo-product` | skill `leo-product-pm-create-tracker-issue` | optional |
-| `pr-hygiene-gate` | `leo-platform` | skill `leo-platform-pr-hygiene-gate` | optional |
-| `preflight-checks` | `leo-platform` | skill `leo-platform-preflight-checks` | optional |
-| `promote` | `leo-platform` | skill `leo-platform-promote` | optional |
-| `repo-concepts` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `ship` | `leo-platform` | skill `leo-platform-ship` | optional |
-| `test-architecture-rules` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
-| `triage-dependabot` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
+| `backend-scaffolding` | `leo-product` | skill `leo-product-eng-scaffold-backend-module` | optional |
+| `branch-retargeting` | `leo-platform` | skill `leo-platform-retarget-branch` | optional |
+| `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
+| `change-propagation` | `leo-platform` | skill `leo-platform-backport` | optional |
+| `code-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
+| `component-extraction` | `leo-product` | skill `leo-product-eng-extract-components` | optional |
+| `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
+| `issue-creation` | `leo-product` | skill `leo-product-pm-create-tracker-issue` | optional |
+| `local-servers` | `leo-soft-skills` | skill `leo-soft-skills-dev-servers` | optional |
+| `management-practice` | `leo-soft-skills` | skill `leo-soft-skills-manager-playbook` | optional |
+| `manager-setup` | `leo-soft-skills` | skill `leo-soft-skills-manager-onboard` | optional |
+| `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
+| `platform-operator` | `leo-platform` | agent `leo-platform` | optional |
+| `pr-readiness` | `leo-platform` | skill `leo-platform-pr-hygiene-gate` | optional |
+| `pre-work-checks` | `leo-platform` | skill `leo-platform-preflight-checks` | optional |
+| `promotion` | `leo-platform` | skill `leo-platform-promote` | optional |
+| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
+| `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
+| `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
+| `typed-language-rules` | `leo-product` | skill `leo-product-eng-typescript-rules` | optional |
+| `urgent-fix` | `leo-prodops` | skill `leo-prodops-hotfix` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

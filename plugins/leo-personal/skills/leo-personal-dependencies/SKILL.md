@@ -10,7 +10,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `agent-behavior-rules` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
+| `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

@@ -106,19 +106,19 @@ Commit all changes together.
 
 | Command | Skill plugin | Alias command |
 |---|---|---|
-| the `ship` dependency | the `platform` dependency | the `ship` dependency |
-| the `hotfix` dependency | `leo-prodops` | the `hotfix` dependency |
-| the `backport` dependency | the `platform` dependency | the `backport` dependency |
-| the `platform-retarget-branch` dependency | the `platform` dependency | the `platform-retarget-branch` dependency |
-| the `promote` dependency | the `platform` dependency | the `promote` dependency |
-| the `pm-create-tracker-issue` dependency | `leo-product` | the `pm-create-tracker-issue` dependency |
-| the `eng-scaffold-backend-module` dependency | `leo-product` | the `eng-scaffold-backend-module` dependency |
-| the `eng-extract-components` dependency | `leo-product` | the `eng-extract-components` dependency |
-| the `triage-dependabot` dependency | `leo-prodops` | the `triage-dependabot` dependency |
+| the `shipping` dependency | the `platform-operator` dependency | the `shipping` dependency |
+| the `urgent-fix` dependency | `leo-prodops` | the `urgent-fix` dependency |
+| the `change-propagation` dependency | the `platform-operator` dependency | the `change-propagation` dependency |
+| the `branch-retargeting` dependency | the `platform-operator` dependency | the `branch-retargeting` dependency |
+| the `promotion` dependency | the `platform-operator` dependency | the `promotion` dependency |
+| the `issue-creation` dependency | `leo-product` | the `issue-creation` dependency |
+| the `backend-scaffolding` dependency | `leo-product` | the `backend-scaffolding` dependency |
+| the `component-extraction` dependency | `leo-product` | the `component-extraction` dependency |
+| the `dependency-update-review` dependency | `leo-prodops` | the `dependency-update-review` dependency |
 | `leo-triage-sentry-prod` | `leo-prodops` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-prodops` | `leo-triage-sentry-nonprod` |
 
-Skills that are agent-only (no command alias): the `preflight-checks` dependency, the `pr-hygiene-gate` dependency, the `test-architecture-rules` dependency.
+Skills that are agent-only (no command alias): the `pre-work-checks` dependency, the `pr-readiness` dependency, the `test-strategy` dependency.
 
 ## Commands that stay as commands (no skill)
 

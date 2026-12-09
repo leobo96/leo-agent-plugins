@@ -10,17 +10,17 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `agent-behavior-rules` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
-| `debug-bug-fix-verification` | `leo-qa` | skill `leo-qa-debug-bug-fix-verification` | optional |
-| `eng` | `leo-product` | agent `leo-eng` | optional |
-| `eng-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
-| `eng-serverless-backend` | `leo-product` | skill `leo-product-eng-serverless-backend` | optional |
-| `journey-walk` | `leo-qa` | skill `leo-qa-journey-walk` | optional |
-| `pm-create-tracker-issue` | `leo-product` | skill `leo-product-pm-create-tracker-issue` | optional |
-| `prod-error-triage` | `leo-prodops` | skill `leo-prodops-prod-error-triage` | optional |
-| `qa-sign-off` | `leo-qa` | skill `leo-qa-sign-off` | optional |
-| `repo-concepts` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `security-sign-off` | `leo-security` | skill `leo-security-sign-off` | optional |
+| `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
+| `bug-diagnosis` | `leo-qa` | skill `leo-qa-debug-bug-fix-verification` | optional |
+| `code-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
+| `coder` | `leo-product` | agent `leo-eng` | optional |
+| `issue-creation` | `leo-product` | skill `leo-product-pm-create-tracker-issue` | optional |
+| `production-error-handling` | `leo-prodops` | skill `leo-prodops-prod-error-triage` | optional |
+| `quality-gate` | `leo-qa` | skill `leo-qa-sign-off` | optional |
+| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
+| `serverless-hosting` | `leo-product` | skill `leo-product-eng-serverless-backend` | optional |
+| `user-journey-check` | `leo-qa` | skill `leo-qa-journey-walk` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

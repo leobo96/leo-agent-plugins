@@ -7,19 +7,19 @@ It is the only skill here that crosses every other one, and it goes an inch deep
 
 | Lane | File | Owning skill for deep fixes |
 | --- | --- | --- |
-| A. Accessibility | [accessibility.md](accessibility.md) | the `eng-frontend-craft-rules` dependency, the `design-color-rules` dependency |
-| B. Performance | [performance.md](performance.md) | the `eng-frontend-craft-rules` dependency |
-| C. Mobile | [mobile.md](mobile.md) | the `eng-frontend-craft-rules` dependency |
-| D. Forms | [forms.md](forms.md) | the `eng-frontend-craft-rules` dependency |
-| E. Stability & states | [stability-and-states.md](stability-and-states.md) | the `design-visual-foundations-rules` dependency, the `design-visual-foundations-rules` dependency |
-| F. Motion | [motion.md](motion.md) | the `design-ui-motion-rules` dependency |
-| G. Theming | [theming.md](theming.md) | the `design-visual-foundations-rules` dependency, the `design-color-rules` dependency |
-| H. Content & leftovers | [content-and-leftovers.md](content-and-leftovers.md) | the `design-typography-rules` dependency, the `eng-frontend-craft-rules` dependency, the `design-reviewer-critique-review` dependency |
-| I. Marketing & SEO | [marketing.md](marketing.md) | the `design-visual-foundations-rules` dependency |
+| A. Accessibility | [accessibility.md](accessibility.md) | the `frontend-quality` dependency, the `color-principles` dependency |
+| B. Performance | [performance.md](performance.md) | the `frontend-quality` dependency |
+| C. Mobile | [mobile.md](mobile.md) | the `frontend-quality` dependency |
+| D. Forms | [forms.md](forms.md) | the `frontend-quality` dependency |
+| E. Stability & states | [stability-and-states.md](stability-and-states.md) | the `visual-principles` dependency, the `visual-principles` dependency |
+| F. Motion | [motion.md](motion.md) | the `motion-principles` dependency |
+| G. Theming | [theming.md](theming.md) | the `visual-principles` dependency, the `color-principles` dependency |
+| H. Content & leftovers | [content-and-leftovers.md](content-and-leftovers.md) | the `type-principles` dependency, the `frontend-quality` dependency, the `design-critique` dependency |
+| I. Marketing & SEO | [marketing.md](marketing.md) | the `visual-principles` dependency |
 
 Each lane file is a catalog of checks with what to hunt for, why it matters, and the exact fix. Load a lane file when you sweep that lane and when you write a fix from it. [baseline.md](baseline.md) holds the global meta tags and root CSS that resolve a dozen findings at once. Never approximate a value that appears in these files; copy it.
 
-How this differs from the `design-reviewer-critique-review` dependency: review judges one diff against a craft bar and **reports**. This skill sweeps the **whole app** against a ship bar and **fixes**. Review asks "is this good?". This asks "what breaks in the first hour?".
+How this differs from the `design-critique` dependency: review judges one diff against a craft bar and **reports**. This skill sweeps the **whole app** against a ship bar and **fixes**. Review asks "is this good?". This asks "what breaks in the first hour?".
 
 ## Operating Posture
 

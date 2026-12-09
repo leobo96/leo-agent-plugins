@@ -29,7 +29,7 @@ Best practice for the code behind a polished interface. This skill is a router: 
 - Visual rules (spacing, surfaces, polish details, marketing pages): `leo-product-design-visual-foundations-rules`.
 - Color and type: `leo-product-design-color-rules`, `leo-product-design-typography-rules`.
 - Review procedure for interface code: `references/code-review.md` in `leo-product-design-reviewer-critique-review`.
-- Whole-app pre-launch pass: the `qa-pre-launch-sweep` dependency.
+- Whole-app pre-launch pass: the `launch-readiness` dependency.
 - Load speed as users perceive it (loading states, prefetch, optimistic updates): `leo-product-eng-reviewer-frontend-load-speed`.
 
 - Reviewing UI code, or the code lens of a design review (escalation triggers, output and merge): `references/ui-code-review.md`.

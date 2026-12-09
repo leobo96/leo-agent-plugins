@@ -10,13 +10,13 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `eng` | `leo-product` | agent `leo-eng` | optional |
-| `eng-better-auth` | `leo-product` | skill `leo-product-eng-better-auth` | optional |
-| `eng-reviewer-convention-audit` | `leo-product` | skill `leo-product-eng-reviewer-convention-audit` | optional |
-| `eng-security-rules` | `leo-product` | skill `leo-product-eng-security-rules` | optional |
-| `ship` | `leo-platform` | skill `leo-platform-ship` | optional |
-| `sign-off` | `leo-qa` | skill `leo-qa-sign-off` | optional |
-| `triage-dependabot` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
+| `authentication` | `leo-product` | skill `leo-product-eng-better-auth` | optional |
+| `coder` | `leo-product` | agent `leo-eng` | optional |
+| `convention-review` | `leo-product` | skill `leo-product-eng-reviewer-convention-audit` | optional |
+| `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
+| `quality-gate` | `leo-qa` | skill `leo-qa-sign-off` | optional |
+| `secure-coding` | `leo-product` | skill `leo-product-eng-security-rules` | optional |
+| `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

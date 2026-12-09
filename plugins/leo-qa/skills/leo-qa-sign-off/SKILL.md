@@ -7,11 +7,11 @@ disable-model-invocation: true
 
 # QA sign-off gate
 
-Independent QA verification that runs before the `ship` dependency merges a PR to prod. QA does not write code — it verifies that the `eng` dependency's work is complete, tested, and safe to release.
+Independent QA verification that runs before the `shipping` dependency merges a PR to prod. QA does not write code — it verifies that the `coder` dependency's work is complete, tested, and safe to release.
 
 ## Role
 
-QA is independent of the `eng` dependency. The coder writes code and self-tests; QA verifies independently before anything ships to prod.
+QA is independent of the `coder` dependency. The coder writes code and self-tests; QA verifies independently before anything ships to prod.
 
 ## Sign-off checklist
 
@@ -26,16 +26,16 @@ Before signing off, QA verifies each item:
 
 ## Output
 
-- **PASS:** QA signs off — the `ship` dependency may proceed to merge and promote
+- **PASS:** QA signs off — the `shipping` dependency may proceed to merge and promote
 - **BLOCK:** QA blocks — lists concrete defects as `path:line | kind | one-line fix`, coder fixes and re-requests sign-off
 
-QA never merges, never pushes, never marks a PR ready. The sign-off is advisory; the `ship` dependency (platform) makes the merge decision.
+QA never merges, never pushes, never marks a PR ready. The sign-off is advisory; the `shipping` dependency (platform) makes the merge decision.
 
 For a launch or a release that ships UI, run `leo-qa-pre-launch-sweep` first and attach its verdict to the sign-off.
 
 A feature with a purchase, redeem, sign-up, invite or transactional email also needs `leo-qa-journey-walk`; attach its `Journey walk:` line to the sign-off, and BLOCK on a broken row or an unwalked payment, sign-up or redeem row.
 
-A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs the `sign-off` dependency (plugin the `security` dependency); QA does not check those.
+A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs the `security-gate` dependency (plugin the `security-assurance` dependency); QA does not check those.
 
 
 ## References

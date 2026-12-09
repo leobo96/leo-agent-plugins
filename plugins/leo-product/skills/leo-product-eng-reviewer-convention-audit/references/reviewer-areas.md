@@ -23,7 +23,7 @@ Apply the rules of the loaded skills (`leo-product-eng-ddd-cqrs-backend`, `leo-p
 5. An API key used outside the scope the repo's CLAUDE.md or docs give it. Quote names only, never values.
 
 ## E2E scoring (any diff that adds or changes an e2e test)
-Load the `test-architecture-rules` dependency -> Planning and scoring e2e. For every added or changed test (read the page objects and fixtures it calls):
+Load the `test-strategy` dependency -> Planning and scoring e2e. For every added or changed test (read the page objects and fixtures it calls):
 1. Classify it: core, extra or other (cosmetic, analytics, to-unit, to-component, harness). Flag HIGH a core goal with no core test, a core test that is really a variant, and a to-unit or to-component test written as e2e.
 2. Score it 0-10 as five criteria, 0-2 each (C1 outcome on screen, C2 one claim, C3 hermetic, C4 deterministic, C5 right layer), and name the points lost with the smallest fix.
 3. Flag HIGH any core test under 10 and any extra test under 7; list extra tests of 7-9 as LOW with their fix.
@@ -31,7 +31,7 @@ End with a table `test | class | score | lost points | fix`, then the per-class 
 
 ## E2E coverage (plan-complete review only)
 1. Decide whether the change is user-visible. If not, say so and skip this section.
-2. For each changed UI file: does a sibling story exist and still compile against the changed props? Is each behavior covered at the one layer the `test-architecture-rules` dependency requires (never ask for a component or jsdom render test)?
+2. For each changed UI file: does a sibling story exist and still compile against the changed props? Is each behavior covered at the one layer the `test-strategy` dependency requires (never ask for a component or jsdom render test)?
 3. Grep the `E2E spec path` for the changed routes, components, testids and copy. List the specs that cover the change and the specs it likely breaks (a newly required form field, a renamed label or testid, moved copy). Flag a missing spec as a gap for the coder to write; you never write one.
 4. Map each affected spec to its context (the spec folder per journey → its run context, from the package scripts). A shared helper or page object counts as a change to every context that imports it.
 5. End with `Run proposal:` the affected spec paths and contexts, and whether a few-specs dev-server run or a context run fits. The orchestrator asks the user; you run nothing.

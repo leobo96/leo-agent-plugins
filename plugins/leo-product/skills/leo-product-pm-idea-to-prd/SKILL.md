@@ -9,7 +9,7 @@ One **PRD page** (a claude.ai artifact: document tab + decisions tab with a shar
 
 **This skill never touches the tracker**: no reads, no writes, no project or issue links. Turning the page into milestones and issues is `leo-product-pm-prd-to-tracker-work`, run after this skill whenever the page version changes.
 
-Product work, done by the main session (not coders). Page text in the repo's `Issue language` (else English); this skill in English. Keys come from the repo's vocabulary (the `repo-concepts` dependency): `Domains` (domain rules to respect), `Issue language`.
+Product work, done by the main session (not coders). Page text in the repo's `Issue language` (else English); this skill in English. Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Domains` (domain rules to respect), `Issue language`.
 
 ## 0. Every run starts here: find the state
 
@@ -51,7 +51,7 @@ Read `references/decide.md` before working on this topic.
 
 ## 6. Communicate
 
-- Owners of open cards (owner names in the page's info block and `OWNER_LABEL`): one channel message per round, in the channel the user names (ask once through ask-user, suggest the feature's product channel), in the format of the user's team-chat memory if present (the `write-team-messages` dependency), with the page link and the cards they own. Draft first; post only when the user says so.
+- Owners of open cards (owner names in the page's info block and `OWNER_LABEL`): one channel message per round, in the channel the user names (ask once through ask-user, suggest the feature's product channel), in the format of the user's team-chat memory if present (the `team-messaging` dependency), with the page link and the cards they own. Draft first; post only when the user says so.
 
 ## 7. Handoff
 

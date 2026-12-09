@@ -10,33 +10,33 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `agent-behavior-rules` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
-| `analytics-tracking-audit` | `leo-dev-ex` | skill `leo-dev-ex-analytics-tracking-audit` | optional |
-| `ci-failure-fixer` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
-| `ctpo` | `leo-ctpo` | agent `leo-ctpo` | optional |
-| `debug-bug-fix-verification` | `leo-qa` | skill `leo-qa-debug-bug-fix-verification` | optional |
-| `git-flow-release` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
-| `impersonate-role` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
-| `manager-playbook` | `leo-soft-skills` | skill `leo-soft-skills-manager-playbook` | optional |
-| `monorepo-health-check` | `leo-dev-ex` | skill `leo-dev-ex-monorepo-health-check` | optional |
-| `persisted-schema-migration` | `leo-platform` | skill `leo-platform-persisted-schema-migration` | optional |
-| `platform` | `leo-platform` | agent `leo-platform` | optional |
-| `pr-hygiene-gate` | `leo-platform` | skill `leo-platform-pr-hygiene-gate` | optional |
-| `preflight-checks` | `leo-platform` | skill `leo-platform-preflight-checks` | optional |
-| `prod-error-triage` | `leo-prodops` | skill `leo-prodops-prod-error-triage` | optional |
-| `product-maintain` | `leo-prodops` | agent `leo-product-maintain` | optional |
-| `promote` | `leo-platform` | skill `leo-platform-promote` | optional |
-| `qa` | `leo-qa` | agent `leo-qa` | optional |
-| `qa-pre-launch-sweep` | `leo-qa` | skill `leo-qa-pre-launch-sweep` | optional |
-| `repo-concepts` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `satellite-app-handoff` | `leo-platform` | skill `leo-platform-satellite-app-handoff` | optional |
-| `security-pre-launch-sweep` | `leo-security` | skill `leo-security-pre-launch-sweep` | optional |
-| `ship` | `leo-platform` | skill `leo-platform-ship` | optional |
-| `sign-off` | `leo-security` | skill `leo-security-sign-off` | optional |
-| `superpowers-stand-ins` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
-| `test-architecture-rules` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
-| `triage-dependabot` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
-| `write-team-messages` | `leo-soft-skills` | skill `leo-soft-skills-write-team-messages` | optional |
+| `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
+| `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
+| `bug-diagnosis` | `leo-qa` | skill `leo-qa-debug-bug-fix-verification` | optional |
+| `companion-app-setup` | `leo-platform` | skill `leo-platform-satellite-app-handoff` | optional |
+| `data-migration` | `leo-platform` | skill `leo-platform-persisted-schema-migration` | optional |
+| `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
+| `launch-readiness` | `leo-qa` | skill `leo-qa-pre-launch-sweep` | optional |
+| `maintainer` | `leo-prodops` | agent `leo-product-maintain` | optional |
+| `management-practice` | `leo-soft-skills` | skill `leo-soft-skills-manager-playbook` | optional |
+| `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
+| `platform-operator` | `leo-platform` | agent `leo-platform` | optional |
+| `pr-readiness` | `leo-platform` | skill `leo-platform-pr-hygiene-gate` | optional |
+| `pre-work-checks` | `leo-platform` | skill `leo-platform-preflight-checks` | optional |
+| `production-error-handling` | `leo-prodops` | skill `leo-prodops-prod-error-triage` | optional |
+| `promotion` | `leo-platform` | skill `leo-platform-promote` | optional |
+| `quality-assurance` | `leo-qa` | agent `leo-qa` | optional |
+| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `role-playing` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
+| `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
+| `security-readiness` | `leo-security` | skill `leo-security-pre-launch-sweep` | optional |
+| `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
+| `team-messaging` | `leo-soft-skills` | skill `leo-soft-skills-write-team-messages` | optional |
+| `tech-lead` | `leo-ctpo` | agent `leo-ctpo` | optional |
+| `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
+| `tracking-audit` | `leo-dev-ex` | skill `leo-dev-ex-analytics-tracking-audit` | optional |
+| `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
+| `workspace-health` | `leo-dev-ex` | skill `leo-dev-ex-monorepo-health-check` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

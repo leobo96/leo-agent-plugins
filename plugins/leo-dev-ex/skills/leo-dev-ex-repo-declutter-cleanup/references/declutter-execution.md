@@ -15,7 +15,7 @@ One message, ≤3 Sonnet scouts, strict output contracts, OPEN_QUESTIONS instead
   ```bash
   node <skill dir>/scripts/scan-comments.mjs <repo> <scratchpad>/comments.txt
   ```
-  then hand-sort hits against the Comments rules of the `eng-typescript-rules` dependency (history, plan pointers, dividers, commented-out code, orphan `.docs` paths).
+  then hand-sort hits against the Comments rules of the `typed-language-rules` dependency (history, plan pointers, dividers, commented-out code, orphan `.docs` paths).
 - **Setup + memory:** always-loaded token budget, broken symlinks, dead hooks, memory duplicates / redundant-with-rules / shipped / contradicted (verify each with one command).
 
 ## Edit in batches — one commit each, the repo's Typecheck command (forced past the cache, scope per `Typecheck policy`) green before each
@@ -30,7 +30,7 @@ Work in a fresh worktree off `origin/<Base branch>` (the Integration branch only
    ```
    shows no code. A hit that is a code line with a trailing comment passes only if the code part is identical.
 
-Open one draft PR with deliberately-skipped items listed; land via the user-invoked the `ship` dependency (it cannot be loaded as a skill).
+Open one draft PR with deliberately-skipped items listed; land via the user-invoked the `shipping` dependency (it cannot be loaded as a skill).
 
 ## Setup + memory — propose, then apply on approval
 

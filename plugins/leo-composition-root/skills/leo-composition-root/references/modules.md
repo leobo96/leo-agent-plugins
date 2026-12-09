@@ -237,8 +237,8 @@ Soft skills that sit outside the role hierarchy and every agent can rely on: age
 | skill | `leo-soft-skills-feature-map` | when starting work in a repo and a feature map exists or is missing, before planning or briefing a... |
 | skill | `leo-soft-skills-handoff` | when writing a handoff note for a human teammate taking over this work - TL;DR, what is done,... |
 | skill | `leo-soft-skills-impersonate-role` | when a lead agent must carry a role's work itself instead of spawning it, when a brief says to act... |
-| skill | `leo-soft-skills-manager-onboard` | when the `ctpo` dependency is stale (SessionStart says so), a repo's orchestrator changed, or Leo... |
-| skill | `leo-soft-skills-manager-playbook` | when the `ctpo` dependency or the `head-of-product` dependency sizes a change (tier S, M, L),... |
+| skill | `leo-soft-skills-manager-onboard` | when the `tech-lead` dependency is stale (SessionStart says so), a repo's orchestrator changed, or... |
+| skill | `leo-soft-skills-manager-playbook` | when the `tech-lead` dependency or the `product-hub` dependency sizes a change (tier S, M, L),... |
 | skill | `leo-soft-skills-whats-next` | when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs,... |
 | skill | `leo-soft-skills-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
 

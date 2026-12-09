@@ -6,7 +6,7 @@ disallowed-tools: Edit Write NotebookEdit
 
 # Preflight
 
-Report-only: change nothing. Input: a ticket key, a keyword, or nothing (use the current branch name). Use absolute paths. `<base>` is the repo's `Base branch` (the `repo-concepts` dependency).
+Report-only: change nothing. Input: a ticket key, a keyword, or nothing (use the current branch name). Use absolute paths. `<base>` is the repo's `Base branch` (the `repo-vocabulary` dependency).
 
 ## Checks
 1. **Overlap.** see `references/preflight-execution.md`. List every hit with its state; a merged or open hit means the work may already exist.

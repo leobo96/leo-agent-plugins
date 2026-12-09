@@ -64,7 +64,7 @@ Details in `references/`; read the one matching the file you touch.
 
 ## Type check
 - **A filtered typecheck misses sibling packages** (for example the Lambda glue, which has its own tsconfig). The root run is the gate skills' job, scoped by `Typecheck policy` (`leo-product-eng-coder-spec-driven`: a coder never runs it).
-- **After a cross-package contract change (schema, engine input, exported type), force a fresh root check** (the `monorepo-health-check` dependency, Typechecking).
+- **After a cross-package contract change (schema, engine input, exported type), force a fresh root check** (the `workspace-health` dependency, Typechecking).
 
 ## References — folded prereq rules
 - **Static error messages** (`references/internal-error.md`): detection, where to place, how to implement and verify an error class.
