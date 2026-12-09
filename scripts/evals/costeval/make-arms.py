@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the before/after system prompts from two git refs: the leo-router agent body plus the
+"""Build the before/after system prompts from two git refs: the leo-ctpo agent body plus the
 tiers, agent-budget and review playbook references. Usage: make-arms.py BEFORE_REF AFTER_REF [OUT_DIR]"""
 import subprocess, sys, os, re
 before, after = sys.argv[1], sys.argv[2]
 out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "arms")
-AGENT = "plugins/leo-router/agents/leo-router.md"
+AGENT = "plugins/leo-ctpo/agents/leo-ctpo.md"
 REF = "plugins/leo-shared/skills/leo-shared-routing/references/%s.md"
 def show(ref, path): return subprocess.run(["git", "show", f"{ref}:{path}"], check=True, capture_output=True, text=True).stdout
 for arm, ref in (("before", before), ("after", after)):

@@ -52,7 +52,7 @@ check "the old vocabulary skill name is gone" "$(grep -rl 'leo-shared-repo-conce
 for pdir in "$SRC"/plugins/leo-*; do
   pl="$(basename "$pdir")"; dep="$(find "$pdir" \( -path "*/skills/$pl-dependencies" -o -path "*/commands/$pl-dependencies" \) -print -quit)/SKILL.md"
   if [[ " leo-guardians " == *" $pl "* ]]; then
-    check "$pl is independent: no dependencies skill, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|leo-(router|registry|shared|product|qa|security|platform|dev-ex|prod-ops|librarian|admin|adapters)\b' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
+    check "$pl is independent: no dependencies skill, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|leo-(ctpo|registry|shared|product|qa|security|platform|dev-ex|prod-ops|librarian|admin|adapters)\b' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
   elif [[ "$pl" == leo-registry ]]; then
     check "the registry depends on nothing" "$(grep -cE '^\| `[a-z0-9-]+` \| `leo-' "$dep")" "0"
   else

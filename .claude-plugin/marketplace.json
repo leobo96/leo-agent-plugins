@@ -29,10 +29,10 @@
       "version": "0.4.2"
     },
     {
-      "name": "leo-router",
-      "source": "./plugins/leo-router",
+      "name": "leo-ctpo",
+      "source": "./plugins/leo-ctpo",
       "description": "Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.",
-      "version": "0.7.1"
+      "version": "0.8.0"
     },
     {
       "name": "leo-product",

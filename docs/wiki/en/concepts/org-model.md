@@ -12,7 +12,7 @@ One rule shapes everything else: **workers do not know each other.** The PM does
 
 ```mermaid
 flowchart TD
-  router["Tech lead (leo-router)"]
+  router["Tech lead (leo-ctpo)"]
   router -->|directs| hop["Head of product (hub)"]
   router -->|directs| pillars["QA, security, platform, product ops"]
   hop <-->|"directs, hears back"| product["PM, design, design reviewer,<br/>eng, eng reviewer"]
@@ -20,9 +20,9 @@ flowchart TD
   const -.-> pillars
 ```
 
-The org has three tiers. The base tier is shared by everyone: leo-shared carries the always-on rules and the repo vocabulary and depends on nothing, leo-shared holds helpers every role uses, leo-guardians carries the hooks and lint rules, and leo-router lists which plugin provides what. Nothing depends on guardians or personal.
+The org has three tiers. The base tier is shared by everyone: leo-shared carries the always-on rules and the repo vocabulary and depends on nothing, leo-shared holds helpers every role uses, leo-guardians carries the hooks and lint rules, and leo-ctpo lists which plugin provides what. Nothing depends on guardians or personal.
 
-The second tier is the tech lead, leo-router, which sizes each change as tier S, M or L and routes it. The third tier is the product hub plus the independent workers: QA, security, platform, product ops, DevEx and the librarian. QA and security stay outside the product team, so the team that builds a change never signs it off.
+The second tier is the tech lead, leo-ctpo, which sizes each change as tier S, M or L and routes it. The third tier is the product hub plus the independent workers: QA, security, platform, product ops, DevEx and the librarian. QA and security stay outside the product team, so the team that builds a change never signs it off.
 
 Three reviewers work as sidecars rather than as a step after the work: the design reviewer, the eng reviewer and PM review. They report verdicts to the hub, never to the role whose work they judged. leo-admin sits outside the tiers and holds the slash commands and preferences of one person.
 
@@ -33,7 +33,7 @@ There are no exceptions to the hub rule. Even the tech lead reaches a product ro
 ## Flows
 
 ### A feature from idea to ship
-1. You ask for a feature. The tech lead sizes it and routes it to the head of product (`plugins/leo-router/agents/leo-router.md`).
+1. You ask for a feature. The tech lead sizes it and routes it to the head of product (`plugins/leo-ctpo/agents/leo-ctpo.md`).
 2. The hub directs the PM, who turns the idea into a PRD and the PRD into tracker issues, then reports back.
 3. When an issue needs design, the hub directs the designer, then the design reviewer audits the result.
 4. The hub directs the engineer, then the eng reviewer reviews the diff. Fixes go back through the hub.
@@ -46,16 +46,16 @@ There are no exceptions to the hub rule. Even the tech lead reaches a product ro
 4. Platform reports back to the tech lead. Without the name in the brief, it skips the check and flags it.
 
 ### Issue assignment
-The tech lead names exactly one role per issue, loads that role's skills, and checks the work is complete before reporting. The steps are in the leo-router-assign-issue skill.
+The tech lead names exactly one role per issue, loads that role's skills, and checks the work is complete before reporting. The steps are in the leo-ctpo-assign-issue skill.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-router/agents/leo-router.md`: the routing table and tier rules
+- `plugins/leo-ctpo/agents/leo-ctpo.md`: the routing table and tier rules
 - `plugins/leo-product/agents/leo-head-of-product.md`: the hub
 - `plugins/leo-product/agents/`: the six product roles
-- `plugins/leo-router/skills/leo-router-assign-issue/references/role-assignment.md`: which skills each role loads
+- `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/references/role-assignment.md`: which skills each role loads
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: the role word to skill table
-- `plugins/leo-router/`: the list of modules and each plugin's dependencies
+- `plugins/leo-ctpo/`: the list of modules and each plugin's dependencies
 - `ARCHITECTURE.md`, "Org model" and "Dependency layers" sections, and the raw source `docs/raw_sources/communication.md`

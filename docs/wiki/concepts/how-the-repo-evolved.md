@@ -25,7 +25,7 @@ Il 30 novembre uno stress test ha letto 48 skill e ha trovato contraddizioni, e 
 
 Il 7 dicembre le skill sono state raggruppate in sette gruppi, poi divise in plugin che rispecchiano i ruoli aziendali: prodotto, QA, sicurezza, piattaforma, product ops, DevEx, il bibliotecario e le soft skill. Ogni nome di skill ora porta il suo plugin. Lo stesso giorno l’organigramma ha fissato lo stato obiettivo: il tech lead al livello 2 e l’head of product come unico canale dentro il team di prodotto ([Modello organizzativo](org-model.md)). Un’analisi delle lacune ha associato ogni passaggio del diagramma dei casi d’uso a una skill come coperto, parziale o mancante, e ha portato a nuove skill come la revisione PM e il merge gate.
 
-Il 9 dicembre i plugin sono stati resi indipendenti. Un plugin è un modulo e cita solo se stesso; ciò che gli serve da un altro lo dichiara in una skill delle dipendenze, con alias generici. leo-shared non dipende da nessuno, i collaboratori dipendono solo da lei e da leo-shared, e solo il tech lead li conosce tutti. leo-router elenca quale plugin offre cosa, i cicli sono stati eliminati con un test, e leo-prodops è diventato leo-prod-ops.
+Il 9 dicembre i plugin sono stati resi indipendenti. Un plugin è un modulo e cita solo se stesso; ciò che gli serve da un altro lo dichiara in una skill delle dipendenze, con alias generici. leo-shared non dipende da nessuno, i collaboratori dipendono solo da lei e da leo-shared, e solo il tech lead li conosce tutti. leo-ctpo elenca quale plugin offre cosa, i cicli sono stati eliminati con un test, e leo-prodops è diventato leo-prod-ops.
 
 ## Flussi
 

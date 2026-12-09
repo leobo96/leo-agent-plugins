@@ -2,7 +2,7 @@ leo-shared	leo-shared-agent-behavior-rules	i need a big refactor of the whole au
 leo-shared	leo-shared-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
 leo-registry	leo-registry-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
 leo-shared	leo-shared-superpowers-stand-ins	i want to plan a non-trivial change but the superpowers writing-plans skill is not installed, what do I use instead?	rename the variable foo to bar in a JavaScript snippet
-leo-router	leo-router-assign-issue	here are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
+leo-ctpo	leo-ctpo-assign-issue	here are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
 leo-dev-ex	leo-dev-ex-add-rule	add a rule to our skills: never use single-letter variable names	write a haiku about the sea
 leo-dev-ex	leo-dev-ex-add-skill-to-organization	i wrote a new skill, which plugin and role agent should own it?	list three uses of the SQL GROUP BY clause
 leo-dev-ex	leo-dev-ex-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
@@ -76,7 +76,7 @@ leo-shared	leo-shared-create-slides-artifact	make a slide deck about our Q3 resu
 leo-shared	leo-shared-dev-servers	start the dev servers and Storybook for this worktree	what is 12 times 12?
 leo-shared	leo-shared-feature-map	we are starting work in this repo, is there a feature map? map the codebase	what is the plural of leaf?
 leo-shared	leo-shared-handoff	write a handoff note for a teammate taking over this work	what is the opposite of early?
-leo-router	leo-router-manager-onboard	the leo-router is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
+leo-ctpo	leo-ctpo-manager-onboard	the leo-ctpo is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
 leo-shared	leo-shared-routing	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
 leo-shared	leo-shared-whats-next	what is next? where do things stand?	what is 20 percent of 50?
 leo-shared	leo-shared-write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
@@ -84,7 +84,7 @@ leo-admin	leo-admin-preferences	check my personal preferences on whether to ask 
 leo-registry	leo-registry	which agent or skill implements the engineering reviewer role here, and which plugin provides it?	what is the capital of Norway?
 leo-shared	leo-shared-impersonate-role	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?
 leo-admin	leo-admin-dependencies	which modules does the leo-admin plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
-leo-router	leo-router-dependencies	which modules does the leo-router plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
+leo-ctpo	leo-ctpo-dependencies	which modules does the leo-ctpo plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-shared	leo-shared-dependencies	which modules does the leo-shared plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-dev-ex	leo-dev-ex-dependencies	which modules does the leo-dev-ex plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-librarian	leo-librarian-dependencies	which modules does the leo-librarian plugin depend on, and what happens when one is not bound?	what is the capital of Norway?

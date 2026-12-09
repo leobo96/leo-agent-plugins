@@ -12,7 +12,7 @@ Una regola dà forma a tutto il resto: **i collaboratori non si conoscono tra lo
 
 ```mermaid
 flowchart TD
-  router["Tech lead (leo-router)"]
+  router["Tech lead (leo-ctpo)"]
   router -->|dirige| hop["Head of product (hub)"]
   router -->|dirige| pillars["QA, sicurezza, piattaforma, product ops"]
   hop <-->|"dirige, riceve i report"| product["PM, design, revisore design,<br/>eng, revisore eng"]
@@ -20,9 +20,9 @@ flowchart TD
   const -.-> pillars
 ```
 
-L’organizzazione ha tre livelli. Il livello base è condiviso da tutti: leo-shared contiene le regole sempre attive e il vocabolario del repo e non dipende da nessuno, leo-shared contiene gli strumenti usati da ogni ruolo, leo-guardians contiene gli hook e le regole lint e leo-router l’elenco di quale plugin offre cosa. Niente dipende da guardians e personal.
+L’organizzazione ha tre livelli. Il livello base è condiviso da tutti: leo-shared contiene le regole sempre attive e il vocabolario del repo e non dipende da nessuno, leo-shared contiene gli strumenti usati da ogni ruolo, leo-guardians contiene gli hook e le regole lint e leo-ctpo l’elenco di quale plugin offre cosa. Niente dipende da guardians e personal.
 
-Il secondo livello è il tech lead, leo-router, che dimensiona ogni modifica come tier S, M o L e la smista. Il terzo livello è l’hub di prodotto più i collaboratori indipendenti: QA, sicurezza, piattaforma, product ops, DevEx e librarian. QA e sicurezza restano fuori dal team di prodotto, così il team che costruisce una modifica non la approva mai.
+Il secondo livello è il tech lead, leo-ctpo, che dimensiona ogni modifica come tier S, M o L e la smista. Il terzo livello è l’hub di prodotto più i collaboratori indipendenti: QA, sicurezza, piattaforma, product ops, DevEx e librarian. QA e sicurezza restano fuori dal team di prodotto, così il team che costruisce una modifica non la approva mai.
 
 Tre revisori lavorano in parallelo, non come un passaggio dopo il lavoro: il revisore design, il revisore eng e la revisione PM. Riportano i verdetti all’hub, mai al ruolo di cui hanno giudicato il lavoro. Fuori dai livelli sta leo-admin, che contiene i comandi slash e le preferenze di una sola persona.
 
@@ -33,7 +33,7 @@ La regola dell’hub non ha eccezioni. Anche il tech lead raggiunge un ruolo di 
 ## Flussi
 
 ### Una funzionalità dall’idea al rilascio
-1. Chiedi una funzionalità. Il tech lead la dimensiona e la smista all’head of product (`plugins/leo-router/agents/leo-router.md`).
+1. Chiedi una funzionalità. Il tech lead la dimensiona e la smista all’head of product (`plugins/leo-ctpo/agents/leo-ctpo.md`).
 2. L’hub dirige il PM, che trasforma l’idea in un PRD e il PRD in issue del tracker, poi riporta.
 3. Quando una issue richiede design, l’hub dirige il designer, poi il revisore design verifica il risultato.
 4. L’hub dirige l’ingegnere, poi il revisore eng rivede il diff. Le correzioni ripassano dall’hub.
@@ -46,16 +46,16 @@ La regola dell’hub non ha eccezioni. Anche il tech lead raggiunge un ruolo di 
 4. La piattaforma riporta al tech lead. Senza il nome nell’istruzione, salta il controllo e lo segnala.
 
 ### Assegnazione delle issue
-Il tech lead indica esattamente un ruolo per issue, carica le skill di quel ruolo e verifica che il lavoro sia completo prima di riportare. I passaggi sono nella skill leo-router-assign-issue.
+Il tech lead indica esattamente un ruolo per issue, carica le skill di quel ruolo e verifica che il lavoro sia completo prima di riportare. I passaggi sono nella skill leo-ctpo-assign-issue.
 
 ## Dove sta il codice
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-router/agents/leo-router.md`: la tabella di smistamento e le regole dei tier
+- `plugins/leo-ctpo/agents/leo-ctpo.md`: la tabella di smistamento e le regole dei tier
 - `plugins/leo-product/agents/leo-head-of-product.md`: l’hub
 - `plugins/leo-product/agents/`: i sei ruoli di prodotto
-- `plugins/leo-router/skills/leo-router-assign-issue/references/role-assignment.md`: quali skill carica ogni ruolo
+- `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/references/role-assignment.md`: quali skill carica ogni ruolo
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: la tabella parola-ruolo → skill
-- `plugins/leo-router/`: l’elenco dei moduli e delle dipendenze di ogni plugin
+- `plugins/leo-ctpo/`: l’elenco dei moduli e delle dipendenze di ogni plugin
 - `ARCHITECTURE.md`, sezioni “Org model” e “Dependency layers” e le fonti grezze `docs/raw_sources/communication.md` e `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md`
