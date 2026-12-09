@@ -44,6 +44,7 @@ Target shape: `createXModule({ db, otherModule: () => ... })`.
 
 ## Events, effects, context and naming
 - **Removing an aggregate other modules reference emits a domain event; a listener in the referencing module clears the reference.** The remove handler never calls across modules, and the idempotent listener survives redelivery.
+- **A flow for one user takes the email or profile as a parameter of `execute`; the caller (route, listener, worker) reads it from auth.** Wrong: a `ProjectEndedStripeSubscription` flow with `auth: Pick<AuthModule, "findUserEmail">` looking the email up; right: the module takes `email` and the caller passes it. Only a sweep that walks many users inside a time budget (reconcile, backfill, reminder sweeps) may keep `auth` as an injected module, since it cannot know the users, or their emails, up front.
 - **Per-call context (stage, now, actor, signal) is a parameter of `execute`/`handle`, never a constructor dependency:** `execute(msg, {stage})`, not `deps.stage`. Deps are collaborators only.
 - **Name a command, query or flow for the business outcome, never the technology or trigger:** `GiveUpRoadmapGeneration`, not `RunRoadmapDlqConsumer`; no queue, DLQ, cron, lambda, worker or handler words in the name.
 - **A side effect on another module (email, analytics, a credit grant) is an event effect or a cron step, not a module dependency.** The command publishes a fact (ids only); keep a read port only when its answer decides the synchronous outcome.
