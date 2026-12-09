@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-guardians is independent
+Removed `leo-guardians-dependencies` (and its evals), the registry `modules.md` section and the stray `convention-audit` alias in a guard doc. The plugin is hooks and lint rules only: no registry entry, no alias, no other plugin named. Test 33 skips it, test 34 checks it stays independent. Version 0.4.3.
+
 ## Unreleased: leo-adapters (ports and adapters for outside tools)
 New plugin `leo-adapters` (13 plugins): three vendor-neutral ports as capability aliases (`tracker`, `support-inbox`, `error-monitor`) and one adapter skill per product (Linear, Intercom, Sentry) holding the MCP tool names, connection steps, permissions and vendor mechanics. The router lost its 22 MCP tools; `create-tracker-issue`, `prd-to-tracker-work` and `write-support-articles` no longer carry `mcp__` `allowed-tools` and use the ports; their Linear and Intercom mechanics moved into the adapters. ActiveCampaign had no consumer and is dropped.
 

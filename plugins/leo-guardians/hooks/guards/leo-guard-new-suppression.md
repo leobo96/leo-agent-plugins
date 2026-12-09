@@ -20,4 +20,3 @@ None.
 
 ## Related
 - `plugins/leo-guardians/hooks/hooks.json` - hook registration
-- the `convention-audit` dependency's `references/gate-integrity.md` - the review-time check for the same moves

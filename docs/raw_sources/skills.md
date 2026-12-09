@@ -63,7 +63,6 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-router-dependencies` | leo-router | Dependencies |
 | `leo-shared-dependencies` | leo-shared | Dependencies |
 | `leo-dev-ex-dependencies` | leo-dev-ex | Dependencies |
-| `leo-guardians-dependencies` | leo-guardians | Dependencies |
 | `leo-adapters-dependencies` | leo-adapters | Adapters |
 | `leo-adapters-tracker` | leo-adapters | Adapters |
 | `leo-adapters-support-inbox` | leo-adapters | Adapters |

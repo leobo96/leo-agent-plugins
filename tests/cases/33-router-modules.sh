@@ -1,10 +1,12 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== modules are plugins; each reaches others only through its dependencies skill"
 MOD="$SRC/plugins/leo-registry/skills/leo-registry/references/modules.md"
-plugins=$(ls "$SRC/plugins" | grep '^leo-' | sort)
+# independent plugins use no alias, name no module and have no dependencies skill or registry entry
+INDEPENDENT=" leo-guardians "
+plugins=$(ls "$SRC/plugins" | grep '^leo-' | grep -v -x -F -f <(printf '%s\n' $INDEPENDENT) | sort)
 described=$(grep -oE '^## `leo-[a-z-]+`' "$MOD" | grep -oE 'leo-[a-z-]+' | sort)
 check "every plugin is described in the composition root" "$(comm -23 <(printf '%s\n' "$plugins") <(printf '%s\n' "$described") | tr '\n' ' ')" ""
-nodeps=$(for p in "$SRC"/plugins/leo-*; do n="$(basename "$p")"; find "$p" \( -path "*/skills/$n-dependencies" -o -path "*/commands/$n-dependencies" \) -print -quit | grep -q . || printf '%s ' "$n"; done)
+nodeps=$(for p in "$SRC"/plugins/leo-*; do n="$(basename "$p")"; [[ "$INDEPENDENT" == *" $n "* ]] && continue; find "$p" \( -path "*/skills/$n-dependencies" -o -path "*/commands/$n-dependencies" \) -print -quit | grep -q . || printf '%s ' "$n"; done)
 check "every plugin has a dependencies skill" "$nodeps" ""
 bad=""
 for p in "$SRC"/plugins/leo-*; do
