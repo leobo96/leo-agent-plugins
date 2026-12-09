@@ -1,12 +1,12 @@
 # leo-agent-plugins
 
-Dodici plugin che fanno lavorare un agente di programmazione come una piccola software house. Un tech lead dimensiona e smista ogni modifica, un team di prodotto la progetta e la costruisce, e verificatori indipendenti la approvano prima del rilascio.
+Quattordici plugin che fanno lavorare un agente di programmazione come una piccola software house. Un tech lead dimensiona e smista ogni modifica, un team di prodotto la progetta e la costruisce, e verificatori indipendenti la approvano prima del rilascio.
 
 I plugin servono più repo insieme, quindi le skill parlano per concetti e ogni repo fornisce i propri dati. Gli hook bloccano i pochi errori troppo costosi per affidarli alla memoria. Questo wiki è curato a partire da `docs/raw_sources/` e dalle skill e dagli agenti dei plugin.
 
 ## Da dove iniziare
 
-Se leggi solo tre pagine, leggi queste. [Modello organizzativo](concepts/org-model.md) spiega chi fa cosa e perché i ruoli di prodotto non si parlano mai direttamente. [Tech lead e smistamento](domains/tech-lead-and-routing.md) mostra cosa succede a una richiesta, dal dimensionamento al rilascio. [Vocabolario del repo](concepts/repo-vocabulary.md) spiega come un unico insieme di skill si adatta a molti repo.
+Se leggi solo tre pagine, leggi queste. [Modello organizzativo](concepts/org-model.md) spiega chi fa cosa e perché i collaboratori non si conoscono e riportano tutti a un manager. [Tech lead e smistamento](domains/tech-lead-and-routing.md) mostra cosa succede a una richiesta, dal dimensionamento al rilascio. [Vocabolario del repo](concepts/repo-vocabulary.md) spiega come un unico insieme di skill si adatta a molti repo.
 
 ## Concetti
 1. [Modello organizzativo](concepts/org-model.md)

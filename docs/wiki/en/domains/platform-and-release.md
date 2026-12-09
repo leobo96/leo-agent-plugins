@@ -38,7 +38,7 @@ The platform plugin has eleven skills, each named `leo-platform-` plus the job:
 
 ### Shipping a PR
 1. Preflight checks, then the hygiene gate.
-2. QA sign-off, and security sign-off when relevant.
+2. QA sign-off, and security sign-off when relevant. Platform does not know the sign-off skills: the manager names them in the brief.
 3. The merge gate gives its verdict, and ship merges.
 4. Back-port, open the draft promotion PR, update the tracker.
 

@@ -10,7 +10,7 @@ Some knowledge is not a role. How an agent should behave (ask before costly work
 
 The constitution, leo-constitution, has four skills. The agent behavior rules cover ambiguity, chat replies, helper agents, cost, scheduled work, and when to add a rule. Repo concepts is the vocabulary described in [Repo vocabulary](../concepts/repo-vocabulary.md). Engineer roles explains product and platform engineers, and the superpowers stand-ins cover for that plugin when it is absent.
 
-Soft skills, leo-soft-skills, has eight. The feature map skill maintains `FEATURE_MAP.md` at the repo root, listing each feature's routes, modules, data, specs and terms. The manager playbook and manager onboarding hold the tech lead's longer procedures. The rest are handoff, what's next, slide decks, dev servers and team messages.
+Soft skills, leo-soft-skills, has eight, including the skill that lists its dependencies. The feature map skill maintains `FEATURE_MAP.md` at the repo root, listing each feature's routes, modules, data, specs and terms. The rest are handoff, what's next, slide decks, dev servers, team messages and how to impersonate a role instead of spawning it. The manager playbook and manager onboarding, with the tech lead's longer procedures, now live in leo-ctpo.
 
 The librarian, leo-librarian, has two skills, and they decide where every document lives:
 

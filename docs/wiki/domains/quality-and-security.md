@@ -4,11 +4,11 @@ Due verificatori indipendenti, fuori dal team di prodotto, controllano una modif
 
 ## Cosa fa
 
-Il team che costruisce una modifica non può dichiararla sicura da solo. QA verifica che la modifica sia testata, controllata e rilasciabile, e decide anche come si scrivono i test e come si sistema una CI che fallisce. La sicurezza verifica chi possiede ogni record, i dati personali nei log, gli header, le dipendenze e i secret. Sono due plugin separati, quindi nessuno dei due dipende dal team di prodotto.
+Il team che costruisce una modifica non può dichiararla sicura da solo. QA verifica che la modifica sia testata, controllata e rilasciabile, e decide anche come si scrivono i test e come si sistema una CI che fallisce. La sicurezza verifica chi possiede ogni record, i dati personali nei log, gli header, le dipendenze e i secret. Sono due plugin separati che dipendono solo dalle regole condivise, quindi nessuno dei due conosce il team di prodotto.
 
 ## Come è fatto
 
-QA ha sette skill, chiamate `leo-qa-` più il compito, e la sicurezza ne ha due, chiamate `leo-security-` più il compito:
+QA ha sei skill, chiamate `leo-qa-` più il compito, e la sicurezza ne ha due, chiamate `leo-security-` più il compito:
 
 | Compito | Cosa copre |
 |---|---|
@@ -18,18 +18,17 @@ QA ha sette skill, chiamate `leo-qa-` più il compito, e la sicurezza ne ha due,
 | CI failure fixer | Diagnosi in parallelo di ogni shard che fallisce, correzione dei soli errori nuovi, verifica sulla CI |
 | Debug, bug fix, verification | Indagare un bug, dimostrare un’affermazione, verificare prima di dire “fatto” |
 | Journey walk | Percorrere ogni persona da ogni punto d’ingresso su uno stage rilasciato |
-| QA pre-launch sweep | Accessibilità, prestazioni, mobile, form, stati e temi prima del lancio |
 | Security sign-off | Un via libera o un blocco consultivo dopo QA |
 | Security pre-launch sweep | Proprietà dei dati, header e CORS, dati personali, dipendenze e secret |
 
-Scrivere codice sicuro è compito dell’ingegnere, quindi le regole di sicurezza per il codice stanno nel team di prodotto. Verificarlo è compito della sicurezza.
+Lo sweep pre-lancio del frontend (accessibilità, prestazioni, mobile, form, stati, temi) vive nel team di prodotto, accanto alle regole che controlla; QA lo richiede quando l’istruzione del manager lo nomina. Scrivere codice sicuro è compito dell’ingegnere, quindi le regole di sicurezza per il codice stanno nel team di prodotto. Verificarlo è compito della sicurezza.
 
 ## Flussi
 
 ### Prima di rilasciare una modifica di tier M o L
 1. QA approva.
 2. Se sono cambiati autenticazione, proprietà dei dati, dati personali, header, integrazioni o dipendenze, approva anche la sicurezza.
-3. Il rilascio controlla entrambi i verdetti.
+3. Il rilascio controlla entrambi i verdetti. Non conosce le skill di QA e sicurezza: le nomina il manager nell’istruzione, e se mancano salta il controllo e lo segnala.
 
 ### CI rossa
 Il CI failure fixer legge i job falliti per il commit esatto tramite uno script, così una query fallita non viene mai scambiata per verde. Corregge solo gli errori nuovi e aspetta la conferma della CI.
