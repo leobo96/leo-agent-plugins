@@ -75,7 +75,7 @@ The same plugin directory serves Claude Code and Hermes. Two manifests, one payl
 | `.claude-plugin/plugin.json` | the manifest | ignored (Hermes skips `.claude-plugin` as a foreign harness dir) |
 | `plugin.json` (plugin root) | ignored | Agent Plugins v1 manifest |
 | `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `leo-qa:<name>` |
-| `hooks/hooks.json` | the hooks | the same hooks; Claude's event names are translated |
+| `hooks/hooks.settings.json` | the hooks | the same hooks; Claude's event names are translated |
 | `agents/*.md` | subagents | read by the orchestrator, which dispatches them |
 
 Both manifests carry the same `name` and `version`; `tests/cases/07-marketplace-manifest.sh`
@@ -109,7 +109,7 @@ table is in [docs/raw_sources/layout.md](docs/raw_sources/layout.md); the shape 
 
 | Layer | When | Where |
 |---|---|---|
-| Always loaded | every session | `plugins/leo-guardians/rules/leo-constitution.md`, injected by the `leo-load-core.sh` SessionStart hook; longer rules live in skills |
+| Always loaded | every session | the repo's `CLAUDE.md`/`AGENTS.md`, plus the `leo-prereqs.py session` SessionStart hook (`plugins/leo-guardians/hooks/hooks.settings.json`); longer rules live in skills |
 | On demand | a skill is invoked | `skills/<name>/SKILL.md` |
 | Mechanic | the skill needs it | `skills/<name>/references/`, `skills/<name>/scripts/` |
 | Event-driven | SessionStart, PreToolUse, PostToolUse, Stop, UserPromptSubmit | `hooks/` |
