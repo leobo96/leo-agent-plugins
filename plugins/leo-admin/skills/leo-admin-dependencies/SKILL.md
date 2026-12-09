@@ -5,16 +5,17 @@ description: Use when you meet "the `<alias>` dependency" in the leo-admin plugi
 
 # leo-admin dependencies
 
-This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and this skill is the single entry point that defines each alias. The composition of all modules is in `leo-composition-root`.
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and the registry (`leo-composition-root`) defines each alias.
 
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
-| `repo-vocabulary` | `leo-composition-root` | skill `leo-composition-root-repo-concepts` | required |
+| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |
+
+To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-composition-root`); its row gives the target and whether it is required.
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
 
 ## Keeping this current
-Add the alias here first, then use it in text. Remove a row when the last use goes. Do not name another plugin, skill or agent anywhere else in this plugin.
+Add the alias to the registry first, then use it in text. Do not name another plugin, skill or agent anywhere in this plugin.

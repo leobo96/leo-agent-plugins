@@ -34,4 +34,14 @@ check "no alias resolves to two targets" "$(printf '%s\n' "$PROBLEMS" | grep -E 
 # the vocabulary lives in the registry plugin; its old name appears nowhere outside history
 check "vocabulary skill lives in the registry plugin" "$(test -d "$SRC/plugins/leo-composition-root/skills/leo-composition-root-repo-concepts" || echo missing)" ""
 check "the old vocabulary skill name is gone" "$(grep -rl 'leo-constitution-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(leo-renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
+# every plugin depends on the registry and on nothing else; the registry depends on nothing
+for pdir in "$SRC"/plugins/leo-*; do
+  pl="$(basename "$pdir")"; dep="$(find "$pdir" \( -path "*/skills/$pl-dependencies" -o -path "*/commands/$pl-dependencies" \) -print -quit)/SKILL.md"
+  if [[ "$pl" == leo-composition-root ]]; then
+    check "the registry depends on nothing" "$(grep -cE '^\| `[a-z0-9-]+` \| `leo-' "$dep")" "0"
+  else
+    check "$pl depends only on the registry" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$dep" | grep -vc '^| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |')" "0"
+    check "$pl has the registry row" "$(grep -c '^| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |' "$dep")" "1"
+  fi
+done
 ok

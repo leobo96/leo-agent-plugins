@@ -22,6 +22,7 @@ The only place an alias is bound to a plugin and a skill or agent. A plugin's te
 | `product-manager` | agent | `leo-product` | `leo-pm` | optional |
 | `quality-assurance` | agent | `leo-qa` | `leo-qa` | optional |
 | `quality-gate` | skill | `leo-qa` | `leo-qa-sign-off` | optional |
+| `registry` | skill | `leo-composition-root` | `leo-composition-root` | required |
 | `repo-vocabulary` | skill | `leo-composition-root` | `leo-composition-root-repo-concepts` | required |
 | `role-playing` | skill | `leo-soft-skills` | `leo-soft-skills-impersonate-role` | optional |
 | `security-assurance` | agent | `leo-security` | `leo-security` | optional |

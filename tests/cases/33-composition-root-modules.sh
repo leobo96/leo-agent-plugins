@@ -10,12 +10,12 @@ bad=""
 for p in "$SRC"/plugins/leo-*; do
   n="$(basename "$p")"; [[ "$n" == leo-composition-root ]] && continue; dep="$(find "$p" \( -path "*/skills/$n-dependencies" -o -path "*/commands/$n-dependencies" \) -print -quit)/SKILL.md"
   [[ -f "$dep" ]] || continue
-  defined=$(grep -oE '^\| `[a-z0-9-]+` \|' "$dep" | grep -oE '[a-z0-9-]+' | sort -u)
+  defined=$(grep -oE '^\| `[a-z0-9-]+` \|' "$SRC/plugins/leo-composition-root/skills/leo-composition-root/references/registry.md" | grep -oE '[a-z0-9-]+' | sort -u)
   used=$(find "$p" -name '*.md' -not -path '*/evals/*' -not -path '*/eval/*' -not -path "*-dependencies/*" -print0 2>/dev/null | xargs -0 grep -hoE '`[a-z0-9-]+` dependenc(y|ies)' 2>/dev/null | grep -oE '`[a-z0-9-]+`' | tr -d '`' | sort -u)
-  undefined=$(comm -13 <(printf '%s\n' "$defined") <(printf '%s\n' "$used") | tr '\n' ' ')
+  undefined=$(comm -13 <(printf '%s\n' "$defined") <(printf '%s\n' "$used") | grep -v '^$' | tr '\n' ' ')
   [[ -z "$undefined" ]] || bad="$bad$n:$undefined"
 done
-check "every dependency alias a plugin uses is defined in its dependencies skill" "$bad" ""
+check "every dependency alias a plugin uses is defined in the registry" "$bad" ""
 bad_target=$(for f in "$SRC"/plugins/*/skills/*-dependencies/SKILL.md "$SRC"/plugins/*/commands/*-dependencies/SKILL.md; do [[ -f "$f" ]] || continue; grep -E '^\| `[a-z0-9-]+` \| `leo-[a-z-]+` \| (skill|agent) `' "$f" | while IFS= read -r row; do
   plugin=$(printf '%s' "$row" | grep -oE '`leo-[a-z-]+`' | head -1 | tr -d '`'); kind=$(printf '%s' "$row" | grep -oE '\| (skill|agent) ' | grep -oE 'skill|agent'); name=$(printf '%s' "$row" | grep -oE '(skill|agent) `[^`]+`' | grep -oE '`[^`]+`' | tr -d '`')
   [[ -d "$SRC/plugins/$plugin" ]] || { printf '%s ' "$plugin"; continue; }
@@ -23,7 +23,6 @@ bad_target=$(for f in "$SRC"/plugins/*/skills/*-dependencies/SKILL.md "$SRC"/plu
 done; done)
 check "every dependency a dependencies skill resolves to exists" "$bad_target" ""
 # layering: the base plugin depends on nothing
-check "leo-constitution depends on no other module" "$(grep -cE '^\| `[a-z0-9-]+` \| `leo-' "$SRC/plugins/leo-constitution/skills/leo-constitution-dependencies/SKILL.md")" "0"
 check "leo-soft-skills depends only on leo-constitution and the registry" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$SRC/plugins/leo-soft-skills/skills/leo-soft-skills-dependencies/SKILL.md" | grep -vcE '`leo-(constitution|composition-root)`')" "0"
 # layering: base and leaf plugins never depend on the product/qa/platform cluster (known cycles live only there)
 for pl in leo-soft-skills leo-admin leo-guardians; do
