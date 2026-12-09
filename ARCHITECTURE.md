@@ -144,6 +144,21 @@ skills/leo-qa-ci-failure-fixer/
   cosmetic problem: it breaks the YAML parse in one harness or fails the repo's own test
   in the other. Reword it.
 
+## Composition root
+
+Plugins are independent: a plugin never names another plugin, its paths or its scripts. Where
+two plugins work together, the link lives only here, so a plugin can be installed, changed or
+removed alone and the composition is read in one place.
+
+| Concern | Owner | How it composes |
+|---|---|---|
+| Destructive, long-running or background commands, env files, lockfiles, test invocation | `leo-guardians` (`hooks/guards/`) | Other plugins state the rule in plain words; the guard hooks enforce it when installed. No skill cites a guard script. |
+| Always-loaded core rules | `leo-guardians` (`rules/`, SessionStart hook) | Injects the rules that `leo-constitution` defines. |
+| Roles and routing | `leo-ctpo` over the Tier 3 plugins | The tiers below. Roles reach each other through the agents listed there, not through each other's files. |
+
+When a skill needs another plugin's behavior, it describes the behavior ("guard hooks enforce
+it where installed") and this table names who provides it.
+
 ## Org model: tiered roles with leo-head-of-product routing
 
 The repo's roles follow a tiered organigram. Every role is separate; sub-tier 2 members

@@ -7,7 +7,7 @@ description: Use when planning, executing, reviewing or finishing a non-trivial 
 
 The `superpowers` plugin is a recommended companion of `leo`, not a hard dependency: the plugin manifest cannot declare an optional dependency, and a hard one would disable `leo` whenever `superpowers` is off. This skill is the fallback.
 
-**Rule:** for each step below, if the matching `superpowers:*` skill is in the skill list, invoke it and ignore the stand-in. If it is not, use the stand-in. the user's rules win on any conflict, with or without superpowers (5-bullet plan and "go" gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
+**Rule:** for each step below, if the matching `superpowers:*` skill is in the skill list, invoke it and ignore the stand-in. If it is not, use the stand-in. the user's rules win on any conflict, with or without superpowers (5-bullet plan and go-ahead gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
 
 ## Coverage map
 
@@ -45,9 +45,9 @@ A task list a coder with no context can follow. Start with the Summary (`leo-pro
 - the narrow, per-package run command and expected pass (never the full suite or a root check);
 - a commit step with explicit paths.
 
-Slice vertically (one complete path through schema, API and UI per task), not by layer. Put the riskiest or least known task first so it fails early, and add a checkpoint (checks green, scope re-read) after every 2-3 tasks. A task touching more than about 5 files or carrying more than 3 acceptance bullets is split. Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from `leo-prodops-prod-error-triage` keep that skill's own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
+Slice vertically (one complete path through schema, API and UI per task), not by layer. Put the riskiest or least known task first so it fails early, and add a checkpoint (checks green, scope re-read) after every 2-3 tasks. A task touching more than about 5 files or carrying more than 3 acceptance bullets is split. Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from `leo-prodops-prod-error-triage` keep that skill's own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's go-ahead (via `ask-user`); after it, run the tasks in order without asking between them.
 
-## 3. Implement: choose the mode, then run it (after the plan has the user's "go")
+## 3. Implement: choose the mode, then run it (after the plan has the user's go-ahead (via `ask-user`))
 Read `references/implement.md` before working on this topic.
 
 ## 4. Request a review (after the last task, before opening the PR)

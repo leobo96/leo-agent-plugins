@@ -28,4 +28,4 @@ Prints `CWD=<path>` for a busy port's PID. Check whether it's in the same worktr
 
 ## Start servers
 
-Run each server in the background from `CURRENT`, leading with `pwd`. Wait with ONE blocking loop per server on its output file (no repeated polls). Kill a tool that never exits by PID (`plugins/leo-guardians/hooks/guards/leo-guard-prod-curl-pkill.sh`).
+Run each server in the background from `CURRENT`, leading with `pwd`. Wait with ONE blocking loop per server on its output file (no repeated polls). Kill a tool that never exits by PID.

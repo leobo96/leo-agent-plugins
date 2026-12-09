@@ -75,6 +75,12 @@
       "source": "./plugins/leo-dev-ex",
       "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
       "version": "0.2.0"
+    },
+    {
+      "name": "leo-personal",
+      "source": "./plugins/leo-personal",
+      "description": "Personal preference skills for the plugin owner: how the user wants agents to behave, such as skipping confirmations the harness would auto-approve in bypass mode.",
+      "version": "0.1.0"
     }
   ]
 }

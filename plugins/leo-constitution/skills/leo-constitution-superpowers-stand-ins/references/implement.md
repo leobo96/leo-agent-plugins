@@ -1,4 +1,4 @@
-# 3. Implement: choose the mode, then run it (after the plan has the user's "go")
+# 3. Implement: choose the mode, then run it (after the plan has the user's go-ahead (via `ask-user`))
 
 Make the choice before the first edit and say it in one line.
 
