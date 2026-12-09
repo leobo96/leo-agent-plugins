@@ -58,6 +58,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-prodops-triage-dependabot` | leo-prodops | Product Ops |
 | `leo-prodops-write-support-articles` | leo-prodops | Product Ops |
 | `leo-platform-ship` | leo-platform | platform |
+| `leo-personal-preferences` | leo-personal | Personal |
 | `leo-platform-merge-gate` | leo-platform | platform |
 | `leo-platform-promote` | leo-platform | platform |
 | `leo-platform-git-flow-release` | leo-platform | platform |
