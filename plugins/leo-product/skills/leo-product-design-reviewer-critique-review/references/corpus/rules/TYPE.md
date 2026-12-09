@@ -33,13 +33,13 @@ Severity: P2 (P1 if heading, label and body cannot be told apart on a primary sc
 Fix: raise the heading or lower the rest.
 Source: leo-product-design-reviewer-critique-review checklist.
 
-## TYPE-003 Line length and leading for reading text
-Rule: running text stays between about 45 and 80 characters per line, with leading of 1.4 or more.
-Why: shorter or longer lines slow reading.
-Check: R. Measure the widest running-text paragraph at the board's own width and at the phone board.
-Severity: P2. Open `corpus-conflict` with DESIGN.md's Column Measure Rule (85 to 95 characters accepted inside cards): lines of 81 to 95 characters inside a card are scored for neither until the leo-design owner decides (same decision as TYPE-004).
-Fix: cap the container width (ch units) and set leading.
-Source: leo-product-design-reviewer-critique-review checklist.
+## TYPE-003 Leading for reading text
+Rule: running text keeps leading of 1.4 or more; line length comes from the column, never from a cap in characters.
+Why: tight leading slows reading; a width cap inside a card fights the column the layout already sets.
+Check: R. Leading of the running-text paragraphs at the board's own width and at the phone board, from source or computed style. Line length is not measured: DESIGN.md's Column Measure Rule owns it (Jimmy's vote of 14/11, PLA-554).
+Severity: P2.
+Fix: set the leading from the project's type scale.
+Source: leo-product-design-reviewer-critique-review checklist; DESIGN.md Column Measure Rule.
 
 ## TYPE-004 Minimum size on phone boards
 Rule: no text is under 12px on a 390 board. Body size is not set here: DESIGN.md sets it (14px, prose at 16px `body-lg`; Jimmy's vote of 2/12, PLA-554).

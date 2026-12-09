@@ -42,7 +42,7 @@ Name the mode before judging a pixel. The mode is what the visitor's win looks l
 - Font count ≤3
 - Scale follows a ratio (1.25 or 1.333)
 - Line-height ~1.5× body, 1.15-1.25× headings
-- Measure 45-80 chars (TYPE-003)
+- Line length comes from the column, not a cap in a card (DESIGN.md Column Measure Rule); running-text leading 1.4 or more (TYPE-003)
 - No skipped heading levels
 - ≥2 weights used for hierarchy
 - No banned fonts (Papyrus, Comic Sans, Lobster, Impact, Jokerman, Bleeding Cowboys, Permanent Marker, Bradley Hand, Brush Script, Hobo, Trajan, Raleway, Clash Display, Courier New)

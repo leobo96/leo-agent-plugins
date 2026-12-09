@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: TYPE-003 keeps only the leading rule
+`leo-product` 0.3.4: `TYPE-003` (design corpus) no longer measures line length or asks to cap the container in characters, and the `corpus-conflict` with DESIGN.md's Column Measure Rule is gone: the column sets the width (Jimmy's vote of 14/11, PLA-554). The rule keeps leading of 1.4 or more for running text. The checklist line follows.
+
 ## Unreleased: wiki drops the harness-portability page
 The harness-portability page is removed from the wiki in both languages (`docs/wiki/concepts/` and `docs/wiki/en/concepts/`), with its index entries and the links to it. The raw sources it summarised are unchanged.
 
