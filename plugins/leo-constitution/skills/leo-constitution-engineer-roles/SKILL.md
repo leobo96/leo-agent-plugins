@@ -57,7 +57,7 @@ Some work is reusable by both roles:
 - Ship PR
 - Promote
 
-The user-invoked commands in `plugins/leo-admin/commands/` set `disable-model-invocation: true`.
+User-invoked commands set `disable-model-invocation: true`.
 
 ## Key distinction
 
