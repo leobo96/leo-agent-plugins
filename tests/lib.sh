@@ -16,7 +16,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-security"
   "$SRC/plugins/leo-dev-ex"
   "$SRC/plugins/leo-platform"
-  "$SRC/plugins/leo-ctpo"
+  "$SRC/plugins/leo-router"
   "$SRC/plugins/leo-guardians"
   "$SRC/plugins/leo-composition-root"
 )

@@ -26,8 +26,8 @@ plugins = {
         'description': 'Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.',
         'skills': ['./skills/']
     },
-    'leo-ctpo': {
-        'name': 'leo-ctpo',
+    'leo-router': {
+        'name': 'leo-router',
         'description': 'Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.',
         'skills': ['./skills/']
     },

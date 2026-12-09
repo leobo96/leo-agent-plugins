@@ -35,8 +35,8 @@
       "version": "0.6.1"
     },
     {
-      "name": "leo-ctpo",
-      "source": "./plugins/leo-ctpo",
+      "name": "leo-router",
+      "source": "./plugins/leo-router",
       "description": "Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.",
       "version": "0.5.1"
     },

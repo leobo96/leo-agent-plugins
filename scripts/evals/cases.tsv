@@ -2,7 +2,7 @@ leo-constitution	leo-constitution-agent-behavior-rules	i need a big refactor of 
 leo-constitution	leo-constitution-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
 leo-composition-root	leo-composition-root-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
 leo-constitution	leo-constitution-superpowers-stand-ins	i want to plan a non-trivial change but the superpowers writing-plans skill is not installed, what do I use instead?	rename the variable foo to bar in a JavaScript snippet
-leo-ctpo	leo-ctpo-assign-issue	here are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
+leo-router	leo-router-assign-issue	here are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
 leo-dev-ex	leo-dev-ex-add-rule	add a rule to our skills: never use single-letter variable names	write a haiku about the sea
 leo-dev-ex	leo-dev-ex-add-skill-to-organization	i wrote a new skill, which plugin and role agent should own it?	list three uses of the SQL GROUP BY clause
 leo-dev-ex	leo-dev-ex-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
@@ -76,8 +76,8 @@ leo-soft-skills	leo-soft-skills-create-slides-artifact	make a slide deck about o
 leo-soft-skills	leo-soft-skills-dev-servers	start the dev servers and Storybook for this worktree	what is 12 times 12?
 leo-soft-skills	leo-soft-skills-feature-map	we are starting work in this repo, is there a feature map? map the codebase	what is the plural of leaf?
 leo-soft-skills	leo-soft-skills-handoff	write a handoff note for a teammate taking over this work	what is the opposite of early?
-leo-ctpo	leo-ctpo-manager-onboard	the leo-ctpo is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
-leo-ctpo	leo-ctpo-manager-playbook	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
+leo-router	leo-router-manager-onboard	the leo-router is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
+leo-router	leo-router-manager-playbook	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
 leo-soft-skills	leo-soft-skills-whats-next	what is next? where do things stand?	what is 20 percent of 50?
 leo-soft-skills	leo-soft-skills-write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
 leo-admin	leo-admin-preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
@@ -86,7 +86,7 @@ leo-soft-skills	leo-soft-skills-impersonate-role	should I impersonate the coder 
 leo-admin	leo-admin-dependencies	which modules does the leo-admin plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-composition-root	leo-composition-root-dependencies	which modules does the leo-composition-root plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-constitution	leo-constitution-dependencies	which modules does the leo-constitution plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
-leo-ctpo	leo-ctpo-dependencies	which modules does the leo-ctpo plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
+leo-router	leo-router-dependencies	which modules does the leo-router plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-dev-ex	leo-dev-ex-dependencies	which modules does the leo-dev-ex plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-guardians	leo-guardians-dependencies	which modules does the leo-guardians plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-librarian	leo-librarian-dependencies	which modules does the leo-librarian plugin depend on, and what happens when one is not bound?	what is the capital of Norway?

@@ -1,12 +1,12 @@
 # How the plugins communicate
 
-The plugins form a star. Workers know nothing about each other. A manager (`leo-ctpo`, or a repo's own orchestrator) knows all of them, hands each one its work in a brief, and collects the reports. This page explains the rules and walks through examples.
+The plugins form a star. Workers know nothing about each other. A manager (`leo-router`, or a repo's own orchestrator) knows all of them, hands each one its work in a brief, and collects the reports. This page explains the rules and walks through examples.
 
 ## 1. The shape
 
 ```mermaid
 flowchart TD
-    U([User]) --> CTPO[leo-ctpo<br/>tech lead / manager]
+    U([User]) --> CTPO[leo-router<br/>tech lead / manager]
     CTPO -->|brief| HOP[leo-head-of-product<br/>product hub]
     CTPO -->|brief| QA[leo-qa]
     CTPO -->|brief| SEC[leo-security]
@@ -34,7 +34,7 @@ flowchart TD
 | `leo-constitution` | nothing |
 | `leo-soft-skills` | the constitution |
 | `leo-product`, `leo-platform`, `leo-qa`, `leo-security`, `leo-dev-ex`, `leo-prod-ops`, `leo-librarian` | the constitution and soft-skills only |
-| `leo-ctpo` | every worker (its `<plugin>-dependencies` skill maps each alias) |
+| `leo-router` | every worker (its `<plugin>-dependencies` skill maps each alias) |
 | `leo-composition-root` | the full list of modules and what each provides |
 
 Inside `leo-product`, the PM, designer, design reviewer, coder and code reviewer name only the head of product. They refer to one another by role words ("the coder", "the code reviewer").
@@ -45,7 +45,7 @@ A worker that needs another role's rule says it in plain words. The manager writ
 
 ```mermaid
 sequenceDiagram
-    participant M as Manager (leo-ctpo)
+    participant M as Manager (leo-router)
     participant P as leo-platform
     participant Q as leo-qa
     M->>M: look up "quality gate" in registry.md
@@ -64,7 +64,7 @@ If the brief does not name the skill, the worker does not guess. It skips that s
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant M as leo-ctpo
+    participant M as leo-router
     participant H as leo-head-of-product
     participant Q as leo-qa
     participant S as leo-security
@@ -109,6 +109,6 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 
 1. Create the plugin. Its dependencies skill lists at most `leo-constitution` and `leo-soft-skills`.
 2. In its skills, name other roles by plain words only.
-3. In `leo-ctpo`, add the worker to its `leo-ctpo-dependencies` table and add each new role word to `registry.md`.
+3. In `leo-router`, add the worker to its `leo-router-dependencies` table and add each new role word to `registry.md`.
 4. Add the worker to `leo-composition-root`.
 5. Run `bash tests/run.sh`. The layering test fails if the worker names another worker.

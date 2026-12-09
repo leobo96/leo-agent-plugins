@@ -18,7 +18,7 @@ python3 scripts/setup/leo-setup.py scan       # JSON report, writes nothing
 python3 scripts/setup/leo-setup.py apply ...  # JSON result, writes
 ```
 
-Agent flags for `apply`: `--root <repo>`, `--set "Key=value"`, `--install <prereq-id>`, `--ignore <prereq-id>`, `--path "<prereq-id>=<path>"`, `--install-plugin <name|all>`, `--global-settings` (also merges the settings template into `~/.claude/settings.json`: default agent `leo-ctpo`, model, permissions; backs the file up first), `--dry-run`.
+Agent flags for `apply`: `--root <repo>`, `--set "Key=value"`, `--install <prereq-id>`, `--ignore <prereq-id>`, `--path "<prereq-id>=<path>"`, `--install-plugin <name|all>`, `--global-settings` (also merges the settings template into `~/.claude/settings.json`: default agent `leo-router`, model, permissions; backs the file up first), `--dry-run`.
 
 `scan` returns `keys` (with each key's `home`), `complete`, `undefinedKeys`, `missingPrereqs`, `missingPlugins`, `pluginsNotEnabledLocally`, `hooks` and `featureMap`.
 

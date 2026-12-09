@@ -38,17 +38,17 @@ Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, a
 
 Depends on: no other module.
 
-## `leo-ctpo`
+## `leo-router`
 
 Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.
 
 | Kind | Provides | Use when |
 |---|---|---|
-| agent | `leo-ctpo` | Tech Lead / EM for code changes in the main session (org-wide orchestrator). Sizes each change... |
-| skill | `leo-ctpo-assign-issue` | when a set of issues or use-cases is owned by leo-ctpo: size each one, decide which role one layer... |
-| skill | `leo-ctpo-dependencies` | when you meet "the `<alias>` dependency" in the leo-ctpo plugin and need the module and skill or... |
-| skill | `leo-ctpo-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
-| skill | `leo-ctpo-manager-playbook` | when the tech lead (`leo-ctpo`) sizes a change (tier S, M, L), plans, routes or briefs coders, runs... |
+| agent | `leo-router` | Tech Lead / EM for code changes in the main session (org-wide orchestrator). Sizes each change... |
+| skill | `leo-router-assign-issue` | when a set of issues or use-cases is owned by leo-router: size each one, decide which role one layer... |
+| skill | `leo-router-dependencies` | when you meet "the `<alias>` dependency" in the leo-router plugin and need the module and skill or... |
+| skill | `leo-router-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
+| skill | `leo-router-manager-playbook` | when the tech lead (`leo-router`) sizes a change (tier S, M, L), plans, routes or briefs coders, runs... |
 
 Depends on: `leo-constitution`, `leo-dev-ex`, `leo-librarian`, `leo-platform`, `leo-prod-ops`, `leo-product`, `leo-qa`, `leo-security`, `leo-soft-skills`
 

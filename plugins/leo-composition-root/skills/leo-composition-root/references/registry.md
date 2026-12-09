@@ -52,7 +52,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `shipping` | capability | `leo-platform` | - | optional |
 | `spec-driven-coding` | knowledge | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
 | `team-messaging` | knowledge | `leo-soft-skills` | `leo-soft-skills-write-team-messages` | optional |
-| `tech-lead` | capability | `leo-ctpo` | - | optional |
+| `router` | capability | `leo-router` | - | optional |
 | `test-strategy` | knowledge | `leo-qa` | `leo-qa-test-architecture-rules` | optional |
 | `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | capability | `leo-prod-ops` | - | optional |
