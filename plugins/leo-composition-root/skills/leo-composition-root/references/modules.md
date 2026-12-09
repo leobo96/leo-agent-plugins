@@ -72,7 +72,7 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 | skill | `leo-dev-ex-session-prompt-audit` | when asked to audit session logs for prompts the user always answers the same way, or to make the... |
 | skill | `leo-dev-ex-skill-policy-exec-refactor` | when asked to split a skill's policy (rules, output contract) from its execution (commands,... |
 
-Depends on: `leo-constitution`, `leo-ctpo`, `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-soft-skills`
+Depends on: `leo-constitution`, `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-soft-skills`
 
 ## `leo-guardians`
 
@@ -143,7 +143,7 @@ Product operate & support skills: analytics tracking audit, support articles, er
 | skill | `leo-prodops-triage-dependabot` | when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK)... |
 | skill | `leo-prodops-write-support-articles` | when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring... |
 
-Depends on: `leo-constitution`, `leo-platform`
+Depends on: `leo-constitution`
 
 ## `leo-product`
 
@@ -196,7 +196,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | skill | `leo-product-pm-reviewer` | when reviewing PM output — PRD quality, tracker completeness, acceptance criteria clarity. Sidecar... |
 | skill | `leo-product-pm-reviewer-prd-review` | when auditing a PRD page written by leo-pm, checking problem statement, success metrics, acceptance... |
 
-Depends on: `leo-constitution`, `leo-dev-ex`, `leo-soft-skills`
+Depends on: `leo-constitution`, `leo-soft-skills`
 
 ## `leo-qa`
 
@@ -212,7 +212,7 @@ Quality assurance skills: independent verification before completion, test archi
 | skill | `leo-qa-sign-off` | when asked to sign off a PR before shipping to prod — independent QA verification that the change... |
 | skill | `leo-qa-test-suite-audit` | when auditing or speeding up a test suite (strategy, CI speed, flaky tests, import-time slowness,... |
 
-Depends on: `leo-constitution`, `leo-dev-ex`, `leo-platform`, `leo-product`, `leo-security`
+Depends on: `leo-constitution`, `leo-product`, `leo-security`
 
 ## `leo-security`
 

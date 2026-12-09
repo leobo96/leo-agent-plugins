@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # QA sign-off gate
 
-Independent QA verification that runs before the `shipping` dependency merges a PR to prod. QA does not write code — it verifies that the `coder` dependency's work is complete, tested, and safe to release.
+Independent QA verification that runs before the merge step merges a PR to prod. QA does not write code — it verifies that the `coder` dependency's work is complete, tested, and safe to release.
 
 ## Role
 
@@ -26,10 +26,10 @@ Before signing off, QA verifies each item:
 
 ## Output
 
-- **PASS:** QA signs off — the `shipping` dependency may proceed to merge and promote
+- **PASS:** QA signs off — the merge step may proceed to merge and promote
 - **BLOCK:** QA blocks — lists concrete defects as `path:line | kind | one-line fix`, coder fixes and re-requests sign-off
 
-QA never merges, never pushes, never marks a PR ready. The sign-off is advisory; the `shipping` dependency (platform) makes the merge decision.
+QA never merges, never pushes, never marks a PR ready. The sign-off is advisory; the merge step (platform) makes the merge decision.
 
 For a launch or a release that ships UI, run the `launch-readiness` dependency first and attach its verdict to the sign-off.
 

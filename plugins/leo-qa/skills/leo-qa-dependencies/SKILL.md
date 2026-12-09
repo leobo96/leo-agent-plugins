@@ -10,17 +10,13 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
 | `coder` | `leo-product` | agent `leo-eng` | optional |
 | `launch-readiness` | `leo-product` | skill `leo-product-eng-pre-launch-sweep` | optional |
-| `merge-decision` | `leo-platform` | skill `leo-platform-merge-gate` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 | `security-assurance` | `leo-security` | agent `leo-security` | optional |
 | `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
-| `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 | `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
-| `workspace-health` | `leo-dev-ex` | skill `leo-dev-ex-monorepo-health-check` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

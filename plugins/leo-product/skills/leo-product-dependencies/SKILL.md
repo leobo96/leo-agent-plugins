@@ -14,7 +14,6 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 | `role-playing` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
 | `team-messaging` | `leo-soft-skills` | skill `leo-soft-skills-write-team-messages` | optional |
-| `tracking-audit` | `leo-dev-ex` | skill `leo-dev-ex-analytics-tracking-audit` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 
 ## When a dependency is not installed

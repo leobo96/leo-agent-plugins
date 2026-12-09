@@ -30,4 +30,23 @@ for pl in leo-soft-skills leo-personal leo-admin-commands leo-guardians; do
   f=$(find "$SRC/plugins/$pl" -name "$pl-dependencies" -type d | head -1)/SKILL.md
   check "$pl depends at most on leo-constitution" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$f" | grep -vc '`leo-constitution`')" "0"
 done
+# no dependency cycles between modules
+cycles=$(python3 - "$SRC" <<'PY'
+import re,glob,sys
+g={}
+for f in glob.glob(sys.argv[1]+'/plugins/*/*/*-dependencies/SKILL.md'):
+    p=f.split('/plugins/')[1].split('/')[0]
+    g[p]={m for m in re.findall(r'^\| `[a-z0-9-]+` \| `(leo-[a-z-]+)`',open(f).read(),re.M)}-{p}
+state={}
+def dfs(n,path):
+    state[n]=1
+    for m in g.get(n,()):
+        if state.get(m)==1: print(' > '.join(path+[n,m])); return
+        if m not in state: dfs(m,path+[n])
+    state[n]=2
+for n in g:
+    if n not in state: dfs(n,[])
+PY
+)
+check "no dependency cycles between modules" "$cycles" ""
 ok
