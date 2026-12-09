@@ -141,10 +141,11 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | Kind | Provides | Use when |
 |---|---|---|
 | agent | `leo-design-reviewer` | Design-review hand: conducts leo-design reviews and critiques (rendered and usability lenses; the... |
+| agent | `leo-pm-reviewer` | PM-review hand: audits PRD pages and tracker completeness and outputs a scored PRD audit report. Sidecar oversight of leo-pm. |
 | agent | `leo-design` | Designer hand: canvas specs, UI motion, prototype designs, user journey flows and UX rules.... |
 | agent | `leo-eng-reviewer` | Eng-reviewer hand: audits code diffs against committed conventions (convention audit) and reviews... |
 | agent | `leo-eng` | Coder hand: implements backend and frontend code — DDD/CQRS/FCIS backend modules, app routing,... |
-| agent | `leo-head-of-product` | Product team lead and hub: directs every product role (leo-pm, leo-design, leo-design-reviewer,... |
+| agent | `leo-head-of-product` | Product team lead and hub: directs every product role (leo-pm, leo-pm-reviewer, leo-design, leo-design-reviewer,... |
 | agent | `leo-pm` | Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and... |
 | skill | `leo-product-dependencies` | when you meet "the `<alias>` dependency" in the leo-product plugin and need the module and skill or... |
 | skill | `leo-product-design-canvas-spec` | when asked to leo-design a canvas component before any implementation - specify slots, props,... |
