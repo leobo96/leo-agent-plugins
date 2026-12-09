@@ -29,7 +29,7 @@ Sweeps the whole app against a ship bar, fixes what a diff can fix, and hands th
 | Stability and states | `references/stability-and-states.md` | the `visual-principles` dependency |
 | Motion | `references/motion.md` | the `motion-principles` dependency |
 | Theming | `references/theming.md` | the `visual-principles` dependency, the `color-principles` dependency |
-| Content and leftovers | `references/content-and-leftovers.md` | the `type-principles` dependency, the `interface-copy` dependency |
+| Content and leftovers | `references/content-and-leftovers.md` | the `type-principles` dependency |
 | Marketing and SEO | `references/marketing.md` | the `visual-principles` dependency |
 
 `references/baseline.md` holds the global meta tags and root CSS that resolve a dozen findings at once.
