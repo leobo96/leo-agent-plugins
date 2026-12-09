@@ -11,4 +11,4 @@ The unit is the feature as a person meets it, never the diff. Run by the session
 - Staff and admin sessions prove nothing for customers: walk the least-privileged persona the route allows first, then each persona whose route guard differs.
 - Before the promotion that first takes the feature to customers, run `references/launch-checklist.md`: entry points, emails in an inbox, tracking privacy, dates, reminders, the abandoner, the first-day number.
 - At tier M or L the PR carries one line, `Personas: <the declared ones>` and `Journey walk: 12 rows, 9 ok, 2 confused, 0 broken, 1 not walked`, with the matrix under them.
-- A `broken` row, or a `not walked` row on a payment, sign-up or redeem path, stops the merge (the merge-gate skill). A `confused` row becomes a tracker issue or a design decision.
+- A `broken` row, or a `not walked` row on a payment, sign-up or redeem path, stops the merge (the `branch-flow` module (merge-gate)). A `confused` row becomes a tracker issue or a design decision.

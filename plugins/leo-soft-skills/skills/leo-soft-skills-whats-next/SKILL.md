@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # What is next
 
-Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (the repo-concepts skill).
+Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (the `repo-vocabulary` module).
 
 ## Read in this order
 

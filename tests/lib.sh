@@ -17,6 +17,9 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-dev-ex"
   "$SRC/plugins/leo-platform"
   "$SRC/plugins/leo-ctpo"
+  "$SRC/plugins/leo-guardians"
+  "$SRC/plugins/leo-composition-root"
+  "$SRC/plugins/leo-personal"
 )
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"

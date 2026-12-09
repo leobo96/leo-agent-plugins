@@ -3,7 +3,7 @@
 
 A fix-it skill. It does one thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. The rules here are about the platform layer (viewport, touch, scroll, safe areas, the keyboard, the browser chrome), where a handful of lines decide whether the app feels installed or embedded.
 
-It does not design motion (that's `leo-product-design-ui-motion-rules`), cover keyboard and screen-reader access (that's `leo-product-eng-frontend-craft-rules`), or sweep a whole app before launch (that's the QA pre-launch sweep skill, which runs a subset of this skill as its mobile lane).
+It does not design motion (that's `leo-product-design-ui-motion-rules`), cover keyboard and screen-reader access (that's `leo-product-eng-frontend-craft-rules`), or sweep a whole app before launch (that's the `verification` module (pre-launch-sweep), which runs a subset of this skill as its mobile lane).
 
 All CSS below is plain CSS for clarity. When implementing, write it in the project's existing styling system (Tailwind, CSS Modules, CSS-in-JS). The values matter, the syntax doesn't.
 

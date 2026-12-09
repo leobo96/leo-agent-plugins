@@ -125,9 +125,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Composition root and personal preferences
 
-- **What:** the one place that maps each role plugins refer to onto the agent, skill or plugin that implements it (plugins name roles, never each other), and the owner's personal working preferences.
+- **What:** the one place that binds each module plugins depend on (a capability contract) to the agent, skill or plugin that implements it, plus a `<plugin>-dependencies` skill in every plugin listing the modules it needs; and the owner's personal working preferences.
 - **Backend:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `plugins/leo-personal/skills/leo-personal-preferences/SKILL.md`.
-- **Terms:** composition root: the role-to-implementation table; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
+- **Terms:** module: a named capability contract; composition root: the module-to-implementation table; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
 - **Entry points:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `ARCHITECTURE.md` (Composition root).
 - **Verified:** not yet verified
 

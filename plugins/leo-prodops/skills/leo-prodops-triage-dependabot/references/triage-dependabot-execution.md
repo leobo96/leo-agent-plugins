@@ -2,7 +2,7 @@
 
 Command mechanics behind the `leo-prodops-triage-dependabot` policy. `SKILL.md` carries the guard rails and verdict rules; this file carries the exact shell invocations. All commands are available via `python3 scripts/triage-dependabot.py`.
 
-## Values (from the repo's vocabulary via the repo-concepts skill)
+## Values (from the repo's vocabulary vithe `repo-vocabulary` module)
 
 - **`Base branch`**: the PR target. `gh repo view --json nameWithOwner` gives the repo slug.
 - **`Integration branch`** (optional): Dependabot may target it; use it as `<target>` when set, else the Base branch.
@@ -18,7 +18,7 @@ Prints `PR #<n> <title> base=<baseRefName> head=<headRefName> mergeable=<state>`
 
 - A base other than `<target>` is BLOCK ("wrong base").
 - `mergeable: UNKNOWN`: re-query once with `python3 scripts/triage-dependabot.py mergeable <slug> <n>`; still unknown is reported as unknown, never as fine.
-- `CONFLICTING` is NEEDS-WORK; suggest `gh pr comment <n> -b '@dependabot recreate'`, or the rebase recipe in the git-flow release skill.
+- `CONFLICTING` is NEEDS-WORK; suggest `gh pr comment <n> -b '@dependabot recreate'`, or the rebase recipe in the `branch-flow` module (git-flow).
 
 ## Step 2 — Read bumps from the manifest diff
 

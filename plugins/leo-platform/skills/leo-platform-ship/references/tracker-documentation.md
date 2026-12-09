@@ -1,6 +1,6 @@
 # Step 8: document in the tracker
 
-Every shipped PR ends up as a tracker issue inside a project. Runs only after a successful merge (a step-5 stop skips it). Use the repo's `Tracker` (its MCP tools; tracker-specific mechanics are in the matching skill, for example the create-tracker-issue skill); resolve every team, status and project ID with the list tools, never guess one. Project naming, status and labels come from the repo's tracker conventions. A tracker failure never undoes the merge: `❌ tracker ... (<reason>)`.
+Every shipped PR ends up as a tracker issue inside a project. Runs only after a successful merge (a step-5 stop skips it). Use the repo's `Tracker` (its MCP tools; tracker-specific mechanics are in the matching skill, for example the `product-management` module (create-tracker-issue)); resolve every team, status and project ID with the list tools, never guess one. Project naming, status and labels come from the repo's tracker conventions. A tracker failure never undoes the merge: `❌ tracker ... (<reason>)`.
 
 ### 8a. Is the PR part of multi-PR work?
 
@@ -29,7 +29,7 @@ not just the shipped PR (8a).
 2. Else search: `list_issues` with the PR number and title keywords; an issue already linking this
    PR URL is it.
 3. Else create it (ship's consent covers this, no ask) following
-   the create-tracker-issue skill: in the repo's `Issue language`, TL;DR + two-part body (engineer part =
+   the `product-management` module (create-tracker-issue): in the repo's `Issue language`, TL;DR + two-part body (engineer part =
    `file → change → risk` table from the PR diff; agent part = root cause, fix,
    verification from the PR body), the repo's tracker team, assignee `me`, one Type label, PR in `links`.
    Never reference `Plans folder` paths — inline instead.

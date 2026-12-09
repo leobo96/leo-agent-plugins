@@ -1,6 +1,6 @@
 ---
 name: leo-soft-skills-manager-playbook
-description: Use when the tech lead or the product hub sizes a change (tier S, M, L), plans, routes or briefs coders, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the agents point to.
+description: Use when the `tech-lead` module or the `product-lead` module sizes a change (tier S, M, L), plans, routes or briefs coders, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the agents point to.
 ---
 
 # Orchestrator playbook

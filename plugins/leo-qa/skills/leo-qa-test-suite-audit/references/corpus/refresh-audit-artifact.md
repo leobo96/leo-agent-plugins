@@ -1,6 +1,6 @@
 # Refresh a published audit artifact
 
-Keys: `E2E audit artifact`, `E2E audit layout` (UI project, spec folders and the class-to-folder map), `E2E spec path`, `Web source path`, `Critical journeys marker`. One undefined: the repo-concepts skill.
+Keys: `E2E audit artifact`, `E2E audit layout` (UI project, spec folders and the class-to-folder map), `E2E spec path`, `Web source path`, `Critical journeys marker`. One undefined: the `repo-vocabulary` module.
 
 ## Steps
 Default artifact: the `E2E audit artifact` key (override with `$1`). Scope to one journey with `$2`, else all.

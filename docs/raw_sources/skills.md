@@ -59,6 +59,20 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-prodops-write-support-articles` | leo-prodops | Product Ops |
 | `leo-platform-ship` | leo-platform | platform |
 | `leo-personal-preferences` | leo-personal | Personal |
+| `leo-admin-commands-dependencies` | leo-admin-commands | Dependencies |
+| `leo-composition-root-dependencies` | leo-composition-root | Dependencies |
+| `leo-constitution-dependencies` | leo-constitution | Dependencies |
+| `leo-ctpo-dependencies` | leo-ctpo | Dependencies |
+| `leo-dev-ex-dependencies` | leo-dev-ex | Dependencies |
+| `leo-guardians-dependencies` | leo-guardians | Dependencies |
+| `leo-librarian-dependencies` | leo-librarian | Dependencies |
+| `leo-personal-dependencies` | leo-personal | Dependencies |
+| `leo-platform-dependencies` | leo-platform | Dependencies |
+| `leo-prodops-dependencies` | leo-prodops | Dependencies |
+| `leo-product-dependencies` | leo-product | Dependencies |
+| `leo-qa-dependencies` | leo-qa | Dependencies |
+| `leo-security-dependencies` | leo-security | Dependencies |
+| `leo-soft-skills-dependencies` | leo-soft-skills | Dependencies |
 | `leo-composition-root` | leo-composition-root | Composition |
 | `leo-soft-skills-impersonate-role` | leo-soft-skills | Soft skills |
 | `leo-platform-merge-gate` | leo-platform | platform |

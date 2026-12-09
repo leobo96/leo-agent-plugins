@@ -12,6 +12,6 @@ One worktree per PR when shipping several fixes, so each is independently review
 
 `<base>` has a different package set and older code than `<integ>`, so re-run everything; earlier `<integ>`-based green results do not carry over.
 
-- Run the repo's `Typecheck command` forced (no stale cache), scope per `Typecheck policy`, and the `Related-test command` for the changed paths. Propose the e2e specs that cover the change (a run needs the user's consent, the test-architecture skill); do not cite e2e as a gap without proposing the run.
-- Confirm the Playwright worker count with the user before any local run (see the test-architecture skill, E2E runs).
+- Run the repo's `Typecheck command` forced (no stale cache), scope per `Typecheck policy`, and the `Related-test command` for the changed paths. Propose the e2e specs that cover the change (a run needs the user's consent, the `test-practice` module (architecture)); do not cite e2e as a gap without proposing the run.
+- Confirm the Playwright worker count with the user before any local run (see the `test-practice` module (architecture), E2E runs).
 - Prefer a falsification pass on each behavioral fix: revert the fix, confirm the new test goes red, restore it. A green suite alone does not prove the test detects the bug.
