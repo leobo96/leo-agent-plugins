@@ -8,7 +8,7 @@ Once features ship, someone has to watch what breaks. Product ops ranks producti
 
 ## How it is built
 
-The agent is leo-product-maintain, with five skills named `leo-prodops-` plus the job:
+The agent is leo-product-maintain, with five skills named `leo-prod-ops-` plus the job:
 
 | Job | What it does |
 |---|---|
@@ -33,5 +33,5 @@ If it cannot wait for the next promotion, it goes out as a hotfix into the base 
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-prodops/agents/leo-product-maintain.md` and `plugins/leo-prodops/skills/`: the agent and its skills
+- `plugins/leo-prod-ops/agents/leo-product-maintain.md` and `plugins/leo-prod-ops/skills/`: the agent and its skills
 - `plugins/leo-admin-commands/commands/`: the hotfix, triage and Dependabot slash commands

@@ -11,7 +11,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
 | `authentication` | `leo-product` | skill `leo-product-eng-better-auth` | optional |
-| `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
+| `dependency-update-review` | `leo-prod-ops` | skill `leo-prod-ops-triage-dependabot` | optional |
 | `secure-coding` | `leo-product` | skill `leo-product-eng-security-rules` | optional |
 
 ## When a dependency is not installed

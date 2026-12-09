@@ -6,6 +6,6 @@ plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concep
 plugins/leo-guardians/hooks/guards/leo-require-ask-user-question.sh
 plugins/leo-guardians/hooks/guards/leo-require-ask-user-question.md
 plugins/leo-dev-ex/skills/leo-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py
-plugins/leo-prodops/skills/leo-prodops-write-support-articles/SKILL.md
+plugins/leo-prod-ops/skills/leo-prod-ops-write-support-articles/SKILL.md
 scripts/setup/demo/index.html
 scripts/setup/settings/leo-settings.template.json

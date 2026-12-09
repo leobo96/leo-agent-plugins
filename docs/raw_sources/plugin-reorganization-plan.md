@@ -12,7 +12,7 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-qa | Independent QA | `plugins/leo-qa/` |
 | leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-platform/` |
 | leo-dev-ex | DevEx | `plugins/leo-dev-ex/` |
-| leo-prodops | Product Ops / SRE | `plugins/leo-prodops/` |
+| leo-prod-ops | Product Ops / SRE | `plugins/leo-prod-ops/` |
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
 | leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
 || leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
@@ -79,11 +79,11 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-monorepo-health-check | leo-dev-ex-monorepo-health-check |
 | leo-repo-declutter-cleanup | leo-dev-ex-repo-declutter-cleanup |
 | leo-analytics-tracking-audit | leo-dev-ex-analytics-tracking-audit |
-| leo-hotfix | leo-prodops-hotfix |
-| leo-prod-error-triage | leo-prodops-prod-error-triage |
-| leo-nonprod-error-triage | leo-prodops-nonprod-error-triage |
-| leo-triage-dependabot | leo-prodops-triage-dependabot |
-| leo-write-support-articles | leo-prodops-write-support-articles |
+| leo-hotfix | leo-prod-ops-hotfix |
+| leo-prod-error-triage | leo-prod-ops-prod-error-triage |
+| leo-nonprod-error-triage | leo-prod-ops-nonprod-error-triage |
+| leo-triage-dependabot | leo-prod-ops-triage-dependabot |
+| leo-write-support-articles | leo-prod-ops-write-support-articles |
 | leo-orchestrator-playbook-steps | leo-ctpo-manager-playbook |
 | leo-orchestrator-sync-personal | leo-ctpo-manager-onboard |
 | leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |

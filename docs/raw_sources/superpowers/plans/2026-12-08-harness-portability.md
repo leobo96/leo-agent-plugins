@@ -95,7 +95,7 @@
 
 **Files:**
 - Create: `docs/raw_sources/harness-mapping.md`, `tests/cases/29-capability-wording.sh`, `tests/allowlist-claude-terms.txt`
-- Modify: the files `grep -rEl 'AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__' plugins scripts` lists (about 54 for `AskUserQuestion`), in four sub-PRs: (a) `leo-soft-skills`, `leo-constitution`; (b) `leo-product`; (c) `leo-platform`, `leo-prodops`, `leo-dev-ex`; (d) `leo-qa`, `leo-ctpo`, `leo-security`, `leo-librarian`, `leo-admin-commands`, `scripts/`
+- Modify: the files `grep -rEl 'AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__' plugins scripts` lists (about 54 for `AskUserQuestion`), in four sub-PRs: (a) `leo-soft-skills`, `leo-constitution`; (b) `leo-product`; (c) `leo-platform`, `leo-prod-ops`, `leo-dev-ex`; (d) `leo-qa`, `leo-ctpo`, `leo-security`, `leo-librarian`, `leo-admin-commands`, `scripts/`
 - Modify: `plugins/leo-guardians/hooks/guards/leo-load-core.sh` so SessionStart output includes the Claude mapping lines
 
 **Interfaces:**

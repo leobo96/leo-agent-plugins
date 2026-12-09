@@ -134,12 +134,12 @@ skill	leo-qa-qa-sign-off	leo-qa-sign-off	word
 skill	leo-product-operate-analytics-tracking-audit	leo-dev-ex-analytics-tracking-audit	word
 skill	leo-manager-onboard	leo-soft-skills-manager-onboard	word
 skill	leo-manager-playbook	leo-soft-skills-manager-playbook	word
-plugin	leo-product-operate	leo-prodops	word
-skill	leo-product-operate-hotfix	leo-prodops-hotfix	word
-skill	leo-product-operate-nonprod-error-triage	leo-prodops-nonprod-error-triage	word
-skill	leo-product-operate-prod-error-triage	leo-prodops-prod-error-triage	word
-skill	leo-product-operate-triage-dependabot	leo-prodops-triage-dependabot	word
-skill	leo-product-operate-write-support-articles	leo-prodops-write-support-articles	word
+plugin	leo-product-operate	leo-prod-ops	word
+skill	leo-product-operate-hotfix	leo-prod-ops-hotfix	word
+skill	leo-product-operate-nonprod-error-triage	leo-prod-ops-nonprod-error-triage	word
+skill	leo-product-operate-prod-error-triage	leo-prod-ops-prod-error-triage	word
+skill	leo-product-operate-triage-dependabot	leo-prod-ops-triage-dependabot	word
+skill	leo-product-operate-write-support-articles	leo-prod-ops-write-support-articles	word
 
 
 command	leo-dependabot-pr-triage	leo-triage-dependabot	word

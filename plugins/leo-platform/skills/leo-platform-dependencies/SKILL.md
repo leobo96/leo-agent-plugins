@@ -15,7 +15,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `code-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
 | `coder` | `leo-product` | agent `leo-eng` | optional |
 | `issue-creation` | `leo-product` | skill `leo-product-pm-create-tracker-issue` | optional |
-| `production-error-handling` | `leo-prodops` | skill `leo-prodops-prod-error-triage` | optional |
+| `production-error-handling` | `leo-prod-ops` | skill `leo-prod-ops-prod-error-triage` | optional |
 | `quality-gate` | `leo-qa` | skill `leo-qa-sign-off` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 | `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |

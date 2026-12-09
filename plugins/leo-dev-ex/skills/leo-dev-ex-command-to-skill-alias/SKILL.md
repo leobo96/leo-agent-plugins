@@ -20,7 +20,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 
 ## Prerequisites
 
-- Target plugin exists (e.g. `leo-product`, `leo-prodops`, `leo-dev-ex`, `leo-platform`)
+- Target plugin exists (e.g. `leo-product`, `leo-prod-ops`, `leo-dev-ex`, `leo-platform`)
 - The command folder exists under `plugins/leo-admin-commands/commands/<name>/`
 - `scripts/leo-renames.tsv` is writable
 
@@ -107,16 +107,16 @@ Commit all changes together.
 | Command | Skill plugin | Alias command |
 |---|---|---|
 | the `shipping` dependency | the `platform-operator` dependency | the `shipping` dependency |
-| the `urgent-fix` dependency | `leo-prodops` | the `urgent-fix` dependency |
+| the `urgent-fix` dependency | `leo-prod-ops` | the `urgent-fix` dependency |
 | the `change-propagation` dependency | the `platform-operator` dependency | the `change-propagation` dependency |
 | the `branch-retargeting` dependency | the `platform-operator` dependency | the `branch-retargeting` dependency |
 | the `promotion` dependency | the `platform-operator` dependency | the `promotion` dependency |
 | the `issue-creation` dependency | `leo-product` | the `issue-creation` dependency |
 | the `backend-scaffolding` dependency | `leo-product` | the `backend-scaffolding` dependency |
 | the `component-extraction` dependency | `leo-product` | the `component-extraction` dependency |
-| the `dependency-update-review` dependency | `leo-prodops` | the `dependency-update-review` dependency |
-| `leo-triage-sentry-prod` | `leo-prodops` | `leo-triage-sentry-prod` |
-| `leo-triage-sentry-nonprod` | `leo-prodops` | `leo-triage-sentry-nonprod` |
+| the `dependency-update-review` dependency | `leo-prod-ops` | the `dependency-update-review` dependency |
+| `leo-triage-sentry-prod` | `leo-prod-ops` | `leo-triage-sentry-prod` |
+| `leo-triage-sentry-nonprod` | `leo-prod-ops` | `leo-triage-sentry-nonprod` |
 
 Skills that are agent-only (no command alias): the `pre-work-checks` dependency, the `pr-readiness` dependency, the `test-strategy` dependency.
 

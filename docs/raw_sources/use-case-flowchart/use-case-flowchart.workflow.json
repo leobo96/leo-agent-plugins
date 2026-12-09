@@ -125,7 +125,7 @@
       "lane": "product-operate",
       "col": 1,
       "type": "backend",
-      "label": "leo-prodops-write-support-articles",
+      "label": "leo-prod-ops-write-support-articles",
       "sublabel": "AI inbox deflection",
       "width": 171
     },

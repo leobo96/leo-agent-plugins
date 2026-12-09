@@ -3,7 +3,7 @@
  "diagram_type": "architecture",
  "meta": {
   "title": "Plugin Dependency Map",
-  "subtitle": "Bottom-up: leo-soft-skills (root) → leo-constitution → tier 1 (leo-librarian, leo-guardians: constitution only) → role plugins (product, qa, security, platform, prodops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.",
+  "subtitle": "Bottom-up: leo-soft-skills (root) → leo-constitution → tier 1 (leo-librarian, leo-guardians: constitution only) → role plugins (product, qa, security, platform, prod-ops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.",
   "animation": "none",
   "visual_preset": "blueprint",
   "quality_profile": "showcase",
@@ -68,9 +68,9 @@
    "col": 3
   },
   {
-   "id": "leo-prodops",
+   "id": "leo-prod-ops",
    "type": "cloud",
-   "label": "leo-prodops",
+   "label": "leo-prod-ops",
    "sublabel": "product ops / SRE",
    "row": 2,
    "col": 4
@@ -139,7 +139,7 @@
     "leo-qa",
     "leo-security",
     "leo-platform",
-    "leo-prodops",
+    "leo-prod-ops",
     "leo-dev-ex"
    ]
   },
@@ -190,9 +190,9 @@
    "variant": "default"
   },
   {
-   "id": "e4-ctpo-prodops",
+   "id": "e4-ctpo-prod-ops",
    "from": "leo-ctpo",
-   "to": "leo-prodops",
+   "to": "leo-prod-ops",
    "label": "directs",
    "variant": "default"
   },
@@ -239,8 +239,8 @@
    "variant": "default"
   },
   {
-   "id": "e11-prodops-constitution",
-   "from": "leo-prodops",
+   "id": "e11-prod-ops-constitution",
+   "from": "leo-prod-ops",
    "to": "leo-constitution",
    "label": "depends on",
    "variant": "default"

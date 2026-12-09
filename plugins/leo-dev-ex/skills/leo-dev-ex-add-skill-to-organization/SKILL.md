@@ -28,7 +28,7 @@ A skill belongs to exactly one plugin (its home) and is preloaded or called by z
 1. **Load the input.** Read every `SKILL.md` named by the argument (a folder means every skill under it) with its `references/` and `scripts/` listing. No argument: list skills that sit outside `plugins/*/skills/` or are referenced by no agent, and ask which to place.
 2. **Load the organization.** Follow `references/organization-map.md`: plugins, their role, agents and the skills each agent preloads.
 2b. **Check each skill is generic** before scoring, per `references/generic-check.md`: the vocabulary technique (product names become concept keys) and the policy/exec refactor (mechanics move out of `SKILL.md`). Classify generic, fixable or repo-specific; a repo-specific skill is not placed in a plugin.
-3. **Score each skill** against the criteria in `references/placement-criteria.md`: lane (product, platform, QA, prodops, dev-ex, librarian, soft-skills), audience (agent-only or user-invoked), and the agent that would use it.
+3. **Score each skill** against the criteria in `references/placement-criteria.md`: lane (product, platform, QA, prod-ops, dev-ex, librarian, soft-skills), audience (agent-only or user-invoked), and the agent that would use it.
 4. **Classify the result** per skill:
    - **Clear:** one plugin leads on at least two criteria and none contradicts it.
    - **Conflict:** two plugins tie, criteria point at different lanes, or the skill spans lanes (for example a skill that both ships code and triages errors).

@@ -25,11 +25,11 @@ leo-platform	leo-platform-promote	open the promotion draft PR from the integrati
 leo-platform	leo-platform-retarget-branch	my PR is CONFLICTING and needs rebasing, it is the upper PR of a stack	what is the speed of light?
 leo-platform	leo-platform-satellite-app-handoff	we are creating a new internal admin web app that the main app sends users to, set up addresses per stage	what is a palindrome?
 leo-platform	leo-platform-sst-stage-ops	this change removes a CloudFormation export, plan the two-wave removal	what is the square root of 144?
-leo-prodops	leo-prodops-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
-leo-prodops	leo-prodops-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
-leo-prodops	leo-prodops-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
-leo-prodops	leo-prodops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
-leo-prodops	leo-prodops-write-support-articles	write a support-center article so the inbox AI agent can auto-answer the recurring password-reset tickets	what is an adjective?
+leo-prod-ops	leo-prod-ops-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
+leo-prod-ops	leo-prod-ops-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
+leo-prod-ops	leo-prod-ops-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
+leo-prod-ops	leo-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
+leo-prod-ops	leo-prod-ops-write-support-articles	write a support-center article so the inbox AI agent can auto-answer the recurring password-reset tickets	what is an adjective?
 leo-product	leo-product-design-canvas-spec	spec a canvas component for a pricing card before implementation: slots, props, variants	how many minutes are in a day?
 leo-product	leo-product-design-color-rules	migrate our hex palette to OKLCH and check APCA contrast in dark mode	what is the capital of Japan?
 leo-product	leo-product-design-reviewer-critique-review	give me a UI review and score of this checkout screen, is it ready?	what is 7 times 8?
@@ -92,7 +92,7 @@ leo-guardians	leo-guardians-dependencies	which modules does the leo-guardians pl
 leo-librarian	leo-librarian-dependencies	which modules does the leo-librarian plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-personal	leo-personal-dependencies	which modules does the leo-personal plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-platform	leo-platform-dependencies	which modules does the leo-platform plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
-leo-prodops	leo-prodops-dependencies	which modules does the leo-prodops plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
+leo-prod-ops	leo-prod-ops-dependencies	which modules does the leo-prod-ops plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-product	leo-product-dependencies	which modules does the leo-product plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-qa	leo-qa-dependencies	which modules does the leo-qa plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-security	leo-security-dependencies	which modules does the leo-security plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
