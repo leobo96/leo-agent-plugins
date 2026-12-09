@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-pm-reviewer agent and mandatory reporting
+New agent `leo-pm-reviewer` in `leo-product` (preloads `leo-product-pm-reviewer` and `leo-product-pm-reviewer-prd-review`); `leo-head-of-product` directs it as a sixth product role and sends every leo-pm output to it. Every agent file now carries a `**Reports to:**` line stating that reporting is mandatory (outcome first, what changed, checks run, what is unverified); `tests/cases/35-agents-report.sh` fails when an agent lacks it.
+
 ## Unreleased: routing method moves to leo-shared
 `leo-router-manager-playbook` becomes `leo-shared-routing` (registry alias `routing`, knowledge): the whole method (tiers, plan-route-brief, review, tier L, agent budget, e2e, CI, git, repo values and orchestrator layering) is a shared skill, so the router agent and `leo-head-of-product` both load it by the `routing` dependency. The router keeps `leo-router-assign-issue` and `leo-router-manager-onboard`. Repos or notes naming `leo-router-manager-playbook` need the new name.
 

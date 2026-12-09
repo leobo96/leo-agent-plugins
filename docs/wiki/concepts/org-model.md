@@ -54,7 +54,7 @@ Il tech lead indica esattamente un ruolo per issue, carica le skill di quel ruol
 
 - `plugins/leo-router/agents/leo-router.md`: la tabella di smistamento e le regole dei tier
 - `plugins/leo-product/agents/leo-head-of-product.md`: l’hub
-- `plugins/leo-product/agents/`: i cinque ruoli di prodotto
+- `plugins/leo-product/agents/`: i sei ruoli di prodotto
 - `plugins/leo-router/skills/leo-router-assign-issue/references/role-assignment.md`: quali skill carica ogni ruolo
 - `plugins/leo-router/skills/leo-router-registry/references/registry.md`: la tabella parola-ruolo → skill
 - `plugins/leo-router/`: l’elenco dei moduli e delle dipendenze di ogni plugin

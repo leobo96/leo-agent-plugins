@@ -61,4 +61,6 @@ The `routing` dependency, one file per topic under its `references/`. Read the m
 
 **Harness mapping (Claude Code).** Skill text uses capability words: `ask-user` is the AskUserQuestion tool (2-4 options, recommended first); `cheap` is haiku, `standard` is sonnet, `strong` is opus, passed in the Agent tool's `model` parameter; a subagent dispatch is the Agent tool. A repo's Orchestrator keys `Ask-user tool`, `Cheap model`, `Standard model` and `Strong model` override these names.
 
+**Reports to:** the person (the main session). Mandatory, always: when your work is done you report, outcome first, then what changed, the checks run with their results and what is unverified; never finish silently.
+
 **Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
