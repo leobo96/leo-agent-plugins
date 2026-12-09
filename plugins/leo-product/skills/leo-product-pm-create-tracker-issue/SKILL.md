@@ -1,31 +1,20 @@
 ---
 name: leo-product-pm-create-tracker-issue
-description: Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with Linear MCP specifics when the Tracker is Linear.
-allowed-tools: 'mcp__linear__get_issue, mcp__linear__list_issues, mcp__linear__list_comments, mcp__linear__list_projects, mcp__linear__list_teams, mcp__linear__list_issue_statuses, mcp__linear__list_issue_labels, mcp__linear__get_attachment, mcp__linear__extract_images'
+description: Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.
 ---
 
 # Create Issue
 
 How to author issues in the repo's tracker. The `Tracker` (e.g. Linear, Jira, GitHub Issues), its `Tracker key` (the issue-id prefix) and the `Issue language` come from the repo's vocabulary; when one is unset, ask the user once via ask-user and suggest saving the answer under that key.
 
-## Prerequisite: tracker tools must be connected
+## Prerequisite: the `tracker` dependency
 
-Before authoring, confirm the tracker's tools (or CLI) are available: create, read and update an issue, list teams and projects. If none are present, tell the user to connect them interactively, then re-run.
-
-### If the Tracker is Linear
-
-Use the **Linear plugin** MCP server (`plugin:linear:linear`, backed by `https://mcp.linear.app/mcp`). The plugin ships it but it is OAuth-gated and does not auto-connect:
-
-1. In the terminal, run `/mcp` to find the Linear server's current state.
-2. Connect it there so the OAuth browser flow can complete — this must happen interactively in the terminal, not from within a chat turn.
-3. Re-run once the server shows as connected.
-
-Tool names below (`get_issue`, `create_issue`, …) are Linear's official remote-MCP tools; use whatever exact names the connected server exposes.
+Before authoring, load the `tracker` dependency (it picks the adapter for the repo's `Tracker`) and confirm it offers get-issue, save-issue, save-comment, list-teams and list-projects. If it is not installed or not connected, tell the user to connect it interactively, then re-run.
 
 ## Defaults from context
 
 - **No parent and no named project: ask which project** via ask-user, `Chores` recommended first (the user accepted it about 95% of the time, but wants the question).
-- **Inherit team / project / assignee / cycle from the parent** issue or PR. A follow-up split from `<KEY>-NNN` (the `Tracker key`) lands on the same team + project; assignee `"me"` unless told otherwise. Read the parent (`get_issue`) before creating.
+- **Inherit team / project / assignee / cycle from the parent** issue or PR. A follow-up split from `<KEY>-NNN` (the `Tracker key`) lands on the same team + project; assignee `"me"` unless told otherwise. Read the parent (get-issue) before creating.
 - **Link the source PR and the parent issue** (Linear: `links: [{ url, title }]` and `relatedTo: ["<KEY>-NNN"]`). Don't fabricate a relation when there's no genuine parent/PR — omit it (or ask) rather than link a loosely-related recent issue; a misleading relation is noise.
 - **Priority**: deferred polish/follow-up = Medium even when the parent was High. Don't inherit priority blindly.
 - **Title: an action verb plus the outcome, in plain language, short enough to scan on a board.** Start with the verb, in the `Issue language` ("Let customers who bought only the plan change their email"). Someone who never worked on the feature must understand who benefits and what changes: name the person (customer, advisor, buyer) and the outcome, not the mechanism ("Plan-only settings gating" is wrong). No internal jargon (KPI, engine, wrapper, anchor, read model, allowlist, gating), no file or function names, no audit codes.
@@ -65,4 +54,4 @@ Read `references/structure-and-splitting.md` before working on this topic.
 Read `references/updating-issues.md` before changing any existing issue.
 
 ## Tool permissions
-The read-only Linear calls (`get_issue`, `list_issues`, `list_comments`, `list_projects`, `list_teams`, `list_issue_statuses`, `list_issue_labels`, `get_attachment`, `extract_images`) are allowlisted in this skill's `allowed-tools`. The mutating calls (`save_issue`, `save_comment` and any create or update call) are intentionally not allowlisted: they change tracker state and always prompt. Tool names carry the tracker server's prefix; a workspace's actual names carry its server id, so adjust the allowlist if auto-approval does not take effect.
+Tracker tool permissions come from the `tracker` dependency's adapter: read-only calls are pre-approved there, and every call that creates or changes an issue or comment always prompts.

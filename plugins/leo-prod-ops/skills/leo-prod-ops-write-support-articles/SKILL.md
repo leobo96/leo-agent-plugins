@@ -1,12 +1,11 @@
 ---
 name: leo-prod-ops-write-support-articles
 description: Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.
-allowed-tools: 'mcp__intercom__search_conversations, mcp__intercom__get_conversation, mcp__intercom__list_articles, mcp__intercom__search_articles, mcp__intercom__get_article'
 ---
 
 # Support deflection wiki
 
-Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Support inbox` (the tool), `Product knowledge` (the repo's reference for how its product works, read before writing about it), `Support knowledge ids` (collections, teams, author), `Issue language`. Tool calls and traps are in the tool's file under `references/` (`references/intercom.md`). The published articles are the AI agent's only retrieval source, so article quality is deflection quality. An undefined key follows the `repo-vocabulary` dependency.
+Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Support inbox` (the tool), `Product knowledge` (the repo's reference for how its product works, read before writing about it), `Support knowledge ids` (collections, teams, author), `Issue language`. Tool calls and traps are in the `support-inbox` dependency's adapter. The published articles are the AI agent's only retrieval source, so article quality is deflection quality. An undefined key follows the `repo-vocabulary` dependency.
 
 ## Core principles (non-negotiable)
 1. **Evidence-based, no invention.** Ground every article in real agent replies mined from actual conversations. Where evidence is thin, set expectations and route to support rather than invent a fix, and flag the gap for product input. Wrong self-serve advice makes the AI agent worse, not better.
@@ -36,4 +35,4 @@ See `references/authoring-approach.md` for the full authoring rules.
 Read `references/intercom-knowledge-wiki.md` before building or refining the wiki.
 
 ## Permissions
-The read-only calls (`search_conversations`, `get_conversation`, `list_articles`, `search_articles`, `get_article`) are allowlisted in this skill's `allowed-tools`. The mutating calls (`create_article`, `update_article`) are intentionally not allowlisted: they change support content and always prompt. Tool names use a generic `mcp__intercom__` prefix; a workspace's actual names carry its server id, so adjust the allowlist if auto-approval does not take effect.
+Inbox calls go through the `support-inbox` dependency: its adapter pre-approves the read-only calls, and creating or updating an article always prompts.

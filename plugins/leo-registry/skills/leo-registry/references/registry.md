@@ -24,6 +24,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `developer-experience` | capability | `leo-dev-ex` | - | optional |
 | `docs-policy` | capability | `leo-librarian` | - | optional |
 | `engineer-roles` | knowledge | `leo-shared` | `leo-shared-engineer-roles` | optional |
+| `error-monitor` | capability | `leo-adapters` | - | optional |
 | `handoff` | knowledge | `leo-shared` | `leo-shared-handoff` | optional |
 | `interface-copy` | knowledge | `leo-product` | `leo-product-design-ui-copy-rules` | optional |
 | `issue-creation` | capability | `leo-product` | - | optional |
@@ -53,8 +54,10 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `serverless-hosting` | knowledge | `leo-product` | `leo-product-eng-serverless-backend` | optional |
 | `shipping` | capability | `leo-platform` | - | optional |
 | `spec-driven-coding` | knowledge | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
+| `support-inbox` | capability | `leo-adapters` | - | optional |
 | `team-messaging` | knowledge | `leo-shared` | `leo-shared-write-team-messages` | optional |
 | `test-strategy` | knowledge | `leo-qa` | `leo-qa-test-architecture-rules` | optional |
+| `tracker` | capability | `leo-adapters` | - | optional |
 | `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | capability | `leo-prod-ops` | - | optional |
 | `user-journey-check` | capability | `leo-qa` | - | optional |

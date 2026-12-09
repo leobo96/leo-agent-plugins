@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-router",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.",
   "author": {
     "name": "Leo"

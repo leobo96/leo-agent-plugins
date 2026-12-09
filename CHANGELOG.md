@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-adapters (ports and adapters for outside tools)
+New plugin `leo-adapters` (13 plugins): three vendor-neutral ports as capability aliases (`tracker`, `support-inbox`, `error-monitor`) and one adapter skill per product (Linear, Intercom, Sentry) holding the MCP tool names, connection steps, permissions and vendor mechanics. The router lost its 22 MCP tools; `create-tracker-issue`, `prd-to-tracker-work` and `write-support-articles` no longer carry `mcp__` `allowed-tools` and use the ports; their Linear and Intercom mechanics moved into the adapters. ActiveCampaign had no consumer and is dropped.
+
 ## Unreleased: registry split out of the router (11 plugins become 12)
 New plugin `leo-registry` holds the registry (`leo-registry` skill: alias table and modules map) and the repo vocabulary (`leo-registry-repo-concepts`); it depends on nothing. Every other plugin, the router included, has one required `registry` row pointing at it, so the router is a peer and not the root. `leo-router` keeps the agent, `leo-router-assign-issue` and `leo-router-manager-onboard`. Migration: install `leo-registry`; repos naming `leo-router-repo-concepts` or `leo-router-registry` need `leo-registry-repo-concepts` and `leo-registry`. Every plugin patch-bumped; the router minor.
 

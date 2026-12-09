@@ -61,4 +61,6 @@ done
 # no plugin outside the registry names another plugin or one of its skills, agents or commands
 # (exceptions: the leo-admin commands and the pairs in tests/registry-name-allowlist.txt)
 check "no plugin outside the registry names another plugin or skill" "$(python3 "$SRC/tests/registry-name-scan.py" "$SRC" | cut -f2,3 | tr '\n' ';')" ""
+# every adapter a port skill names exists in the adapters plugin
+check "every adapter named in a port skill exists" "$(grep -rhoE 'leo-adapters-[a-z-]+' "$SRC"/plugins/leo-adapters/skills/leo-adapters-tracker/SKILL.md "$SRC"/plugins/leo-adapters/skills/leo-adapters-support-inbox/SKILL.md "$SRC"/plugins/leo-adapters/skills/leo-adapters-error-monitor/SKILL.md | sort -u | while read -r n; do [[ -d "$SRC/plugins/leo-adapters/skills/$n" ]] || printf '%s ' "$n"; done)" ""
 ok

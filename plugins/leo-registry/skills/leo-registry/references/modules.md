@@ -2,6 +2,22 @@
 
 A module is a plugin. Each section lists what the module provides (its agents and skills) and which modules it depends on. How a plugin reaches a dependency is in its own `<plugin>-dependencies` skill, the single entry point; this file only describes the composition.
 
+## `leo-adapters`
+
+Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry) that binds a port to that product's MCP tools. MCP tool names live only here.
+
+| Kind | Provides | Use when |
+|---|---|---|
+| skill | `leo-adapters-dependencies` | when you meet "the `<alias>` dependency" in the leo-adapters plugin and need the module and skill or agent it stands for. |
+| skill | `leo-adapters-tracker` | when a skill needs the repo's issue tracker and must not name a vendor: the tracker port and its adapter choice. |
+| skill | `leo-adapters-support-inbox` | when a skill needs the repo's support inbox: the support-inbox port and its adapter choice. |
+| skill | `leo-adapters-error-monitor` | when a skill needs the repo's error-monitoring tool: the error-monitor port and its adapter choice. |
+| skill | `leo-adapters-linear` | when the repo's Tracker is Linear: connection, tool mapping, permissions and Linear mechanics. |
+| skill | `leo-adapters-intercom` | when the repo's Support inbox is Intercom: tool mapping, permissions and Intercom API notes. |
+| skill | `leo-adapters-sentry` | when the repo's Error monitoring is Sentry: tool mapping and permissions. |
+
+Depends on: `leo-registry`
+
 ## `leo-admin`
 
 Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.
