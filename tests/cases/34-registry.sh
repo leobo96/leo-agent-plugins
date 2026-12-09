@@ -1,0 +1,34 @@
+# sourced by tests/run.sh; uses its helpers and variables
+echo "== registry"
+REG="$SRC/plugins/leo-composition-root/skills/leo-composition-root/references/registry.md"
+# prints one problem per line; empty output means the registry is complete and consistent
+registry_problems() {
+python3 - "$SRC" <<'PY'
+import re,glob,os,sys
+src=sys.argv[1]; reg=src+'/plugins/leo-composition-root/skills/leo-composition-root/references/registry.md'
+if not os.path.isfile(reg): print("registry.md missing"); sys.exit()
+rows={}
+for l in open(reg):
+    m=re.match(r'\| `([^`]+)` \| (skill|agent) \| `(leo-[^`]+)` \| `([^`]+)` \| (required|optional) \|',l)
+    if m:
+        a,k,p,n,need=m.groups()
+        if a in rows: print("alias twice: "+a)
+        rows[a]=(k,p,n,need)
+for a,(k,p,n,need) in rows.items():
+    base=f'{src}/plugins/{p}'
+    ok=(os.path.isdir(f'{base}/skills/{n}') or os.path.isdir(f'{base}/commands/{n}')) if k=='skill' else os.path.isfile(f'{base}/agents/{n}.md')
+    if not ok: print(f"target missing: {a} -> {p}/{n}")
+for f in glob.glob(src+'/plugins/*/skills/*-dependencies/SKILL.md')+glob.glob(src+'/plugins/*/commands/*-dependencies/SKILL.md'):
+    for l in open(f):
+        m=re.match(r'\| `([^`]+)` \| `(leo-[^`]+)` \| (skill|agent) `([^`]+)` \| (required|optional) \|',l)
+        if not m: continue
+        a,p,k,n,need=m.groups()
+        if a not in rows: print("alias not in registry: "+a)
+        elif rows[a]!=(k,p,n,need): print(f"row differs from {os.path.basename(os.path.dirname(f))}: {a}")
+PY
+}
+PROBLEMS="$(registry_problems)"
+check "registry lists every alias used by a dependencies skill and every row matches" "$(printf '%s\n' "$PROBLEMS" | grep -E '^(alias not in registry|row differs|registry.md missing)' | tr '\n' ';')" ""
+check "every registry target exists" "$(printf '%s\n' "$PROBLEMS" | grep -E '^target missing' | tr '\n' ';')" ""
+check "no alias resolves to two targets" "$(printf '%s\n' "$PROBLEMS" | grep -E '^alias twice' | tr '\n' ';')" ""
+ok
