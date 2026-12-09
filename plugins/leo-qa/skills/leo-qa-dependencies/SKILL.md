@@ -15,17 +15,12 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `color-principles` | `leo-product` | skill `leo-product-design-color-rules` | optional |
 | `design-critique` | `leo-product` | skill `leo-product-design-reviewer-critique-review` | optional |
 | `frontend-quality` | `leo-product` | skill `leo-product-eng-frontend-craft-rules` | optional |
-| `general-coding` | `leo-product` | skill `leo-product-eng-coding-principles` | optional |
-| `interface-copy` | `leo-product` | skill `leo-product-design-ui-copy-rules` | optional |
 | `merge-decision` | `leo-platform` | skill `leo-platform-merge-gate` | optional |
 | `motion-principles` | `leo-product` | skill `leo-product-design-ui-motion-rules` | optional |
-| `product-manager` | `leo-product` | agent `leo-pm` | optional |
 | `prototyping` | `leo-product` | skill `leo-product-design-ui-prototype-design` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `secure-coding` | `leo-product` | skill `leo-product-eng-security-rules` | optional |
 | `security-assurance` | `leo-security` | agent `leo-security` | optional |
 | `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
-| `serverless-hosting` | `leo-product` | skill `leo-product-eng-serverless-backend` | optional |
 | `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 | `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
 | `type-principles` | `leo-product` | skill `leo-product-design-typography-rules` | optional |

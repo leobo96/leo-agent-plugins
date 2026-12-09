@@ -13,7 +13,7 @@ Repo values (spec root, context manifest, context command, timeouts module, crit
 Related rules, not restated here:
 - `leo-qa-test-architecture-rules`: E2E runs, plus the two context-run rules above it.
 - `leo-qa-test-architecture-rules`, "Writing a 10/10 UI test": the fixes a coder applies.
-- the `general-coding` dependency: "Finish the whole planned pass before validating it" and "Apply a decided organization end to end".
+- general coding: "Finish the whole planned pass before validating it" and "Apply a decided organization end to end".
 
 ## The rubric (0-2 each)
 - **C1 visible outcome:** asserts what the user sees. A URL scores 2 only when the destination is the claim. A request spy needs a visible outcome beside it.

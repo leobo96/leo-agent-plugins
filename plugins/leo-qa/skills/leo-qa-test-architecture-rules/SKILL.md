@@ -48,7 +48,7 @@ Read `references/e2e-runs.md` before working on this topic.
 Read `references/mocks-and-seams.md` before working on this topic.
 
 ## Don't test wiring
-- **Never unit-test wiring** (entry points, `main` exports, routers, the DI registry): the `serverless-hosting` dependency.
+- **Never unit-test wiring** (entry points, `main` exports, routers, the DI registry).
 
 ## Suite hygiene
 Read `references/suite-hygiene.md` before working on this topic.

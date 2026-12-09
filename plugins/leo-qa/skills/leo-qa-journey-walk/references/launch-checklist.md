@@ -19,7 +19,7 @@ Run before the promotion PR that first takes a journey feature to customers, and
 - A kill switch and a monitor exist for every automatic send.
 
 ## 4. Tracking, privacy and identity
-- Apply the `secure-coding` dependency (personal data, headers, integrations) and the `Tracking guidelines` key to the whole feature, not to one diff.
+- Check personal data, headers and integrations and the `Tracking guidelines` key to the whole feature, not to one diff.
 - Every event of the plan has a spec or a seen arrival on the non-production `Analytics projects` entry. Events with neither are listed by name as `NO AUTOMATED TEST`.
 - The funnel can be counted from entry to the business goal with one stable id.
 

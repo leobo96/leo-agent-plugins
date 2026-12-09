@@ -112,7 +112,7 @@ A dynamic import behind the gate keeps the package out of the production bundle;
 
 **Hunt for:** route directories with those names; pages imported by nothing and linked from nowhere; a `sitemap` that lists them.
 
-Hard Rule 9: finding them is the job; deleting them is not. the `prototyping` dependency directories are throwaway by design and the user usually wants them gone; `emil-build-a-tool` leaves tools in place on purpose. Gate them out of production and let the user decide:
+Hard Rule 9: finding them is the job; deleting them is not. prototype directories are throwaway by design and the user usually wants them gone; `emil-build-a-tool` leaves tools in place on purpose. Gate them out of production and let the user decide:
 
 ```ts
 // in the route
