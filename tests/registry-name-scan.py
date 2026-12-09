@@ -27,7 +27,7 @@ if os.path.isfile(af):
 for p in plugins:
     if p=='leo-composition-root' or (only and p not in only): continue
     for dp,dn,fs in os.walk(os.path.join(pdir,p)):
-        if re.search(r'(^|/)evals?(/|$)',os.path.relpath(dp,pdir)): continue
+        if re.search(r'(^|/)evals?(/|$)',os.path.relpath(dp,pdir)) or os.path.relpath(dp,pdir).startswith("leo-admin/commands"): continue
         if dp.endswith('-dependencies'): continue
         for f in fs:
             if not f.endswith(('.md','.sh','.py','.json','.tsv')): continue

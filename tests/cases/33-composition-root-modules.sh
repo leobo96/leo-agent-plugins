@@ -22,13 +22,6 @@ bad_target=$(for f in "$SRC"/plugins/*/skills/*-dependencies/SKILL.md "$SRC"/plu
   find "$SRC/plugins/$plugin" \( -path "*/skills/$name" -o -path "*/commands/$name" -o -path "*/agents/$name.md" \) -print -quit | grep -q . || printf '%s/%s ' "$plugin" "$name"
 done; done)
 check "every dependency a dependencies skill resolves to exists" "$bad_target" ""
-# layering: the base plugin depends on nothing
-check "leo-soft-skills depends only on leo-constitution and the registry" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$SRC/plugins/leo-soft-skills/skills/leo-soft-skills-dependencies/SKILL.md" | grep -vcE '`leo-(constitution|composition-root)`')" "0"
-# layering: base and leaf plugins never depend on the product/qa/platform cluster (known cycles live only there)
-for pl in leo-soft-skills leo-admin leo-guardians; do
-  f=$(find "$SRC/plugins/$pl" -name "$pl-dependencies" -type d | head -1)/SKILL.md
-  check "$pl depends at most on leo-constitution" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$f" | grep -vcE '`leo-(constitution|composition-root)`')" "0"
-done
 # no dependency cycles between modules
 cycles=$(python3 - "$SRC" <<'PY'
 import re,glob,sys
@@ -48,9 +41,4 @@ for n in g:
 PY
 )
 check "no dependency cycles between modules" "$cycles" ""
-# star layout: workers know only the constitution and soft-skills
-for pl in leo-product leo-platform leo-qa leo-security leo-dev-ex leo-prod-ops leo-librarian; do
-  f="$SRC/plugins/$pl/skills/$pl-dependencies/SKILL.md"
-  check "$pl depends only on constitution and soft-skills" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$f" | grep -vcE '`leo-(constitution|soft-skills|composition-root)`')" "0"
-done
 ok

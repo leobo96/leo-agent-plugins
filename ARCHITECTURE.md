@@ -157,8 +157,9 @@ How the modules compose lives in one place, the `leo-composition-root` plugin
 (`plugins/leo-composition-root/`): for every plugin, what it provides and which modules it
 depends on. It is installed with the others so skills and agents can read it at runtime, and
 this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that
-every plugin is described, every plugin has a dependencies skill, every alias a plugin uses is
-defined there and every alias resolves to a skill or agent that exists. Exact names stay where
+every plugin is described, every plugin has a dependencies skill that is the single `registry` row,
+every alias a plugin uses is defined in the registry table and every alias resolves to a skill or agent
+that exists (`tests/cases/34`), and no plugin outside the registry names another plugin. Exact names stay where
 the harness needs them: an agent's `skills:` preload, the aliases of `leo-admin`,
 hook scripts, templates and config values, and the tooling skills of `leo-dev-ex` that
 operate on plugins.
@@ -220,4 +221,4 @@ consumed by the doer. Report verdict to `leo-head-of-product` when review is com
 
 
 ### Dependency layers
-The module graph has no cycles (tested). `leo-constitution` depends on nothing; `leo-soft-skills`, `leo-admin`, `leo-guardians` and `leo-prod-ops` sit directly above it. From the top: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`; `leo-dev-ex` names platform, QA and product tooling; `leo-platform` gates on QA and security; `leo-qa` and `leo-security` check against `leo-product` rules; `leo-product` depends only on soft-skills. An edge never points back up: a lower plugin states the rule it needs in its own words instead.
+The module graph is a star: every plugin depends on `leo-composition-root` and on nothing else, and the registry depends on nothing (tested). Dependency is separate from control. Who directs whom is unchanged: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`, and `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills are ordinary plugins reached through registry aliases.

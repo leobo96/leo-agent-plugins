@@ -34,10 +34,10 @@ Which plugin provides each "installed ... skill" and agent named here is resolve
 1. Read the relevant code, docs and recent commits first; never ask what the project already answers.
 2. Ask the user one question at a time, multiple choice when possible, each with your own best guess attached, until purpose, constraints, success criteria and what is out of scope are clear. Say your confidence in the intent; "whatever you think" and "sounds good" are not a yes to a restated intent.
 3. Propose 2-3 approaches with trade-offs and a recommendation; the user picks.
-4. Present the leo-design in short sections, a yes on each. Apply YAGNI: cut anything not required.
-5. Write the agreed leo-design to `<Plans folder>/YYYY-MM-DD-<topic>-leo-design.md` and get the user's approval before planning. No code before it.
+4. Present the design in short sections, a yes on each. Apply YAGNI: cut anything not required.
+5. Write the agreed design to `<Plans folder>/YYYY-MM-DD-<topic>-design.md` and get the user's approval before planning. No code before it.
 
-## 2. Write the plan (after the leo-design is approved)
+## 2. Write the plan (after the design is approved)
 
 A task list a coder with no context can follow. Start with a Summary and a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
 

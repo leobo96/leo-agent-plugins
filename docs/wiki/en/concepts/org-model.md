@@ -26,7 +26,7 @@ The second tier is the tech lead, leo-ctpo, which sizes each change as tier S, M
 
 Three reviewers work as sidecars rather than as a step after the work: the design reviewer, the eng reviewer and PM review. They report verdicts to the hub, never to the role whose work they judged. leo-admin sits outside the tiers and holds the slash commands and preferences of one person.
 
-How does a worker use another role's rule without knowing that role? It names the rule in plain words, for example "the quality gate", and the exact skill arrives in the manager's brief. The tech lead translates each word into a skill with the `role-words.md` table. If the brief does not name it, the worker skips that step and says so in its report. A test stops any worker plugin from declaring a dependency on another worker.
+How does a worker use another role's rule without knowing that role? It names the rule in plain words, for example "the quality gate", and the exact skill arrives in the manager's brief. The tech lead translates each word into a skill with the `registry.md` table. If the brief does not name it, the worker skips that step and says so in its report. A test stops any worker plugin from declaring a dependency on another worker.
 
 There are no exceptions to the hub rule. Even the tech lead reaches a product role only through the hub. For a code change and its review, the tech lead dispatches the head of product acting as the engineer, then acting as the eng reviewer. The hub impersonates the role and loads that role's skills first.
 
@@ -40,7 +40,7 @@ There are no exceptions to the hub rule. Even the tech lead reaches a product ro
 5. QA signs off, and security too for auth, personal-data or dependency changes. Platform ships.
 
 ### When a skill names another role
-1. The tech lead must ship a PR. It looks up "quality gate" in `role-words.md` and finds QA's sign-off skill.
+1. The tech lead must ship a PR. It looks up "quality gate" in `registry.md` and finds QA's sign-off skill.
 2. It dispatches platform with the brief: "the quality gate is QA's sign-off skill".
 3. Platform's ship skill only says "check the quality gate verdict", reads the brief and finds the name.
 4. Platform reports back to the tech lead. Without the name in the brief, it skips the check and flags it.
@@ -56,6 +56,6 @@ The tech lead names exactly one role per issue, loads that role's skills, and ch
 - `plugins/leo-product/agents/leo-head-of-product.md`: the hub
 - `plugins/leo-product/agents/`: the five product roles
 - `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/references/role-assignment.md`: which skills each role loads
-- `plugins/leo-ctpo/skills/leo-ctpo-manager-playbook/references/role-words.md`: the role word to skill table
+- `plugins/leo-composition-root/skills/leo-composition-root/references/registry.md`: the role word to skill table
 - `plugins/leo-composition-root/`: the list of modules and each plugin's dependencies
 - `ARCHITECTURE.md`, "Org model" and "Dependency layers" sections, and the raw source `docs/raw_sources/communication.md`

@@ -20,7 +20,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 
 ## Prerequisites
 
-- Target plugin exists (e.g. `leo-product`, `leo-prod-ops`, `leo-dev-ex`, `leo-platform`)
+- Target plugin exists (for example the product hub, the maintainer, the developer experience agent or the platform operator)
 - The command folder exists under `plugins/leo-admin/commands/<name>/`
 - `scripts/leo-renames.tsv` is writable
 
@@ -107,16 +107,16 @@ Commit all changes together.
 | Command | Skill plugin | Alias command |
 |---|---|---|
 | the shipping | the platform operator | the shipping |
-| the urgent fix | `leo-prod-ops` | the urgent fix |
+| the urgent fix | the maintainer | the urgent fix |
 | the change propagation | the platform operator | the change propagation |
 | the branch retargeting | the platform operator | the branch retargeting |
 | the promotion | the platform operator | the promotion |
-| the issue creation | `leo-product` | the issue creation |
-| the backend scaffolding | `leo-product` | the backend scaffolding |
-| the component extraction | `leo-product` | the component extraction |
-| the dependency update review | `leo-prod-ops` | the dependency update review |
-| `leo-triage-sentry-prod` | `leo-prod-ops` | `leo-triage-sentry-prod` |
-| `leo-triage-sentry-nonprod` | `leo-prod-ops` | `leo-triage-sentry-nonprod` |
+| the issue creation | the product hub | the issue creation |
+| the backend scaffolding | the product hub | the backend scaffolding |
+| the component extraction | the product hub | the component extraction |
+| the dependency update review | the maintainer | the dependency update review |
+| `leo-triage-sentry-prod` | the maintainer | `leo-triage-sentry-prod` |
+| `leo-triage-sentry-nonprod` | the maintainer | `leo-triage-sentry-nonprod` |
 
 Skills that are agent-only (no command alias): the pre work checks, the pr readiness, the test strategy.
 

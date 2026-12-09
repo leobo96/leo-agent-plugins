@@ -5,7 +5,7 @@ description: Use when writing, reviewing or restructuring tests - vitest, Playwr
 
 # Testing conventions
 
-This skill is the only home of the test layer rules and of the e2e run policy; other files point here. Check commands and the forbidden-runs list: `leo-product-eng-coder-spec-driven`. Spec organization, locators, the 10/10 UI test rubric and the core, extra, other planning and scoring of e2e tests: `references/layers-and-e2e.md`. False greens, required-field e2e fallout, test invocation and harness traps: `references/test-traps.md`.
+This skill is the only home of the test layer rules and of the e2e run policy; other files point here. Check commands and the forbidden-runs list: the `spec-driven-coding` dependency. Spec organization, locators, the 10/10 UI test rubric and the core, extra, other planning and scoring of e2e tests: `references/layers-and-e2e.md`. False greens, required-field e2e fallout, test invocation and harness traps: `references/test-traps.md`.
 
 ## Layers
 - **Static first.** If a type or a lint rule (tsc, Biome, a Grit plugin) can express the constraint, encode it there and write no test for it.

@@ -44,4 +44,7 @@ for pdir in "$SRC"/plugins/leo-*; do
     check "$pl has the registry row" "$(grep -c '^| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |' "$dep")" "1"
   fi
 done
+# no plugin outside the registry names another plugin or one of its skills, agents or commands
+# (exceptions: the leo-admin commands and the pairs in tests/registry-name-allowlist.txt)
+check "no plugin outside the registry names another plugin or skill" "$(python3 "$SRC/tests/registry-name-scan.py" "$SRC" | cut -f2,3 | tr '\n' ';')" ""
 ok

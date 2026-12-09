@@ -23,7 +23,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 ## Output and documents
 - **Chat replies:** the output shape is one file, `references/reader-friendly-output.md` (result first, themed headings, short, closing ask-user).
 - **Specs and plans have two parts**: Part 1 for the engineer (new files, changed files with risk, what to watch, under a screen, never a feature pitch), Part 2 for agents (reasoning, evidence, rejected options). Write Part 2 first, distil Part 1; plans open with a Summary first.
-- **On a one-to-three-word leo-design correction** ("keep label", "progress"), state in one line which side is the source of truth (canvas or component) and the literal reading, then make the minimal edit.
+- **On a one-to-three-word design correction** ("keep label", "progress"), state in one line which side is the source of truth (canvas or component) and the literal reading, then make the minimal edit.
 
 ## Other skills
 - **Dispatching 2+ agents in parallel, a multi-module audit, or a migration fan-out:** read `references/subagents.md` § Parallel dispatch.

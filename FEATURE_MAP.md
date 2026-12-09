@@ -125,9 +125,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Composition root and personal preferences
 
-- **What:** how the plugins compose: a module is a plugin that refers only to itself; its `<plugin>-dependencies` skill is the single entry point that defines each dependency alias, and the composition root describes what each plugin provides and depends on; and the owner's personal working preferences.
+- **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the composition root, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
 - **Backend:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `plugins/leo-admin/skills/leo-admin-preferences/SKILL.md`.
-- **Terms:** module: a plugin; dependency alias: a local name for something in another module, defined only in the plugin's dependencies skill; composition root: what each module provides and depends on; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
+- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the registry table (`references/registry.md`); composition root: what each module provides and depends on; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
 - **Entry points:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `ARCHITECTURE.md` (Composition root).
 - **Verified:** not yet verified
 

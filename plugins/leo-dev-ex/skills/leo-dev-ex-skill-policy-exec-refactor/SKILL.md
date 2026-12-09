@@ -12,7 +12,7 @@ This skill documents how to refactor any `SKILL.md` so that **policy** (what mus
 |---|---|---|---|
 | Policy | `SKILL.md` | When to use the skill, rules, consent boundary, output contract, guard rails | "Fix only new failures", "Never `--no-verify`" |
 | Mechanism | `references/*.md` | Commands, flags, query payloads, step-by-step procedures | `gh pr view ... --json ...`, `git rev-list --count HEAD..origin/<base>` |
-| Mechanism | `scripts/*.py` | Executable code with exit codes and structured output | `bin/leo-ci-failures.py` → `skills/leo-qa-ci-failure-fixer/scripts/leo-ci-failures.py` |
+| Mechanism | `scripts/*.py` | Executable code with exit codes and structured output | `bin/leo-ci-failures.py` → `skills/<skill>/scripts/leo-ci-failures.py` |
 
 **The rule of thumb:** if you can write it as a rule, it belongs in `SKILL.md`. If it is a command, a flag, a query or an id, it belongs in `references/` or `scripts/`.
 

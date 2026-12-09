@@ -48,14 +48,14 @@ sequenceDiagram
     participant M as Manager (leo-ctpo)
     participant P as leo-platform
     participant Q as leo-qa
-    M->>M: look up "quality gate" in role-words.md
+    M->>M: look up "quality gate" in registry.md
     M->>P: Brief: ship PR 42. The quality gate is leo-qa-sign-off.
     P->>P: its ship skill says "check the quality gate verdict"
     P->>P: reads the brief, finds leo-qa-sign-off
     P-->>M: report: PR carries PASS, merged
 ```
 
-The lookup table is `plugins/leo-ctpo/skills/leo-ctpo-manager-playbook/references/role-words.md`.
+The lookup table is `plugins/leo-composition-root/skills/leo-composition-root/references/registry.md`.
 
 If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-constitution-agent-behavior-rules/references/subagents.md`.
 
@@ -109,6 +109,6 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 
 1. Create the plugin. Its dependencies skill lists at most `leo-constitution` and `leo-soft-skills`.
 2. In its skills, name other roles by plain words only.
-3. In `leo-ctpo`, add the worker to its `leo-ctpo-dependencies` table and add each new role word to `role-words.md`.
+3. In `leo-ctpo`, add the worker to its `leo-ctpo-dependencies` table and add each new role word to `registry.md`.
 4. Add the worker to `leo-composition-root`.
 5. Run `bash tests/run.sh`. The layering test fails if the worker names another worker.
