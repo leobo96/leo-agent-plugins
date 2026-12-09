@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-platform",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration \u2014 platform/release manager for prod deployments.",
   "author": {
     "name": "Leo"

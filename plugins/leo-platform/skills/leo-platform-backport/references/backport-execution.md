@@ -16,7 +16,7 @@ git rev-list --count origin/<integ>..origin/<base>
 git rev-list --count origin/<base>..origin/<integ>
 git log --oneline --no-decorate origin/<integ>..origin/<base>
 ```
-When `<base>` is 0 ahead, stop: nothing to back-port.
+When `<base>` is 0 ahead, stop: nothing to back-port. Never substitute the `Release branch` for `<base>`, and never merge it into `<integ>`: with the base in between, `<integ>` receives the base only.
 
 ## Step 3 — Sync `<integ>` in a temporary detached worktree
 ```bash

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: master is never back-ported to dev when staging sits between
+`leo-platform` 0.4.1: `leo-platform-backport` always merges the `Base branch` (staging) into the integration branch, never the `Release branch` (master); a request to back-port the release branch stops. Changed: `leo-platform-backport/SKILL.md` and `references/backport-execution.md`.
+
 ## Unreleased: leo-constitution depends on no other module
 Batch 1 of removing dependencies. `leo-constitution` (0.3.1) no longer names or depends on any other plugin: pointers were deleted, the few rules it leaned on were stated in its own words (a plan opens with a Summary, a subagent brief forbids stash and checkout), the concept table lost its "Used by" column (consumers cite the key, not the other way round) and its parsers (setup, session warning, tests) accept the three-column table. Test case 33 asserts the layering.
 

@@ -68,7 +68,7 @@
       "name": "leo-platform",
       "source": "./plugins/leo-platform",
       "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
-      "version": "0.4.0"
+      "version": "0.4.1"
     },
     {
       "name": "leo-dev-ex",
