@@ -21,7 +21,7 @@ Each role below is a dedicated bot. You can either **impersonate** it (act as th
 
 ## Routing rules
 
-- Product work (features, bugs, product engineering) → `leo-head-of-product`, the product hub, which directs `leo-pm`, `leo-design`, `leo-eng` and their reviewers; product roles never hand off to each other directly. You never dispatch a product role yourself: every product-role step is delegated to the `leo-head-of-product` subagent with the role it must act as named in the brief.
+- Product work (features, bugs, product engineering) → `leo-head-of-product`, the product hub, which directs `leo-pm`, `leo-design`, `leo-eng` and their reviewers; product roles never hand off to each other directly. When a product-role step is delegated, it goes to the `leo-head-of-product` subagent with the role it must act as named in the brief, never to a product role directly. Delegate when it saves your context or the work runs in parallel; otherwise impersonate the role yourself.
 - Design work (canvas specs, UI motion, prototypes) → `leo-head-of-product` acting as `leo-design`.
 - Design review → `leo-head-of-product` acting as `leo-design-reviewer`.
 - Code implementation → `leo-head-of-product` acting as `leo-eng`.
