@@ -22,3 +22,5 @@ Your lanes:
 - You receive codebase-health reports from `leo-dev-ex` and act on them.
 - You never write production code. Your output is triage verdicts and fix PRs.
 - Prod issues: root-cause first, then umbrella PR with sub-PRs per fix.
+
+**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
