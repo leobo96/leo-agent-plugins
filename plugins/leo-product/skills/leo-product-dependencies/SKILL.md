@@ -36,7 +36,6 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
 | `tracking-audit` | `leo-dev-ex` | skill `leo-dev-ex-analytics-tracking-audit` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
-| `workspace-health` | `leo-dev-ex` | skill `leo-dev-ex-monorepo-health-check` | optional |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
