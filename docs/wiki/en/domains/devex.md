@@ -29,7 +29,7 @@ Two agents do the work. The DevEx agent edits; the DevEx reviewer only reads, se
 ## Flows
 
 ### A review comment becomes a rule
-1. The leo-add-rule skill picks the target skill and section, and shows a dry run.
+1. The leo-dev-ex-add-rule skill picks the target skill and section, and shows a dry run.
 2. It edits the plugin source and the repo's copy, and never commits.
 3. If a machine can check the rule, the enforcement skill proposes a lint rule ([Lint and enforcement](../infrastructure/lint-and-enforcement.md)).
 

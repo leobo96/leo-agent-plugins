@@ -10,7 +10,7 @@ The plugins are text, so most bugs are text bugs: a description that never trigg
 
 `bash tests/run.sh` runs one file per section from `tests/cases/`, with shared helpers in `tests/lib.sh`. It must pass before a push. Pass a Biome binary as the first argument to run the Grit checks too.
 
-The cases cover the skill frontmatter, renames being fully applied, the marketplace and both manifests staying in step, every skill being listed in the skills index, one home per core rule, size budgets, references that resolve, generic skills that name no product, vocabulary keys with concept rows, capability wording instead of Claude tool and model names, and the guard contract. One case runs every skill's eval.
+The cases cover the skill frontmatter, renames being fully applied, the marketplace and both manifests staying in step, every skill being listed in the skills index, one home per core rule, size budgets, references that resolve, generic skills that name no product, vocabulary keys with concept rows, capability wording instead of Claude tool and model names, and the guard contract. One case checks composition: every plugin has its own dependencies skill, every alias used is defined there, the base plugins depend at most on the constitution, the workers only on the constitution and soft skills, and there are no cycles between modules. One case runs every skill's eval.
 
 Every skill has its own eval script in its `eval/` folder. It checks frontmatter, references and script syntax, plus a behavior smoke test when the skill has scripts. Every plugin also has trigger evals for `claude plugin eval`: a prompt under `evals/<skill>-fires/` that must load the skill, and one under `evals/<skill>-skips/` that must not.
 
