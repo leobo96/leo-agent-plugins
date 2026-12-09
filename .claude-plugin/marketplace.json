@@ -23,10 +23,10 @@
       "version": "0.4.1"
     },
     {
-      "name": "leo-admin-commands",
-      "source": "./plugins/leo-admin-commands",
-      "description": "User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.",
-      "version": "0.3.0"
+      "name": "leo-admin",
+      "source": "./plugins/leo-admin",
+      "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
+      "version": "0.4.0"
     },
     {
       "name": "leo-soft-skills",
@@ -80,12 +80,6 @@
       "name": "leo-composition-root",
       "source": "./plugins/leo-composition-root",
       "description": "Composition root: describes how the modules (plugins) compose: what each provides and which modules it depends on.",
-      "version": "0.3.0"
-    },
-    {
-      "name": "leo-personal",
-      "source": "./plugins/leo-personal",
-      "description": "Personal preference skills for the plugin owner: how the user wants agents to behave, such as skipping confirmations the harness would auto-approve in bypass mode.",
       "version": "0.3.0"
     }
   ]

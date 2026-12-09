@@ -1,6 +1,6 @@
 # Layout and layers
 
-**Layout:** `.claude-plugin/marketplace.json` (the `leo-agent-plugins` marketplace), `plugins/<name>/` (fourteen plugins), `scripts/setup/` (settings installer and prerequisite tooling), `tests/`, `docs/`. Every path in the tables below is relative to the repo root unless it starts with `plugins/`, `scripts/`, `tests/` or `docs/`.
+**Layout:** `.claude-plugin/marketplace.json` (the `leo-agent-plugins` marketplace), `plugins/<name>/` (thirteen plugins), `scripts/setup/` (settings installer and prerequisite tooling), `tests/`, `docs/`. Every path in the tables below is relative to the repo root unless it starts with `plugins/`, `scripts/`, `tests/` or `docs/`.
 
 **Plugins in one marketplace (`leo-agent-plugins`):** fourteen, listed with their contents in `FEATURE_MAP.md`; the hooks and Biome guard rules below are all in `leo-guardians` (`plugins/leo-guardians/`). Plannix values live in the plannix repo (`.claude/skills/leo-working-with-plannix/`), not in a plugin here. A test fails if a plugin ever mentions Plannix.
 
@@ -15,7 +15,7 @@
 | Lint | Biome GritQL plugins with bad/good fixtures | `plugins/leo-guardians/biome-plugins/` |
 | Prerequisites | Utils, guard tests, test doubles and configs the rules assume exist | `scripts/setup/prereqs/` |
 | Agents | `leo-pm`, `leo-design`, `leo-design-reviewer`, `leo-eng`, `leo-eng-reviewer` (read-only convention audit), `leo-head-of-product`, `leo-ctpo`, `leo-platform` (release manager), `leo-product-maintain`, `leo-dev-ex`, `leo-dev-ex-reviewer` (read-only leftovers and scope check after a bulk rewrite); each preloads the matching `leo-*` skills (verified: plugin subagents preload the plugin's own skills by short or namespaced name) | `plugins/<name>/agents/` |
-| Commands | A command is a thin alias of a skill: `plugins/leo-admin-commands/commands/<name>/SKILL.md` sets `disable-model-invocation: true`, points at the skill that holds the rules, and keeps its own `eval/`. There are 16 commands (plus the `leo-admin-commands-dependencies` stub), for example `leo-ship` (`leo-platform-ship`), `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-retarget-branch`, `leo-find-enforcement-opportunities` and `leo-triage-sentry-prod`. Skill evals are `<skill>/eval/*-eval.sh`, run by `tests/cases/27` | `plugins/leo-admin-commands/commands/` |
+| Commands | A command is a thin alias of a skill: `plugins/leo-admin/commands/<name>/SKILL.md` sets `disable-model-invocation: true`, points at the skill that holds the rules, and keeps its own `eval/`. There are 16 commands (plus the `leo-admin-dependencies` stub), for example `leo-ship` (`leo-platform-ship`), `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-retarget-branch`, `leo-find-enforcement-opportunities` and `leo-triage-sentry-prod`. Skill evals are `<skill>/eval/*-eval.sh`, run by `tests/cases/27` | `plugins/leo-admin/commands/` |
 | Regression suite | Frontmatter, manifest, hook checks, scan + gate, leo-dev-ex-add-rule, Grit | `tests/run.sh [biome-binary]` (helpers in `tests/lib.sh`, one file per section in `tests/cases/`) |
 
 **Repo-neutral hooks.** Branch names, tracker keys, hosts and languages come from the vocabulary keys below or from env (`LEO_PROD_HOST_PATTERN`); a repo that sets none gets the static fallbacks (long-lived branches `main|master|staging|dev|develop`) or an inert hook.

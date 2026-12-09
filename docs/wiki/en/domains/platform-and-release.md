@@ -50,5 +50,5 @@ Product ops owns hotfixes ([Product ops](product-ops.md)); each one ends with a 
 *Verify against the live tree; this may be stale.*
 
 - `plugins/leo-platform/agents/leo-platform.md` and `plugins/leo-platform/skills/`: the agent and its skills
-- `plugins/leo-admin-commands/commands/`: the ship, promote, backport and retarget slash commands
+- `plugins/leo-admin/commands/`: the ship, promote, backport and retarget slash commands
 - `plugins/leo-guardians/hooks/guards/leo-guard-force-push.sh` and `leo-merge-ci-gate.sh`: the hook backstops

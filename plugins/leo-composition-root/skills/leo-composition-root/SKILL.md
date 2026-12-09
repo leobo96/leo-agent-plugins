@@ -18,4 +18,4 @@ This skill is the map of the whole: `references/modules.md` describes what every
 - **Refer to yourself only.** Outside its dependencies skill, a plugin's text names no other plugin, skill or agent; it uses aliases.
 - **One entry point.** A dependency is declared in the dependencies skill or not at all; a new alias is added there first.
 - **Hierarchy stays in the architecture doc.** Who directs whom (the tech lead's direct reports, the product hub's roles) is in `ARCHITECTURE.md`; this skill only describes composition.
-- **Exact names stay where the harness needs them:** an agent's `skills:` preload, the aliases of `leo-admin-commands`, hook scripts, templates and config values.
+- **Exact names stay where the harness needs them:** an agent's `skills:` preload, the aliases of `leo-admin`, hook scripts, templates and config values.

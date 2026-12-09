@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-admin-commands and leo-personal merge into leo-admin
+One `leo-admin` plugin (0.4.0) holds the user-invoked commands (`commands/`) and the owner's preferences skill (`skills/leo-admin-preferences`, was `leo-personal-preferences`). The two old plugins are gone; reinstall `leo-admin`. It has one dependencies skill, `leo-admin-dependencies` (optional `agent-conduct`, required `repo-vocabulary`). The Hermes manifest lists `commands` only, because it takes one skills path.
+
 ## Unreleased: eval cases grouped by skill
 Behavior cases moved from `plugins/<plugin>/evals/<skill>-<kind>/` to `plugins/<plugin>/evals/<skill>/<kind>/` (`fires`, `skips`, `quality`), so each skill's cases sit in one folder. `claude plugin eval` reads a single `evals/` per plugin (no per-skill roots, no `..` in `--eval-dir`), so the folders stay under the plugin's `evals/`. `scripts/evals/generate-cases.py` and `CONTRIBUTING.md` follow the new layout.
 

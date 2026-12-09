@@ -58,15 +58,14 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-prod-ops-triage-dependabot` | leo-prod-ops | Product Ops |
 | `leo-prod-ops-write-support-articles` | leo-prod-ops | Product Ops |
 | `leo-platform-ship` | leo-platform | platform |
-| `leo-personal-preferences` | leo-personal | Personal |
-| `leo-admin-commands-dependencies` | leo-admin-commands | Dependencies |
+| `leo-admin-preferences` | leo-admin | Personal |
+| `leo-admin-dependencies` | leo-admin | Dependencies |
 | `leo-composition-root-dependencies` | leo-composition-root | Dependencies |
 | `leo-constitution-dependencies` | leo-constitution | Dependencies |
 | `leo-ctpo-dependencies` | leo-ctpo | Dependencies |
 | `leo-dev-ex-dependencies` | leo-dev-ex | Dependencies |
 | `leo-guardians-dependencies` | leo-guardians | Dependencies |
 | `leo-librarian-dependencies` | leo-librarian | Dependencies |
-| `leo-personal-dependencies` | leo-personal | Dependencies |
 | `leo-platform-dependencies` | leo-platform | Dependencies |
 | `leo-prod-ops-dependencies` | leo-prod-ops | Dependencies |
 | `leo-product-dependencies` | leo-product | Dependencies |
@@ -85,7 +84,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-dev-ex-add-rule` | leo-dev-ex | DevEx |
 | `leo-dev-ex-cut-text` | leo-dev-ex | DevEx |
 | `leo-dev-ex-add-skill-to-organization` | leo-dev-ex | DevEx |
-| `leo-add-skill-to-organization` (alias command) | leo-admin-commands | DevEx |
+| `leo-add-skill-to-organization` (alias command) | leo-admin | DevEx |
 | `leo-dev-ex-find-enforcement-opportunities` | leo-dev-ex | DevEx |
 | `leo-dev-ex-fold-corpus-rules` | leo-dev-ex | DevEx |
 | `leo-dev-ex-monorepo-health-check` | leo-dev-ex | DevEx |
@@ -105,7 +104,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-ctpo-assign-issue` | leo-ctpo | Tech Lead / EM |
 | `leo-librarian-docs-governance` | leo-librarian | Librarian (docs governance) |
 
-Every command in `plugins/leo-admin-commands/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-prod-ops-nonprod-error-triage` and `leo-prod-ops-prod-error-triage`, and `leo-add-skill-to-organization` aliases `leo-dev-ex-add-skill-to-organization`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`.
+Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-prod-ops-nonprod-error-triage` and `leo-prod-ops-prod-error-triage`, and `leo-add-skill-to-organization` aliases `leo-dev-ex-add-skill-to-organization`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`.
 
 ## Skill notes
 

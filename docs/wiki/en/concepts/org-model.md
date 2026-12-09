@@ -20,11 +20,11 @@ flowchart TD
   const -.-> pillars
 ```
 
-The org has three tiers. The base tier is shared by everyone: leo-constitution carries the always-on rules and the repo vocabulary and depends on nothing, leo-soft-skills holds helpers every role uses, leo-guardians carries the hooks and lint rules, leo-personal holds one person's preferences, and leo-composition-root lists which plugin provides what. Nothing depends on guardians or personal.
+The org has three tiers. The base tier is shared by everyone: leo-constitution carries the always-on rules and the repo vocabulary and depends on nothing, leo-soft-skills holds helpers every role uses, leo-guardians carries the hooks and lint rules, and leo-composition-root lists which plugin provides what. Nothing depends on guardians or personal.
 
 The second tier is the tech lead, leo-ctpo, which sizes each change as tier S, M or L and routes it. The third tier is the product hub plus the independent workers: QA, security, platform, product ops, DevEx and the librarian. QA and security stay outside the product team, so the team that builds a change never signs it off.
 
-Three reviewers work as sidecars rather than as a step after the work: the design reviewer, the eng reviewer and PM review. They report verdicts to the hub, never to the role whose work they judged. leo-admin-commands sits outside the tiers and holds slash commands only a person runs.
+Three reviewers work as sidecars rather than as a step after the work: the design reviewer, the eng reviewer and PM review. They report verdicts to the hub, never to the role whose work they judged. leo-admin sits outside the tiers and holds the slash commands and preferences of one person.
 
 How does a worker use another role's rule without knowing that role? It names the rule in plain words, for example "the quality gate", and the exact skill arrives in the manager's brief. The tech lead translates each word into a skill with the `role-words.md` table. If the brief does not name it, the worker skips that step and says so in its report. A test stops any worker plugin from declaring a dependency on another worker.
 

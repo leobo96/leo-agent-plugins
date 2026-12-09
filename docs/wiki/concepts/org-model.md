@@ -20,11 +20,11 @@ flowchart TD
   const -.-> pillars
 ```
 
-L’organizzazione ha tre livelli. Il livello base è condiviso da tutti: leo-constitution contiene le regole sempre attive e il vocabolario del repo e non dipende da nessuno, leo-soft-skills contiene gli strumenti usati da ogni ruolo, leo-guardians contiene gli hook e le regole lint, leo-personal le preferenze di una persona e leo-composition-root l’elenco di quale plugin offre cosa. Niente dipende da guardians e personal.
+L’organizzazione ha tre livelli. Il livello base è condiviso da tutti: leo-constitution contiene le regole sempre attive e il vocabolario del repo e non dipende da nessuno, leo-soft-skills contiene gli strumenti usati da ogni ruolo, leo-guardians contiene gli hook e le regole lint e leo-composition-root l’elenco di quale plugin offre cosa. Niente dipende da guardians e personal.
 
 Il secondo livello è il tech lead, leo-ctpo, che dimensiona ogni modifica come tier S, M o L e la smista. Il terzo livello è l’hub di prodotto più i collaboratori indipendenti: QA, sicurezza, piattaforma, product ops, DevEx e librarian. QA e sicurezza restano fuori dal team di prodotto, così il team che costruisce una modifica non la approva mai.
 
-Tre revisori lavorano in parallelo, non come un passaggio dopo il lavoro: il revisore design, il revisore eng e la revisione PM. Riportano i verdetti all’hub, mai al ruolo di cui hanno giudicato il lavoro. Fuori dai livelli sta leo-admin-commands, che contiene comandi slash eseguiti solo da una persona.
+Tre revisori lavorano in parallelo, non come un passaggio dopo il lavoro: il revisore design, il revisore eng e la revisione PM. Riportano i verdetti all’hub, mai al ruolo di cui hanno giudicato il lavoro. Fuori dai livelli sta leo-admin, che contiene i comandi slash e le preferenze di una sola persona.
 
 Come fa un collaboratore a usare la regola di un altro ruolo senza conoscerlo? La nomina a parole, per esempio “il quality gate”, e la skill esatta arriva nell’istruzione del manager. Il tech lead traduce ogni parola in una skill con la tabella `role-words.md`. Se l’istruzione non la nomina, il collaboratore salta quel passaggio e lo dice nel report. Un test impedisce che un plugin collaboratore dichiari una dipendenza da un altro collaboratore.
 

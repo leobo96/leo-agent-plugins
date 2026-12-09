@@ -34,4 +34,4 @@ If it cannot wait for the next promotion, it goes out as a hotfix into the base 
 *Verify against the live tree; this may be stale.*
 
 - `plugins/leo-prod-ops/agents/leo-product-maintain.md` and `plugins/leo-prod-ops/skills/`: the agent and its skills
-- `plugins/leo-admin-commands/commands/`: the hotfix, triage and Dependabot slash commands
+- `plugins/leo-admin/commands/`: the hotfix, triage and Dependabot slash commands
