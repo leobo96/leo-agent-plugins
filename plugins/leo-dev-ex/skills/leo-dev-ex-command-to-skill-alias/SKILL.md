@@ -106,19 +106,19 @@ Commit all changes together.
 
 | Command | Skill plugin | Alias command |
 |---|---|---|
-| `leo-platform-ship` | `leo-platform` | `leo-platform-ship` |
-| `leo-prodops-hotfix` | `leo-prodops` | `leo-prodops-hotfix` |
-| `leo-platform-backport` | `leo-platform` | `leo-platform-backport` |
-| `leo-platform-retarget-branch` | `leo-platform` | `leo-platform-retarget-branch` |
-| `leo-platform-promote` | `leo-platform` | `leo-platform-promote` |
-| `leo-product-pm-create-tracker-issue` | `leo-product` | `leo-product-pm-create-tracker-issue` |
-| `leo-product-eng-scaffold-backend-module` | `leo-product` | `leo-product-eng-scaffold-backend-module` |
-| `leo-product-eng-extract-components` | `leo-product` | `leo-product-eng-extract-components` |
-| `leo-prodops-triage-dependabot` | `leo-prodops` | `leo-prodops-triage-dependabot` |
+| the ship skill | the platform manager | the ship skill |
+| the hotfix skill | `leo-prodops` | the hotfix skill |
+| the back-port skill | the platform manager | the back-port skill |
+| the branch-retargeting skill | the platform manager | the branch-retargeting skill |
+| the promotion skill | the platform manager | the promotion skill |
+| the create-tracker-issue skill | `leo-product` | the create-tracker-issue skill |
+| the backend-module scaffold skill | `leo-product` | the backend-module scaffold skill |
+| the extract-components skill | `leo-product` | the extract-components skill |
+| the Dependabot triage skill | `leo-prodops` | the Dependabot triage skill |
 | `leo-triage-sentry-prod` | `leo-prodops` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-prodops` | `leo-triage-sentry-nonprod` |
 
-Skills that are agent-only (no command alias): `leo-platform-preflight-checks`, `leo-platform-pr-hygiene-gate`, `leo-qa-test-architecture-rules`.
+Skills that are agent-only (no command alias): the preflight-checks skill, the PR hygiene gate skill, the test-architecture skill.
 
 ## Commands that stay as commands (no skill)
 

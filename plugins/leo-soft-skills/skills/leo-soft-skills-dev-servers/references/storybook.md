@@ -1,6 +1,6 @@
 # Storybook for the current worktree
 
-Keys: `Storybook directory` (where it runs), `Storybook start command` (with `<port>` and `<globs>` placeholders), `Base branch`. One undefined: `leo-constitution-repo-concepts`.
+Keys: `Storybook directory` (where it runs), `Storybook start command` (with `<port>` and `<globs>` placeholders), `Base branch`. One undefined: the repo-concepts skill.
 
 Run from the worktree the session works in: `W=$(git rev-parse --show-toplevel)`; absolute paths everywhere. Scope: the argument if given (a folder, a file or a component name), otherwise the `*.stories.tsx` files changed against `origin/<Base branch>`, tracked and untracked.
 

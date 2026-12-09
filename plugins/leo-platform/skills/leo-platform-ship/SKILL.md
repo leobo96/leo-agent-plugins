@@ -5,7 +5,7 @@ description: Use when asked to ship or merge and clean up a PR - opens the PR if
 
 # Ship a PR
 
-Ship a **feature** PR end to end. `$ARGUMENTS` is the PR number (or nothing: infer it from the current branch, opening the PR first when the branch has none). Roles come from the repo's vocabulary (`leo-constitution-repo-concepts`): `<base>` is `Base branch`, `<integ>` is `Integration branch` (optional), `<release>` is `Release branch` (optional), plus `Tracker`, `Status after base merge`, `Typecheck command`, `Related-test command`. A missing role means skip the step that needs it and say so.
+Ship a **feature** PR end to end. `$ARGUMENTS` is the PR number (or nothing: infer it from the current branch, opening the PR first when the branch has none). Roles come from the repo's vocabulary (the repo-concepts skill): `<base>` is `Base branch`, `<integ>` is `Integration branch` (optional), `<release>` is `Release branch` (optional), plus `Tracker`, `Status after base merge`, `Typecheck command`, `Related-test command`. A missing role means skip the step that needs it and say so.
 
 Invoking this skill **is** the merge consent. It is equally the consent to commit, push and open the PR when none exists (step 2), to take a draft PR out of draft, to run the `<base>` to `<integ>` back-port when the base owes one (step 7), to open the promotion PR as a draft when none is open (step 7b, never ready or merge it), to rebase and lease-push an umbrella's other stacked sub-PRs after a sub-PR squash (step 6b), and to create or update the PR's tracker issue and move it to `Status after base merge` (step 8). Creating a tracker project or attaching to an existing one is NOT covered: step 8 asks. Everything else stops and reports.
 
@@ -15,7 +15,7 @@ Invoking this skill **is** the merge consent. It is equally the consent to commi
 - **Umbrella sub-PRs ship into the umbrella.** A base that is none of those branches but is itself the head of an open PR into `<base>` is an umbrella branch: squash the sub-PR into it, never retarget it. Skip the back-port and promotion steps (the umbrella owes them on landing); step 8 documents the sub-PR but leaves its status alone. Never delete the umbrella branch or its worktree in step 6. After the merge, tick the sub-PR in the umbrella PR body and rebase the umbrella's other stacked sub-PRs (step 6b). Shipping the umbrella itself is a normal `<base>` ship.
 - **PRs open as drafts** unless told otherwise. Absolute paths everywhere; the shell's cwd reverts between calls.
 - **Never a bare force-push.** The only history rewrites are step 4's rebase and step 6b's sub-PR rebases, each pushed with `--force-with-lease=<branch>:<expected-sha>`. Branch and stash rules: `leo-platform-git-flow-release`, Git safety.
-- **Error-monitoring issues the shipped work fixes:** with a `Release branch`, leave them open and linked: `leo-platform-promote` resolves them once the release deploy is green. Without one, resolve them yourself now (resolved in next release, reason = PR and tracker ID) when `Error monitoring` is set (`leo-prodops-prod-error-triage`); the ship is the consent.
+- **Error-monitoring issues the shipped work fixes:** with a `Release branch`, leave them open and linked: `leo-platform-promote` resolves them once the release deploy is green. Without one, resolve them yourself now (resolved in next release, reason = PR and tracker ID) when `Error monitoring` is set (the prod error-triage skill); the ship is the consent.
 
 ## Steps
 - **1. Sweep every worktree** — see `references/ship-execution.md`.

@@ -16,7 +16,7 @@ Command mechanics behind the `leo-platform-pr-hygiene-gate` policy. `SKILL.md` c
 Read `references/pr-body.md` and run the checks there, adding one row per check to the table. With `$ARGUMENTS` and nothing else asked, run only those checks.
 
 ## Reviewer
-Then dispatch one `leo-eng-reviewer` (strong model, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
+Then dispatch one engineering reviewer (strong model, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
 
 ## Output
 Table: step | pass/fail | first failing line (`error TS…`, `Failed:`, `ELIFECYCLE`). If something could not run, say why and what stays unverified. End with the single first fix.

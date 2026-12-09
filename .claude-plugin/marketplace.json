@@ -14,13 +14,13 @@
       "name": "leo-constitution",
       "source": "./plugins/leo-constitution",
       "description": "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "name": "leo-librarian",
       "source": "./plugins/leo-librarian",
       "description": "Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
-      "version": "0.2.4"
+      "version": "0.2.5"
     },
     {
       "name": "leo-admin-commands",
@@ -32,55 +32,61 @@
       "name": "leo-soft-skills",
       "source": "./plugins/leo-soft-skills",
       "description": "Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.",
-      "version": "0.3.2"
+      "version": "0.3.3"
     },
     {
       "name": "leo-ctpo",
       "source": "./plugins/leo-ctpo",
       "description": "Tech Lead / EM skills: size changes (tier S/M/L), route and brief work, coordinate code review; spec-driven development lifecycle; policy/exec refactoring.",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "name": "leo-product",
       "source": "./plugins/leo-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.",
-      "version": "0.3.4"
+      "version": "0.3.5"
     },
     {
       "name": "leo-prodops",
       "source": "./plugins/leo-prodops",
       "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "leo-qa",
       "source": "./plugins/leo-qa",
       "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     },
     {
       "name": "leo-security",
       "source": "./plugins/leo-security",
       "description": "Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "name": "leo-platform",
       "source": "./plugins/leo-platform",
       "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "name": "leo-dev-ex",
       "source": "./plugins/leo-dev-ex",
       "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
-      "version": "0.2.0"
+      "version": "0.2.1"
+    },
+    {
+      "name": "leo-composition-root",
+      "source": "./plugins/leo-composition-root",
+      "description": "Composition root: maps the roles that plugins refer to onto the actual agents, skills and plugins that implement them, so no plugin has to name another.",
+      "version": "0.1.0"
     },
     {
       "name": "leo-personal",
       "source": "./plugins/leo-personal",
       "description": "Personal preference skills for the plugin owner: how the user wants agents to behave, such as skipping confirmations the harness would auto-approve in bypass mode.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }

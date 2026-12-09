@@ -146,18 +146,12 @@ skills/leo-qa-ci-failure-fixer/
 
 ## Composition root
 
-Plugins are independent: a plugin never names another plugin, its paths or its scripts. Where
-two plugins work together, the link lives only here, so a plugin can be installed, changed or
-removed alone and the composition is read in one place.
-
-| Concern | Owner | How it composes |
-|---|---|---|
-| Destructive, long-running or background commands, env files, lockfiles, test invocation | `leo-guardians` (`hooks/guards/`) | Other plugins state the rule in plain words; the guard hooks enforce it when installed. No skill cites a guard script. |
-| Always-loaded core rules | `leo-guardians` (`rules/`, SessionStart hook) | Injects the rules that `leo-constitution` defines. |
-| Roles and routing | `leo-ctpo` over the Tier 3 plugins | The tiers below. Roles reach each other through the agents listed there, not through each other's files. |
-
-When a skill needs another plugin's behavior, it describes the behavior ("guard hooks enforce
-it where installed") and this table names who provides it.
+Plugins are independent: a plugin never names another plugin, its paths or its scripts. It
+names a role. The mapping from each role to the agent, skill or plugin that implements it
+lives in one place, the `leo-composition-root` plugin (`plugins/leo-composition-root/`), which
+is installed with the others so skills and agents can read it at runtime. A plugin can be
+installed, changed or removed by editing that one table. This file does not repeat it
+(a rule has one home).
 
 ## Org model: tiered roles with leo-head-of-product routing
 

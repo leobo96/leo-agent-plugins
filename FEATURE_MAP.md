@@ -13,7 +13,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - Default owner: Leo.
 
 ## Contents
-- [Core behavior rules](#core-behavior-rules) · [Guard hooks](#guard-hooks) · [Lint rules](#lint-rules) · [Admin commands](#admin-commands) · [Manager and routing](#manager-and-routing) · [Product team](#product-team) · [Platform and release](#platform-and-release) · [Product operations](#product-operations) · [QA and security sign-off](#qa-and-security-sign-off) · [DevEx](#devex) · [Docs governance](#docs-governance) · [Soft skills](#soft-skills)
+- [Core behavior rules](#core-behavior-rules) · [Guard hooks](#guard-hooks) · [Lint rules](#lint-rules) · [Admin commands](#admin-commands) · [Manager and routing](#manager-and-routing) · [Product team](#product-team) · [Platform and release](#platform-and-release) · [Product operations](#product-operations) · [QA and security sign-off](#qa-and-security-sign-off) · [DevEx](#devex) · [Docs governance](#docs-governance) · [Soft skills](#soft-skills) · [Composition root and personal preferences](#composition-root-and-personal-preferences)
 
 ## Core behavior rules
 
@@ -92,7 +92,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## QA and security sign-off
 
 - **What:** independent verification, journey walks, test audits, pre-launch sweeps and sign-off gates before shipping.
-- **Backend:** `plugins/leo-qa/skills/*` (7 skills), `plugins/leo-security/skills/*` (2 skills).
+- **Backend:** `plugins/leo-qa/agents/leo-qa.md` and `plugins/leo-qa/skills/*` (7 skills), `plugins/leo-security/agents/leo-security.md` and `plugins/leo-security/skills/*` (2 skills).
 - **Terms:** sign-off gate: a user-invoked check before shipping; QA sign-off blocks the ship, security sign-off is advisory and runs after QA.
 - **Entry points:** `plugins/leo-qa/skills/leo-qa-sign-off/SKILL.md`, `plugins/leo-security/skills/leo-security-sign-off/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence high
@@ -119,9 +119,17 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Soft skills
 
 - **What:** helpers outside the role hierarchy: feature map, slides artifact, dev servers, handoff, what's next, team messages.
-- **Backend:** `plugins/leo-soft-skills/skills/*` (8 skills).
+- **Backend:** `plugins/leo-soft-skills/skills/*` (9 skills, including impersonating a role).
 - **Entry points:** `plugins/leo-soft-skills/skills/leo-soft-skills-feature-map/SKILL.md`, `plugins/leo-soft-skills/skills/leo-soft-skills-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
+
+## Composition root and personal preferences
+
+- **What:** the one place that maps each role plugins refer to onto the agent, skill or plugin that implements it (plugins name roles, never each other), and the owner's personal working preferences.
+- **Backend:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `plugins/leo-personal/skills/leo-personal-preferences/SKILL.md`.
+- **Terms:** composition root: the role-to-implementation table; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
+- **Entry points:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `ARCHITECTURE.md` (Composition root).
+- **Verified:** not yet verified
 
 ## Shared
 - **Setup tool:** `scripts/setup/*`, with `leo-setup.py` (scan and apply), the orchestrator keys, install-prerequisites and tests.

@@ -9,19 +9,20 @@ description: Use when a request is ambiguous or large, when answering or reviewi
 - **Name the model on every dispatch** (`cheap` mechanical, `standard` integration and per-task review, `strong` architecture and whole-branch review). Never override a model an agent definition pins.
 - **Minimize fan-out**: one scoped Explore over several overlapping ones.
 - **Read narrow ranges** (offset/limit) and use narrow Grep/Glob; never re-read a just-edited file.
+- **If the repo has a feature map (a file mapping features to their paths), read it before exploring files** and start from the paths it names; search the tree only for what it does not cover.
 - **Estimate cost and offer a cheaper scoped option** before big operations (full rebuilds, deep passes, large fan-outs).
 - **Suggest /clear at task boundaries**; /compact after a push.
 
 ## Working with requests
 Request conduct (proactivity, stated requirements, decisions, ambiguity, defects, waivers) is in `references/conduct.md`: read it before acting on an ambiguous or large request.
-- **Don't ask for confirmation the harness would auto-approve in auto mode** (running a command, writing a file, picking among independent targets; adding a new dependency is not covered, see `leo-product-eng-coding-principles`). Ask only for real ambiguity, destructive or outward actions, and the explicit gates (the 5-bullet plan then a go-ahead, merge or push to a shared branch, report-then-wait on bugs). Every gate is an `ask-user` confirmation, never a "go" typed in chat.
+- **Don't ask for confirmation the harness would auto-approve in auto mode** (running a command, writing a file, picking among independent targets; adding a new dependency is not covered, see the coding-principles skill). Ask only for real ambiguity, destructive or outward actions, and the explicit gates (the 5-bullet plan then a go-ahead, merge or push to a shared branch, report-then-wait on bugs). Every gate is an `ask-user` confirmation, never a "go" typed in chat.
 - **For a topic spanning subsystems, read the plan or doc named in the request before choosing a target**; a truncated `ls` can hide it.
 - **Check the skill list before a task and invoke the matching skill**, never the underlying MCP or CLI: house style lives in the skill.
-- **New rules go to the personal config file by default** (vocabulary keys follow `leo-constitution-repo-concepts`: repo CLAUDE.md by default). A rule enters the plugin only through `leo-dev-ex-add-rule`, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
+- **New rules go to the personal config file by default** (vocabulary keys follow `leo-constitution-repo-concepts`: repo CLAUDE.md by default). A rule enters the plugin only through the rule-adding skill, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
 
 ## Output and documents
 - **Chat replies:** the output shape is one file, `references/reader-friendly-output.md` (result first, themed headings, short, closing ask-user).
-- **Specs and plans have two parts**: Part 1 for the engineer (new files, changed files with risk, what to watch, under a screen, never a feature pitch), Part 2 for agents (reasoning, evidence, rejected options). Write Part 2 first, distil Part 1; plans open as `leo-product-eng-coding-principles` says (Summary first).
+- **Specs and plans have two parts**: Part 1 for the engineer (new files, changed files with risk, what to watch, under a screen, never a feature pitch), Part 2 for agents (reasoning, evidence, rejected options). Write Part 2 first, distil Part 1; plans open as the coding-principles skill says (Summary first).
 - **On a one-to-three-word leo-design correction** ("keep label", "progress"), state in one line which side is the source of truth (canvas or component) and the literal reading, then make the minimal edit.
 
 ## Other skills

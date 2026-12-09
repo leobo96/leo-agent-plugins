@@ -5,7 +5,7 @@ description: Use when asked to leo-design an interaction flow (user journey with
 
 # Interaction flow leo-design
 
-Produce an **interaction flow spec** — the states, transitions and edge cases of a user journey — that `leo-product:leo-product-eng-app-routing-rules` (navigation) and `leo-ctpo:leo-product-eng-coder-spec-driven` (behavior) can implement.
+Produce an **interaction flow spec** — the states, transitions and edge cases of a user journey — that `leo-product:leo-product-eng-app-routing-rules` (navigation) and the tech lead:leo-product-eng-coder-spec-driven` (behavior) can implement.
 
 ## Output shape
 

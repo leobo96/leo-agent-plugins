@@ -1,5 +1,5 @@
 ## Setup
-- Stage = `$ARGUMENTS`. Keys come from the repo's vocabulary (`leo-constitution-repo-concepts`): `Infra build command` (for example `sst build --stage <stage>`), `Cloud region`, `Cloud account check`; a missing key means ask once.
+- Stage = `$ARGUMENTS`. Keys come from the repo's vocabulary (the repo-concepts skill): `Infra build command` (for example `sst build --stage <stage>`), `Cloud region`, `Cloud account check`; a missing key means ask once.
 - Report each gate PASS/FAIL with the command and output; stop at the first FAIL.
 
 ## Gates
@@ -11,4 +11,4 @@
 6. **Keep physical-name moves in their own PR.**
 
 ## Recovery
-- Deadlock found (`UPDATE_ROLLBACK_COMPLETE` + `DEPENDENCY_FAILED`)? Follow `leo-product-eng-serverless-backend` (CloudFormation failures); do not use `--resources-to-skip`.
+- Deadlock found (`UPDATE_ROLLBACK_COMPLETE` + `DEPENDENCY_FAILED`)? Follow the serverless-backend skill (CloudFormation failures); do not use `--resources-to-skip`.

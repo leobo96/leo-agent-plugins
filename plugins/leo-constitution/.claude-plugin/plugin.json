@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-constitution",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, and superpowers stand-ins.",
   "author": {
     "name": "Leo"

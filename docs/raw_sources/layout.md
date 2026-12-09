@@ -1,8 +1,8 @@
 # Layout and layers
 
-**Layout:** `.claude-plugin/marketplace.json` (the `leo-agent-plugins` marketplace), `plugins/<name>/` (twelve plugins), `scripts/setup/` (settings installer and prerequisite tooling), `tests/`, `docs/`. Every path in the tables below is relative to the repo root unless it starts with `plugins/`, `scripts/`, `tests/` or `docs/`.
+**Layout:** `.claude-plugin/marketplace.json` (the `leo-agent-plugins` marketplace), `plugins/<name>/` (fourteen plugins), `scripts/setup/` (settings installer and prerequisite tooling), `tests/`, `docs/`. Every path in the tables below is relative to the repo root unless it starts with `plugins/`, `scripts/`, `tests/` or `docs/`.
 
-**Plugins in one marketplace (`leo-agent-plugins`):** twelve, listed with their contents in `FEATURE_MAP.md`; the hooks and Biome guard rules below are all in `leo-guardians` (`plugins/leo-guardians/`). Plannix values live in the plannix repo (`.claude/skills/leo-working-with-plannix/`), not in a plugin here. A test fails if a plugin ever mentions Plannix.
+**Plugins in one marketplace (`leo-agent-plugins`):** fourteen, listed with their contents in `FEATURE_MAP.md`; the hooks and Biome guard rules below are all in `leo-guardians` (`plugins/leo-guardians/`). Plannix values live in the plannix repo (`.claude/skills/leo-working-with-plannix/`), not in a plugin here. A test fails if a plugin ever mentions Plannix.
 
 | Layer | What | Where |
 |---|---|---|
