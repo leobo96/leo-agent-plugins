@@ -7,6 +7,9 @@ description: Use when writing, reviewing or restructuring tests - vitest, Playwr
 
 This skill is the only home of the test layer rules and of the e2e run policy; other files point here. Check commands and the forbidden-runs list: `leo-product-eng-coder-spec-driven`. Spec organization, locators, the 10/10 UI test rubric and the core, extra, other planning and scoring of e2e tests: `references/layers-and-e2e.md`. False greens, required-field e2e fallout, test invocation and harness traps: `references/test-traps.md`.
 
+## Refactoring the test base
+- **Test-base refactors (re-locating, splitting, re-layering, tightening matchers): run tests only when the wave is finished, once, as the final check, and never apply TDD.** No red-first step and no edit-run loop: the production code is the oracle and the tests are what changes. Gate edits with static checks (Biome, type check, context checker) and commit as you go; details in `references/corpus/optimal-process.md`.
+
 ## Layers
 - **Static first.** If a type or a lint rule (tsc, Biome, a Grit plugin) can express the constraint, encode it there and write no test for it.
 - **One layer per behavior.** Assert each behavior at exactly one layer, the cheapest that can fail for that reason: static, then unit (vitest), then UI (Playwright). Never repeat an assertion at two layers.

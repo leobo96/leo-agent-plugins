@@ -17,6 +17,9 @@ Pick one mode, then read its file before doing anything; never work from memory.
 
 Strategy usually comes first; layer placement, corpus and import-time are the deep dives it points at. For writing tests and picking layers, see `leo-qa-test-architecture-rules`.
 
+## Standing rule
+- **Test-base refactors (re-locating, splitting, re-layering, tightening matchers): run tests only when the wave is finished, once, as the final check, and never apply TDD.** No red-first step and no edit-run loop: the production code is the oracle and the tests are what changes. Gate edits with static checks (Biome, type check, context checker) and commit as you go; details in `references/corpus/optimal-process.md`.
+
 ## Reference files
 - Layer placement mode: `references/layer-placement-mode.md`
 - Strategy mode: `references/strategy/audit-method.md`, `references/strategy/industry-landscape.md`, `references/strategy/report-structure.md`
