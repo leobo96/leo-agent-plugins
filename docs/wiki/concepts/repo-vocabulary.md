@@ -40,7 +40,7 @@ Si ferma, chiede una volta all’utente, salva la risposta nei valori del repo e
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`: la tabella dei concetti
+- `plugins/leo-constitution/skills/leo-composition-root-repo-concepts/references/concepts.md`: la tabella dei concetti
 - `plugins/leo-guardians/hooks/leo-lib.sh`: le funzioni con cui gli hook leggono i valori
 - `scripts/setup/leo-setup.py` e `scripts/setup/README.md`: il setup
 - `tests/cases/19-repo-values-orchestrator-keys.sh` e `tests/cases/26-vocabulary.sh`: i controlli

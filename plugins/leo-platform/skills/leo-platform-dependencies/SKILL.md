@@ -5,17 +5,33 @@ description: Use when you meet "the `<alias>` dependency" in the leo-platform pl
 
 # leo-platform dependencies
 
-This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and this skill is the single entry point that defines each alias. The composition of all modules is in `leo-composition-root`.
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and the registry (`leo-composition-root`) defines each alias.
 
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
-| `handoff` | `leo-soft-skills` | skill `leo-soft-skills-handoff` | optional |
-| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |
+
+To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-composition-root`); its row gives the target and whether it is required.
+
+## Provides
+Capabilities other plugins ask for through the registry, mapped to this plugin's own skill or agent.
+
+| Capability | Kind | Name |
+|---|---|---|
+| `branch-retargeting` | skill | `leo-platform-retarget-branch` |
+| `branch-workflow` | skill | `leo-platform-git-flow-release` |
+| `change-propagation` | skill | `leo-platform-backport` |
+| `data-migration` | skill | `leo-platform-persisted-schema-migration` |
+| `platform-operator` | agent | `leo-platform` |
+| `pr-readiness` | skill | `leo-platform-pr-hygiene-gate` |
+| `pre-work-checks` | skill | `leo-platform-preflight-checks` |
+| `promotion` | skill | `leo-platform-promote` |
+| `satellite-app-handoff` | skill | `leo-platform-satellite-app-handoff` |
+| `shipping` | skill | `leo-platform-ship` |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
 
 ## Keeping this current
-Add the alias here first, then use it in text. Remove a row when the last use goes. Do not name another plugin, skill or agent anywhere else in this plugin.
+Add the alias to the registry first, then use it in text. Do not name another plugin, skill or agent anywhere in this plugin.

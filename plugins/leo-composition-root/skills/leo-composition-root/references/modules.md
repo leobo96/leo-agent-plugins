@@ -19,6 +19,7 @@ Composition root: describes how the modules (plugins) compose: what each provide
 
 | Kind | Provides | Use when |
 |---|---|---|
+| skill | `leo-composition-root-repo-concepts` | when a skill or agent names a repo-specific concept such as the base branch, tracker,... |
 | skill | `leo-composition-root` | when you need to see how the modules (plugins) compose: what each provides and which modules it... |
 | skill | `leo-composition-root-dependencies` | when you meet "the `<alias>` dependency" in the leo-composition-root plugin and need the module and... |
 
@@ -33,7 +34,6 @@ Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, a
 | skill | `leo-constitution-agent-behavior-rules` | when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents,... |
 | skill | `leo-constitution-dependencies` | when you meet "the `<alias>` dependency" in the leo-constitution plugin and need the module and... |
 | skill | `leo-constitution-engineer-roles` | when the user asks about product engineer vs platform engineer roles, what each does, or how work... |
-| skill | `leo-constitution-repo-concepts` | when a skill or agent names a repo-specific concept such as the base branch, tracker,... |
 | skill | `leo-constitution-superpowers-stand-ins` | when planning, executing, reviewing or finishing a non-trivial change and the matching... |
 
 Depends on: no other module.

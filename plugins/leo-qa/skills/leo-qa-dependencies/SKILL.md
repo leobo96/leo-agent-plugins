@@ -5,17 +5,27 @@ description: Use when you meet "the `<alias>` dependency" in the leo-qa plugin a
 
 # leo-qa dependencies
 
-This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and this skill is the single entry point that defines each alias. The composition of all modules is in `leo-composition-root`.
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and the registry (`leo-composition-root`) defines each alias.
 
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `handoff` | `leo-soft-skills` | skill `leo-soft-skills-handoff` | optional |
-| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
+| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |
+
+To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-composition-root`); its row gives the target and whether it is required.
+
+## Provides
+Capabilities other plugins ask for through the registry, mapped to this plugin's own skill or agent.
+
+| Capability | Kind | Name |
+|---|---|---|
+| `pipeline-repair` | skill | `leo-qa-ci-failure-fixer` |
+| `quality-assurance` | agent | `leo-qa` |
+| `quality-gate` | skill | `leo-qa-sign-off` |
+| `user-journey-check` | skill | `leo-qa-journey-walk` |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
 
 ## Keeping this current
-Add the alias here first, then use it in text. Remove a row when the last use goes. Do not name another plugin, skill or agent anywhere else in this plugin.
+Add the alias to the registry first, then use it in text. Do not name another plugin, skill or agent anywhere in this plugin.

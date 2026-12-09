@@ -23,7 +23,7 @@ Il tier S è al massimo tre file in un modulo, senza nuove astrazioni, dipendenz
 
 I tier M e L iniziano con un piano in cinque punti: ambito, l’architettura più un’alternativa, il cambiamento di comportamento, i test e come il lavoro si divide in PR. Prima del primo agente di supporto di qualsiasi tipo, ricerca compresa, scegli un budget: configurazione migliore, prudente, completo, oppure faccio da solo. Una preferenza salvata risponde alla domanda al posto tuo.
 
-Il tech lead delega solo ai suoi riporti diretti: l’head of product (che agisce come il ruolo di prodotto necessario), la piattaforma per rilascio e infrastruttura, product ops per lo smistamento, QA e sicurezza per le approvazioni, DevEx per la salute degli agenti e il librarian per la documentazione. Non incarica mai direttamente designer, revisore design, programmatore o revisore eng. Poiché i collaboratori non si conoscono, un brief porta anche la skill esatta per ogni parola di ruolo che il loro lavoro nomina, per esempio “il quality gate”. Il tech lead la ricava dalla tabella `role-words.md`. Ogni brief indica l’obiettivo, i file esatti, i criteri di accettazione e ciò che non deve cambiare, e chiede i file modificati, i controlli eseguiti e i rischi aperti. Gli hook bloccano gli errori tipici, come un `git add` generico, `pkill` o un merge con la CI in corso, così l’agente impara a fare giusto al primo colpo.
+Il tech lead delega solo ai suoi riporti diretti: l’head of product (che agisce come il ruolo di prodotto necessario), la piattaforma per rilascio e infrastruttura, product ops per lo smistamento, QA e sicurezza per le approvazioni, DevEx per la salute degli agenti e il librarian per la documentazione. Non incarica mai direttamente designer, revisore design, programmatore o revisore eng. Poiché i collaboratori non si conoscono, un brief porta anche la skill esatta per ogni parola di ruolo che il loro lavoro nomina, per esempio “il quality gate”. Il tech lead la ricava dalla tabella `registry.md`. Ogni brief indica l’obiettivo, i file esatti, i criteri di accettazione e ciò che non deve cambiare, e chiede i file modificati, i controlli eseguiti e i rischi aperti. Gli hook bloccano gli errori tipici, come un `git add` generico, `pkill` o un merge con la CI in corso, così l’agente impara a fare giusto al primo colpo.
 
 ## Flussi
 
@@ -35,7 +35,7 @@ Il tech lead delega solo ai suoi riporti diretti: l’head of product (che agisc
 
 ### Scrivere il brief per un collaboratore
 1. Il tech lead deve rilasciare una PR di tier M.
-2. Cerca “quality gate” e “security gate” in `role-words.md` e trova le skill di sign-off di QA e sicurezza.
+2. Cerca “quality gate” e “security gate” in `registry.md` e trova le skill di sign-off di QA e sicurezza.
 3. Invia la piattaforma con l’obiettivo, i file, i criteri e le due skill nominate.
 4. Se un nome manca, la piattaforma salta il controllo e lo dice nel report, e il tech lead decide come procedere.
 
@@ -48,6 +48,6 @@ Alcuni repo hanno regole di orchestrazione proprie. La skill leo-ctpo-manager-on
 
 - `plugins/leo-ctpo/agents/leo-ctpo.md`: tier, smistamento, budget e report
 - `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: assegnazione delle issue
-- `plugins/leo-ctpo/skills/leo-ctpo-manager-playbook/references/`: un file per argomento, dai tier a git, più `role-words.md`
+- `plugins/leo-ctpo/skills/leo-ctpo-manager-playbook/references/`: un file per argomento, dai tier a git, più `registry.md`
 - `plugins/leo-composition-root/`: quale plugin offre cosa
 - `scripts/setup/settings/leo-settings.template.json`: rende il tech lead l’agente predefinito

@@ -26,7 +26,7 @@ Every committed doc — an ORGANOGRAM, an audit, a proposal, a committed plan, a
 In-progress work (plans being drafted, specs being written, session scratchpads) lives under `.docs/`. `.docs/plans-local/` is the default plans folder per the `repo-vocabulary` dependency (gitignored, never committed). A doc graduates from `.docs/` to `docs/raw_sources/` when it is ready to be published or referenced by other skills.
 
 ### 3. Wiki reads from raw_sources, never the reverse
-The curate-wiki agent (`leo-curate-wiki` command) reads from `Wiki raw sources` (the `docs/raw_sources/` folder per the `repo-vocabulary` dependency) and writes to the `Wiki directory`. The wiki is derived output; raw_sources is the input. The curate-wiki agent never reads `.docs/` — only committed raw_sources — and never writes back into raw_sources to "fix" a doc.
+The curate-wiki agent (the `wiki-curation` dependency) reads from `Wiki raw sources` (the `docs/raw_sources/` folder per the `repo-vocabulary` dependency) and writes to the `Wiki directory`. The wiki is derived output; raw_sources is the input. The curate-wiki agent never reads `.docs/` — only committed raw_sources — and never writes back into raw_sources to "fix" a doc.
 
 ### 4. Migrate strays
 When a doc is found outside both `docs/raw_sources/` and `.docs/` (on a wiki page, in an agent file, in a CLAUDE.md note), the librarian copies it into `docs/raw_sources/` under an appropriate subfolder, then the owning skill updates its references to point at the raw_sources path.
@@ -55,7 +55,7 @@ When asked to audit docs governance:
 ## Related
 
 - the `repo-vocabulary` dependency — defines `Wiki directory`, `Wiki raw sources`, `Wiki index file`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`, and `Plans folder` (`.docs/plans-local/`)
-- `leo-curate-wiki` — the curate-wiki command that performs the read-from-raw_sources → write-to-wiki cycle
+- the `wiki-curation` dependency — the curate-wiki command that performs the read-from-raw_sources → write-to-wiki cycle
 
 
 After a release, to find what the docs now miss: read `references/release-coverage-map.md`.

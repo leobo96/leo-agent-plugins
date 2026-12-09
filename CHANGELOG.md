@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: registry-only dependencies
+Every plugin now depends on `leo-composition-root` only, through one required `registry` row in its dependencies skill. The composition root holds `references/registry.md` (alias to plugin and skill or agent, with Need) and the repo vocabulary, which moved from the constitution as `leo-composition-root-repo-concepts`; repos naming `leo-constitution-repo-concepts` need the new name. The role-word table `role-words.md` in `leo-ctpo` is folded into the registry. Plugin text names no other plugin or skill; `tests/cases/34` and `tests/registry-name-scan.py` enforce it, with the `leo-admin` commands and `tests/registry-name-allowlist.txt` as the exceptions. Registry rows are typed: a `capability` row names only the owning plugin, and that plugin's dependencies skill has a `## Provides` table mapping the alias to its own skill or agent; a `knowledge` row names the exact skill. Patch version bump for all 13 plugins.
+
 ## Unreleased: leo-admin-commands and leo-personal merge into leo-admin
 One `leo-admin` plugin (0.4.0) holds the user-invoked commands (`commands/`) and the owner's preferences skill (`skills/leo-admin-preferences`, was `leo-personal-preferences`). The two old plugins are gone; reinstall `leo-admin`. It has one dependencies skill, `leo-admin-dependencies` (optional `agent-conduct`, required `repo-vocabulary`). The Hermes manifest lists `commands` only, because it takes one skills path.
 

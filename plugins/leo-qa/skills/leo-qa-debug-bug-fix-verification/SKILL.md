@@ -14,7 +14,7 @@ Iron law: no fix without a root cause.
 3. In a multi-component flow, instrument each boundary (what enters, what leaves), run once, and find the failing layer. Trace a bad value backwards to where it originates and fix it there, not at the symptom.
 4. Find a working example of the same thing and list every difference from the broken one.
 5. Test one hypothesis at a time with the smallest possible change; never stack fixes.
-6. Write the failing test first, make one fix, verify. After 3 failed fixes stop and question the leo-design instead of trying a fourth.
+6. Write the failing test first, make one fix, verify. After 3 failed fixes stop and question the design instead of trying a fourth.
 
 ## Additions
 - **Reduce:** shrink the failing case to the smallest input or test that still fails before hunting the cause.

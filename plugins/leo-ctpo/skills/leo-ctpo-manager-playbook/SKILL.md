@@ -14,7 +14,7 @@ The tech lead agent keeps tiers, routing, the agent budget and the hard rules in
 - `references/ci.md`: CI is advisory; what to do when asked to wait or fix.
 - `references/git.md`: git preconditions before hotfix, PR or worktree work.
 - `references/agent-budget.md`: the "Implement myself" budget option in full.
-- `references/role-words.md`: what each role word in a worker skill means; name those skills in the brief.
+- The registry (the `registry` dependency): what each role word in a worker skill means; name those skills in the brief.
 - `references/review.md`: dispatching the one reviewer, what to pass it, how findings are handled.
 - `references/tiers.md`: sizing a change (tiers S, M, L, bugs, e2e plan).
 - `references/plan-route-brief.md`: the 5-bullet plan, routing, briefing coders, report and git.

@@ -5,19 +5,33 @@ description: Use when you meet "the `<alias>` dependency" in the leo-product plu
 
 # leo-product dependencies
 
-This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and this skill is the single entry point that defines each alias. The composition of all modules is in `leo-composition-root`.
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and the registry (`leo-composition-root`) defines each alias.
 
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
-| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
-| `role-playing` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
-| `team-messaging` | `leo-soft-skills` | skill `leo-soft-skills-write-team-messages` | optional |
-| `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
+| `registry` | `leo-composition-root` | skill `leo-composition-root` | required |
+
+To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-composition-root`); its row gives the target and whether it is required.
+
+## Provides
+Capabilities other plugins ask for through the registry, mapped to this plugin's own skill or agent.
+
+| Capability | Kind | Name |
+|---|---|---|
+| `backend-scaffolding` | skill | `leo-product-eng-scaffold-backend-module` |
+| `code-reviewer` | agent | `leo-eng-reviewer` |
+| `coder` | agent | `leo-eng` |
+| `component-extraction` | skill | `leo-product-eng-extract-components` |
+| `convention-audit` | skill | `leo-product-eng-reviewer-convention-audit` |
+| `design-critique` | skill | `leo-product-design-reviewer-critique-review` |
+| `issue-creation` | skill | `leo-product-pm-create-tracker-issue` |
+| `launch-readiness` | skill | `leo-product-eng-pre-launch-sweep` |
+| `product-hub` | agent | `leo-head-of-product` |
+| `product-manager` | agent | `leo-pm` |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
 
 ## Keeping this current
-Add the alias here first, then use it in text. Remove a row when the last use goes. Do not name another plugin, skill or agent anywhere else in this plugin.
+Add the alias to the registry first, then use it in text. Do not name another plugin, skill or agent anywhere in this plugin.

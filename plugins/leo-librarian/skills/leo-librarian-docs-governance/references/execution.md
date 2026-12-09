@@ -45,7 +45,7 @@ Compare each wiki page's `last curated` marker (or file mtime) against the mtime
 
 ## curate-wiki cycle (the agent's loop)
 
-1. **Scope.** `leo-curate-wiki` with no argument lists the wiki and index; skims `docs/raw_sources/`; proposes which page to curate.
+1. **Scope.** the `wiki-curation` dependency with no argument lists the wiki and index; skims `docs/raw_sources/`; proposes which page to curate.
 2. **Gather.** Read the current wiki page, the raw_source files for the domain, and external-source facts.
 3. **Diff.** Find what is new, changed, contradicted or stale in `docs/raw_sources/` vs the wiki page.
 4. **Write.** Apply the article edits and any index-file path update.

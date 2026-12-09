@@ -1,0 +1,13 @@
+# path|name pairs the registry-name scan accepts. Each group has one reason.
+# leo-dev-ex places and aliases admin commands, so its alias and placement skills name the command folder.
+plugins/leo-dev-ex/skills/leo-dev-ex-command-to-skill-alias/SKILL.md|leo-admin
+plugins/leo-dev-ex/skills/leo-dev-ex-command-to-skill-alias/SKILL.md|leo-triage-sentry-prod
+plugins/leo-dev-ex/skills/leo-dev-ex-command-to-skill-alias/SKILL.md|leo-triage-sentry-nonprod
+plugins/leo-dev-ex/skills/leo-dev-ex-add-skill-to-organization/references/organization-map.md|leo-admin
+plugins/leo-dev-ex/skills/leo-dev-ex-add-skill-to-organization/references/apply-placement.md|leo-admin
+# enforcement targets: where a hook or lint rule lives on disk.
+plugins/leo-dev-ex/skills/leo-dev-ex-fold-corpus-rules/SKILL.md|leo-guardians
+plugins/leo-dev-ex/skills/leo-dev-ex-fold-corpus-rules/references/execution.md|leo-guardians
+# installed-catalog layout: a path the harness fixes.
+plugins/leo-dev-ex/skills/leo-dev-ex-add-rule/SKILL.md|leo-constitution
+plugins/leo-dev-ex/skills/leo-dev-ex-add-rule/references/add-rule-execution.md|leo-constitution

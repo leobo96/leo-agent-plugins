@@ -21,7 +21,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-constitution/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch; stand-in: a skill replacing a missing superpowers skill.
-- **Entry points:** `plugins/leo-constitution/skills/leo-constitution-repo-concepts/SKILL.md`, `plugins/leo-constitution/skills/leo-constitution-agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/leo-constitution/skills/leo-composition-root-repo-concepts/SKILL.md`, `plugins/leo-constitution/skills/leo-constitution-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks
@@ -125,9 +125,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Composition root and personal preferences
 
-- **What:** how the plugins compose: a module is a plugin that refers only to itself; its `<plugin>-dependencies` skill is the single entry point that defines each dependency alias, and the composition root describes what each plugin provides and depends on; and the owner's personal working preferences.
+- **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the composition root, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
 - **Backend:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `plugins/leo-admin/skills/leo-admin-preferences/SKILL.md`.
-- **Terms:** module: a plugin; dependency alias: a local name for something in another module, defined only in the plugin's dependencies skill; composition root: what each module provides and depends on; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
+- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the registry table (`references/registry.md`); composition root: what each module provides and depends on; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
 - **Entry points:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `ARCHITECTURE.md` (Composition root).
 - **Verified:** not yet verified
 
