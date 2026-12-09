@@ -16,7 +16,7 @@ Setup runs five jobs:
 | Prerequisites | Utilities, guard tests, test doubles and configs from templates, plus `.claude/prereqs.json` |
 | Plugins | A user-scope install of every plugin, enabled in `.claude/settings.local.json` |
 | Feature map | Nothing; it reports whether the map exists, and an agent builds it |
-| Hook check | Nothing; it confirms the plugin is enabled and no hook is wired twice |
+| Hook check | Nothing; it confirms every guard is registered and none is wired twice |
 
 People run `python3 scripts/setup/leo-setup.py` and get an interactive screen. Agents use its `scan` and `apply` subcommands with flags; `scan` writes nothing.
 
