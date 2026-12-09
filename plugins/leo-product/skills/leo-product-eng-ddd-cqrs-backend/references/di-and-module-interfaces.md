@@ -41,3 +41,14 @@ Target shape: `createXModule({ db, otherModule: () => ... })`.
 
 ## Routes are thin glue
 - **A route validates the body, reads identity off context, switches on the command discriminator, calls the module, returns the status shape.** Lookups, guard branches and dependency construction belong in the module method where they are unit-testable without HTTP. Smell: a route importing a domain constant or a `*.ch.ts` class.
+
+## Events, effects, context and naming
+- **Removing an aggregate other modules reference emits a domain event; a listener in the referencing module clears the reference.** The remove handler never calls across modules, and the idempotent listener survives redelivery.
+- **Per-call context (stage, now, actor, signal) is a parameter of `execute`/`handle`, never a constructor dependency:** `execute(msg, {stage})`, not `deps.stage`. Deps are collaborators only.
+- **Name a command, query or flow for the business outcome, never the technology or trigger:** `GiveUpRoadmapGeneration`, not `RunRoadmapDlqConsumer`; no queue, DLQ, cron, lambda, worker or handler words in the name.
+- **A side effect on another module (email, analytics, a credit grant) is an event effect or a cron step, not a module dependency.** The command publishes a fact (ids only); keep a read port only when its answer decides the synchronous outcome.
+- **No module takes a port or loader reaching another module.** Cross-module data comes via a `_shared/flows` flow as values (`references/guard-module-boundary.md`).
+- **Track an analytics event through a feature tracking port and adapter outside the module (`analytics/<feature>/`), fired by a listener effect.** One typed method per event, a fixed insert id per business fact, `occurredAt` as the event time, ids only in properties, and a best-effort adapter that logs without person data and never throws.
+
+## Example: no ports as deps
+Wrong: `generate-roadmap-report-ports.ts` returning `loadInsurerLogos`/`getAdvisorProfile` functions. Right: the flow takes `brandLogosCatalog: Pick<BrandLogosCatalog, "resolveTileUrlsByName">` and calls it.
