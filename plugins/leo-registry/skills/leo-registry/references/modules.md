@@ -184,17 +184,17 @@ Registry and repo vocabulary: the alias table that binds every dependency alias 
 
 Depends on: no other module.
 
-## `leo-router`
+## `leo-ctpo`
 
 Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.
 
 | Kind | Provides | Use when |
 |---|---|---|
-| agent | `leo-router` | Tech Lead / EM for code changes in the main session (org-wide orchestrator). Sizes each change... |
-| skill | `leo-router-assign-issue` | when a set of issues or use-cases is owned by leo-router: size each one, decide which role one layer... |
-| skill | `leo-router-dependencies` | when you meet "the `<alias>` dependency" in the leo-router plugin and need the module and... |
-| skill | `leo-router-dependencies` | when you meet "the `<alias>` dependency" in the leo-router plugin and need the module and skill or... |
-| skill | `leo-router-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
+| agent | `leo-ctpo` | Tech Lead / EM for code changes in the main session (org-wide orchestrator). Sizes each change... |
+| skill | `leo-ctpo-assign-issue` | when a set of issues or use-cases is owned by leo-ctpo: size each one, decide which role one layer... |
+| skill | `leo-ctpo-dependencies` | when you meet "the `<alias>` dependency" in the leo-ctpo plugin and need the module and... |
+| skill | `leo-ctpo-dependencies` | when you meet "the `<alias>` dependency" in the leo-ctpo plugin and need the module and skill or... |
+| skill | `leo-ctpo-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
 
 Depends on: `leo-registry`
 

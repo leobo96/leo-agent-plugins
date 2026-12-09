@@ -16,7 +16,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-security"
   "$SRC/plugins/leo-dev-ex"
   "$SRC/plugins/leo-platform"
-  "$SRC/plugins/leo-router"
+  "$SRC/plugins/leo-ctpo"
   "$SRC/plugins/leo-registry"
 )
 PASS=0; FAIL=0

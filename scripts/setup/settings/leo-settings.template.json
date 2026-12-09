@@ -1,5 +1,5 @@
 {
-  "agent": "leo-router:leo-router",
+  "agent": "leo-ctpo:leo-ctpo",
   "permissions": {
     "defaultMode": "auto"
   },

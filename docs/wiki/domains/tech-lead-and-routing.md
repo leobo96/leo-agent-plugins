@@ -40,14 +40,14 @@ Il tech lead delega solo ai suoi riporti diretti: l’head of product (che agisc
 4. Se un nome manca, la piattaforma salta il controllo e lo dice nel report, e il tech lead decide come procedere.
 
 ### Integrare l’orchestratore di un repo
-Alcuni repo hanno regole di orchestrazione proprie. La skill leo-router-manager-onboard trova i conflitti tra quelle e le regole personali, chiede come risolverli uno per uno e salva le risposte nella skill del repo.
+Alcuni repo hanno regole di orchestrazione proprie. La skill leo-ctpo-manager-onboard trova i conflitti tra quelle e le regole personali, chiede come risolverli uno per uno e salva le risposte nella skill del repo.
 
 ## Dove sta il codice
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-router/agents/leo-router.md`: tier, smistamento, budget e report
-- `plugins/leo-router/skills/leo-router-assign-issue/`: assegnazione delle issue
+- `plugins/leo-ctpo/agents/leo-ctpo.md`: tier, smistamento, budget e report
+- `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: assegnazione delle issue
 - `plugins/leo-shared/skills/leo-shared-routing/references/`: un file per argomento, dai tier a git, più `registry.md`
-- `plugins/leo-router/`: quale plugin offre cosa
+- `plugins/leo-ctpo/`: quale plugin offre cosa
 - `scripts/setup/settings/leo-settings.template.json`: rende il tech lead l’agente predefinito
