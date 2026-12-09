@@ -32,7 +32,6 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 | `team-messaging` | `leo-soft-skills` | skill `leo-soft-skills-write-team-messages` | optional |
 | `tech-lead` | `leo-ctpo` | agent `leo-ctpo` | optional |
-| `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
 | `tracking-audit` | `leo-dev-ex` | skill `leo-dev-ex-analytics-tracking-audit` | optional |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 

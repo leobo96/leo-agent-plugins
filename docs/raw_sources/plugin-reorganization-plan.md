@@ -63,7 +63,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-convention-audit | leo-product-eng-reviewer-convention-audit |
 | leo-frontend-load-speed | leo-product-eng-reviewer-frontend-load-speed |
 | leo-debug-bug-fix-verification | leo-qa-debug-bug-fix-verification |
-| leo-test-architecture-rules | leo-qa-test-architecture-rules |
+| leo-test-architecture-rules | leo-product-eng-test-architecture-rules |
 | leo-test-suite-audit | leo-qa-test-suite-audit |
 | leo-ship | leo-platform-ship |
 | leo-promote | leo-platform-promote |

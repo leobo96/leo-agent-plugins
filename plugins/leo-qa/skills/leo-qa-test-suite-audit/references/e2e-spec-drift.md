@@ -7,4 +7,4 @@ Report-only: change nothing, even when asked to fix; list the candidates and pro
 2. For each changed file, grep `<e2e>` for its route, component name, test ids and any visible copy it changed (read the diff for removed or reworded strings, removed props, new gates or buttons that break substring locators).
 3. For each spec that references a changed surface, check whether the same range also touched that spec (`git diff --name-only <range> -- <e2e>`). Specs not touched are drift candidates.
 4. Output a table: spec | changed surface | commit or PR | what likely broke (locator, copy, gate). Mark critical or tier-0 specs by the repo's naming.
-5. End with the candidate specs as one line for the e2e proposal; the run needs the user's consent (`leo-qa-test-architecture-rules`, E2E runs). Never edit a spec here.
+5. End with the candidate specs as one line for the e2e proposal; the run needs the user's consent (`leo-product-eng-test-architecture-rules`, E2E runs). Never edit a spec here.

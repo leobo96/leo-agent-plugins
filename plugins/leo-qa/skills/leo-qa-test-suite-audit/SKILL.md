@@ -15,7 +15,7 @@ Pick one mode, then read its file before doing anything; never work from memory.
 | Layer placement | checks sitting in a higher layer than needed (hooks, rules, tests that lint or the type checker could enforce) | `references/layer-placement-mode.md` |
 | Import time | slow suite whose cost is module loading | `references/import-time-mode.md` |
 
-Strategy usually comes first; layer placement, corpus and import-time are the deep dives it points at. For writing tests and picking layers, see `leo-qa-test-architecture-rules`.
+Strategy usually comes first; layer placement, corpus and import-time are the deep dives it points at. For writing tests and picking layers, see `leo-product-eng-test-architecture-rules`.
 
 ## Reference files
 - Layer placement mode: `references/layer-placement-mode.md`

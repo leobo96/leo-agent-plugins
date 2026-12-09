@@ -29,7 +29,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 | `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 | `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
-| `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
+| `test-strategy` | `leo-product` | skill `leo-product-eng-test-architecture-rules` | optional |
 | `typed-language-rules` | `leo-product` | skill `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | `leo-prodops` | skill `leo-prodops-hotfix` | optional |
 

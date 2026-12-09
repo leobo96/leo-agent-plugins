@@ -1,6 +1,6 @@
 # Coverage audit of a diff
 
-Distilled from gstack (MIT) `ship/sections/test-coverage.md` and `tests.md`; a rewrite, not a copy. Use before sign-off to check that what the diff changed is actually tested. Layer rules stay in `leo-qa-test-architecture-rules`.
+Distilled from gstack (MIT) `ship/sections/test-coverage.md` and `tests.md`; a rewrite, not a copy. Use before sign-off to check that what the diff changed is actually tested. Layer rules stay in `leo-product-eng-test-architecture-rules`.
 
 ## Method
 1. **Trace every changed codepath.** Read each changed file in full (not just the hunk). From each entry point (route handler, exported function, event listener, component render) follow the data through every branch: where it comes from, what transforms it, where it goes, what can go wrong (null, empty, invalid, throws).

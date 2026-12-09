@@ -120,7 +120,7 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 | `leo-product-eng-reviewer-frontend-load-speed` | `leo-product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `leo-dev-ex-monorepo-health-check` | `leo-dev-ex-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
 | `leo-qa-test-suite-audit` | `leo-qa-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
-| `leo-qa-test-architecture-rules` | `leo-qa-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
+| `leo-product-eng-test-architecture-rules` | `leo-product-eng-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
 | `leo-dev-ex-analytics-tracking-audit` | `leo-dev-ex-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
 
 ---

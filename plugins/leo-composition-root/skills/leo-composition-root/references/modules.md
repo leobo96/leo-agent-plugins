@@ -185,6 +185,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | skill | `leo-product-eng-security-rules` | when writing or reviewing code that takes untrusted input, loads a record for a caller, stores or... |
 | skill | `leo-product-eng-serverless-backend` | when writing or reviewing AWS Lambda entry points, SST stacks/env wiring, Hono routes, DynamoDB... |
 | skill | `leo-product-eng-storybook-rules` | when writing or reviewing Storybook stories, i18n glossary implementation, shadcn primitive... |
+| skill | `leo-product-eng-test-architecture-rules` | when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks,... |
 | skill | `leo-product-eng-typescript-rules` | when writing or reviewing TypeScript that writes comments, declares constants, enum-like unions,... |
 | skill | `leo-product-eng-zod-schema-rules` | when writing or reviewing zod schemas for entities, add/edit commands, read models, forms, or repo... |
 | skill | `leo-product-pm-create-tracker-issue` | when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and... |
@@ -209,7 +210,6 @@ Quality assurance skills: independent verification before completion, test archi
 | skill | `leo-qa-dependencies` | when you meet "the `<alias>` dependency" in the leo-qa plugin and need the module and skill or... |
 | skill | `leo-qa-journey-walk` | when a feature with a purchase, redeem, sign-up, invite or transactional email is planned, finished... |
 | skill | `leo-qa-sign-off` | when asked to sign off a PR before shipping to prod — independent QA verification that the change... |
-| skill | `leo-qa-test-architecture-rules` | when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks,... |
 | skill | `leo-qa-test-suite-audit` | when auditing or speeding up a test suite (strategy, CI speed, flaky tests, import-time slowness,... |
 
 Depends on: `leo-constitution`, `leo-dev-ex`, `leo-platform`, `leo-product`, `leo-security`
