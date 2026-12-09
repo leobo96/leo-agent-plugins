@@ -10,7 +10,6 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `change-propagation` | `leo-platform` | skill `leo-platform-backport` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 
 ## When a dependency is not installed
