@@ -57,7 +57,6 @@ When asked to audit docs governance:
 
 - the `repo-vocabulary` dependency — defines `Wiki directory`, `Wiki raw sources`, `Wiki index file`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`, and `Plans folder` (`.docs/plans-local/`)
 - `leo-curate-wiki` — the curate-wiki command that performs the read-from-raw_sources → write-to-wiki cycle
-- the `support-content` dependency — writes support-center articles (a different output channel; its sources also live in raw_sources)
 
 
 After a release, to find what the docs now miss: read `references/release-coverage-map.md`.

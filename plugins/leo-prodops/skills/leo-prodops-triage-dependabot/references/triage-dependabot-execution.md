@@ -18,7 +18,7 @@ Prints `PR #<n> <title> base=<baseRefName> head=<headRefName> mergeable=<state>`
 
 - A base other than `<target>` is BLOCK ("wrong base").
 - `mergeable: UNKNOWN`: re-query once with `python3 scripts/triage-dependabot.py mergeable <slug> <n>`; still unknown is reported as unknown, never as fine.
-- `CONFLICTING` is NEEDS-WORK; suggest `gh pr comment <n> -b '@dependabot recreate'`, or the rebase recipe in the `branch-workflow` dependency.
+- `CONFLICTING` is NEEDS-WORK; suggest `gh pr comment <n> -b '@dependabot recreate'`, or rebase and push with `--force-with-lease`.
 
 ## Step 2 — Read bumps from the manifest diff
 
