@@ -32,19 +32,19 @@
       "name": "leo-router",
       "source": "./plugins/leo-router",
       "description": "Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.",
-      "version": "0.7.0"
+      "version": "0.7.1"
     },
     {
       "name": "leo-product",
       "source": "./plugins/leo-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.",
-      "version": "0.6.4"
+      "version": "0.6.5"
     },
     {
       "name": "leo-prod-ops",
       "source": "./plugins/leo-prod-ops",
       "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
-      "version": "0.3.4"
+      "version": "0.3.5"
     },
     {
       "name": "leo-qa",
@@ -74,6 +74,12 @@
       "name": "leo-registry",
       "source": "./plugins/leo-registry",
       "description": "Registry and repo vocabulary: the alias table that binds every dependency alias to a plugin, the modules map, and the repo concepts and keys. Depends on nothing; every other plugin depends on it.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-adapters",
+      "source": "./plugins/leo-adapters",
+      "description": "Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry) that binds a port to that product's MCP tools.",
       "version": "0.1.0"
     }
   ]

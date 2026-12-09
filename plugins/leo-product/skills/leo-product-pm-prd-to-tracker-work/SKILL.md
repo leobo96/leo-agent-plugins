@@ -1,14 +1,13 @@
 ---
 name: leo-product-pm-prd-to-tracker-work
 description: Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.
-allowed-tools: 'mcp__linear__get_issue, mcp__linear__list_issues, mcp__linear__list_comments, mcp__linear__list_projects, mcp__linear__list_teams, mcp__linear__list_issue_statuses, mcp__linear__list_issue_labels, mcp__linear__get_attachment, mcp__linear__extract_images'
 ---
 
 # leo-product-pm-prd-to-tracker-work: from decided specs to tracker work
 
 The **PRD page** built by `leo-product-pm-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-product-pm-idea-to-prd`, not into an issue.
 
-Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps are in `references/linear.md`. For example, when the `Tracker` is Linear, load `leo-product-pm-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
+Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps are in the `tracker` dependency's adapter. For example, when the `Tracker` is Linear, load `leo-product-pm-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
 
 ## 0. Find the state
 
@@ -40,7 +39,7 @@ Implementation leaves this skill: the orchestrator sizes each sub-issue (tier S,
 
 ## Tracker mechanics that bite
 
-Read `references/linear.md` before editing issues in the matching tracker.
+The `tracker` dependency's adapter lists the tracker mechanics that bite; read them before editing issues.
 
 ## Tool permissions
-The read-only Linear calls (`get_issue`, `list_issues`, `list_comments`, `list_projects`, `list_teams`, `list_issue_statuses`, `list_issue_labels`, `get_attachment`, `extract_images`) are allowlisted in this skill's `allowed-tools`. The mutating calls (`save_issue`, `save_comment` and any create or update call) are intentionally not allowlisted: they change tracker state and always prompt. Tool names carry the tracker server's prefix; a workspace's actual names carry its server id, so adjust the allowlist if auto-approval does not take effect.
+Tracker tool permissions come from the `tracker` dependency's adapter: read-only calls are pre-approved there, and every call that creates or changes an issue or comment always prompts.

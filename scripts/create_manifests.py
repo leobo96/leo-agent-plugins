@@ -16,6 +16,11 @@ plugins = {
         'description': 'Registry and repo vocabulary: the alias table that binds every dependency alias to a plugin, the modules map, and the repo concepts and keys. Depends on nothing; every other plugin depends on it.',
         'skills': ['./skills/']
     },
+    'leo-adapters': {
+        'name': 'leo-adapters',
+        'description': "Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry) that binds a port to that product's MCP tools.",
+        'skills': ['./skills/']
+    },
     'leo-librarian': {
         'name': 'leo-librarian',
         'description': 'Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.',
