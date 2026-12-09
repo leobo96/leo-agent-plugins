@@ -2,7 +2,7 @@
 
 The template is `assets/wiki-spa.html`. `scripts/leo-build-wiki-viewer.py` copies it to `<Wiki directory>/index.html` with every `.md` page under the wiki embedded as JSON, so the file opens straight from disk (`file://`). The viewer renders Markdown and Mermaid and builds the sidebar from the index file's headings and links. The reading face, Source Serif 4 (OFL-1.1, licence in `assets/fonts/OFL.txt`), is embedded as base64 `@font-face` rules into the template's `/* wiki-fonts */` slot, so type renders offline. marked and DOMPurify load from jsDelivr at pinned versions, so the first open needs a network connection; Mermaid loads only on a page that has a diagram, and a diagram that cannot render falls back to its source.
 
-## Build it (after every approved write)
+## Build it (after every write)
 
 ```bash
 python3 "<skill dir>/scripts/leo-build-wiki-viewer.py" "<Wiki directory>" --language "<Wiki language>" [--index-file <path relative to the wiki directory>]
