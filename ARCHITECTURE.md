@@ -218,3 +218,6 @@ consumed by the doer. Report verdict to `leo-head-of-product` when review is com
 - `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md` — tier model + dependency mismatches (M1–M7).
 - `docs/raw_sources/ORGANOGRAM_CHART.html` — standalone render of the organigram.
 
+
+### Dependency layers
+`leo-constitution` depends on nothing. `leo-soft-skills`, `leo-personal`, `leo-guardians` and `leo-admin-commands` depend at most on it (tested). `leo-librarian`, `leo-prodops` and `leo-security` are leaves that name only a few capabilities of the cluster. The remaining cycles live only in the cluster `leo-ctpo`, `leo-product`, `leo-qa`, `leo-platform`, `leo-dev-ex`, where roles hand work to each other by design; each edge is a declared alias in that plugin's dependencies skill.

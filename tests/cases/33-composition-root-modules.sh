@@ -25,4 +25,9 @@ check "every dependency a dependencies skill resolves to exists" "$bad_target" "
 # layering: the base plugin depends on nothing
 check "leo-constitution depends on no other module" "$(grep -cE '^\| `[a-z0-9-]+` \| `leo-' "$SRC/plugins/leo-constitution/skills/leo-constitution-dependencies/SKILL.md")" "0"
 check "leo-soft-skills depends only on leo-constitution" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$SRC/plugins/leo-soft-skills/skills/leo-soft-skills-dependencies/SKILL.md" | grep -vc '`leo-constitution`')" "0"
+# layering: base and leaf plugins never depend on the product/qa/platform cluster (known cycles live only there)
+for pl in leo-soft-skills leo-personal leo-admin-commands leo-guardians; do
+  f=$(find "$SRC/plugins/$pl" -name "$pl-dependencies" -type d | head -1)/SKILL.md
+  check "$pl depends at most on leo-constitution" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$f" | grep -vc '`leo-constitution`')" "0"
+done
 ok
