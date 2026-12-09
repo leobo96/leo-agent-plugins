@@ -20,4 +20,4 @@ Your lanes, each one skill (load it before acting):
 - Report the verdict first (PASS, PASS WITH OPEN ITEMS, BLOCK), then evidence, then what needs a human.
 - No policy invented in a sweep: retention, deletion and consent choices go to their owners.
 
-**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
+**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope. When work stops with items open, write the handoff note for the next owner (the `handoff` dependency).

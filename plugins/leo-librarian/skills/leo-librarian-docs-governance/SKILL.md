@@ -61,3 +61,5 @@ When asked to audit docs governance:
 After a release, to find what the docs now miss: read `references/release-coverage-map.md`.
 
 Engineering decision records (ADR shape, supersede never delete) and the git-order check for a stale doc: `references/adr-and-drift.md`. Audit step 5 below uses that check.
+
+When a docs pass stops with items open, write the handoff note for the next owner (the `handoff` dependency).
