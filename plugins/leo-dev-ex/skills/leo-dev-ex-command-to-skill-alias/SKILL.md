@@ -106,19 +106,19 @@ Commit all changes together.
 
 | Command | Skill plugin | Alias command |
 |---|---|---|
-| the `release` module (ship) | the `platform` module | the `release` module (ship) |
-| the `release` module (hotfix) | `leo-prodops` | the `release` module (hotfix) |
-| the `branch-flow` module (backport) | the `platform` module | the `branch-flow` module (backport) |
-| the `branch-flow` module (retarget) | the `platform` module | the `branch-flow` module (retarget) |
-| the `release` module (promote) | the `platform` module | the `release` module (promote) |
-| the `product-management` module (create-tracker-issue) | `leo-product` | the `product-management` module (create-tracker-issue) |
-| the `backend-standards` module (scaffold-module) | `leo-product` | the `backend-standards` module (scaffold-module) |
-| the `frontend-standards` module (extract-components) | `leo-product` | the `frontend-standards` module (extract-components) |
-| the `dependency-triage` module | `leo-prodops` | the `dependency-triage` module |
+| the `shipping` dependency | the `platform-operator` dependency | the `shipping` dependency |
+| the `urgent-fix` dependency | `leo-prodops` | the `urgent-fix` dependency |
+| the `change-propagation` dependency | the `platform-operator` dependency | the `change-propagation` dependency |
+| the `branch-retargeting` dependency | the `platform-operator` dependency | the `branch-retargeting` dependency |
+| the `promotion` dependency | the `platform-operator` dependency | the `promotion` dependency |
+| the `issue-creation` dependency | `leo-product` | the `issue-creation` dependency |
+| the `backend-scaffolding` dependency | `leo-product` | the `backend-scaffolding` dependency |
+| the `component-extraction` dependency | `leo-product` | the `component-extraction` dependency |
+| the `dependency-update-review` dependency | `leo-prodops` | the `dependency-update-review` dependency |
 | `leo-triage-sentry-prod` | `leo-prodops` | `leo-triage-sentry-prod` |
 | `leo-triage-sentry-nonprod` | `leo-prodops` | `leo-triage-sentry-nonprod` |
 
-Skills that are agent-only (no command alias): the `branch-flow` module (preflight), the `branch-flow` module (pr-hygiene), the `test-practice` module (architecture).
+Skills that are agent-only (no command alias): the `pre-work-checks` dependency, the `pr-readiness` dependency, the `test-strategy` dependency.
 
 ## Commands that stay as commands (no skill)
 

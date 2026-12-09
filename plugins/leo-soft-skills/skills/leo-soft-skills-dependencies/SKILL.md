@@ -1,34 +1,32 @@
 ---
 name: leo-soft-skills-dependencies
-description: Use when you need to know which modules the leo-soft-skills plugin depends on, what each is used for and what to do when one is not bound, or when adding a dependency to this plugin.
+description: Use when you meet "the `<alias>` dependency" in the leo-soft-skills plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency to this plugin.
 ---
 
 # leo-soft-skills dependencies
 
-This plugin names no other plugin. Where it needs another capability it says "the `<module>` module", and `leo-composition-root` binds that module to an implementation.
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and this skill is the single entry point that defines each alias. The composition of all modules is in `leo-composition-root`.
 
-## Modules this plugin depends on
-| Module | Operations used | What it provides | Need |
+## Dependencies
+| Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `agent-conduct` | behavior-rules | How agents work: token discipline, requests, output, gates. | optional |
-| `branch-flow` | git-flow | Git and PR flow: branches, worktrees, rebases, back-ports and merge verdicts. | optional |
-| `ci-repair` | - | Diagnose and fix failing CI. | optional |
-| `design-review` | critique | Independent design critique and audit reports. | optional |
-| `engineering-review` | - | Independent convention audit and frontend load-speed review of code. | optional |
-| `implementation` | spec-driven | Backend and frontend implementation; never designs, never reviews its own work. | optional |
-| `product-lead` | - | Product team hub: directs and relays between the product roles; impersonates any of them. | optional |
-| `release` | schema-migration | Shipping and promotion to prod, hotfixes, schema migrations and stage operations. | optional |
-| `repo-vocabulary` | - | The repo-specific values (branches, tools, commands, policies) every skill reads by concept name. | required |
-| `superpowers-fallback` | - | Stand-ins for optional superpowers skills. | optional |
-| `tech-lead` | - | Sizes changes, routes and briefs work, coordinates review; delegates only to its direct reports. | optional |
-| `test-practice` | architecture | Test layers, result-over-interaction style and suite audits. | optional |
-| `verification` | debug-and-verify | Proof a change works: debugging, journey walks, pre-launch sweeps. | optional |
+| `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
+| `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
+| `bug-diagnosis` | `leo-qa` | skill `leo-qa-debug-bug-fix-verification` | optional |
+| `code-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
+| `coder` | `leo-product` | agent `leo-eng` | optional |
+| `data-migration` | `leo-platform` | skill `leo-platform-persisted-schema-migration` | optional |
+| `design-critique` | `leo-product` | skill `leo-product-design-reviewer-critique-review` | optional |
+| `pipeline-repair` | `leo-qa` | skill `leo-qa-ci-failure-fixer` | optional |
+| `product-hub` | `leo-product` | agent `leo-head-of-product` | optional |
+| `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
+| `spec-driven-coding` | `leo-product` | skill `leo-product-eng-coder-spec-driven` | optional |
+| `tech-lead` | `leo-ctpo` | agent `leo-ctpo` | optional |
+| `test-strategy` | `leo-qa` | skill `leo-qa-test-architecture-rules` | optional |
+| `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 
-## When a module is unbound
-A module marked optional that has no binding (or whose plugin is not installed): say which module is missing, skip the step that needs it, and continue. A module marked required stops the work: report it and ask.
-
-## Modules this plugin provides
-`management-playbook`, `role-impersonation`, `working-aids`. The binding for each is in `leo-composition-root`.
+## When a dependency is not installed
+Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
 
 ## Keeping this current
-Add a row when a skill in this plugin starts depending on a module; remove it when the last use goes. Do not name another plugin here.
+Add the alias here first, then use it in text. Remove a row when the last use goes. Do not name another plugin, skill or agent anywhere else in this plugin.

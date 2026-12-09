@@ -31,5 +31,5 @@ A fix already there is dropped from scope.
 
 ## Consent boundaries
 - Pushing the branch and opening the draft PR need no confirmation; invoking this skill is that consent. Everything else outward-facing stops and reports.
-- Force-push (the rebase in step 4) follows the lease and stacked-branch rules in the `branch-flow` module (git-flow) § Rebase and force-push; no confirmation on your own feature branch.
+- Force-push (the rebase in step 4) follows the lease and stacked-branch rules in the `branch-workflow` dependency § Rebase and force-push; no confirmation on your own feature branch.
 - Never `gh pr merge` and never `gh pr ready` without an explicit merge, ship or land instruction in this turn. A merge into the production path is the developer's call.

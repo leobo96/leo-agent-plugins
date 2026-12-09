@@ -5,7 +5,7 @@ description: Use when a fix must reach production without waiting for the next i
 
 # Hotfix straight to the base branch
 
-Roles come from the repo's vocabulary (the `repo-vocabulary` module): `<base>` is `Base branch`, `<integ>` is `Integration branch`, `<release>` is `Release branch` when set. `$ARGUMENTS` is the issue keys or a short description. Use only when the developer says hotfix, base or prod; otherwise PRs go the normal route.
+Roles come from the repo's vocabulary (the `repo-vocabulary` dependency): `<base>` is `Base branch`, `<integ>` is `Integration branch`, `<release>` is `Release branch` when set. `$ARGUMENTS` is the issue keys or a short description. Use only when the developer says hotfix, base or prod; otherwise PRs go the normal route.
 
 ## 1. Scope the divergence first
 
@@ -22,5 +22,5 @@ Read the reference for the step you are on before you run it.
 
 ## 3. Consent boundaries
 - Pushing the branch and opening the draft PR need no confirmation; invoking this skill is that consent. Everything else outward-facing stops and reports.
-- Force-push (the rebase in step 4) follows the lease and stacked-branch rules in the `branch-flow` module (git-flow) § Rebase and force-push; no confirmation on your own feature branch.
+- Force-push (the rebase in step 4) follows the lease and stacked-branch rules in the `branch-workflow` dependency § Rebase and force-push; no confirmation on your own feature branch.
 - Never `gh pr merge` and never `gh pr ready` without an explicit merge, ship or land instruction in this turn. A merge into the production path is the developer's call.

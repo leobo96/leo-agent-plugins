@@ -10,7 +10,7 @@ Independent of the builder and of canvas mode. Method and severities from `SKILL
 ## Checks
 1. **Fidelity to the canvas**: every screen and state built; list deviations.
 2. **Design rules** from the corpus, on the real UI.
-- **Build rules** from the frontend skills (`leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-design-ui-copy-rules`, the `test-practice` module (architecture), the emil implementation skills): motion, keyboard, focus, screen-reader names, real touch, performance, real loading and error states.
+- **Build rules** from the frontend skills (`leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-design-ui-copy-rules`, the `test-strategy` dependency, the emil implementation skills): motion, keyboard, focus, screen-reader names, real touch, performance, real loading and error states.
 
 Floor (any failure is P0): the real task completes, keyboard reaches and operates every control, visible focus, screen-reader names, reduced motion respected, contrast and touch size on the real page.
 

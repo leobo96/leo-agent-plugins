@@ -23,10 +23,10 @@ This skill governs **where docs live** and **how the wiki is kept current**. It 
 Every committed doc — an ORGANOGRAM, an audit, a proposal, a committed plan, a changelog note, a skill doc — is saved under `docs/raw_sources/` before it is referenced anywhere else.
 
 ### 2. `.docs/` for in-progress work only
-In-progress work (plans being drafted, specs being written, session scratchpads) lives under `.docs/`. `.docs/plans-local/` is the default plans folder per the `repo-vocabulary` module (gitignored, never committed). A doc graduates from `.docs/` to `docs/raw_sources/` when it is ready to be published or referenced by other skills.
+In-progress work (plans being drafted, specs being written, session scratchpads) lives under `.docs/`. `.docs/plans-local/` is the default plans folder per the `repo-vocabulary` dependency (gitignored, never committed). A doc graduates from `.docs/` to `docs/raw_sources/` when it is ready to be published or referenced by other skills.
 
 ### 3. Wiki reads from raw_sources, never the reverse
-The curate-wiki agent (`leo-curate-wiki` command) reads from `Wiki raw sources` (the `docs/raw_sources/` folder per the `repo-vocabulary` module) and writes to the `Wiki directory`. The wiki is derived output; raw_sources is the input. The curate-wiki agent never reads `.docs/` — only committed raw_sources — and never writes back into raw_sources to "fix" a doc.
+The curate-wiki agent (`leo-curate-wiki` command) reads from `Wiki raw sources` (the `docs/raw_sources/` folder per the `repo-vocabulary` dependency) and writes to the `Wiki directory`. The wiki is derived output; raw_sources is the input. The curate-wiki agent never reads `.docs/` — only committed raw_sources — and never writes back into raw_sources to "fix" a doc.
 
 ### 4. Migrate strays
 When a doc is found outside both `docs/raw_sources/` and `.docs/` (on a wiki page, in an agent file, in a CLAUDE.md note), the librarian copies it into `docs/raw_sources/` under an appropriate subfolder, then the owning skill updates its references to point at the raw_sources path.
@@ -55,9 +55,9 @@ When asked to audit docs governance:
 
 ## Related
 
-- the `repo-vocabulary` module — defines `Wiki directory`, `Wiki raw sources`, `Wiki index file`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`, and `Plans folder` (`.docs/plans-local/`)
+- the `repo-vocabulary` dependency — defines `Wiki directory`, `Wiki raw sources`, `Wiki index file`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`, and `Plans folder` (`.docs/plans-local/`)
 - `leo-curate-wiki` — the curate-wiki command that performs the read-from-raw_sources → write-to-wiki cycle
-- the `support-content` module — writes support-center articles (a different output channel; its sources also live in raw_sources)
+- the `support-content` dependency — writes support-center articles (a different output channel; its sources also live in raw_sources)
 
 
 After a release, to find what the docs now miss: read `references/release-coverage-map.md`.

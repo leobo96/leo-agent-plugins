@@ -5,7 +5,7 @@ description: Use when asked to prototype a page or feature from meeting notes or
 
 # Prototype a feature
 
-Keys: `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill`, `Issue language`, `Tracker`. One undefined: the `repo-vocabulary` module.
+Keys: `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill`, `Issue language`, `Tracker`. One undefined: the `repo-vocabulary` dependency.
 
 The output is a Design-type Artifact canvas. The goal is usually *alignment*, not a
 build spec: the team looks at it, argues, and the requirements change. Optimize for

@@ -1,39 +1,34 @@
 ---
 name: leo-ctpo-dependencies
-description: Use when you need to know which modules the leo-ctpo plugin depends on, what each is used for and what to do when one is not bound, or when adding a dependency to this plugin.
+description: Use when you meet "the `<alias>` dependency" in the leo-ctpo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency to this plugin.
 ---
 
 # leo-ctpo dependencies
 
-This plugin names no other plugin. Where it needs another capability it says "the `<module>` module", and `leo-composition-root` binds that module to an implementation.
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and this skill is the single entry point that defines each alias. The composition of all modules is in `leo-composition-root`.
 
-## Modules this plugin depends on
-| Module | Operations used | What it provides | Need |
+## Dependencies
+| Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `design` | - | Canvas specs, flows, prototypes and design rules; never production code. | optional |
-| `design-review` | - | Independent design critique and audit reports. | optional |
-| `developer-experience` | - | Improves agent capabilities and codebase health. | optional |
-| `engineering-review` | - | Independent convention audit and frontend load-speed review of code. | optional |
-| `implementation` | - | Backend and frontend implementation; never designs, never reviews its own work. | optional |
-| `librarian` | - | Docs governance and wiki curation. | optional |
-| `management-playbook` | - | Tiers, planning, routing, briefing, issue assignment and onboarding for leads. | optional |
-| `platform` | - | Devops, infrastructure and release management. | optional |
-| `product-lead` | - | Product team hub: directs and relays between the product roles; impersonates any of them. | optional |
-| `product-maintenance` | - | Live-product upkeep: triage, Dependabot and support ops. | optional |
-| `product-management` | - | Idea to decided PRD to tracker work. | optional |
-| `qa` | - | Independent verification of work before completion. | optional |
-| `qa-gate` | - | Blocking QA sign-off before a ship. | optional |
-| `repo-vocabulary` | - | The repo-specific values (branches, tools, commands, policies) every skill reads by concept name. | required |
-| `role-impersonation` | - | How a lead carries a role itself, or spawns it. | optional |
-| `security` | - | Independent security verification of a change. | optional |
-| `security-gate` | - | Advisory security sign-off after QA. | optional |
-| `superpowers-fallback` | - | Stand-ins for optional superpowers skills. | optional |
+| `code-reviewer` | `leo-product` | agent `leo-eng-reviewer` | optional |
+| `coder` | `leo-product` | agent `leo-eng` | optional |
+| `developer-experience` | `leo-dev-ex` | agent `leo-dev-ex` | optional |
+| `docs-policy` | `leo-librarian` | skill `leo-librarian-docs-governance` | optional |
+| `maintainer` | `leo-prodops` | agent `leo-product-maintain` | optional |
+| `management-practice` | `leo-soft-skills` | skill `leo-soft-skills-manager-playbook` | optional |
+| `platform-operator` | `leo-platform` | agent `leo-platform` | optional |
+| `product-hub` | `leo-product` | agent `leo-head-of-product` | optional |
+| `product-manager` | `leo-product` | agent `leo-pm` | optional |
+| `quality-assurance` | `leo-qa` | agent `leo-qa` | optional |
+| `quality-gate` | `leo-qa` | skill `leo-qa-sign-off` | optional |
+| `role-playing` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
+| `security-assurance` | `leo-security` | agent `leo-security` | optional |
+| `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
+| `wiki-curation` | `leo-librarian` | skill `leo-librarian-curate-wiki` | optional |
+| `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 
-## When a module is unbound
-A module marked optional that has no binding (or whose plugin is not installed): say which module is missing, skip the step that needs it, and continue. A module marked required stops the work: report it and ask.
-
-## Modules this plugin provides
-`management-playbook`, `tech-lead`. The binding for each is in `leo-composition-root`.
+## When a dependency is not installed
+Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
 
 ## Keeping this current
-Add a row when a skill in this plugin starts depending on a module; remove it when the last use goes. Do not name another plugin here.
+Add the alias here first, then use it in text. Remove a row when the last use goes. Do not name another plugin, skill or agent anywhere else in this plugin.

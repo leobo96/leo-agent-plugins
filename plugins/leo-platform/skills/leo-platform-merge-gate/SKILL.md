@@ -5,7 +5,7 @@ description: Use when a PR is about to be merged or landed and a verdict is need
 
 # Merge gate
 
-Output one verdict per PR: `AUTO-MERGE`, `HUMAN-REVIEW` (name the person to ask) or `STOP` (a blocker the developer must fix). Always give the reason on the same line. Roles come from the repo's vocabulary (the `repo-vocabulary` module): `Base branch`, `Integration branch`, `Release branch`, `Human-only statuses`, `Domains`, `CI skips drafts`, `CI wait policy`, `UI PR screenshot policy`, `Tracker`.
+Output one verdict per PR: `AUTO-MERGE`, `HUMAN-REVIEW` (name the person to ask) or `STOP` (a blocker the developer must fix). Always give the reason on the same line. Roles come from the repo's vocabulary (the `repo-vocabulary` dependency): `Base branch`, `Integration branch`, `Release branch`, `Human-only statuses`, `Domains`, `CI skips drafts`, `CI wait policy`, `UI PR screenshot policy`, `Tracker`.
 
 ## Rules
 - **No verdict, no merge.** A verdict from an earlier turn expires when other turns intervene or the head SHA changes. Never merge from a background CI notification: consent and verdict belong to the current turn.

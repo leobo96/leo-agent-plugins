@@ -5,7 +5,7 @@ description: Use when asked to fix or investigate a bug or failing test, to prov
 
 # Debugging and verification
 
-**Base process: `superpowers:systematic-debugging`** (bug, test failure, unexpected behavior) and **`superpowers:verification-before-completion`** (before claiming done). Invoke them first and follow them; the sections after the fallback are the user's overrides and additions, and they win on conflict (above all: report the root-cause findings and wait for the go-ahead before editing code). When the superpowers skills are not in the skill list, use the fallback below instead (other `superpowers:*` steps have stand-ins in the `superpowers-fallback` module (`leo-composition-root` resolves it) (`leo-composition-root` resolves it)).
+**Base process: `superpowers:systematic-debugging`** (bug, test failure, unexpected behavior) and **`superpowers:verification-before-completion`** (before claiming done). Invoke them first and follow them; the sections after the fallback are the user's overrides and additions, and they win on conflict (above all: report the root-cause findings and wait for the go-ahead before editing code). When the superpowers skills are not in the skill list, use the fallback below instead (other `superpowers:*` steps have stand-ins in the `workflow-fallbacks` dependency (`leo-composition-root` resolves it) (`leo-composition-root` resolves it)).
 
 ## Fallback process (only when `superpowers:systematic-debugging` is absent)
 Iron law: no fix without a root cause.

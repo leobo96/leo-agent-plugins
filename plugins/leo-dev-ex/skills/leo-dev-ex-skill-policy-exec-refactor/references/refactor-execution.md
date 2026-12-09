@@ -78,6 +78,6 @@ If any step breaks tests:
 
 Refactor in this order to minimize breakage:
 
-1. **Leaf skills** (no other skills reference them) — the `ci-repair` module, the `working-aids` module (dev-servers), the `branch-flow` module (retarget)
-2. **Shared skills** (other skills reference them) — `leo-dev-ex-add-rule`, the `implementation` module (spec-driven)
-3. **Orchestrator skills** — the `management-playbook` module (playbook), the `management-playbook` module (onboard), `leo-dev-ex-skill-policy-exec-refactor`
+1. **Leaf skills** (no other skills reference them) — the `pipeline-repair` dependency, the `local-servers` dependency, the `branch-retargeting` dependency
+2. **Shared skills** (other skills reference them) — `leo-dev-ex-add-rule`, the `spec-driven-coding` dependency
+3. **Orchestrator skills** — the `management-practice` dependency, the `manager-setup` dependency, `leo-dev-ex-skill-policy-exec-refactor`

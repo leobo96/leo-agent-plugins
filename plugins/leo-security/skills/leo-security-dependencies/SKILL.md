@@ -1,28 +1,25 @@
 ---
 name: leo-security-dependencies
-description: Use when you need to know which modules the leo-security plugin depends on, what each is used for and what to do when one is not bound, or when adding a dependency to this plugin.
+description: Use when you meet "the `<alias>` dependency" in the leo-security plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency to this plugin.
 ---
 
 # leo-security dependencies
 
-This plugin names no other plugin. Where it needs another capability it says "the `<module>` module", and `leo-composition-root` binds that module to an implementation.
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and this skill is the single entry point that defines each alias. The composition of all modules is in `leo-composition-root`.
 
-## Modules this plugin depends on
-| Module | Operations used | What it provides | Need |
+## Dependencies
+| Alias | Module | Resolves to | Need |
 |---|---|---|---|
-| `backend-standards` | auth | Backend conventions: DDD/CQRS modules, serverless, auth, email. | optional |
-| `coding-standards` | security-rules | Language and security conventions every coder follows. | optional |
-| `dependency-triage` | - | Verdicts on open Dependabot PRs. | optional |
-| `engineering-review` | convention-audit | Independent convention audit and frontend load-speed review of code. | optional |
-| `implementation` | - | Backend and frontend implementation; never designs, never reviews its own work. | optional |
-| `qa-gate` | - | Blocking QA sign-off before a ship. | optional |
-| `release` | ship | Shipping and promotion to prod, hotfixes, schema migrations and stage operations. | optional |
+| `authentication` | `leo-product` | skill `leo-product-eng-better-auth` | optional |
+| `coder` | `leo-product` | agent `leo-eng` | optional |
+| `convention-review` | `leo-product` | skill `leo-product-eng-reviewer-convention-audit` | optional |
+| `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
+| `quality-gate` | `leo-qa` | skill `leo-qa-sign-off` | optional |
+| `secure-coding` | `leo-product` | skill `leo-product-eng-security-rules` | optional |
+| `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 
-## When a module is unbound
-A module marked optional that has no binding (or whose plugin is not installed): say which module is missing, skip the step that needs it, and continue. A module marked required stops the work: report it and ask.
-
-## Modules this plugin provides
-`security`, `security-gate`. The binding for each is in `leo-composition-root`.
+## When a dependency is not installed
+Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
 
 ## Keeping this current
-Add a row when a skill in this plugin starts depending on a module; remove it when the last use goes. Do not name another plugin here.
+Add the alias here first, then use it in text. Remove a row when the last use goes. Do not name another plugin, skill or agent anywhere else in this plugin.

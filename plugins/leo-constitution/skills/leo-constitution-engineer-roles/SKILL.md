@@ -14,13 +14,13 @@ Product engineers are still responsible for building useful things for customers
 The difference is that they do this work **through the platform**: they put work into it from the tools they already use, such as Slack, Linear or Jira, and GitHub PR comments. All of that work lands in one central place where it is recorded.
 
 In this repo, the product engineer lane runs, with the owner of each step:
-- **Ideate and plan:** idea → PRD → tracker work (the `product-management` module, `leo-product-pm-*`)
-- **Design:** canvas specs, flows, prototypes (`leo-design`, reviewed by the `design-review` module)
-- **Build:** backend and frontend code (the `implementation` module, `leo-product-eng-*`, reviewed by the `engineering-review` module)
-- **Verify:** test conventions, CI failures, bug-fix checks, sign-off (the `qa` module, plus the `security` module for risky changes)
-- **Operate and support:** error triage, Dependabot, hotfix, support articles, analytics audit (`leo-prodops`, the `codebase-health` module (analytics-tracking))
+- **Ideate and plan:** idea → PRD → tracker work (the `product-manager` dependency, `leo-product-pm-*`)
+- **Design:** canvas specs, flows, prototypes (`leo-design`, reviewed by the `design-reviewer` dependency)
+- **Build:** backend and frontend code (the `coder` dependency, `leo-product-eng-*`, reviewed by the `code-reviewer` dependency)
+- **Verify:** test conventions, CI failures, bug-fix checks, sign-off (the `quality-assurance` dependency, plus the `security-assurance` dependency for risky changes)
+- **Operate and support:** error triage, Dependabot, hotfix, support articles, analytics audit (the `product-maintain` and `tracking-audit` dependencies)
 
-the `tech-lead` module sizes the change and routes it down this lane; the `product-lead` module can carry a slice of it end to end.
+the `tech-lead` dependency sizes the change and routes it down this lane; the `product-hub` dependency can carry a slice of it end to end.
 
 ## Platform engineer
 
@@ -42,20 +42,20 @@ Later he says the platform engineer or manager is the person who looks at produc
 They also use the **self-improvement loop**, in which agents propose pull requests to change the platform definition. The platform definition is stored in code.
 
 In this repo, the platform engineer lane runs, with the owner of each step:
-- **Improve the platform:** skills, rules, context, model mix, enforcement, session prompt audit (the `developer-experience` module, reviewed by the `developer-experience` module (reviewer))
-- **Codebase health:** monorepo health check, repo declutter (the `codebase-health` module (monorepo), the `codebase-health` module (declutter))
-- **Infrastructure and release tooling:** SST stage ops, persisted schema migration, release and promotion pipelines (the `platform` module)
-- **Docs and wiki:** source-of-truth docs governance (`leo-librarian`)
+- **Improve the platform:** skills, rules, context, model mix, enforcement, session prompt audit (the `developer-experience` dependency, reviewed by the `developer-experience-reviewer` dependency)
+- **Codebase health:** monorepo health check, repo declutter (the `workspace-health` dependency, the `repo-cleanup` dependency)
+- **Infrastructure and release tooling:** SST stage ops, persisted schema migration, release and promotion pipelines (the `platform-operator` dependency)
+- **Docs and wiki:** source-of-truth docs governance (the `docs-policy` dependency)
 
 ## Shared
 
 Some work is reusable by both roles:
-- Preflight checks (the `branch-flow` module (preflight))
-- Spec-driven build (the `implementation` module (spec-driven))
-- Test architecture (the `test-practice` module (architecture))
-- Pre-PR gate (the `branch-flow` module (pr-hygiene))
-- Ship PR (the `release` module (ship))
-- Promote (the `release` module (promote))
+- Preflight checks (the `pre-work-checks` dependency)
+- Spec-driven build (the `spec-driven-coding` dependency)
+- Test architecture (the `test-strategy` dependency)
+- Pre-PR gate (the `pr-readiness` dependency)
+- Ship PR (the `shipping` dependency)
+- Promote (the `promotion` dependency)
 
 The user-invoked commands in `plugins/leo-admin-commands/commands/` set `disable-model-invocation: true`.
 

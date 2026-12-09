@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-composition-root",
-  "version": "0.2.0",
-  "description": "Composition root: maps the roles that plugins refer to onto the actual agents, skills and plugins that implement them, so no plugin has to name another.",
+  "version": "0.3.0",
+  "description": "Composition root: describes how the modules (plugins) compose: what each provides and which modules it depends on.",
   "author": {
     "name": "Leo"
   },
