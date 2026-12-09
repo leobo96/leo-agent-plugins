@@ -16,10 +16,10 @@ plugins = {
         'description': 'Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.',
         'skills': ['./skills/']
     },
-    'leo-admin-commands': {
-        'name': 'leo-admin-commands',
-        'description': 'User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.',
-        'skills': ['./commands/']
+    'leo-admin': {
+        'name': 'leo-admin',
+        'description': "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
+        'skills': ['./commands/', './skills/']
     },
     'leo-soft-skills': {
         'name': 'leo-soft-skills',

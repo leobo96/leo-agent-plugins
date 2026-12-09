@@ -7,7 +7,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - This repo is the source of the `leo-agent-plugins` plugin marketplace, not an app. A "feature" is a capability a plugin gives an agent or the user.
 - Every plugin lives in `plugins/<name>/` with two manifests: `.claude-plugin/plugin.json` (Claude Code) and `plugin.json` at the plugin root (Hermes); the marketplace (`leo-agent-plugins`) list is `.claude-plugin/marketplace.json`.
 - Policy lives in `skills/<name>/SKILL.md`; commands, flags and queries live in that skill's `references/` or `scripts/` (see `ARCHITECTURE.md`).
-- Agents are `plugins/<name>/agents/*.md`; user-only commands are `plugins/leo-admin-commands/commands/*`.
+- Agents are `plugins/<name>/agents/*.md`; user-only commands are `plugins/leo-admin/commands/*`.
 - No CI workflows exist. The checks are local: `bash tests/run.sh`.
 - Repo vocabulary values live in `.claude/repo-values.json` (mostly `n/a` here; the `Wiki ...` keys and `Feature map` are set).
 - Default owner: Leo.
@@ -48,10 +48,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** 16 commands only the user can invoke: ship, promote, hotfix, backport, retarget, triage, add rule and more.
 - **Surfaces:** `/leo-*` slash commands.
-- **Backend:** `plugins/leo-admin-commands/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`leo-ship` is `leo-platform-ship`).
-- **Specs:** `plugins/leo-admin-commands/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
+- **Backend:** `plugins/leo-admin/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`leo-ship` is `leo-platform-ship`).
+- **Specs:** `plugins/leo-admin/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
 - **Terms:** alias: a command that only points to the skill holding the rules.
-- **Entry points:** `plugins/leo-admin-commands/commands/leo-ship/SKILL.md`, `plugins/leo-admin-commands/commands/leo-hotfix/SKILL.md`.
+- **Entry points:** `plugins/leo-admin/commands/leo-ship/SKILL.md`, `plugins/leo-admin/commands/leo-hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Manager and routing
@@ -126,7 +126,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Composition root and personal preferences
 
 - **What:** how the plugins compose: a module is a plugin that refers only to itself; its `<plugin>-dependencies` skill is the single entry point that defines each dependency alias, and the composition root describes what each plugin provides and depends on; and the owner's personal working preferences.
-- **Backend:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `plugins/leo-personal/skills/leo-personal-preferences/SKILL.md`.
+- **Backend:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `plugins/leo-admin/skills/leo-admin-preferences/SKILL.md`.
 - **Terms:** module: a plugin; dependency alias: a local name for something in another module, defined only in the plugin's dependencies skill; composition root: what each module provides and depends on; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
 - **Entry points:** `plugins/leo-composition-root/skills/leo-composition-root/SKILL.md`, `ARCHITECTURE.md` (Composition root).
 - **Verified:** not yet verified

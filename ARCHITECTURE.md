@@ -159,7 +159,7 @@ depends on. It is installed with the others so skills and agents can read it at 
 this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that
 every plugin is described, every plugin has a dependencies skill, every alias a plugin uses is
 defined there and every alias resolves to a skill or agent that exists. Exact names stay where
-the harness needs them: an agent's `skills:` preload, the aliases of `leo-admin-commands`,
+the harness needs them: an agent's `skills:` preload, the aliases of `leo-admin`,
 hook scripts, templates and config values, and the tooling skills of `leo-dev-ex` that
 operate on plugins.
 
@@ -200,7 +200,7 @@ step, including its tier M `leo-eng` → `leo-eng-reviewer` loop, goes to the hu
 hub impersonates the role and loads its skills, because a subagent cannot spawn another subagent.
 
 Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-soft-skills`
-(helpers every role uses) and `leo-admin-commands` (user-only command aliases).
+(helpers every role uses) and `leo-admin` (user-only command aliases).
 
 ### Sidecar reviewers
 
@@ -220,4 +220,4 @@ consumed by the doer. Report verdict to `leo-head-of-product` when review is com
 
 
 ### Dependency layers
-The module graph has no cycles (tested). `leo-constitution` depends on nothing; `leo-soft-skills`, `leo-personal`, `leo-guardians`, `leo-admin-commands` and `leo-prod-ops` sit directly above it. From the top: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`; `leo-dev-ex` names platform, QA and product tooling; `leo-platform` gates on QA and security; `leo-qa` and `leo-security` check against `leo-product` rules; `leo-product` depends only on soft-skills. An edge never points back up: a lower plugin states the rule it needs in its own words instead.
+The module graph has no cycles (tested). `leo-constitution` depends on nothing; `leo-soft-skills`, `leo-admin`, `leo-guardians` and `leo-prod-ops` sit directly above it. From the top: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`; `leo-dev-ex` names platform, QA and product tooling; `leo-platform` gates on QA and security; `leo-qa` and `leo-security` check against `leo-product` rules; `leo-product` depends only on soft-skills. An edge never points back up: a lower plugin states the rule it needs in its own words instead.

@@ -50,5 +50,5 @@ Gli hotfix sono di product ops ([Product ops](product-ops.md)); ognuno termina c
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
 - `plugins/leo-platform/agents/leo-platform.md` e `plugins/leo-platform/skills/`: l’agente e le sue skill
-- `plugins/leo-admin-commands/commands/`: i comandi slash per rilascio, promozione, back-port e retarget
+- `plugins/leo-admin/commands/`: i comandi slash per rilascio, promozione, back-port e retarget
 - `plugins/leo-guardians/hooks/guards/leo-guard-force-push.sh` e `leo-merge-ci-gate.sh`: le protezioni degli hook

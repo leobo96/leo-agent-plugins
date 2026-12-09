@@ -80,17 +80,16 @@ leo-ctpo	leo-ctpo-manager-onboard	the leo-ctpo is stale, layer my personal orche
 leo-ctpo	leo-ctpo-manager-playbook	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
 leo-soft-skills	leo-soft-skills-whats-next	what is next? where do things stand?	what is 20 percent of 50?
 leo-soft-skills	leo-soft-skills-write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
-leo-personal	leo-personal-preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
+leo-admin	leo-admin-preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
 leo-composition-root	leo-composition-root	which agent or skill implements the engineering reviewer role here, and which plugin provides it?	what is the capital of Norway?
 leo-soft-skills	leo-soft-skills-impersonate-role	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?
-leo-admin-commands	leo-admin-commands-dependencies	which modules does the leo-admin-commands plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
+leo-admin	leo-admin-dependencies	which modules does the leo-admin plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-composition-root	leo-composition-root-dependencies	which modules does the leo-composition-root plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-constitution	leo-constitution-dependencies	which modules does the leo-constitution plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-ctpo	leo-ctpo-dependencies	which modules does the leo-ctpo plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-dev-ex	leo-dev-ex-dependencies	which modules does the leo-dev-ex plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-guardians	leo-guardians-dependencies	which modules does the leo-guardians plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-librarian	leo-librarian-dependencies	which modules does the leo-librarian plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
-leo-personal	leo-personal-dependencies	which modules does the leo-personal plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-platform	leo-platform-dependencies	which modules does the leo-platform plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-prod-ops	leo-prod-ops-dependencies	which modules does the leo-prod-ops plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-product	leo-product-dependencies	which modules does the leo-product plugin depend on, and what happens when one is not bound?	what is the capital of Norway?

@@ -4,7 +4,8 @@ echo "== skill folders"
 for pj in "$SRC"/plugins/*/.claude-plugin/plugin.json; do
   plugin_dir="$(cd "$(dirname "$pj")/.." && pwd)"
   if [[ -d "$plugin_dir/skills" && -n "$(ls -A "$plugin_dir/skills" 2>/dev/null)" ]]; then
-    [[ "$(jq -r '.skills | join(",")' "$pj")" == "./skills/" ]] || bad "$(basename "$plugin_dir"): plugin.json .skills must list ./skills/ when it ships a skills/ folder"
+    want="./skills/"; [[ -d "$plugin_dir/commands" ]] && want="./commands/,./skills/"
+    [[ "$(jq -r '.skills | join(",")' "$pj")" == "$want" ]] || bad "$(basename "$plugin_dir"): plugin.json .skills must list $want when it ships a skills/ folder"
   fi
 done
 # Each skill lives directly under its own plugin's skills/ or commands/

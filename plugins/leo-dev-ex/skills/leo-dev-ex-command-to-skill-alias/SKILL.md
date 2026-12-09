@@ -14,14 +14,14 @@ metadata:
 
 ## When to use
 
-A user-invoked command that needs implementation lives as a skill in its role's plugin, with a thin alias command in `leo-admin-commands/commands/` so existing slash-name invocations keep working.
+A user-invoked command that needs implementation lives as a skill in its role's plugin, with a thin alias command in `leo-admin/commands/` so existing slash-name invocations keep working.
 
 **Not every skill needs a command alias.** Skills that are only invoked by agents (preloaded or called via the Skill tool) stay as skills with no command wrapper. Only create an alias command when there's an existing user-facing slash name that needs a skill backing it.
 
 ## Prerequisites
 
 - Target plugin exists (e.g. `leo-product`, `leo-prod-ops`, `leo-dev-ex`, `leo-platform`)
-- The command folder exists under `plugins/leo-admin-commands/commands/<name>/`
+- The command folder exists under `plugins/leo-admin/commands/<name>/`
 - `scripts/leo-renames.tsv` is writable
 
 ## Steps
@@ -29,7 +29,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 ### 1. Move the command folder to skills
 
 ```bash
-git mv plugins/leo-admin-commands/commands/<name> plugins/<target-plugin>/skills/<name>
+git mv plugins/leo-admin/commands/<name> plugins/<target-plugin>/skills/<name>
 ```
 
 Move all contents: `SKILL.md`, `references/`, `scripts/`.
@@ -46,7 +46,7 @@ Skills do not set this flag; only user-invoked commands do.
 
 ### 3. Create the alias command (only if the name was user-invoked)
 
-If the old command name was invoked by users via slash commands, create `plugins/leo-admin-commands/commands/<name>/SKILL.md`:
+If the old command name was invoked by users via slash commands, create `plugins/leo-admin/commands/<name>/SKILL.md`:
 
 ```yaml
 ---
@@ -122,4 +122,4 @@ Skills that are agent-only (no command alias): the pre work checks, the pr readi
 
 ## Commands that stay as commands (no skill)
 
-None today: every command in `plugins/leo-admin-commands/commands/` is an alias. A user-invoked-only command with no corresponding skill would stay a command without an alias and be listed here.
+None today: every command in `plugins/leo-admin/commands/` is an alias. A user-invoked-only command with no corresponding skill would stay a command without an alias and be listed here.

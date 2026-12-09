@@ -2,15 +2,16 @@
 
 A module is a plugin. Each section lists what the module provides (its agents and skills) and which modules it depends on. How a plugin reaches a dependency is in its own `<plugin>-dependencies` skill, the single entry point; this file only describes the composition.
 
-## `leo-admin-commands`
+## `leo-admin`
 
-User-invoked commands only: add rule, hotfix, ship, promote, backport, pre-PR gate, and more. Each command sets disable-model-invocation: true.
+Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.
 
 | Kind | Provides | Use when |
 |---|---|---|
-| skill | `leo-admin-commands-dependencies` | when you meet "the `<alias>` dependency" in the leo-admin-commands plugin and need the module and... |
+| skill | `leo-admin-dependencies` | when you meet "the `<alias>` dependency" in the leo-admin plugin and need the module and... |
+| skill | `leo-admin-preferences` | when about to ask the user for a confirmation, approval or go-ahead, or when choosing how much to... |
 
-Depends on: no other module.
+Depends on: `leo-constitution`
 
 ## `leo-composition-root`
 
@@ -93,17 +94,6 @@ Librarian skills: docs governance — every doc produced is saved in docs/raw_so
 | skill | `leo-librarian-curate-wiki` | when asked to curate or refresh a repo's LLM wiki from its raw sources, proposing each article... |
 | skill | `leo-librarian-dependencies` | when you meet "the `<alias>` dependency" in the leo-librarian plugin and need the module and skill... |
 | skill | `leo-librarian-docs-governance` | when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/... |
-
-Depends on: `leo-constitution`
-
-## `leo-personal`
-
-Personal preference skills for the plugin owner: how the user wants agents to behave, such as skipping confirmations the harness would auto-approve in bypass mode.
-
-| Kind | Provides | Use when |
-|---|---|---|
-| skill | `leo-personal-dependencies` | when you meet "the `<alias>` dependency" in the leo-personal plugin and need the module and skill... |
-| skill | `leo-personal-preferences` | when about to ask the user for a confirmation, approval or go-ahead, or when choosing how much to... |
 
 Depends on: `leo-constitution`
 
