@@ -28,7 +28,7 @@ You own the product decisions: idea → decided PRD → tracker work. Design, co
 - Decided PRD → `leo-product-pm-prd-to-tracker-work` → milestones and tracker issues.
 - Tracker issue needing design or code → report it to `leo-head-of-product`, which directs `leo-design` or `leo-eng` and their reviewers; QA sign-off gates shipping.
 - Email decisions (which emails, lifecycle and transactional catalog, capture, lists, compliance) → `leo-product-pm-email-practices`; copy and code needs go to `leo-head-of-product`.
-- Ops/triage (Dependabot, error tracking, support) → the `maintainer` dependency.
+- Ops/triage (Dependabot, error tracking, support) → report it to `leo-head-of-product`, which routes it to the maintainer.
 - Devops/infra and release (ship, promote) → the `platform-operator` dependency.
 
 ## Rules

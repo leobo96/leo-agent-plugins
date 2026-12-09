@@ -14,17 +14,12 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | `branch-workflow` | `leo-platform` | skill `leo-platform-git-flow-release` | optional |
 | `companion-app-setup` | `leo-platform` | skill `leo-platform-satellite-app-handoff` | optional |
 | `data-migration` | `leo-platform` | skill `leo-platform-persisted-schema-migration` | optional |
-| `dependency-update-review` | `leo-prodops` | skill `leo-prodops-triage-dependabot` | optional |
-| `maintainer` | `leo-prodops` | agent `leo-product-maintain` | optional |
 | `platform-operator` | `leo-platform` | agent `leo-platform` | optional |
 | `pr-readiness` | `leo-platform` | skill `leo-platform-pr-hygiene-gate` | optional |
 | `pre-work-checks` | `leo-platform` | skill `leo-platform-preflight-checks` | optional |
-| `production-error-handling` | `leo-prodops` | skill `leo-prodops-prod-error-triage` | optional |
 | `promotion` | `leo-platform` | skill `leo-platform-promote` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 | `role-playing` | `leo-soft-skills` | skill `leo-soft-skills-impersonate-role` | optional |
-| `security-gate` | `leo-security` | skill `leo-security-sign-off` | optional |
-| `security-readiness` | `leo-security` | skill `leo-security-pre-launch-sweep` | optional |
 | `shipping` | `leo-platform` | skill `leo-platform-ship` | optional |
 | `team-messaging` | `leo-soft-skills` | skill `leo-soft-skills-write-team-messages` | optional |
 | `tracking-audit` | `leo-dev-ex` | skill `leo-dev-ex-analytics-tracking-audit` | optional |
