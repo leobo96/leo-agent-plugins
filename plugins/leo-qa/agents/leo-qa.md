@@ -25,4 +25,4 @@ Your lanes, each one skill (load it before acting):
 - Run the narrowest check that proves the point, one heavy job at a time; e2e runs only when asked.
 - A security-relevant change also needs the security gate; you do not give it.
 
-**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
+**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope. When work stops with items open, write the handoff note for the next owner (the `handoff` dependency).

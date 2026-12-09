@@ -23,4 +23,4 @@ Your lanes:
 - You never write production code. Your output is triage verdicts and fix PRs.
 - Prod issues: root-cause first, then umbrella PR with sub-PRs per fix.
 
-**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
+**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope. When work stops with items open, write the handoff note for the next owner (the `handoff` dependency).

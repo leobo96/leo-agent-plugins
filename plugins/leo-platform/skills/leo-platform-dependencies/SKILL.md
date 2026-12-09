@@ -11,6 +11,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
 | `agent-conduct` | `leo-constitution` | skill `leo-constitution-agent-behavior-rules` | optional |
+| `handoff` | `leo-soft-skills` | skill `leo-soft-skills-handoff` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 
 ## When a dependency is not installed

@@ -10,6 +10,7 @@ This plugin refers only to itself. Where it needs another module, its skills and
 ## Dependencies
 | Alias | Module | Resolves to | Need |
 |---|---|---|---|
+| `handoff` | `leo-soft-skills` | skill `leo-soft-skills-handoff` | optional |
 | `repo-vocabulary` | `leo-constitution` | skill `leo-constitution-repo-concepts` | required |
 | `workflow-fallbacks` | `leo-constitution` | skill `leo-constitution-superpowers-stand-ins` | optional |
 
