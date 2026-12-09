@@ -66,3 +66,12 @@ Chosen: A, because it is the only one with a single place to maintain and a test
 ## Risks
 - A missed direct name breaks nothing at run time but fails the new test; the PR order above keeps it report-only until the end.
 - The constitution naming three plugins today must be cleaned in step 3 before the hard test.
+
+## Revision: capability and knowledge aliases (hybrid)
+Chosen after PR #161 was drafted. The registry mixed two kinds of alias, so each row now has a Type.
+- **Capability** (another plugin does the work: agents, gates, ship, hotfix, triage, issue creation): the registry row names only the owning plugin. The owning plugin's dependencies skill has a `## Provides` table, `| Capability | Kind | Name |`, that maps the capability to its own skill or agent. A plugin renames its own skills without touching the registry or any caller.
+- **Knowledge** (rules the caller loads into its own context: `repo-vocabulary`, `agent-conduct`, `workflow-fallbacks`, `engineer-roles`, `secure-coding`, `spec-driven-coding`, `typed-language-rules`, `serverless-hosting`, `authentication`, `interface-copy`, `test-strategy`, `owner-preferences`, `bug-diagnosis`, `role-playing`, `handoff`, `team-messaging`, `local-servers`): the registry row names the plugin and the exact skill, as before.
+- Resolution of a capability: registry gives the plugin; that plugin's Provides table gives the skill or agent; load or dispatch it.
+- Registry columns: `Alias | Type | Plugin | Name | Need`; capability rows have `-` as Name.
+- Tests: every capability row has a matching Provides row in the owning plugin and its target exists; every knowledge target exists.
+- Call I made: the split above (34 capabilities, 18 knowledge, plus `registry` itself as knowledge). Moving an alias between types is one row plus one Provides row.

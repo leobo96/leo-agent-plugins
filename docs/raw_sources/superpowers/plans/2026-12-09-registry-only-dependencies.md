@@ -119,3 +119,10 @@
 ## Self-review
 - Spec coverage: registry table (Task 1), vocabulary move (Task 2), one-row dependencies (Task 3), alias words (Task 4), hard test and docs (Task 5), #160 first (Global Constraints).
 - Interfaces: the `registry_rows` helper and `plugin_name_hits` are defined in Tasks 1 and 4 and used only there and in Task 5.
+
+## Revision: hybrid capability and knowledge aliases (Task 6)
+**Files:** `registry.md` (Type column, `-` Name for capability rows); each owning plugin's `<plugin>-dependencies` skill (`## Provides` table, `| Capability | Kind | Name |`); `tests/cases/34-registry.sh`; composition-root `SKILL.md` resolution steps; `ARCHITECTURE.md`, `CHANGELOG.md`.
+- [ ] **Step 1:** rewrite case 34 checks first: capability rows have a Provides row in the owner and the target exists; knowledge targets exist; no alias twice. Expected: FAIL.
+- [ ] **Step 2:** classify the 52 aliases (34 capability, 18 knowledge) as listed in the spec; rewrite `registry.md`; add the Provides tables to the owners.
+- [ ] **Step 3:** update the resolution steps (registry, then the owner's Provides table).
+- [ ] **Step 4:** full suite, commit, push to PR #161.
