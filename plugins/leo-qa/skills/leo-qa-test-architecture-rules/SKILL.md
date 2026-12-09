@@ -9,6 +9,7 @@ This skill is the only home of the test layer rules and of the e2e run policy; o
 
 ## Refactoring the test base
 - **Test-base refactors (re-locating, splitting, re-layering, tightening matchers): run tests only when the wave is finished, once, as the final check, and never apply TDD.** No red-first step and no edit-run loop: the production code is the oracle and the tests are what changes. Gate edits with static checks (Biome, type check, context checker) and commit as you go; details in `references/corpus/optimal-process.md`.
+- **Run by context past a threshold: more than 20 spec files or about 150 tests in one run means run by context** (the repo's context command, one context at a time, the repo's worker setting), never a hand-built file list on a dev server. File lists are for at most 20 files, the coder's own new or changed specs. A final wave check over a larger set is a context run, so it replays on CI from the cache and the reporter prints per-test progress; ask the user for the repo's build and run consent once, up front.
 
 ## Layers
 - **Static first.** If a type or a lint rule (tsc, Biome, a Grit plugin) can express the constraint, encode it there and write no test for it.
