@@ -242,4 +242,4 @@ Soft skills that sit outside the role hierarchy and every agent can rely on: age
 | skill | `leo-soft-skills-whats-next` | when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs,... |
 | skill | `leo-soft-skills-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
 
-Depends on: `leo-constitution`
+Depends on: no other module.

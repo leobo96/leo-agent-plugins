@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # What is next
 
-Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (the `repo-vocabulary` dependency).
+Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (read as in the other skills of this plugin: the `## Orchestrator` section of `AGENTS.md`, else `CLAUDE.md`, or `.claude/repo-values.json`).
 
 ## Read in this order
 

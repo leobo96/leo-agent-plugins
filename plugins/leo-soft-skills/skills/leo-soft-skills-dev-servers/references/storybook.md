@@ -1,6 +1,6 @@
 # Storybook for the current worktree
 
-Keys: `Storybook directory` (where it runs), `Storybook start command` (with `<port>` and `<globs>` placeholders), `Base branch`. One undefined: the `repo-vocabulary` dependency.
+Keys: `Storybook directory` (where it runs), `Storybook start command` (with `<port>` and `<globs>` placeholders), `Base branch`. Values come from the `## Orchestrator` section of the repo's `AGENTS.md` (else `CLAUDE.md`) or `.claude/repo-values.json`; an undefined key means say so and ask.
 
 Run from the worktree the session works in: `W=$(git rev-parse --show-toplevel)`; absolute paths everywhere. Scope: the argument if given (a folder, a file or a component name), otherwise the `*.stories.tsx` files changed against `origin/<Base branch>`, tracked and untracked.
 

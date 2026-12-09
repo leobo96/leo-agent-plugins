@@ -5,7 +5,7 @@ description: Use when drafting a team-channel message or transactional email cop
 
 # Team messages and email copy
 
-Keys: `Team chat` (the tool), `Thread title format` (default `🧵 <topic> and <request> @person`), `Issue language` (language of the copy, default English). One undefined: the `repo-vocabulary` dependency.
+Keys: `Team chat` (the tool), `Thread title format` (default `🧵 <topic> and <request> @person`), `Issue language` (language of the copy, default English). Values come from the `## Orchestrator` section of the repo's `AGENTS.md` (else `CLAUDE.md`) or `.claude/repo-values.json`; an undefined key means say so and ask.
 
 ## Channel drafts
 - **No introductory line** ("Hi X! I'm writing to...").

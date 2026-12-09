@@ -5,7 +5,7 @@ description: Use when starting the dev servers or Storybook for the current work
 
 # Dev servers for this worktree
 
-Keys: `Dev servers` (one command per server, with its ready and failure log patterns), `Local env files` (gitignored files a worktree needs, copied from the primary checkout), `Dev server preflight` (extra repo checks, optional), `Install command`. One undefined: the `repo-vocabulary` dependency.
+Keys: `Dev servers` (one command per server, with its ready and failure log patterns), `Local env files` (gitignored files a worktree needs, copied from the primary checkout), `Dev server preflight` (extra repo checks, optional), `Install command`. Values come from the `## Orchestrator` section of the repo's `AGENTS.md` (else `CLAUDE.md`) or `.claude/repo-values.json`; an undefined key means say so and ask.
 
 "Start dev servers" means ALL servers in `Dev servers`, run from the worktree the session works in. Absolute paths: see `references/dev-servers-execution.md`. Never echo a secret value; check files by existence, never `cat` them.
 

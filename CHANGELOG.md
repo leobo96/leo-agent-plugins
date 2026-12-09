@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: soft-skills depends on nothing
+`leo-soft-skills` (0.6.1) no longer depends on `leo-constitution`. Its skills read repo values from the `## Orchestrator` section of `AGENTS.md` (else `CLAUDE.md`) or `.claude/repo-values.json` and ask the user for the agent budget themselves. The dependencies table is empty and test 33 asserts it.
+
 ## Unreleased: eval cases grouped by skill
 Behavior cases moved from `plugins/<plugin>/evals/<skill>-<kind>/` to `plugins/<plugin>/evals/<skill>/<kind>/` (`fires`, `skips`, `quality`), so each skill's cases sit in one folder. `claude plugin eval` reads a single `evals/` per plugin (no per-skill roots, no `..` in `--eval-dir`), so the folders stay under the plugin's `evals/`. `scripts/evals/generate-cases.py` and `CONTRIBUTING.md` follow the new layout.
 
