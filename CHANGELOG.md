@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: routing method moves to leo-shared
+`leo-router-manager-playbook` becomes `leo-shared-routing` (registry alias `routing`, knowledge): the whole method (tiers, plan-route-brief, review, tier L, agent budget, e2e, CI, git, repo values and orchestrator layering) is a shared skill, so the router agent and `leo-head-of-product` both load it by the `routing` dependency. The router keeps `leo-router-assign-issue` and `leo-router-manager-onboard`. Repos or notes naming `leo-router-manager-playbook` need the new name.
+
 ## Unreleased: router and shared plugins (13 plugins become 11)
 `leo-ctpo` is renamed `leo-router` (agent, skills `leo-router-*`, alias `tech-lead` becomes `router`). `leo-composition-root` is merged into it: the registry (`leo-router-registry`) and the repo vocabulary (`leo-router-repo-concepts`) now live in the router plugin, which depends on nothing; every other plugin's one `registry` row points at it. `leo-constitution` and `leo-soft-skills` are merged into `leo-shared` (skills renamed `leo-shared-*`, one dependencies skill). Migration: reinstall `leo-router` and `leo-shared`; the four old plugins are gone, and repos naming `leo-router-repo-concepts` under its old names (`leo-constitution-repo-concepts`, `leo-composition-root-repo-concepts`) need the new one. The name scanner now exempts only the router's registry and vocabulary skills.
 
