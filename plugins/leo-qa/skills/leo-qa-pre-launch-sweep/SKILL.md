@@ -22,15 +22,15 @@ Sweeps the whole app against a ship bar, fixes what a diff can fix, and hands th
 ## Lanes
 | Lane | Load | Owning skill for deep fixes |
 |---|---|---|
-| Accessibility | `references/accessibility.md` | the `frontend-standards` module (frontend-craft), the `design` module (color-rules) |
-| Performance | `references/performance.md` | the `frontend-standards` module (frontend-craft) |
-| Mobile | `references/mobile.md` | the `frontend-standards` module (frontend-craft) |
-| Forms | `references/forms.md` | the `frontend-standards` module (frontend-craft) |
-| Stability and states | `references/stability-and-states.md` | the `design` module (visual-foundations) |
-| Motion | `references/motion.md` | the `design` module (ui-motion) |
-| Theming | `references/theming.md` | the `design` module (visual-foundations), the `design` module (color-rules) |
-| Content and leftovers | `references/content-and-leftovers.md` | the `design` module (typography-rules), the `design` module (ui-copy) |
-| Marketing and SEO | `references/marketing.md` | the `design` module (visual-foundations) |
+| Accessibility | `references/accessibility.md` | the `leo-product` module (eng-frontend-craft-rules), the `leo-product` module (design-color-rules) |
+| Performance | `references/performance.md` | the `leo-product` module (eng-frontend-craft-rules) |
+| Mobile | `references/mobile.md` | the `leo-product` module (eng-frontend-craft-rules) |
+| Forms | `references/forms.md` | the `leo-product` module (eng-frontend-craft-rules) |
+| Stability and states | `references/stability-and-states.md` | the `leo-product` module (design-visual-foundations-rules) |
+| Motion | `references/motion.md` | the `leo-product` module (design-ui-motion-rules) |
+| Theming | `references/theming.md` | the `leo-product` module (design-visual-foundations-rules), the `leo-product` module (design-color-rules) |
+| Content and leftovers | `references/content-and-leftovers.md` | the `leo-product` module (design-typography-rules), the `leo-product` module (design-ui-copy-rules) |
+| Marketing and SEO | `references/marketing.md` | the `leo-product` module (design-visual-foundations-rules) |
 
 `references/baseline.md` holds the global meta tags and root CSS that resolve a dozen findings at once.
 
@@ -38,7 +38,7 @@ Sweeps the whole app against a ship bar, fixes what a diff can fix, and hands th
 Four parts, all required: **Verdict**, **Findings tables** (fixed and open), **Needs a device or a human** (with the exact check), **Verification** (what ran). Use the exact format in `references/sweep-method.md`.
 
 ## Related
-- One diff judged against a craft bar, report only: the `design-review` module (critique)'s code-review lens.
+- One diff judged against a craft bar, report only: the `leo-product` module (design-reviewer-critique-review)'s code-review lens.
 - Sign-off before shipping: `leo-qa-sign-off`.
 
 

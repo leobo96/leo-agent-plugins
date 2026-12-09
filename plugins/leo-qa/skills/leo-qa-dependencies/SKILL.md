@@ -1,35 +1,23 @@
 ---
 name: leo-qa-dependencies
-description: Use when you need to know which modules the leo-qa plugin depends on, what each is used for and what to do when one is not bound, or when adding a dependency to this plugin.
+description: Use when you need to know which modules (plugins) the leo-qa plugin depends on, what it uses from each and what to do when one is not installed, or when adding a dependency to this plugin.
 ---
 
 # leo-qa dependencies
 
-This plugin names no other plugin. Where it needs another capability it says "the `<module>` module", and `leo-composition-root` binds that module to an implementation.
+This plugin is a module. It reaches another module only through the dependencies listed here, and in text says "the `<module>` module (<short name>)". What each module provides is in `leo-composition-root`.
 
 ## Modules this plugin depends on
-| Module | Operations used | What it provides | Need |
-|---|---|---|---|
-| `backend-standards` | serverless | Backend conventions: DDD/CQRS modules, serverless, auth, email. | optional |
-| `branch-flow` | git-flow, merge-gate | Git and PR flow: branches, worktrees, rebases, back-ports and merge verdicts. | optional |
-| `codebase-health` | monorepo | Monorepo health, declutter and analytics-tracking audits. | optional |
-| `coding-standards` | principles, security-rules | Language and security conventions every coder follows. | optional |
-| `design` | color-rules, typography-rules, ui-copy, ui-motion, ui-prototype, visual-foundations | Canvas specs, flows, prototypes and design rules; never production code. | optional |
-| `design-review` | critique | Independent design critique and audit reports. | optional |
-| `frontend-standards` | frontend-craft | Frontend conventions: components, craft, API layer, routing, stories. | optional |
-| `implementation` | spec-driven | Backend and frontend implementation; never designs, never reviews its own work. | optional |
-| `product-management` | - | Idea to decided PRD to tracker work. | optional |
-| `release` | ship | Shipping and promotion to prod, hotfixes, schema migrations and stage operations. | optional |
-| `repo-vocabulary` | - | The repo-specific values (branches, tools, commands, policies) every skill reads by concept name. | required |
-| `security` | - | Independent security verification of a change. | optional |
-| `security-gate` | - | Advisory security sign-off after QA. | optional |
-| `superpowers-fallback` | - | Stand-ins for optional superpowers skills. | optional |
+| Module | Used for | Need |
+|---|---|---|
+| `leo-constitution` | `repo-concepts`, `superpowers-stand-ins` | required |
+| `leo-dev-ex` | `monorepo-health-check` | optional |
+| `leo-platform` | `git-flow-release`, `merge-gate`, `ship` | optional |
+| `leo-product` | `design-color-rules`, `design-reviewer-critique-review`, `design-typography-rules`, `design-ui-copy-rules`, `design-ui-motion-rules`, `design-ui-prototype-design`, `design-visual-foundations-rules`, `eng-coder-spec-driven`, `eng-coding-principles`, `eng-frontend-craft-rules`, `eng-security-rules`, `eng-serverless-backend`, `leo-eng`, `leo-pm` | optional |
+| `leo-security` | its agent, `sign-off` | optional |
 
-## When a module is unbound
-A module marked optional that has no binding (or whose plugin is not installed): say which module is missing, skip the step that needs it, and continue. A module marked required stops the work: report it and ask.
-
-## Modules this plugin provides
-`ci-repair`, `qa`, `qa-gate`, `test-practice`, `verification`. The binding for each is in `leo-composition-root`.
+## When a module is not installed
+An optional module that is missing: say which one, skip the step that needs it, and continue. A required module that is missing stops the work: report it and ask.
 
 ## Keeping this current
-Add a row when a skill in this plugin starts depending on a module; remove it when the last use goes. Do not name another plugin here.
+Add a row when a skill in this plugin starts using another module; remove it when the last use goes.

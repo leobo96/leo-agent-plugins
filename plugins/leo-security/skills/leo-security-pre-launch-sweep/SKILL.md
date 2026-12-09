@@ -22,12 +22,12 @@ Sweeps a change or release against a security ship bar and hands what code readi
 ## Lanes (details and hunt lists in `references/lanes.md`)
 | Lane | Question | Owning skill for deep fixes |
 |---|---|---|
-| Ownership | Does every record load by a request id compare its owner with the session? | the `coding-standards` module (security-rules) |
-| Headers, CORS, errors | What is really set, on the deployed stage? | the `coding-standards` module (security-rules) |
-| Personal data and telemetry | Where does personal data go: logs, error context, analytics, vendors, exports? | the `coding-standards` module (security-rules) |
-| Dependencies and secrets | New packages, install scripts, audit, secrets in the diff or history | the `dependency-triage` module |
+| Ownership | Does every record load by a request id compare its owner with the session? | the `leo-product` module (eng-security-rules) |
+| Headers, CORS, errors | What is really set, on the deployed stage? | the `leo-product` module (eng-security-rules) |
+| Personal data and telemetry | Where does personal data go: logs, error context, analytics, vendors, exports? | the `leo-product` module (eng-security-rules) |
+| Dependencies and secrets | New packages, install scripts, audit, secrets in the diff or history | the `leo-prodops` module (triage-dependabot) |
 | Integrations | Webhook verify-first, dedupe, idempotency keys, no payloads in logs | the repo's integrations checklist |
-| Auth surface | Rate limits, session cookie flags, trusted origins | the `backend-standards` module (auth) |
+| Auth surface | Rate limits, session cookie flags, trusted origins | the `leo-product` module (eng-better-auth) |
 
 ## Output
 Four parts, all required:
@@ -40,4 +40,4 @@ Forced `Critical`: data of another user readable or changeable, a secret in the 
 
 ## Related
 - `leo-security-sign-off` consumes this verdict.
-- Review-time categories: the `engineering-review` module (convention-audit).
+- Review-time categories: the `leo-product` module (eng-reviewer-convention-audit).

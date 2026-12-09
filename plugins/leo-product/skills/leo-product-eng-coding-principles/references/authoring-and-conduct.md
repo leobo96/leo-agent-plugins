@@ -19,13 +19,13 @@
 
 ## Plan before code
 
-- **Plan before code, and its small-change exception, are defined in the `agent-conduct` module (behavior-rules) (Core working agreement).** This skill adds the rules below.
+- **Plan before code, and its small-change exception, are defined in the `leo-constitution` module (agent-behavior-rules) (Core working agreement).** This skill adds the rules below.
 - **Checkpoint ticket work in `.claude/handoff/<ticket>.md`** in the primary repo (never a worktree that cleanup deletes): done so far, open PRs/branches/worktrees, open leo-design questions, an exact next-step kickoff prompt. Update after each PR.
 - **No feature flags, rollout gates or config toggles unless explicitly asked.** Default to YAGNI; ship the change directly.
 - **Refactors don't change behavior**; tests pass before and after. A worthwhile behavior change is proposed separately, never committed inside the refactor.
 - **Refactors stay inside the modules the current PR or ticket touches.** No codebase-wide extension unless asked.
-- **PR split and umbrellas:** follow the `release` module (schema-migration) (the adjacent-pair deploy-gate test, label gated PRs `HOLD` naming the gate, one umbrella per deployable unit, never one PR per step by default).
+- **PR split and umbrellas:** follow the `leo-platform` module (persisted-schema-migration) (the adjacent-pair deploy-gate test, label gated PRs `HOLD` naming the gate, one umbrella per deployable unit, never one PR per step by default).
 - **Treat a decision as go.** When the user answers a plan question with a decision ("fold dead code", "keep texts"), start; no extra "say go" step. Ask once, at the plan, only for real decisions, and keep progress reports to results and the next action.
 - **Save specs and plans to the `Plans folder` (gitignored), never `docs/superpowers/` and never committed:** they are scratch; this overrides the superpowers default path.
-- **Before implementing a ticket, search for overlapping work** (the `branch-flow` module (preflight), check 1: overlap); report hits before coding.
-- **A triage or audit with 2+ code fixes** is one umbrella (the `release` module (schema-migration)): plan the rest with the `error-triage` module (prod).
+- **Before implementing a ticket, search for overlapping work** (the `leo-platform` module (preflight-checks), check 1: overlap); report hits before coding.
+- **A triage or audit with 2+ code fixes** is one umbrella (the `leo-platform` module (persisted-schema-migration)): plan the rest with the `leo-prodops` module (prod-error-triage).

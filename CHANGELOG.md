@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: modules are plugins
+Corrects the previous modules change: a module is a plugin, not a skill or a capability. `leo-composition-root` (`references/modules.md`) now describes, per plugin, what it provides (agents and skills by short name) and which modules it depends on. Every plugin's `<plugin>-dependencies` skill lists the plugins it depends on, what it uses from each and the fallback when one is not installed. Plugin text says "the `<plugin>` module (<skill or agent>)", for example "the `leo-platform` module (git-flow-release)". `leo-ctpo` lists its direct reports as modules. Test case 33 is rewritten for plugin modules. All 14 plugins are bumped one minor version.
+
 ## Unreleased: modules and dependency skills
 The composition root now speaks about modules (capability contracts, about 35) instead of role phrases. `leo-composition-root` keeps the rules in `SKILL.md` and the module table in `references/modules.md`: each module has a contract, operations and the implementing agent or skill. Every plugin gets a `<plugin>-dependencies` skill listing the modules it needs, what each is used for, required or optional, and what to do when one is unbound; its other skills say "the `<module>` module" (with an operation in parentheses). About 440 role phrases became module references. `leo-guardians` now ships a `skills/` folder (manifest updated). New test case 33 checks that every module a plugin names is bound, every bound implementation exists and every plugin has a dependencies skill. All 14 plugins are bumped one minor version.
 

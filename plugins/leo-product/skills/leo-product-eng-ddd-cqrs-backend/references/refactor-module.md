@@ -1,6 +1,6 @@
 # Refactor a module onto the target shape
 
-Keys: `Refactor reference modules` (the worked examples, their PRs and what each shows), `Typecheck command`, `Related-test command`, `Wire contract check`. One undefined: the `repo-vocabulary` module.
+Keys: `Refactor reference modules` (the worked examples, their PRs and what each shows), `Typecheck command`, `Related-test command`, `Wire contract check`. One undefined: the `leo-constitution` module (repo-concepts).
 
 Move a module onto entity + serializer + thin repo + handlers, using the `Refactor reference modules` as the truth: start from the smallest, cleanest one and reach for the others when the module has partial updates or an aggregate. This file is the summary; those trees are the truth. The steady-state rules are in this skill's other references (`repositories`, `aggregates-entities-serializers`); the repo overlay (see `Refactor reference modules`) holds the repo's migration notes: the target shape per layer and the traps that cost review rounds.
 

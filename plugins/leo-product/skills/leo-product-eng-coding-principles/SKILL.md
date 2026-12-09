@@ -59,7 +59,7 @@ Project rules override these wherever they conflict.
 
 ## References
 - `references/change-safety-and-refactoring.md`: scoped cleanups, copy-rename scope, not softening signals, async-gate evidence, refactor plan/step workflow, AST codemods.
-- `references/authoring-and-conduct.md`: plan and PR authoring, doc and convention hygiene. Request conduct is in the `agent-conduct` module (behavior-rules).
+- `references/authoring-and-conduct.md`: plan and PR authoring, doc and convention hygiene. Request conduct is in the `leo-constitution` module (agent-behavior-rules).
 - `references/forwarder-sweep.md`: the reviewer's mandatory forwarder sweep over added or moved functions.
 
 Repo-specific defaults (module imports, schema nullability, spec location) live in the repo's conventions skill (the `Conventions skill` key).

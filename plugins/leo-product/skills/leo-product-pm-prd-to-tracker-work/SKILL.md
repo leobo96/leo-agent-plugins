@@ -35,7 +35,7 @@ Description starts with a "current PRD" line (link and version), a table of what
 
 ## 5. Build handoff
 
-Implementation leaves this skill: the orchestrator sizes each sub-issue (tier S, M, L) and routes it to coders, milestone by milestone. UI work goes through the repo's UI decision skills; tracking through the `codebase-health` module (analytics-tracking); release through the repo's ship and promotion skills (the `release` module (promote)).
+Implementation leaves this skill: the orchestrator sizes each sub-issue (tier S, M, L) and routes it to coders, milestone by milestone. UI work goes through the repo's UI decision skills; tracking through the `leo-dev-ex` module (analytics-tracking-audit); release through the repo's ship and promotion skills (the `leo-platform` module (promote)).
 
 ## Tracker mechanics that bite
 

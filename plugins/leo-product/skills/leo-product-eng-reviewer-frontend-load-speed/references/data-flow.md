@@ -1,6 +1,6 @@
 # Server data flow
 
-Four rules that prevent blank pages, redirect loops, steps that advance by themselves and silently lost input. Repo values (the keys below) come from the repo's vocabulary (the `repo-vocabulary` module).
+Four rules that prevent blank pages, redirect loops, steps that advance by themselves and silently lost input. Repo values (the keys below) come from the repo's vocabulary (the `leo-constitution` module (repo-concepts)).
 
 ## 1. A persisted cache is an allowlist
 - Persist to disk (IndexedDB, localStorage) only the query keys a page paints on a warm reload. Prefer the repo's `Persisted cache allowlist` file over a denylist.

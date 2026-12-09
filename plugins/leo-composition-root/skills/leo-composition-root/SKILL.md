@@ -1,22 +1,19 @@
 ---
 name: leo-composition-root
-description: Use when a skill or agent refers to a module (a capability such as branch-flow, engineering-review or qa-gate) and you must know which agent, skill or plugin implements it here, or when changing how plugins compose.
+description: Use when a skill or agent refers to a module (a plugin it depends on, such as the `leo-platform` module) and you must know what that module provides and which modules compose with it, or when changing how plugins compose.
 ---
 
 # Composition root
 
-Plugins are independent. None names another plugin, its paths or its scripts. A plugin depends on **modules**: named capability contracts. Each plugin lists the modules it needs in its own `<plugin>-dependencies` skill, and says "the `<module>` module" (with an operation in parentheses when the module has several) wherever it needs one. This skill is the one place that binds each module to the agent, skill or plugin that implements it, so an implementation can be swapped, added or removed by editing this table alone.
+A **module is a plugin**. Plugins are independent units: a plugin reaches another only through a dependency it declares in its own `<plugin>-dependencies` skill, and in text says "the `<plugin>` module" with the skill or agent it needs in parentheses, for example "the `leo-platform` module (git-flow-release)". This skill describes how the modules compose: what each one provides and which modules it depends on. It holds no rule of its own about the modules.
 
 ## How to resolve
-1. Find the module in `references/modules.md`. The operation in parentheses picks the row; with no operation, the row with an empty operation (an agent) or the module's only row.
-2. Load or dispatch the implementation named in that row, in the way its kind says (a skill is loaded, an agent is dispatched).
-3. A module with no row, or whose plugin is not installed, is **unbound**: say so, apply the fallback the asking plugin's dependencies skill gives, and continue without it.
-
-## Modules
-The full table (module, contract, operation, implementation, plugin, when to use) is `references/modules.md`. Read it before resolving a module.
+1. Find the module in `references/modules.md` and read what it provides (agents and skills, by short name).
+2. The parenthesised name is the short name. Try the plugin name plus `-` plus it first (`git-flow-release` in `leo-platform` is the skill `leo-platform-git-flow-release`), then the name itself (`leo-head-of-product` in `leo-product` is the agent of that name). No parentheses means the module's own agent, named like the module.
+3. Load a skill, dispatch an agent. A module that is not installed is **unbound**: say so, apply the fallback the asking plugin's dependencies skill gives, and continue without it.
 
 ## Rules
-- **Resolve a module here, never from memory.** A name in a plugin's text is a module to look up, not a path to open.
-- **Add or change an implementation here only.** When a plugin gains an agent or skill another plugin relies on, add its row; when one is renamed, change its row and nothing else.
-- **A plugin declares what it needs in its own dependencies skill**, not here; this skill declares what satisfies a need.
-- **Hierarchy stays in the architecture doc.** Who directs whom (the tech lead's direct reports, the product hub's roles) is in `ARCHITECTURE.md`; this skill only binds names.
+- **Declare before use.** A plugin names a module in text only if its dependencies skill lists it; the dependencies skill is the plugin's whole contract with the others.
+- **Replace a module here, once.** To swap an implementation, install the plugin that provides the same short names under the same module, and bind it in `references/modules.md`.
+- **Hierarchy stays in the architecture doc.** Who directs whom (the tech lead's direct reports, the product hub's roles) is in `ARCHITECTURE.md`; this skill only describes composition.
+- **Exact names stay where the harness needs them:** an agent's `skills:` preload, the aliases of `leo-admin-commands`, hook scripts, templates and config values.

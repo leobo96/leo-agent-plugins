@@ -1,6 +1,6 @@
 # TanStack Start: server functions and the module boundary
 
-How a DDD module (`leo-product-eng-ddd-cqrs-backend`) meets a TanStack Start app. The module's folder layout and internals are in `leo-product-eng-ddd-cqrs-backend`. Keys: `Module root` (where modules live), `Server functions folder`, `Import alias` (all in the `repo-vocabulary` module).
+How a DDD module (`leo-product-eng-ddd-cqrs-backend`) meets a TanStack Start app. The module's folder layout and internals are in `leo-product-eng-ddd-cqrs-backend`. Keys: `Module root` (where modules live), `Server functions folder`, `Import alias` (all in the `leo-constitution` module (repo-concepts)).
 
 - **Across a serialisation boundary the module returns snapshots, never domain objects.** A server fn result is serialised to the client, so whatever crosses the module's public index at runtime is plain data typed by a snapshot type. (In-process backend callers may take entities; this rule is about the wire.)
 - **The client bundle must not reach IO.** The public index exports types and the pure domain helpers a page needs. The factory is exported from a second, server-only entry point (`<Module root>/<module>/server`) imported only from the `Server functions folder`. The production build is a gate-skill step, not a coder's (`leo-product-eng-coder-spec-driven`): after export changes, the gate builds and greps the public output for a source URL; a hit means IO code leaked into the browser bundle.

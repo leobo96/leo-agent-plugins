@@ -4,7 +4,7 @@ description: Use when the base branch must be merged back into the integration b
 ---
 
 # Back-port the base branch
-Roles come from the repo's vocabulary (the `repo-vocabulary` module): `<base>` is `Base branch`, `<integ>` is `Integration branch`. No `Integration branch` set: say there is nothing to back-port and stop.
+Roles come from the repo's vocabulary (the `leo-constitution` module (repo-concepts)): `<base>` is `Base branch`, `<integ>` is `Integration branch`. No `Integration branch` set: say there is nothing to back-port and stop.
 
 Use a real merge commit, never a squash. see `references/backport-execution.md`.
 

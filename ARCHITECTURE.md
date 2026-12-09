@@ -146,19 +146,20 @@ skills/leo-qa-ci-failure-fixer/
 
 ## Composition root
 
-Plugins are independent: a plugin never names another plugin, its paths or its scripts. It
-depends on **modules**: named capability contracts such as `branch-flow`, `engineering-review`
-or `qa-gate`. Each plugin lists the modules it needs, what each is used for and what to do
-when one is unbound in its own `<plugin>-dependencies` skill, and says "the `<module>` module"
-(with an operation in parentheses when the module has several) wherever it needs one.
+Plugins are independent units, and a **module is a plugin**. A plugin reaches another only
+through a dependency it declares in its own `<plugin>-dependencies` skill (which modules it
+needs, what it uses from each, required or optional, and what to do when one is not
+installed). In text it says "the `<plugin>` module" and puts the skill or agent it needs in
+parentheses, for example "the `leo-platform` module (git-flow-release)".
 
-The binding from each module to the agent, skill or plugin that implements it lives in one
-place, the `leo-composition-root` plugin (`plugins/leo-composition-root/`), installed with the
-others so skills and agents can read it at runtime. An implementation can be swapped, added or
-removed by editing that one table. This file does not repeat it (a rule has one home), and a
-test (`tests/cases/33`) checks that every module a plugin names is bound and every bound
-implementation exists. Hard exceptions that keep exact names: the `skills:` preload of an
-agent, the aliases of `leo-admin-commands`, hook scripts, templates and config values.
+How the modules compose lives in one place, the `leo-composition-root` plugin
+(`plugins/leo-composition-root/`): for every plugin, what it provides (agents and skills, by
+short name) and which modules it depends on. It is installed with the others so skills and
+agents can read it at runtime, and this file does not repeat it (a rule has one home). A test
+(`tests/cases/33`) checks that every plugin is described, every module a plugin names is a
+plugin, every parenthesised skill or agent exists and every plugin has a dependencies skill.
+Exact names stay where the harness needs them: an agent's `skills:` preload, the aliases of
+`leo-admin-commands`, hook scripts, templates and config values.
 
 ## Org model: tiered roles with leo-head-of-product routing
 

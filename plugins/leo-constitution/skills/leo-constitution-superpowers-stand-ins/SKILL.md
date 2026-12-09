@@ -39,7 +39,7 @@ Which plugin provides each "installed ... skill" and agent named here is resolve
 
 ## 2. Write the plan (after the leo-design is approved)
 
-A task list a coder with no context can follow. Start with the Summary (the `coding-standards` module (principles)) and a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
+A task list a coder with no context can follow. Start with the Summary (the `leo-product` module (eng-coding-principles)) and a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
 
 - exact file paths to create or edit;
 - the failing test first (name and what it asserts), the run command, the expected failure;
@@ -54,7 +54,7 @@ Read `references/implement.md` before working on this topic.
 
 ## 4. Request a review (after the last task, before opening the PR)
 
-1. One whole-branch pass by the `engineering-review` module agent on the strong model over the whole diff against the spec: it applies the backend, copy and secrets checklists the diff needs.
+1. One whole-branch pass by the `leo-product` module (leo-eng-reviewer) agent on the strong model over the whole diff against the spec: it applies the backend, copy and secrets checklists the diff needs.
 2. Give it the diff and the stated requirement (and the plan/spec path), not your conclusion, so the read is not anchored on yours.
 3. Fix or answer every finding before opening the PR; list what you skipped and why.
 
