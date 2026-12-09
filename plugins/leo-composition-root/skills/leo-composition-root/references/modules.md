@@ -35,7 +35,7 @@ Leo's core skills plugin: agent behavior rules, engineer roles, repo concepts, a
 | skill | `leo-constitution-repo-concepts` | when a skill or agent names a repo-specific concept such as the base branch, tracker,... |
 | skill | `leo-constitution-superpowers-stand-ins` | when planning, executing, reviewing or finishing a non-trivial change and the matching... |
 
-Depends on: `leo-ctpo`, `leo-dev-ex`, `leo-librarian`, `leo-platform`, `leo-prodops`, `leo-product`, `leo-qa`, `leo-security`, `leo-soft-skills`
+Depends on: no other module.
 
 ## `leo-ctpo`
 

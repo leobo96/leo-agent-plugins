@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-constitution depends on no other module
+Batch 1 of removing dependencies. `leo-constitution` (0.3.1) no longer names or depends on any other plugin: pointers were deleted, the few rules it leaned on were stated in its own words (a plan opens with a Summary, a subagent brief forbids stash and checkout), the concept table lost its "Used by" column (consumers cite the key, not the other way round) and its parsers (setup, session warning, tests) accept the three-column table. Test case 33 asserts the layering.
+
 ## Unreleased: modules are plugins, one entry point for dependencies
 Corrects the previous modules change: a module is a plugin, not a skill or a capability, and a module refers only to itself. Where it needs another module it says "the `<alias>` dependency"; the alias is defined in that plugin's own `<plugin>-dependencies` skill, the single entry point (module, the skill or agent it resolves to, required or optional, fallback when not installed). `leo-composition-root` (`references/modules.md`) describes what each plugin provides and which modules it depends on. Aliases are generic capability terms that do not resemble skill names (for example `branch-workflow`, `frontend-quality`, `quality-gate`), so a dependency is never confused with the skill it resolves to. `leo-ctpo` refers to its direct reports through aliases. Test case 33 checks that every plugin is described, has a dependencies skill, every alias used is defined and every alias resolves. All 14 plugins are bumped one minor version.
 

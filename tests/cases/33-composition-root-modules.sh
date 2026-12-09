@@ -22,4 +22,6 @@ bad_target=$(for f in "$SRC"/plugins/*/skills/*-dependencies/SKILL.md "$SRC"/plu
   find "$SRC/plugins/$plugin" \( -path "*/skills/$name" -o -path "*/commands/$name" -o -path "*/agents/$name.md" \) -print -quit | grep -q . || printf '%s/%s ' "$plugin" "$name"
 done; done)
 check "every dependency a dependencies skill resolves to exists" "$bad_target" ""
+# layering: the base plugin depends on nothing
+check "leo-constitution depends on no other module" "$(grep -cE '^\| `[a-z0-9-]+` \| `leo-' "$SRC/plugins/leo-constitution/skills/leo-constitution-dependencies/SKILL.md")" "0"
 ok

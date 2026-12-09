@@ -14,8 +14,8 @@ The user's Agent budget answer (orchestrator) decides between inline (3b) and su
 
 ### 3a. Subagents
 
-1. Dispatch one coder per task or package (the `coder` dependency agent), model named explicitly (cheap for mechanical 1-2 file tasks, standard for integration and judgment, strong for architecture), passing the full task text plus the global constraints. Implementers and reviewers always use these typed agents (the `code-reviewer` dependency agent for review), never general-purpose, so the conventions skills are preloaded.
-2. Coders never create worktrees, except umbrella sub-PR coders, who follow the `branch-workflow` dependency (Umbrella PRs); the orchestrator checks in the umbrella. Parallel only on disjoint file sets. They commit only when the brief asks and never run e2e (the `test-strategy` dependency, E2E runs).
+1. Dispatch one coder per task or package (a coder agent), model named explicitly (cheap for mechanical 1-2 file tasks, standard for integration and judgment, strong for architecture), passing the full task text plus the global constraints. Implementers and reviewers always use these typed agents (a reviewer agent for review), never general-purpose, so the conventions skills are preloaded.
+2. Coders never create worktrees, except umbrella sub-PR coders, who follow the repo's branch workflow (Umbrella PRs); the orchestrator checks in the umbrella. Parallel only on disjoint file sets. They commit only when the brief asks and never run e2e.
 3. After each task, one reviewer-agent pass: spec compliance first, then code quality. Send findings back to the same coder; re-review only the fixes. Bounded loop: 5 rounds max; from round 4 re-dispatch on a model one tier higher; after round 5 stop and report what is open.
 4. The number of concurrent subagents follows the user's choice in the orchestrator's Agent budget question; dependent tasks run in order.
 5. After the last task run each touched package's filtered type check once, then the final review (section 4).
