@@ -8,7 +8,7 @@
       "name": "leo-guardians",
       "source": "./plugins/leo-guardians",
       "description": "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
-      "version": "0.4.2"
+      "version": "0.4.3"
     },
     {
       "name": "leo-shared",

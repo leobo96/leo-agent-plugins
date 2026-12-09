@@ -52,16 +52,6 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 
 Depends on: `leo-registry`
 
-## `leo-guardians`
-
-Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.
-
-| Kind | Provides | Use when |
-|---|---|---|
-| skill | `leo-guardians-dependencies` | when you meet "the `<alias>` dependency" in the leo-guardians plugin and need the module and skill... |
-
-Depends on: `leo-registry`
-
 ## `leo-librarian`
 
 Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.

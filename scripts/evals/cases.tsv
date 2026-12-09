@@ -87,7 +87,6 @@ leo-admin	leo-admin-dependencies	which modules does the leo-admin plugin depend 
 leo-router	leo-router-dependencies	which modules does the leo-router plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-shared	leo-shared-dependencies	which modules does the leo-shared plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-dev-ex	leo-dev-ex-dependencies	which modules does the leo-dev-ex plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
-leo-guardians	leo-guardians-dependencies	which modules does the leo-guardians plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-librarian	leo-librarian-dependencies	which modules does the leo-librarian plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-platform	leo-platform-dependencies	which modules does the leo-platform plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
 leo-prod-ops	leo-prod-ops-dependencies	which modules does the leo-prod-ops plugin depend on, and what happens when one is not bound?	what is the capital of Norway?
