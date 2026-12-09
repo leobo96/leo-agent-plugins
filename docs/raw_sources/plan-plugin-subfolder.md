@@ -11,7 +11,7 @@ Supersedes the earlier plugin/ subfolder plan.
 
 ## Remaining (all small, independent sub-PRs)
 1. Merge `leo-product-eng-scaffold-backend-module` and `leo-new-es-module` into one generator skill with an argument (shared template, different generators). Update their evals.
-2. Fold `leo-ci-wait` into `leo-product-eng-ci-failure-fixer` (1KB, same CI-watching domain). Update its evals and cross-references.
+2. Fold `leo-ci-wait` into `leo-qa-ci-failure-fixer` (1KB, same CI-watching domain). Update its evals and cross-references.
 3. `leo-product-design-reviewer-critique-review`: consolidate `reference/` (6 files) and `references/` (9 files) into one folder; fix links.
 4. Generate `ENFORCEMENT.md` and keep `INVENTORY.md` from the scripts instead of by hand (the enforcement map script already exists).
 

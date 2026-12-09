@@ -34,7 +34,7 @@ Product work goes to the head of product, which acts as whichever product role i
 4. Brief it, then verify the work is complete before reporting.
 
 ### Onboarding a repo's own orchestrator
-Some repos have their own orchestrator rules. The leo-soft-skills-manager-onboard skill finds conflicts between those and the personal rules, asks how to resolve each one, and saves the answers in the repo's own skill.
+Some repos have their own orchestrator rules. The leo-ctpo-manager-onboard skill finds conflicts between those and the personal rules, asks how to resolve each one, and saves the answers in the repo's own skill.
 
 ## Where the code lives
 
@@ -42,5 +42,5 @@ Some repos have their own orchestrator rules. The leo-soft-skills-manager-onboar
 
 - `plugins/leo-ctpo/agents/leo-ctpo.md`: tiers, routing, budget and report
 - `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: issue assignment
-- `plugins/leo-soft-skills/skills/leo-soft-skills-manager-playbook/references/`: one file per topic, from tiers to git
+- `plugins/leo-soft-skills/skills/leo-ctpo-manager-playbook/references/`: one file per topic, from tiers to git
 - `scripts/setup/settings/leo-settings.template.json`: makes the tech lead the default agent

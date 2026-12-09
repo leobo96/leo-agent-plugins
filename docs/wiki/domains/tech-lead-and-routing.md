@@ -34,7 +34,7 @@ Il lavoro di prodotto va all’head of product, che agisce come il ruolo di prod
 4. Scrivi il brief, poi verifica che il lavoro sia completo prima di riportare.
 
 ### Integrare l’orchestratore di un repo
-Alcuni repo hanno regole di orchestrazione proprie. La skill leo-soft-skills-manager-onboard trova i conflitti tra quelle e le regole personali, chiede come risolverli uno per uno e salva le risposte nella skill del repo.
+Alcuni repo hanno regole di orchestrazione proprie. La skill leo-ctpo-manager-onboard trova i conflitti tra quelle e le regole personali, chiede come risolverli uno per uno e salva le risposte nella skill del repo.
 
 ## Dove sta il codice
 
@@ -42,5 +42,5 @@ Alcuni repo hanno regole di orchestrazione proprie. La skill leo-soft-skills-man
 
 - `plugins/leo-ctpo/agents/leo-ctpo.md`: tier, smistamento, budget e report
 - `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: assegnazione delle issue
-- `plugins/leo-soft-skills/skills/leo-soft-skills-manager-playbook/references/`: un file per argomento, dai tier a git
+- `plugins/leo-soft-skills/skills/leo-ctpo-manager-playbook/references/`: un file per argomento, dai tier a git
 - `scripts/setup/settings/leo-settings.template.json`: rende il tech lead l’agente predefinito

@@ -42,7 +42,7 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 | `leo-soft-skills-handoff` | `leo-soft-skills-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `leo-prodops-hotfix` | `leo-prodops-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
-| `leo-product-eng-pr-hygiene-gate` | `leo-product-eng-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
+| `leo-platform-pr-hygiene-gate` | `leo-platform-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `leo-ship-feature-pr-feature-pr` | `leo-ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
 | `leo-platform-sst-stage-ops` | `leo-platform-sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
@@ -68,7 +68,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
 | `leo-product-eng-frontend-api-layer` | `leo-product-eng-frontend-api-layer` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
-| `leo-product-eng-satellite-app-handoff` | `leo-product-eng-satellite-app-handoff` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
+| `leo-platform-satellite-app-handoff` | `leo-platform-satellite-app-handoff` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
 | `leo-product-eng-react-component-rules` | `leo-product-eng-react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
 | `leo-product-eng-app-routing-rules` | `leo-product-eng-app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
 | `leo-product-design-ui-copy-rules` | `leo-product-design-ui-copy-rules` | Copy/i18n glossary, shadcn primitive wrappers, Italian copy. |
@@ -116,7 +116,7 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 |--------------|-------------|--------------|
 | `leo-product-eng-reviewer-convention-audit` | `leo-product-eng-reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
 | `leo-dev-ex-repo-declutter-cleanup` | `leo-dev-ex-repo-declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
-| `leo-product-eng-ci-failure-fixer` | `leo-product-eng-ci-failure-fixer` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
+| `leo-qa-ci-failure-fixer` | `leo-qa-ci-failure-fixer` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
 | `leo-product-eng-reviewer-frontend-load-speed` | `leo-product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `leo-dev-ex-monorepo-health-check` | `leo-dev-ex-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
 | `leo-qa-test-suite-audit` | `leo-qa-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
