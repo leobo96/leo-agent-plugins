@@ -49,4 +49,9 @@ for n in g:
 PY
 )
 check "no dependency cycles between modules" "$cycles" ""
+# star layout: workers know only the constitution and soft-skills
+for pl in leo-product leo-platform leo-qa leo-security leo-dev-ex leo-prod-ops leo-librarian; do
+  f="$SRC/plugins/$pl/skills/$pl-dependencies/SKILL.md"
+  check "$pl depends only on constitution and soft-skills" "$(grep -E '^\| `[a-z0-9-]+` \| `leo-' "$f" | grep -vcE '`leo-(constitution|soft-skills)`')" "0"
+done
 ok

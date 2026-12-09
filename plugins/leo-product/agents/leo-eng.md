@@ -30,7 +30,7 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 ## Testing and debugging
 
-- Test layers: `leo-product-eng-test-architecture-rules` (static → unit → UI, one layer per behavior, assert results not interactions).
+- Test layers: the test strategy (static → unit → UI, one layer per behavior, assert results not interactions).
 - Debugging: root cause found, fix verified before claiming done.
 
 ## Rules

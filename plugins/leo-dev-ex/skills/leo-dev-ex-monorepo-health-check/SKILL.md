@@ -14,7 +14,7 @@ see `references/monorepo-execution.md`.
 
 ## Faster tsc
 
-See the `typed-language-rules` dependency (per-symbol exports, flattened sub-barrels, measure 10 cold runs).
+See the typed language rules (per-symbol exports, flattened sub-barrels, measure 10 cold runs).
 
 ## Biome and Grit plugins
 

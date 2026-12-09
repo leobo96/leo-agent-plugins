@@ -39,7 +39,7 @@ Four parts, all required: **Verdict**, **Findings tables** (fixed and open), **N
 
 ## Related
 - One diff judged against a craft bar, report only: `leo-product-design-reviewer-critique-review`'s code-review lens.
-- Sign-off before shipping: `leo-qa-sign-off`.
+- Sign-off before shipping: QA sign-off.
 
 
 ## More references

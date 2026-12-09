@@ -22,7 +22,7 @@ Read these from the issue's event tags; never infer them:
 Find how the code reads the secret (`Secret read modes`). An eager read needs the secret bound (bug B applies). A lazy read fetches at runtime and needs no binding: investigate permissions on the store instead. A client usually needs a base id or URL beside the token: check where that comes from (compiled in needs no wiring; from the environment needs its own entry).
 
 ## 3. Check the binding (bug B) and the value (bug A)
-Grep the accessor form of the secret, not only its constant name (nested secrets are bound by accessor path; a constant-name grep reports a false "bound nowhere"). Map each hit to its enclosing function. Before concluding a value is missing, confirm account and region and print the exact path queried (the `bug-diagnosis` dependency). Repo commands: the repo overlay's secret runbook.
+Grep the accessor form of the secret, not only its constant name (nested secrets are bound by accessor path; a constant-name grep reports a false "bound nowhere"). Map each hit to its enclosing function. Before concluding a value is missing, confirm account and region and print the exact path queried (the bug diagnosis). Repo commands: the repo overlay's secret runbook.
 
 ## 4. Fix A, then B
 Run `Secret set command` and verify the value landed. Edit the binding through the normal PR flow (the user-invoked `leo-platform-ship`, which cannot be loaded as a skill) and deploy. Never imply the issue is resolved before the deploy.

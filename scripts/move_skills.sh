@@ -63,7 +63,7 @@ git mv plugins/leo-reviewer-skills/skills/leo-qa-test-suite-audit plugins/leo-re
 git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-session-prompt-audit plugins/leo-reviewer/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-repo-declutter-cleanup plugins/leo-reviewer/skills/
 # → leo-orchestrator-review/skills/
-git mv plugins/leo-reviewer-skills/skills/leo-product-eng-test-architecture-rules plugins/leo-orchestrator-review/skills/
+git mv plugins/leo-reviewer-skills/skills/leo-qa-test-architecture-rules plugins/leo-orchestrator-review/skills/
 # → leo-prod-ops/skills/
 git mv plugins/leo-reviewer-skills/skills/leo-dev-ex-analytics-tracking-audit plugins/leo-prod-ops/skills/
 

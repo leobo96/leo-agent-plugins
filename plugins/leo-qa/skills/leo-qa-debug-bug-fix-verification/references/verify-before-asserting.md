@@ -23,7 +23,7 @@ Each rule came from a confident false claim that reached a PR, plan or decision.
 - **Compute scoring/threshold logic, don't reason it.** Drive the real pure functions (or a throwaway test) with the case's actual inputs before choosing a root cause or lever; report per-input signals and which caps fired. A case with no captured input is not reproducible: say so, don't present hand math as confirmed.
 
 ## Tests as evidence
-- **Test-evidence traps** (a `toContain` false RED, the dead-gate oracle, "output unchanged" needing the downstream suite): `leo-product-eng-test-architecture-rules`.
+- **Test-evidence traps** (a `toContain` false RED, the dead-gate oracle, "output unchanged" needing the downstream suite): `leo-qa-test-architecture-rules`.
 
 ## Branch and CI health
 - **Shared-branch health = that branch's own CI**, never a feature branch's red or an inference about squashes. If local `git status` contradicts, suspect concurrent edits and anchor on `origin/*` plus CI.

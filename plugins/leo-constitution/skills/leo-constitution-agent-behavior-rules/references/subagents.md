@@ -25,3 +25,6 @@ Adapted from addyosmani/agent-skills `doubt-driven-development` (MIT). The whole
 5. **Stop** when the next pass returns only trivial or already-considered findings, or after 3 cycles (escalate to the user, never a fourth alone; three unresolved cycles say the artifact is not ready or too big, so decompose). Zero actionable findings across two cycles on a risky unit is a sign the prompt was not adversarial, not a clean bill.
 
 A subagent cannot spawn this review; if you are one, say so to the main session instead of self-questioning. No cross-model step: it needs an external CLI and the user's authorization on every run, so offer it, never run it unasked.
+
+## Workers and their manager
+A worker knows only its own plugin and its manager (the lead that dispatched it). It never names another worker's skill or agent. When it needs another role's rule or gate (for example "the quality gate"), it says it in plain words and takes the exact skill from the manager's brief; if the brief does not give it, it skips that step, says so and reports to the manager.

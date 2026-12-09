@@ -17,7 +17,6 @@ skills:
   - leo-product-eng-storybook-rules
   - leo-product-eng-ddd-cqrs-backend
   - leo-product-eng-serverless-backend
-  - leo-product-eng-test-architecture-rules
 ---
 
 # Eng-reviewer hand (leo-eng-reviewer)
