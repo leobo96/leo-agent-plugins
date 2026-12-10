@@ -5,7 +5,7 @@ mapping see [skills.md](skills.md) (organised by owner). Names below are the cur
 plugin is the part after `leo-` (`leo-qa-sign-off` lives in `leo-qa`).
 
 Status: draft index, written 2026-12-10 from skill names, descriptions and a read of the suspects
-listed under "Known naming issues". Regenerate it when skills are added, renamed or moved.
+listed under "Naming issues resolved". Regenerate it when skills are added, renamed or moved.
 
 ## Plan and specify (PM)
 
@@ -16,7 +16,7 @@ listed under "Known naming issues". Regenerate it when skills are added, renamed
 | Write one tracker issue (engineer view, then agent context) | `leo-product-pm-create-tracker-issue` |
 | Plan product-led growth for a feature | `leo-product-pm-plg` |
 | Decide email strategy before building templates | `leo-product-pm-email-practices` |
-| Review a PRD (checks, P0 to P3) | `leo-product-pm-reviewer`, which loads `leo-product-pm-reviewer-prd-review` |
+| Review a PRD (checks, P0 to P3) | `leo-product-pm-reviewer` |
 
 ## Design
 
@@ -52,7 +52,7 @@ listed under "Known naming issues". Regenerate it when skills are added, renamed
 | Write or restructure tests | `leo-qa-test-architecture-rules` |
 | Audit or speed up a test suite | `leo-qa-test-suite-audit` |
 | Walk a purchase, sign-up or invite journey | `leo-qa-journey-walk` |
-| Sweep a web app before launch (UX lens) | `leo-product-eng-pre-launch-sweep` |
+| Sweep a web app before launch (UX lens) | `leo-product-eng-web-pre-launch-sweep` |
 | Sweep a release before launch (security lens) | `leo-security-pre-launch-sweep` |
 | Sign off before shipping | `leo-qa-sign-off`, then `leo-security-sign-off` for security-relevant changes |
 
@@ -72,8 +72,8 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 | Rebase a conflicting PR onto a new target | `leo-platform-retarget-branch` |
 | Change a persisted row shape | `leo-platform-persisted-schema-migration` |
 | Remove a CloudFormation export, SST stage ops | `leo-platform-sst-stage-ops` |
-| Wire a new satellite app to the main app | `leo-platform-satellite-app-handoff` |
-| Send a fix straight to production | `leo-prod-ops-hotfix` |
+| Wire a new satellite app to the main app | `leo-platform-satellite-app-linking` |
+| Send a fix straight to production | `leo-platform-hotfix` |
 
 ## Operate and support
 
@@ -127,12 +127,11 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
   `-intercom`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
 
-## Known naming issues (read and confirmed 2026-12-10, not yet changed)
+## Naming issues resolved (#179, 2026-12-10)
 
-- `leo-product-eng-pre-launch-sweep` and `leo-security-pre-launch-sweep` share a template but cover
-  different lanes (UX versus security). Not duplicates; the name does not show the lens.
-- `leo-shared-handoff` (a note for a human) and `leo-platform-satellite-app-handoff` (linking a new
-  app per stage) mean different things.
-- `leo-product-pm-reviewer` and `-prd-review` are a deliberate parent/child split with one lane;
-  they could be one skill.
-- `leo-prod-ops-hotfix` is git-flow work and fits `leo-platform`.
+- The UX pre-launch sweep is `leo-product-eng-web-pre-launch-sweep`; the security one keeps its name,
+  because its plugin prefix already says which lens it covers.
+- The satellite-app skill is `leo-platform-satellite-app-linking`, so it no longer collides with
+  `leo-shared-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
+- `leo-platform-hotfix` lives in `leo-platform` (it was `leo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
+- The PRD checks are folded into `leo-product-pm-reviewer` (the former `-prd-review` skill is gone).
