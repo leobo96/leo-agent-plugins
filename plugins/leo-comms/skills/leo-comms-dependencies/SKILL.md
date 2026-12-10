@@ -1,0 +1,21 @@
+---
+name: leo-comms-dependencies
+description: Use when you meet "the `<alias>` dependency" in the leo-comms plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency to this plugin.
+---
+
+# leo-comms dependencies
+
+This plugin refers only to itself. Where it needs another module, its skills and agents say "the `<alias>` dependency", and the registry (`leo-registry`) defines each alias.
+
+## Dependencies
+| Alias | Module | Resolves to | Need |
+|---|---|---|---|
+| `registry` | `leo-registry` | skill `leo-registry` | required |
+
+To resolve "the `<alias>` dependency", look the alias up in the registry table (`registry.md`, in `leo-registry`); its row gives the target and whether it is required.
+
+## When a dependency is not installed
+Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.
+
+## Keeping this current
+Add the alias to the registry first, then use it in text. Do not name another plugin, skill or agent anywhere in this plugin.

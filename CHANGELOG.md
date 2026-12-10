@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-comms plugin
+New plugin `leo-comms` takes the communication skills out of `leo-shared`: `leo-shared-handoff` is now `leo-comms-handoff`, `leo-shared-write-team-messages` is `leo-comms-write-team-messages` and `leo-shared-create-slides-artifact` is `leo-comms-create-slides-artifact`. The `handoff` and `team-messaging` aliases now resolve to `leo-comms`. `leo-shared` keeps the rules and helpers every agent relies on (0.9.0); `leo-comms` is 0.1.0. <!-- renames-skip -->
+
 ## Unreleased: skill names and homes made unambiguous
 Renamed `leo-product-eng-pre-launch-sweep` to `leo-product-eng-web-pre-launch-sweep` (it shared a name with the security sweep but covers the UX lens) and `leo-platform-satellite-app-handoff` to `leo-platform-satellite-app-linking` (it is not `leo-shared-handoff`). Moved `leo-prod-ops-hotfix` to `leo-platform` as `leo-platform-hotfix` (it is git-flow work) and the `urgent-fix` alias with it. Folded `leo-product-pm-reviewer-prd-review` into `leo-product-pm-reviewer` (one lane, so one skill). Capability aliases such as `satellite-app-handoff` are unchanged. <!-- renames-skip -->
 

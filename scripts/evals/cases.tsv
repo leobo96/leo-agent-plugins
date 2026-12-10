@@ -72,14 +72,14 @@ leo-qa	leo-qa-test-architecture-rules	restructure these vitest tests: choose the
 leo-qa	leo-qa-test-suite-audit	our test suite is slow and flaky, audit it and speed up CI	what is the capital of Peru?
 leo-security	leo-security-pre-launch-sweep	do a security sweep before ship: ownership checks, headers, personal data in logs, dependencies	what is the opposite of big?
 leo-security	leo-security-sign-off	sign off this release for security before shipping to prod	how many sides does a hexagon have?
-leo-shared	leo-shared-create-slides-artifact	make a slide deck about our Q3 results as a Claude artifact	what is the capital of Chile?
+leo-comms	leo-comms-create-slides-artifact	make a slide deck about our Q3 results as a Claude artifact	what is the capital of Chile?
 leo-shared	leo-shared-dev-servers	start the dev servers and Storybook for this worktree	what is 12 times 12?
 leo-shared	leo-shared-feature-map	we are starting work in this repo, is there a feature map? map the codebase	what is the plural of leaf?
-leo-shared	leo-shared-handoff	write a handoff note for a teammate taking over this work	what is the opposite of early?
+leo-comms	leo-comms-handoff	write a handoff note for a teammate taking over this work	what is the opposite of early?
 leo-ctpo	leo-ctpo-manager-onboard	the leo-ctpo is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
 leo-shared	leo-shared-routing	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
 leo-shared	leo-shared-whats-next	what is next? where do things stand?	what is 20 percent of 50?
-leo-shared	leo-shared-write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
+leo-comms	leo-comms-write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
 leo-admin	leo-admin-preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
 leo-registry	leo-registry	which agent or skill implements the engineering reviewer role here, and which plugin provides it?	what is the capital of Norway?
 leo-shared	leo-shared-impersonate-role	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?

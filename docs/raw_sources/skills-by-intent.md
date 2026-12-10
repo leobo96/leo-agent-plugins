@@ -89,10 +89,10 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Hand work to a human teammate | `leo-shared-handoff` |
+| Hand work to a human teammate | `leo-comms-handoff` |
 | See where things stand / progress bar | `leo-shared-whats-next` |
-| Draft a team message or transactional email | `leo-shared-write-team-messages` |
-| Make a slide deck artifact | `leo-shared-create-slides-artifact` |
+| Draft a team message or transactional email | `leo-comms-write-team-messages` |
+| Make a slide deck artifact | `leo-comms-create-slides-artifact` |
 | Start dev servers or Storybook | `leo-shared-dev-servers` |
 | Use the repo feature map | `leo-shared-feature-map` |
 | Compare product and platform engineer roles | `leo-shared-engineer-roles` |
@@ -132,6 +132,6 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 - The UX pre-launch sweep is `leo-product-eng-web-pre-launch-sweep`; the security one keeps its name,
   because its plugin prefix already says which lens it covers.
 - The satellite-app skill is `leo-platform-satellite-app-linking`, so it no longer collides with
-  `leo-shared-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
+  `leo-comms-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-platform-hotfix` lives in `leo-platform` (it was `leo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `leo-product-pm-reviewer` (the former `-prd-review` skill is gone).

@@ -33,7 +33,7 @@ flowchart TD
 |---|---|
 | `leo-shared` | nothing |
 | `leo-shared` | the constitution |
-| `leo-product`, `leo-platform`, `leo-qa`, `leo-security`, `leo-dev-ex`, `leo-prod-ops`, `leo-librarian` | the constitution and soft-skills only |
+| `leo-product`, `leo-platform`, `leo-qa`, `leo-security`, `leo-dev-ex`, `leo-prod-ops`, `leo-librarian`, `leo-comms` | the constitution and soft-skills only |
 | `leo-ctpo` | every worker (its `<plugin>-dependencies` skill maps each alias) |
 | `leo-ctpo` | the full list of modules and what each provides |
 

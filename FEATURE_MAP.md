@@ -118,9 +118,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Soft skills
 
-- **What:** helpers outside the role hierarchy: feature map, slides artifact, dev servers, handoff, what's next, team messages.
-- **Backend:** `plugins/leo-shared/skills/*` (9 skills, including impersonating a role).
-- **Entry points:** `plugins/leo-shared/skills/leo-shared-feature-map/SKILL.md`, `plugins/leo-shared/skills/leo-shared-create-slides-artifact/SKILL.md`.
+- **What:** helpers outside the role hierarchy: feature map, dev servers, what's next, impersonating a role. Handoff, team messages and slides artifacts live in `leo-comms`.
+- **Backend:** `plugins/leo-shared/skills/*` (9 skills, including impersonating a role), `plugins/leo-comms/skills/*` (3 skills and the dependencies skill).
+- **Entry points:** `plugins/leo-shared/skills/leo-shared-feature-map/SKILL.md`, `plugins/leo-comms/skills/leo-comms-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Router, registry and personal preferences
