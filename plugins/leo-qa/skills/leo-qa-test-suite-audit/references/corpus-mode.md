@@ -45,6 +45,8 @@ Related rules, not restated here:
 An attribute that is the user-visible outcome (a link's destination) is not demoted to cosmetic, unit or component.
 
 ## Optimal process
+For a goal that runs unattended, also read `references/corpus/unattended-run.md` (what "done" means, the standing grants, the blocked-row record).
+
 Moved to `references/corpus/optimal-process` unchanged. Read it before this section; do not work from memory.
 
 ## Decision rules agreed with the user

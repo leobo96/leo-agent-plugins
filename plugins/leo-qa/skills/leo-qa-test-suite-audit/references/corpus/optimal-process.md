@@ -94,7 +94,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
     - an external hand-off with no landmark of ours (Stripe, booking);
     - needs a fixture change;
     - belongs to another layer.
-  - Ask once: accept these as limits, or approve the product or fixture changes.
+  - Attended run: ask once: accept these as limits, or approve the product or fixture changes. Unattended run (`unattended-run.md`): do not ask; make the approved product edits, and mark what is left as a blocked row with its cause, owner and unblocking change.
 - **Done when:** the target is met, or every row below it carries a named cause and the user's decision.
 
 ### Step 5. Regenerate contexts and strict-check

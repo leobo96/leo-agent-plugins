@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-qa corpus goal can run unattended
+New `references/corpus/unattended-run.md` in `leo-qa-test-suite-audit`: the goal is written as a condition a Stop hook can check (every row at max or carrying a blocked record: cause, owner, unblocking change), the run's standing grants (read-only scorer agents, spec and helper edits, layer moves, test ids and glossary keys, commit and push to the working branch, no questions), the cycle (worklist, static gate, context coverage check, all contexts in the background, triage together, rerun failed alone, independent rescore, artifact each iteration), the stop rule and the pitfalls seen in the first long run. `optimal-process.md` step 4 asks nothing in an unattended run. `leo-qa` 0.6.6.
+
 ## Unreleased: ctpo outbox (one place calls the adapters)
 New `references/outside-requests.md` in `leo-shared-routing`: when dispatching roles, `leo-ctpo` puts outside data in the brief (`Outside data`), roles return wanted outside changes as `Outside requests`, `leo-ctpo` applies them and logs `Outside writes`; the person is asked for deletes, bulk (more than 5), unnamed targets and ports without an adapter. The three port-using skills get an `Outside step` (dispatched or direct), `leo-pm` and `leo-product-maintain` mention it in `Reports to`, new test case 36. Agent permissions: every role agent gets `disallowedTools: mcp__*`; the `leo-ctpo` tools line allows each adapter server (`mcp__linear__*`, `mcp__intercom__*`, `mcp__claude_ai_Sentry__*`) and test 36 keeps them in step. Design: `docs/raw_sources/superpowers/specs/2026-12-10-ctpo-outbox-design.md`.
 
