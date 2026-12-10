@@ -3,6 +3,7 @@ name: leo-eng-reviewer
 description: Eng-reviewer hand: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
+disallowedTools: mcp__*
 skills:
   - leo-product-eng-reviewer-convention-audit
   - leo-product-eng-reviewer-frontend-load-speed

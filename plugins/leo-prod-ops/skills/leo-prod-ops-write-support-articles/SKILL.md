@@ -34,5 +34,8 @@ See `references/authoring-approach.md` for the full authoring rules.
 ## Knowledge wiki
 Read `references/intercom-knowledge-wiki.md` before building or refining the wiki.
 
+## Outside step
+Dispatched by the orchestrator or the hub: read the `Outside data` of your brief and list every change you want in the `support-inbox` dependency under `Outside requests` in your report (port, operation, target, content, reason); do not call the port yourself. Run directly by the person in the main session: call the `support-inbox` dependency as below.
+
 ## Permissions
 Inbox calls go through the `support-inbox` dependency: its adapter pre-approves the read-only calls, and creating or updating an article always prompts.

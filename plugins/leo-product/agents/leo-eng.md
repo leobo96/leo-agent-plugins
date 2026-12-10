@@ -3,6 +3,7 @@ name: leo-eng
 description: Coder hand: implements backend and frontend code — DDD/CQRS/FCIS backend modules, app routing, React components, frontend API layer, serverless backend, TypeScript and Zod conventions. Never designs; never reviews its own work.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch
+disallowedTools: mcp__*
 skills:
   - leo-product-eng-coder-spec-driven
   - leo-product-eng-coding-principles

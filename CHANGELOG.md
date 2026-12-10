@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: ctpo outbox (one place calls the adapters)
+New `references/outside-requests.md` in `leo-shared-routing`: when dispatching roles, `leo-ctpo` puts outside data in the brief (`Outside data`), roles return wanted outside changes as `Outside requests`, `leo-ctpo` applies them and logs `Outside writes`; the person is asked for deletes, bulk (more than 5), unnamed targets and ports without an adapter. The three port-using skills get an `Outside step` (dispatched or direct), `leo-pm` and `leo-product-maintain` mention it in `Reports to`, new test case 36. Agent permissions: every role agent gets `disallowedTools: mcp__*`; the `leo-ctpo` tools line allows each adapter server (`mcp__linear__*`, `mcp__intercom__*`, `mcp__claude_ai_Sentry__*`) and test 36 keeps them in step. Design: `docs/raw_sources/superpowers/specs/2026-12-10-ctpo-outbox-design.md`.
+
 ## Unreleased: leo-adapters is independent
 `leo-adapters` no longer has a registry row: its dependencies skill says it depends on no module and keeps only the `## Provides` table. Port skills read the repo's `Tracker`, `Support inbox` and `Error monitoring` keys straight from the repo vocabulary instead of the `repo-vocabulary` alias. Test 34 checks it stays independent; `modules.md` and `docs/raw_sources/adapters.md` say so. `leo-adapters` and `leo-registry` 0.1.1.
 
