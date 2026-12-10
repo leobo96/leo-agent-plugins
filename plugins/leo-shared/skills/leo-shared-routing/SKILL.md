@@ -15,6 +15,7 @@ A lead agent (the orchestrator, or a team hub for its own roles) keeps its role-
 - `references/git.md`: git preconditions before hotfix, PR or worktree work.
 - `references/agent-budget.md`: the "Implement myself" budget option in full.
 - The registry (the `registry` dependency): what each role word in a worker skill means; name those skills in the brief.
+- `references/outside-requests.md`: outside data in the brief, outside requests in the report, who applies them and who is asked.
 - `references/review.md`: dispatching the one reviewer, what to pass it, how findings are handled.
 - `references/tiers.md`: sizing a change (tiers S, M, L, bugs, e2e plan).
 - `references/plan-route-brief.md`: the 5-bullet plan, routing, briefing coders, report and git.

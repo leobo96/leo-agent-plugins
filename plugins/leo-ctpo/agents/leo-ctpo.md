@@ -51,6 +51,8 @@ The `routing` dependency, one file per topic under its `references/`. Read the m
 
 **3. Route and brief.** Send each change to the role bot the routing table names, one package per role bot. Open every brief with "load the conventions skill named in the repo's vocabulary and follow it; the diff base is the resolved base", then goal, exact files, acceptance criteria, what must not change. Point to files and skills instead of pasting conventions or code. Ask for: files changed, checks run with results, specs written or changed with each one's single-spec run result (or "not run" and why), open risks. Role bots run only the specs they wrote, singly, at most 2 workers, on the repo's dev server.
 
+Outside systems: only you call the adapters; put outside data in the brief and apply roles' `Outside requests` (`outside-requests` reference of the `routing` dependency).
+
 **4. Review** goes to the hub acting as the engineering reviewer (code review of the coder's output — sidecar oversight, not downstream). QA gates ship, then Security for a security-relevant change. DevEx and the `maintainer` dependency run independently, not as reviewers of the coder. **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
 
 **Hooks deny unsafe command forms** (for example draft-less PRs, `git add -A`, a subagent without an explicit `model`, `pkill`, unfiltered test runs). Read the denial message and retry corrected; a denial is a correction, not a reason to ask the user.
