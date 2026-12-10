@@ -5,15 +5,12 @@ description: Use when building email features in code - React email templates, s
 
 # Email engineering
 
-Read only the reference that matches the task. Content, copy and compliance choices live in `leo-product-pm-email-practices`.
+Look up the current docs with Context7 before writing code: `resend` (send, batch, inbound, webhooks) and `react-email` (templates, components, styling, i18n). Do not rely on memory for their APIs.
 
-| Task | Reference |
-|---|---|
-| React email templates | `references/react-email.md`, plus `react-email-components.md`, `-patterns.md`, `-styling.md`, `-i18n.md`, `-sending.md` |
-| Send, batch, webhooks with Resend | `references/resend.md`, `resend-send-email.md` and its `resend-send-email-*` docs |
-| Receive inbound email | `references/resend-resend-inbound.md` |
-| Agent email inbox | `references/resend-agent-email-inbox.md` |
-| Retry, idempotency, bounce handling | `references/email-sending-reliability.md`, `references/email-webhooks-events.md` |
-| Spam, SPF/DKIM/DMARC, bounce rates | `references/email-deliverability.md` |
+Rules that hold whatever the docs say:
+- Sending is idempotent: pass an idempotency key, retry only transient failures, and never retry a bounce or complaint.
+- Handle webhook events (delivered, bounced, complained) and stop sending to addresses that bounced or complained.
+- Verify SPF, DKIM and DMARC for the sending domain before launch.
+- Render and send from separate functions so templates stay testable.
 
-Resend license: `references/resend-LICENSE.md`.
+Content, copy and compliance choices live in `leo-product-pm-email-practices`.

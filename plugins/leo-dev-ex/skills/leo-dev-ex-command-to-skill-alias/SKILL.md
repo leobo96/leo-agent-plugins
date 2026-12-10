@@ -20,7 +20,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 
 ## Prerequisites
 
-- Target plugin exists (for example the product hub, the maintainer, the developer experience agent or the platform operator)
+- Target plugin exists (for example the product manager, the maintainer, the developer experience agent or the platform operator)
 - The command folder exists under `plugins/leo-admin/commands/<name>/`
 - `scripts/leo-renames.tsv` is writable
 

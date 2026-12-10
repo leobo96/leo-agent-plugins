@@ -5,15 +5,10 @@ description: Use when implementing authentication with Better Auth in a TypeScri
 
 # Better Auth
 
-Read only the reference that matches the task.
+Look up the current docs with Context7 (`better-auth`) for the plugin you need (core, email and password, two-factor, organization) before writing code. Do not rely on memory for its API.
 
-| Task | Reference |
-|---|---|
-| Integrate or configure the framework, core setup | `references/better-auth-core.md` |
-| Create an auth layer in an app | `references/better-auth-create-auth-layer.md` |
-| Email and password sign-in, verification, reset | `references/better-auth-email-and-password.md` |
-| Two-factor authentication | `references/better-auth-two-factor.md` |
-| Organizations, teams, role-based access | `references/better-auth-organization.md` |
-| Rate limiting, CSRF, session security, trusted origins, secrets | `references/better-auth-security.md` |
+Rules that hold whatever the docs say:
+- Keep rate limiting, CSRF protection, trusted origins and secure cookies on; set the secret from the environment, never in code.
+- Check ownership on the server for every record, not only that the session exists (`leo-product-eng-security-rules`).
 
 Backend placement follows `leo-product-eng-ddd-cqrs-backend` and `leo-product-eng-serverless-backend`.

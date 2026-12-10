@@ -6,18 +6,17 @@ Resolve every role to its agent definition in the registry; this file names no i
 
 | Role | Owns |
 |---|---|
-| Product hub | impersonates any product role, one slice end to end |
 | QA | independent verification and the blocking sign-off (the `quality-gate` dependency) |
 | Security | security sweep and sign-off gate for a security-relevant change |
 | Platform manager | devops, infrastructure, release, ship, promotion |
 | Product maintainer | error-tracker triage, Dependabot, support ops |
 | DevEx | agent capabilities, rules, codebase health |
 
-The product roles (PM, designer, design reviewer, coder, engineering reviewer) are reached only through the `product-hub` dependency: leo-ctpo names the role, then dispatches the hub acting as it, and the hub loads that role's skills. Product roles never hand work to each other.
+The product roles (PM, designer, design reviewer, coder, engineering reviewer) are dispatched directly by leo-ctpo, one at a time, through their dependencies. Product roles never hand work to each other; they report back.
 
 ## Role → skills to load
 
-Load every skill named in the role agent definition's frontmatter or `skills:` list, by exact name, before the role acts. The list lives in the role's own agent definition, not here: a role with no list declares none (the `product-hub` dependency impersonates, so the impersonated role's skills load instead).
+Load every skill named in the role agent definition's frontmatter or `skills:` list, by exact name, before the role acts. The list lives in the role's own agent definition, not here: a role with no list declares none.
 
 ## Steps
 

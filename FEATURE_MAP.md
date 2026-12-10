@@ -65,11 +65,11 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Product team
 
-- **What:** PM, design and engineering roles: idea to PRD to tracker issues, canvas specs, prototypes, frontend and backend code, and their reviewers. `leo-head-of-product` is the hub: product roles report to it and never hand work to each other directly.
-- **Backend:** `plugins/leo-product/agents/*` (leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer, leo-head-of-product), `plugins/leo-product/skills/*` (35 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
+- **What:** PM, design and engineering roles: idea to PRD to tracker issues, canvas specs, prototypes, frontend and backend code, and their reviewers. Product roles report to the lead that dispatches them and never hand work to each other directly.
+- **Backend:** `plugins/leo-product/agents/*` (leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer), `plugins/leo-product/skills/*` (35 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
 - **Specs:** `plugins/leo-product/evals`.
 - **Terms:** hand: a role bot; sidecar review: review that oversees work without being downstream of it.
-- **Entry points:** `plugins/leo-product/agents/leo-head-of-product.md`, `plugins/leo-product/skills/leo-product-eng-coder-spec-driven/SKILL.md`.
+- **Entry points:** `plugins/leo-product/agents/leo-pm.md`, `plugins/leo-product/skills/leo-product-eng-coder-spec-driven/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Platform and release
@@ -119,7 +119,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Soft skills
 
 - **What:** helpers outside the role hierarchy: feature map, dev servers, what's next, impersonating a role. Handoff, team messages and slides artifacts live in `leo-comms`.
-- **Backend:** `plugins/leo-shared/skills/*` (9 skills, including impersonating a role), `plugins/leo-comms/skills/*` (3 skills and the dependencies skill).
+- **Backend:** `plugins/leo-shared/skills/*` (9 skills, including impersonating a role), `plugins/leo-comms/skills/*` (3 skills).
 - **Entry points:** `plugins/leo-shared/skills/leo-shared-feature-map/SKILL.md`, `plugins/leo-comms/skills/leo-comms-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
@@ -127,13 +127,13 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the router, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
 - **Backend:** `plugins/leo-registry/skills/leo-registry/SKILL.md`, `plugins/leo-admin/skills/leo-admin-preferences/SKILL.md`.
-- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the registry table (`references/registry.md`); router: what each module provides and depends on; direct report: a role the tech lead delegates to (the product hub, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
+- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the registry table (`references/registry.md`); router: what each module provides and depends on; direct report: a role the tech lead delegates to (the product roles, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
 - **Entry points:** `plugins/leo-registry/skills/leo-registry/SKILL.md`, `ARCHITECTURE.md` (Router and registry).
 - **Verified:** not yet verified
 
 ## Shared
 - **Setup tool:** `scripts/setup/*`, with `leo-setup.py` (scan and apply), the orchestrator keys, install-prerequisites and tests.
-- **Rename tooling:** `scripts/leo-apply-renames.py`, `scripts/leo-renames.tsv`, `scripts/create_manifests.py`, `scripts/move_skills.sh`.
+- **Rename tooling:** `scripts/leo-apply-renames.py`, `scripts/leo-renames.tsv`.
 - **Enforcement map:** `scripts/leo-enforcement-map.py`.
 - **Test suite:** `tests/run.sh`, `tests/lib.sh`, `tests/cases/*` (27 case files).
 - **Docs:** `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `FEATURE_MAP.md` (this file), `docs/raw_sources/*`, `docs/wiki/*`.

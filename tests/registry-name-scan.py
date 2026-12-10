@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List every place a plugin names another plugin, or a skill, agent or command another plugin owns.
 Usage: registry-name-scan.py <repo-root> [plugin ...]   Prints `plugin<TAB>path:line<TAB>name<TAB>owner`.
-Skipped: the registry plugin (its job is to name everyone), evals, each plugin's dependencies skill,
+Skipped: the registry plugin (its job is to name everyone), evals,
 and the pairs in tests/registry-name-allowlist.txt (`path|name`, `#` comments)."""
 import os,re,sys
 root=sys.argv[1]; only=set(sys.argv[2:])
@@ -28,7 +28,6 @@ for p in plugins:
     if p=='leo-registry' or (only and p not in only): continue
     for dp,dn,fs in os.walk(os.path.join(pdir,p)):
         if re.search(r'(^|/)evals?(/|$)',os.path.relpath(dp,pdir)) or os.path.relpath(dp,pdir).startswith("leo-admin/commands"): continue
-        if dp.endswith('-dependencies'): continue
         for f in fs:
             if not f.endswith(('.md','.sh','.py','.json','.tsv')): continue
             path=os.path.join(dp,f); rel=os.path.relpath(path,root)

@@ -20,7 +20,7 @@ In this repo, the product engineer lane runs, with the owner of each step:
 - **Verify:** test conventions, CI failures, bug-fix checks, sign-off
 - **Operate and support:** error triage, Dependabot, hotfix, support articles, analytics audit
 
-the tech lead sizes the change and routes it down this lane; the product hub can carry a slice of it end to end.
+the tech lead sizes the change and routes it down this lane.
 
 ## Platform engineer
 

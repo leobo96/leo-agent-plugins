@@ -38,7 +38,7 @@ Description starts with a "current PRD" line (link and version), a table of what
 Implementation leaves this skill: the orchestrator sizes each sub-issue (tier S, M, L) and routes it to coders, milestone by milestone. UI work goes through the repo's UI decision skills; tracking through the repo's tracking guidelines; release through the repo's ship and promotion skills.
 
 ## Outside step
-Dispatched by the orchestrator or the hub: read the `Outside data` of your brief and list every change you want in the `tracker` dependency under `Outside requests` in your report (port, operation, target, content, reason); do not call the port yourself. Run directly by the person in the main session: call the `tracker` dependency as below.
+Dispatched by the orchestrator: read the `Outside data` of your brief and list every change you want in the `tracker` dependency under `Outside requests` in your report (port, operation, target, content, reason); do not call the port yourself. Run directly by the person in the main session: call the `tracker` dependency as below.
 
 ## Tool permissions
 Tracker tool permissions come from the `tracker` dependency's adapter: read-only calls are pre-approved there, and every call that creates or changes an issue or comment always prompts.
