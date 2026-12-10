@@ -98,15 +98,11 @@ function Button({ variant, size, className, ...props }) {
   );
 }
 
-// Now these work:
-<Button data-testid="submit" aria-label="Submit form">
-  Submit
-</Button>
 ```
 
 ## Sensible defaults
 
-Defaults should cover 80% of usages:
+Defaults cover 80% of usages:
 
 ```jsx
 function Button({
@@ -132,13 +128,6 @@ function Card({ children, header, footer }) {
   );
 }
 
-// Usage
-<Card
-  header={<h2>Title</h2>}
-  footer={<Button>Save</Button>}
->
-  Main content
-</Card>
 ```
 
 ## Error boundaries

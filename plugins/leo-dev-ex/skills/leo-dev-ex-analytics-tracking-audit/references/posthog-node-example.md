@@ -47,29 +47,6 @@ npm start
 # Todo API running at http://localhost:3000
 ```
 
-### 4. Try it out
-
-```bash
-# Add a todo
-curl -X POST http://localhost:3000/todos \
-  -H 'Content-Type: application/json' \
-  -d '{"text": "Buy groceries", "user_id": "user_123"}'
-
-# List all todos
-curl http://localhost:3000/todos
-
-# Complete a todo
-curl -X PATCH http://localhost:3000/todos/1/complete \
-  -H 'Content-Type: application/json' \
-  -d '{"user_id": "user_123"}'
-
-# Delete a todo
-curl -X DELETE http://localhost:3000/todos/1
-
-# Show statistics
-curl http://localhost:3000/stats
-```
-
 ## What gets tracked
 
 The app tracks these events in PostHog:
@@ -92,53 +69,6 @@ basics/javascript-node/
 ├── .gitignore           # Git ignore rules
 └── README.md            # This file
 ```
-
-## Patterns
-
-### 1. Instance-based initialization
-
-```javascript
-import { PostHog } from 'posthog-node';
-
-const posthog = new PostHog(apiKey, {
-  host: 'https://us.i.posthog.com',
-});
-```
-
-### 2. Event tracking on routes
-
-```javascript
-app.post('/todos', (req, res) => {
-  // ... create todo ...
-
-  posthog.capture({
-    distinctId: req.body.user_id,
-    event: 'todo_added',
-    properties: { todo_id: todo.id },
-  });
-
-  res.status(201).json(todo);
-});
-```
-
-### 3. Graceful shutdown
-
-```javascript
-async function shutdown() {
-  server.close();
-  await posthog.shutdown(); // Flush pending events
-  process.exit(0);
-}
-
-process.on('SIGINT', shutdown);
-process.on('SIGTERM', shutdown);
-```
-
-## Learn more
-
-- [PostHog Node.js SDK Documentation](https://posthog.com/docs/libraries/node)
-- [PostHog Node.js SDK API Reference](https://posthog.com/docs/references/posthog-node)
-- [PostHog Product Analytics](https://posthog.com/docs/product-analytics)
 
 ---
 
