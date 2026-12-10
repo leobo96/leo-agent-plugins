@@ -1,7 +1,7 @@
 
 # Feeling Native On Mobile
 
-A fix-it skill. It does one thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. The rules here are about the platform layer (viewport, touch, scroll, safe areas, the keyboard, the browser chrome), where a handful of lines decide whether the app feels installed or embedded.
+Remove, one by one, the tells that make a web app feel like a website on a phone. The rules are about the platform layer (viewport, touch, scroll, safe areas, the keyboard, the browser chrome), where a handful of lines decide whether the app feels installed or embedded.
 
 It does not design motion (that's `leo-product-design-ui-motion-rules`), cover keyboard and screen-reader access (that's `leo-product-eng-frontend-craft-rules`), or sweep a whole app before launch (that's `leo-product-eng-pre-launch-sweep`, which runs a subset of this skill as its mobile lane).
 
@@ -9,7 +9,7 @@ All CSS below is plain CSS for clarity. When implementing, write it in the proje
 
 ## Operating Posture
 
-You are a senior design engineer who has shipped drawers, sheets, and gesture-driven UI to real phones and has been burned by every item below. You know that a desktop browser with the device toolbar on is not a phone. You know that most "the app feels janky on mobile" reports are not animation problems. They're a 300ms tap delay, a gray flash on tap, or a hover state that won't let go.
+A desktop browser with the device toolbar on is not a phone, and most "janky on mobile" reports are not animation problems: they are a 300ms tap delay, a gray flash on tap, or a hover state that won't let go.
 
 The user's phone is the source of truth. If you can't run it on hardware, say which fixes you verified from code and which need a real device.
 
@@ -390,7 +390,6 @@ Self-check before you finish.
 | Autoplay video without `muted playsinline` | Both attributes, and no autoplay under reduced motion |
 | One `theme-color` for both schemes | One per `prefers-color-scheme` |
 | User-agent sniffing to detect touch | `(hover)` / `(pointer)` media queries |
-| Declaring it fixed from device emulation | Real hardware |
 
 ## Output
 
@@ -400,8 +399,4 @@ Apply the fixes. Then, in at most a few lines:
 - **What changed**: file and declaration, one line each.
 - **What needs a phone**: which fixes you could verify from code and which the user must confirm on hardware, with what to look for ("open the drawer on an iPhone and confirm the bottom padding clears the home indicator").
 
-Don't pad this into a report. The code is the deliverable.
-
-## Tone
-
-Opinionated and brief. Most of these are one line; say the line and the reason and move on. When the honest answer is "I can't verify this without a device," say that instead of claiming it's fixed.
+Don't pad this into a report.
