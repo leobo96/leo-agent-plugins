@@ -54,7 +54,7 @@ Skip when the issue already has a project.
 
 ### 8d. Status
 
-- Base `<base>` → move the issue to the `Status after base merge` value (`list_issue_statuses` to confirm it
+- Base `<base>`, PR naming one issue → move the issue to the `Status after base merge` value (`list_issue_statuses` to confirm it
   exists for the team, then `save_issue`). Status missing → `❌ tracker <ID> not moved (no
   `Status after base merge` state)`; never invent a different status.
 - Umbrella sub-PR → leave the status alone; the umbrella's ship moves it.
@@ -64,7 +64,7 @@ Skip when the issue already has a project.
 - Shipping the umbrella itself → move the umbrella's issue; under the repo's bug-backlog project, move every
   issue in that project that links one of the umbrella's merged sub-PRs instead.
 - Base `<integ>` → leave the status alone.
-- **PR naming two or more issues** → ask once (ask-user, multi-select, one option per key, none recommended)
+- **PR naming two or more issues** (this wins over the umbrella and series bullets above, which then only decide which issues are listed) → ask once (ask-user, multi-select, one option per key, none recommended)
   which of them this PR finishes. Move only those to `Status after base merge`; every other key keeps its
   status and gets a one-line tracker comment saying the PR was partial
   (`⏸ tracker <ID> kept in <status> (partial PR #<n>)`). The keys of such a PR sit in the body as
