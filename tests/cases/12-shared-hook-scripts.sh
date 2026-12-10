@@ -1,10 +1,11 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== shared hook scripts"
+NOVALUES="$(mktemp -d)"; git -C "$NOVALUES" init -q   # a repo with no Base branch: the default protected set applies, whatever this repo declares
 cmdin() { jq -nc --arg c "$1" '{tool_input:{command:$c}}'; }
 runs() { cmdin "$2" | bash "$(hp "$1")" 2>/dev/null; }
 rc() { cmdin "$2" | bash "$(hp "$1")" >/dev/null 2>&1; echo $?; }
 decision() { cmdin "$2" | bash "$(hp "$1")" 2>/dev/null | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
-check "force-push guard blocks a force-push to staging" "$(rc leo-guard-force-push.sh 'git push --force origin staging')" "2"
+check "force-push guard blocks a force-push to staging" "$(cd "$NOVALUES" && rc leo-guard-force-push.sh 'git push --force origin staging')" "2"
 check "force-push guard blocks --no-verify" "$(rc leo-guard-force-push.sh 'git push --no-verify origin x')" "2"
 check "force-push guard allows a plain push" "$(rc leo-guard-force-push.sh 'git push origin feat/x')" "0"
 check "force-push guard allows a force-push to a feature branch" "$(rc leo-guard-force-push.sh 'git push --force-with-lease origin feat/x')" "0"
@@ -13,8 +14,8 @@ rcd() { jq -nc --arg c "$2" --arg d "$3" '{tool_input:{command:$c},cwd:$d}' | ba
 check "force-push guard blocks a refspec-less force-push on staging" "$(rcd leo-guard-force-push.sh 'git push --force' "$FPREPO")" "2"
 check "force-push guard blocks a remote-only force-push on staging" "$(rcd leo-guard-force-push.sh 'git push -f origin' "$FPREPO")" "2"
 check "force-push guard blocks pushing HEAD with a lease from staging" "$(rcd leo-guard-force-push.sh 'git push --force-with-lease origin HEAD' "$FPREPO")" "2"
-check "force-push guard blocks a branch delete via :staging" "$(rc leo-guard-force-push.sh 'git push origin :staging')" "2"
-check "force-push guard blocks git -c k=v push --force to staging" "$(rc leo-guard-force-push.sh 'git -c k=v push --force origin staging')" "2"
+check "force-push guard blocks a branch delete via :staging" "$(cd "$NOVALUES" && rc leo-guard-force-push.sh 'git push origin :staging')" "2"
+check "force-push guard blocks git -c k=v push --force to staging" "$(cd "$NOVALUES" && rc leo-guard-force-push.sh 'git -c k=v push --force origin staging')" "2"
 check "force-push guard blocks commit -n" "$(rc leo-guard-force-push.sh 'git commit -n -m x')" "2"
 check "force-push guard allows commit -am" "$(rc leo-guard-force-push.sh 'git commit -am x')" "0"
 git -C "$FPREPO" checkout -q -b feat/x
