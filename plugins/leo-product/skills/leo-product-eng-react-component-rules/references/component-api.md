@@ -1,7 +1,7 @@
 
 # Component Design
 
-A component API is a contract. Good ones make the common case a one-liner and the uncommon case possible without forking. The failure modes are always the same: too rigid (users fork or hack around you) or too configurable (30 props nobody can hold in their head). Reach for composition before configuration, name things the way the platform names them, and support both controlled and uncontrolled state when state is involved.
+Make the common case a one-liner and the uncommon case possible without forking. Reach for composition before configuration, name things as the platform does, and support controlled and uncontrolled state.
 
 ## Quick Reference
 
@@ -76,7 +76,7 @@ Share the implicit state through React context — the root provides, the parts 
 
 ### 3. The Goldilocks level of customization
 
-Too little customization and users fork your component or add hacky workarounds. Too much and the API becomes confusing and a maintenance nightmare. Aim for the middle:
+Too rigid and users fork; too configurable and nobody can hold the API in their head. Aim for the middle:
 
 ```jsx
 // Too rigid - no customization
@@ -213,7 +213,3 @@ For optional sections that take arbitrary JSX, use slot props (`header={<h2>Titl
 - **Prop explosion.** `leftIcon`, `rightIcon`, `iconSpacing`, `iconSize`... just use children: `<Button><Icon /> Click <Arrow /></Button>`.
 - **Boolean soup instead of variants.** `<Button primary large rounded>` invites invalid combinations. Use `<Button variant="primary" size="lg" radius="full">`.
 - **Premature abstraction.** Don't create a shared component until you've copy-pasted the code 2-3 times. Wait for the pattern to emerge, then extract it.
-- **Swallowing props.** Destructuring everything and forgetting `{...props}` breaks `aria-*`, `data-*`, and testing attributes.
-- **Missing ref forwarding.** Breaks focus management, tooltips, and popover positioning for anyone composing your component.
-
-
