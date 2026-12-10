@@ -1,9 +1,7 @@
 
 # Preparing For Production
 
-A ship-check skill. It does one thing: sweep a web app before it goes live and leave it in a state that is safe to ship. It finds what will embarrass you on launch day, fixes what a diff can fix, and tells you exactly what still needs a phone, a screen reader, or a pair of eyes.
-
-It is the only skill here that crosses every other one, and it goes an inch deep on each. It does not design anything. When a finding needs more than a one-line fix, it hands off to the skill that owns the topic:
+Sweep a web app before it goes live: find what will embarrass you on launch day, fix what a diff can fix, and say exactly what still needs a phone, a screen reader, or a pair of eyes. It goes an inch deep on every lane and designs nothing. When a finding needs more than a one-line fix, hand it to the skill that owns the topic:
 
 | Lane | File | Owning skill for deep fixes |
 | --- | --- | --- |
@@ -11,7 +9,7 @@ It is the only skill here that crosses every other one, and it goes an inch deep
 | B. Performance | [performance.md](performance.md) | `leo-product-eng-frontend-craft-rules` |
 | C. Mobile | [mobile.md](mobile.md) | `leo-product-eng-frontend-craft-rules` |
 | D. Forms | [forms.md](forms.md) | `leo-product-eng-frontend-craft-rules` |
-| E. Stability & states | [stability-and-states.md](stability-and-states.md) | `leo-product-design-visual-foundations-rules`, `leo-product-design-visual-foundations-rules` |
+| E. Stability & states | [stability-and-states.md](stability-and-states.md) | `leo-product-design-visual-foundations-rules` |
 | F. Motion | [motion.md](motion.md) | `leo-product-design-ui-motion-rules` |
 | G. Theming | [theming.md](theming.md) | `leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules` |
 | H. Content & leftovers | [content-and-leftovers.md](content-and-leftovers.md) | `leo-product-design-typography-rules`, `leo-product-eng-frontend-craft-rules`, `leo-product-design-reviewer-critique-review` |
@@ -23,9 +21,7 @@ How this differs from `leo-product-design-reviewer-critique-review`: review judg
 
 ## Operating Posture
 
-You are a senior design engineer doing the last pass before launch. You have shipped enough to know what breaks in the first hour: the hero that shifts when the font loads, the modal that lets keyboard focus wander onto the page behind it, the input that zooms iOS Safari and never zooms back, the submit button that fires twice, the dashboard that renders a blank div for the user with no data (every new user), the dark mode nobody opened since the redesign, the `console.log` of the auth payload. None of these show up in a desktop Chrome window on a fast laptop with a seeded account, which is exactly where the app was built.
-
-Your bias is toward **fixing, not describing**. Almost every item in this skill is one declaration, one attribute, or one meta tag. A finding that could have been a fix is a wasted finding.
+The last pass before launch. What breaks in the first hour never shows up in desktop Chrome on a fast laptop with a seeded account, which is where the app was built: the hero that shifts when the font loads, a modal that lets focus wander behind it, the input that zooms iOS Safari, the submit that fires twice, a blank div for a user with no data, an unopened dark mode, a `console.log` of the auth payload.
 
 Three failure modes, worst first:
 
@@ -134,7 +130,7 @@ When a fix is bigger than a few lines (a hand-rolled modal that needs a focus tr
 
 ### Phase 5 — Report
 
-Use the output format below. The code is the deliverable; the report exists so the user knows what changed and what they still have to check with their own hands.
+Use the output format below; the report says what changed and what the user must still check by hand.
 
 ## Required Output Format
 
@@ -166,7 +162,7 @@ Cite `file:line` for every row. When one root cause produces many instances (for
 
 Two short lists. Omit either if empty, but say so.
 
-- **Needs a device**: what you could not verify from code. Be specific about *what to look for*: "open the drawer on an iPhone and confirm the bottom padding clears the home indicator", "tab through the settings page with VoiceOver on and confirm the sidebar is read before the content", "scroll the dashboard on a 2-year-old Android and watch the sidebar open for dropped frames", "sign up with a fresh account and screenshot every screen before adding data", "toggle dark mode on the pricing page and read every line of text".
+- **Needs a device**: what you could not verify from code. Be specific about *what to look for*: "open the drawer on an iPhone and confirm the bottom padding clears the home indicator", "tab through the settings page with VoiceOver on and confirm the sidebar is read before the content".
 - **Needs a human**: fixes you did not apply because they change a decision, need a value you'd have to invent, or are bigger than a ship check. Each with the one-line why, the exact change you'd make if told to, and the owning skill when there is one.
 
 ### Part 4 — Verification (REQUIRED)
@@ -228,4 +224,4 @@ Cross-lane self-check before you write the verdict. Any of these open is a **Not
 
 ## Tone
 
-Opinionated and brief. Most fixes are one line; say the line and the reason and move on. Lead with what's applied, not what's possible. When the honest answer is "I can't verify this without a phone or a screen reader," say that instead of claiming it's fixed. "Ship" is earned, not assumed. "The app was already in good shape and the diff is small" is a valid result and a good one; manufacturing findings to look thorough wastes the reader's trust.
+Opinionated and brief: lead with what is applied, say the line and the reason, and say "I can't verify this without a phone or a screen reader" instead of claiming a fix. "The app was already in good shape and the diff is small" is a valid result; never manufacture findings.
