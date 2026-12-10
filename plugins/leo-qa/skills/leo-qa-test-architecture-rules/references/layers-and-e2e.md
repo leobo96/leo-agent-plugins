@@ -60,3 +60,30 @@ A test scores 0-2 on each of five criteria; every point below is one you give up
 - **Keep the layer honest.** Geometry, spies and sweeps belong to `cosmetic/` or a lower layer; a payload that is the contract (a call leaving the system) can stay, with the visible result asserted too.
 - **Share set-up, not state.** Put selectors and multi-step actions in page objects that expose named locators, and stateful mock logic in a fixture used by every test that needs it.
 - **Tracking (analytics-event) specs score on the contract, not a visible result**: one product requirement per test, titled as the question asked; trigger it by a real user action; assert the event in full (exact name and property values, once after a flush, no PII); wait with `waitForRequest` plus a flush, never a sleep or a poll. Shared fixture, role locators and mocks still apply.
+
+## Mistakes that lower a spec's score
+Seen again and again when rescoring a large corpus; check a spec against the list before pushing. Each mistake is under the criterion it costs.
+- **C1, the outcome is not seen.**
+  - Only a spy, a request, a URL or an attribute is asserted, with no result on screen or in the sent payload.
+  - An absence (`toHaveCount(0)`, `toBeHidden`) with no positive gate proving the page rendered: wait for a visible landmark first, then assert the absence.
+  - An element or image is asserted to exist, not to show the right thing.
+- **C2, more than one claim.**
+  - One test checks a count, a name and the absence of a link: split it, or keep the claim the title names.
+  - A flow asserts at every step: only the landing is the claim (a flow that ends in one landing is one claim).
+  - The title holds an «and»: each clause is a claim.
+- **C3, not hermetic.**
+  - A request is not mocked, or a mock returns what the real backend never would.
+  - A value of the session (name, id, date) is retyped in the spec instead of taken from the fixture the mock is built from.
+  - A timer, `Date.now()` or the current month sits in an expected value.
+- **C4, not deterministic or retyped.**
+  - A regex built from copy: take the exact string from the glossary with `exact`. A regex is right only when the pattern is the claim (an amount whose space before the currency sign varies, an order across several texts).
+  - A literal copies product copy, ids or amounts: import the glossary key, the product constant or the fixture value.
+  - A CSS, `:focus` or `img[src]` locator, `.first()`/`nth`, or a test id where a role and accessible name exist. Fix a missing name in the UI (a `section` or `fieldset` with a label), not in the test.
+  - A product id or a count formula is mirrored in the spec (`Math.min(...)` in the expected value): derive it from the product export, or it drifts.
+  - `networkidle`, a fixed wait or a count read before the list settled: poll the real condition.
+  - A URL matched by regex: build the exact href with the app's URL helper.
+- **C5, wrong layer.**
+  - Styling, layout, a skeleton or motion is checked in the browser: `cosmetic/` or a visual test.
+  - Formatting or branching logic runs through the browser: unit test.
+  - A spec sits in `core/` that no release should block on, or an `extra/` spec guards a critical journey.
+- **Before you give up on a row.** A row is a «ceiling» only for a documented technical reason (the regex is the claim; the figure's spacing varies by page). «It needs a product decision» is not a reason: decide, add the marker, name or text in the product, and record the decision where the team keeps them.
