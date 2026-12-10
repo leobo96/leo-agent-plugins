@@ -75,6 +75,7 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - The title holds an «and»: each clause is a claim.
   - A shared helper asserts the very thing a test is titled for (the total is checked inside `openResults`, then again in the test): the helper waits on a neutral landmark, the test owns the claim.
   - Two tests assert the same sentence under different titles: delete one.
+  - A copy of a test that only sets a phone viewport: delete it when a mobile project already runs the test; keep it only when the phone renders something different (then it belongs in `cosmetic/`).
 - **C3, not hermetic.**
   - A request is not mocked, or a mock returns what the real backend never would.
   - A value of the session (name, id, date) is retyped in the spec instead of taken from the fixture the mock is built from.
