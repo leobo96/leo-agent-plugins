@@ -13,4 +13,9 @@ for pair in "leo-product/skills/leo-product-pm-create-tracker-issue:tracker" "le
     check "${pair%%:*} says: $needle" "$(grep -qF -- "$needle" "$d" && echo yes)" "yes"
   done
 done
+check "no agent has an outside tool in its tools line" "$(grep -lE '^tools:.*mcp__' "$SRC"/plugins/*/agents/*.md | tr '\n' ' ')" ""
+check "no skill outside leo-adapters allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/leo-adapters/' | tr '\n' ' ')" ""
+for a in leo-product/agents/leo-pm.md leo-prod-ops/agents/leo-product-maintain.md; do
+  check "$a asks for outside changes in its report (Outside requests)" "$(grep -qF 'Outside requests' "$SRC/plugins/$a" && echo yes)" "yes"
+done
 ok

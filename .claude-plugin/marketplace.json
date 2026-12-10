@@ -14,7 +14,7 @@
       "name": "leo-shared",
       "source": "./plugins/leo-shared",
       "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, superpowers stand-ins, handoff and team messaging, impersonating a role, dev servers, feature map, slides artifacts.",
-      "version": "0.7.2"
+      "version": "0.8.0"
     },
     {
       "name": "leo-librarian",
@@ -32,19 +32,19 @@
       "name": "leo-ctpo",
       "source": "./plugins/leo-ctpo",
       "description": "Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.",
-      "version": "0.8.0"
+      "version": "0.9.0"
     },
     {
       "name": "leo-product",
       "source": "./plugins/leo-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.",
-      "version": "0.6.5"
+      "version": "0.6.6"
     },
     {
       "name": "leo-prod-ops",
       "source": "./plugins/leo-prod-ops",
       "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
-      "version": "0.3.5"
+      "version": "0.3.6"
     },
     {
       "name": "leo-qa",

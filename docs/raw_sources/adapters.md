@@ -43,3 +43,9 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 ## What is deliberately not here
 - No adapter for ActiveCampaign (it had no consumer; add one with the steps above when a skill needs it).
 - The vendor conventions inside role skills (issue body format, wiki structure) are product method, not adapter content.
+
+## Who calls an adapter
+- When roles are dispatched, only the orchestrator (`leo-ctpo`) calls the adapters. It reads what the task needs through the port and puts it in an `Outside data` section of the brief; the role returns the changes it wants under `Outside requests` in its report; the orchestrator applies them and ends its report with an `Outside writes` log.
+- The person is asked, naming the requesting agent, before a delete, more than 5 changes in one run, a target the brief did not name, or a port with no adapter.
+- A skill run directly by the person in the main session still calls the port itself, as in "How a call resolves" above.
+- Role agents and role skills carry no outside tool; test `tests/cases/36-outside-requests.sh` enforces it. The rule is in the `routing` skill's `references/outside-requests.md`.
