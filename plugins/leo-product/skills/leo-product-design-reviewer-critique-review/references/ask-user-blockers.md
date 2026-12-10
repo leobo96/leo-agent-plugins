@@ -1,4 +1,4 @@
-# Resolve blockers with the user (AskUserQuestion)
+# Resolve blockers with the user (ask-user)
 
 A blocker the reviewer cannot close alone is a question for the user, not a
 line in the report. Applies after the report is written and delivered, before
@@ -21,7 +21,7 @@ values, token corrections, scale mismatches, missing states the spec already
 defines), anything verifiable against the spec or the source. One round of
 questions per review, unless an answer creates a new blocker.
 
-## How to ask (AskUserQuestion)
+## How to ask (ask-user)
 
 - One question per blocker, at most 4 questions per call. P0 first, then
   score-moving decisions, then design decisions.

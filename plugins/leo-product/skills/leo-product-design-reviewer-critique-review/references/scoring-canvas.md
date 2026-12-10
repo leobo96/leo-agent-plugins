@@ -31,7 +31,7 @@ A category that no in-scope rule feeds is n/a and is left out of C (C is renorma
 Score = round(0.5 U + 0.5 C); cap 59 with any P0. Verdict: Blocked (P0), Approve with changes (P1 or score under 85), Ship it. Show the arithmetic. Weights are a draft to calibrate against the screens-page baselines (84, 59, 81, 80, 80).
 
 Blockers to 100/100 listed in the report are not left as notes: route them to
-the user with AskUserQuestion (`references/ask-user-blockers.md`). Structural
+the user with ask-user (`references/ask-user-blockers.md`). Structural
 ones — U capped by stills, Content and AI slop n/a, dark decided-not-drawn —
 are decided as "accept the ceiling" or "move to built-UI mode"; they are never
 re-graded in canvas mode.

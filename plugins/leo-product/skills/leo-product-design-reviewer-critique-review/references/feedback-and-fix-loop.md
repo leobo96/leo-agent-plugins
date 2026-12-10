@@ -15,7 +15,7 @@ This skill never edits source. It turns the report into a brief and `leo-eng` fi
    before any fix is briefed.
 1. Triage P0 → P1 → P2; P3 only if asked. Ask what needs a product decision,
    copy from the team, or contradicts a recorded decision, using
-   AskUserQuestion (`references/ask-user-blockers.md`); defer only what the
+   ask-user (`references/ask-user-blockers.md`); defer only what the
    user defers.
 2. Brief `leo-eng` per finding: location, exact value to change, craft-floor ID, acceptance check. Ask it for minimal fixes (CSS before structure), only files tied to a finding, before/after evidence, and a verified / best-effort / reverted class per fix.
 3. Risk check, run by `leo-eng` every 5 fixes or after a revert: start 0%; +15% per revert; +5% per markup/component file; +1% per fix after the 10th; +20% for unrelated files. Above 20%: stop and ask (ask-user). Cap 30 fixes.

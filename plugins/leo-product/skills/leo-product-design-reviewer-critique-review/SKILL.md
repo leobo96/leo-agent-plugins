@@ -67,35 +67,24 @@ What stays here: check the craft-floor thresholds by ID on the rendered result, 
 
 ## 7. Scoring
 
-Compute exactly as references/scoring.md says. In short:
-- **Usability U** = Nielsen total / applicable max, as %.
-- **Craft C** = weighted 10 categories, each graded A–F (P0/P1 drop a letter, P2 half), as %.
-- **Design score** = round(0.5·U + 0.5·C), **capped at 59 when any P0 exists**.
-- **U merges the prototype lens** when it ran: U = (rendered H1+H2+H4+H6+H8 + prototype H3+H5+H7+H9+H10) / applicable max (references/prototype-lens.md).
-- **AI slop grade** A–F on its own (the AI slop category).
-- **Verdict**: Blocked (any P0) · Approve with changes (any P1, or score < 85) · Ship it (no P0/P1 and score ≥ 85).
+Compute exactly as references/scoring.md says: usability U, craft C, design score = round(0.5·U + 0.5·C) capped at 59 on any P0, the AI slop grade on its own, and the verdict (Blocked, Approve with changes, Ship it). When the prototype lens ran, U merges its heuristics (references/prototype-lens.md).
 
-Show the arithmetic in the report so a reader can audit it. Never round a score up to reach a band.
+Show the arithmetic so a reader can audit it; never round up to reach a band.
 
 ## 8. Report
 
-Write `leo-design-audit-<slug>.md` and `leo-design-baseline.json` (schema in references/scoring.md) in the report directory, then give the user, in chat, in this order:
+Write `leo-design-audit-<slug>.md` and `leo-design-baseline.json` (schema in references/scoring.md) in the report directory, then tell the user in chat, in this order:
 1. **Header:** lenses run, driver, independent or not, what was not rendered or not reachable.
 2. **Verdict and score:** verdict, leo-design score /100 with U and C, AI slop grade, one-line reason.
 3. **Floor:** each floor check pass/fail.
-4. **Findings**, P0 first, merged across lenses; 5–10 well-evidenced beat 20 vague. Phrase as observation → why it matters → fix.
-5. **Quick wins:** 3–5 highest-impact fixes under 30 minutes each.
+4. **Findings**, P0 first, merged across lenses; 5–10 well-evidenced beat 20 vague; observation → why → fix.
+5. **Quick wins:** 3–5 top fixes under 30 minutes each.
 6. **Heuristic table**, cognitive load, goodwill dashboard, trunk test, litmus checks, persona red flags — short.
 7. **Decided, not graded down** and **prototype mechanics, not flagged**.
 8. **Regression** when an older baseline for the same target exists: score delta, per-category deltas, new and resolved findings.
 9. One-line summary: "Design review: <verdict>, score X/100 (U a%, C b%), AI slop G, N findings (p0/p1/p2/p3)."
-10. **Resolve blockers with the user:** after delivering the report, ask the
-blockers with AskUserQuestion — see `references/ask-user-blockers.md` — before
-the fix handoff (§9/10). A blocker the reviewer cannot close alone is a
-question, not a line in the report.
-11. **Merge the prototype lens** when it ran: its heuristic scores into U, its
-findings into the list (lens P), its unexercised heuristics as n/a
-(references/prototype-lens.md).
+10. **Resolve blockers with the user:** after the report, ask the blockers with ask-user (`references/ask-user-blockers.md`) before the fix handoff (§9/10); a blocker the reviewer cannot close alone is a question, not a report line.
+11. **Merge the prototype lens** when it ran: heuristic scores into U, findings into the list (lens P), unexercised heuristics as n/a (references/prototype-lens.md).
 
 ## 9. Feedback capture and 10. Fix handoff
 Read `references/feedback-and-fix-loop.md` before working on this topic: it covers logging outcomes to the evals and handing accepted findings to `leo-eng` (this skill never edits code).
@@ -103,7 +92,7 @@ Read `references/feedback-and-fix-loop.md` before working on this topic: it cove
 ## 11. Rules
 Read `references/rules.md` before working on this topic.
 - `references/completeness/worst-case-data.md`, `references/completeness/prd-traceability.md`: completeness-mode checks.
-- `references/completeness/NOTICE.md`: license notice; merged-source provenance is at the end of `references/evals.md`.
+- `references/completeness/NOTICE.md`: license notice; provenance is at the end of `references/evals.md`.
 
 - **Frontend source thresholds and triage (auto-fix, ask, possible):** read `references/detection-thresholds.md`.
 
