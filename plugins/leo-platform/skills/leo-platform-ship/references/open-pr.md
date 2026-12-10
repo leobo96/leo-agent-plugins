@@ -26,7 +26,9 @@ gh pr create --draft --base <base> --title "..." --body "..."
 ```
 
 Body states root cause, the fix, and verification actually run. Reference the issue
-key (for example `Fixes <KEY>-123`) when the work closes a tracked issue. Add
+key (for example `Fixes <KEY>-123`) when the work closes one tracked issue. A PR naming
+more than one issue keeps every key out of the branch name and title and lists each in the body as
+`Part of <KEY>-123`; step 8d asks which of them the PR finishes. Add
 `✅ opened #<n> "title" → <base> (draft)` to the report and continue.
 
 It is NOT consent to invent scope: commit only what is already changed.

@@ -64,10 +64,15 @@ Skip when the issue already has a project.
 - Shipping the umbrella itself → move the umbrella's issue; under the repo's bug-backlog project, move every
   issue in that project that links one of the umbrella's merged sub-PRs instead.
 - Base `<integ>` → leave the status alone.
+- **PR naming two or more issues** → ask once (ask-user, multi-select, one option per key, none recommended)
+  which of them this PR finishes. Move only those to `Status after base merge`; every other key keeps its
+  status and gets a one-line tracker comment saying the PR was partial
+  (`⏸ tracker <ID> kept in <status> (partial PR #<n>)`). The keys of such a PR sit in the body as
+  `Part of <KEY>-123` and never in the branch name or title: a key there makes the tracker's GitHub link move
+  the issue (In Progress on open, `Status after base merge` on merge) whether or not the PR finishes it.
 - **Partial step of an issue** (the issue stays open after this PR, e.g. tags added now, wiring
-  later) → the issue key stays out of the branch name, PR title and PR body: the tracker's GitHub link
-  moves the issue to In Progress when the PR opens and to the repo's `Status after base merge` when it merges, whatever
-  this skill does. Attach the PR through `links` only, with the title `#<n> <what>`. After the merge,
-  `get_issue` and, if it was moved anyway, set it back to its earlier status
-  (`⏸ tracker <ID> kept in <status> (partial PR #<n>)`). Only the PR that finishes the issue carries the key.
+  later) → same rule: key out of the branch name and title, `Part of <KEY>-123` in the body, PR attached
+  through `links` with the title `#<n> <what>`. The non-closing wording links without moving the issue, so
+  there is nothing to reset afterwards; if the issue moved anyway, `get_issue` and set it back to its earlier
+  status. Only the PR that finishes the issue carries its key in the branch or title.
 
