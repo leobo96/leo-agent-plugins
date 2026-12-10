@@ -80,7 +80,7 @@
       "name": "leo-adapters",
       "source": "./plugins/leo-adapters",
       "description": "Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry) that binds a port to that product's MCP tools.",
-      "version": "0.1.1"
+      "version": "0.2.0"
     }
   ]
 }
