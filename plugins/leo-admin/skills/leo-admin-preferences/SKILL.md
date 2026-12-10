@@ -37,5 +37,7 @@ The owner's own working style. These are not team rules, and a repo that does no
 
 25. **Type a constructor's deps inline (`private readonly deps: { a: A; b: B }`), never a named `XDeps` alias above the class.** Inline any alias used only by that constructor in a file you touch. Overrides the `<ClassName>Deps` naming in the DDD backend rules for the owner's own work.
 
+26. **Never end a task leaving open points behind.** Before the final report, list every open point (uncommitted or unpushed work, unresolved conflicts, failing checks, skipped items, deferred decisions) and ask via ask-user how to manage each (2-4 options, recommended first; one multi-select when they are independent). Not covered: points the user already decided in this task.
+
 ## Adding a preference
 Append a numbered item above: one line of rule, one line saying what it does not cover. Keep each preference to its own item.
