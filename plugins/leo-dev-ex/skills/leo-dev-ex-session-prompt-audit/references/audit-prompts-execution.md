@@ -5,10 +5,10 @@ Command mechanics behind the `leo-dev-ex-session-prompt-audit` policy. `SKILL.md
 ## Step 1 — Run the audit
 
 ```bash
-python3 scripts/leo-dev-ex-session-prompt-audit.py
+python3 scripts/leo-audit-prompts.py [projects-dir]
 ```
 
-Add a projects dir to audit another repo. It scans `~/.claude/projects/<cwd-slug>/*.jsonl` and prints the report; run it in the background, it takes about 2 minutes on 200 sessions.
+Pass `~/.claude/projects/<cwd-slug>` to audit a repo; the default slug comes from the shell's cwd. It scans `~/.claude/projects/<cwd-slug>/*.jsonl` and prints the report; run it in the background, it takes about 2 minutes on 200 sessions.
 
 ## Step 4 — Apply approved edits
 

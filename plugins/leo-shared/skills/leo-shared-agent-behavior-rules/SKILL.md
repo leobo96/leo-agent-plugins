@@ -48,6 +48,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Bugs:** ranked root-cause hypotheses and a report before touching code.
 - **Never claim done** without the project's documented typecheck, lint and tests, at the scope `Typecheck policy` allows.
 - **Git:** absolute paths, explicit staging only, no `git stash` for checks.
+- **Command form (avoids permission prompts and hook denials):** one plain command per Bash call, never `cd <path> && …` (use `git -C <path>`, `pnpm -C <path>` or absolute paths; the shell cwd resets anyway) and never a leading `VAR=… cmd` (inline the value or write a script file); `gh pr create` always with `--draft`; `git add` only explicit paths; local Playwright with `--workers=1`; every subagent with an explicit `model`; no `pkill` (kill by PID).
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
 - **Personal config stays out of team repos** (skills, hooks, scripts) unless asked; the team's own plugin is fine.
 - **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means ask-user.
