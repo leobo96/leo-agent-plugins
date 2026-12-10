@@ -23,29 +23,7 @@ A simple Express server demonstrating PostHog Node.js integration for server-sid
 
 ## Quick start
 
-### 1. Install Dependencies
-
-```bash
-npm install
-```
-
-### 2. Configure PostHog
-
-```bash
-# Copy environment template
-cp .env.example .env
-
-# Edit .env and add your PostHog API key
-# POSTHOG_API_KEY=phc_your_api_key_here
-# POSTHOG_HOST=https://us.i.posthog.com
-```
-
-### 3. Run the server
-
-```bash
-npm start
-# Todo API running at http://localhost:3000
-```
+Run `npm install`, `cp .env.example .env` (set `POSTHOG_API_KEY`, `POSTHOG_HOST`), then `npm start` (serves http://localhost:3000).
 
 ## What gets tracked
 

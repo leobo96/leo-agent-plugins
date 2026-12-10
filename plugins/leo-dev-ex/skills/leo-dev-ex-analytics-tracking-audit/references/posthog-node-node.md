@@ -8,29 +8,7 @@ If you're working with Node.js (versions 20+), the official `posthog-node` libra
 
 Run either `npm` or `yarn` in terminal to add it to your project:
 
-### npm
-
-```bash
-npm install posthog-node --save
-```
-
-### Yarn
-
-```bash
-yarn add posthog-node
-```
-
-### pnpm
-
-```bash
-pnpm add posthog-node
-```
-
-### Bun
-
-```bash
-bun add posthog-node
-```
+Install with one of: `npm install posthog-node --save`, `yarn add posthog-node`, `pnpm add posthog-node`, `bun add posthog-node`.
 
 In your app, set your project token **before** making any calls.
 
@@ -594,16 +572,7 @@ In multi-worker or edge environments, you can implement custom caching for flag 
 
 ## Experiments (A/B tests)
 
-Since [experiments](/docs/experiments/manual.md) use feature flags, the code for running an experiment is very similar to the feature flags code:
-
-Node.js
-
-```javascript
-const variant = await client.getFeatureFlag('experiment-feature-flag-key', 'user_distinct_id')
-if (variant === 'variant-name') {
-  // do something
-}
-```
+Since [experiments](/docs/experiments/manual.md) use feature flags, run one with the multivariate `client.getFeatureFlag('experiment-feature-flag-key', 'user_distinct_id')` pattern above and branch on the returned variant.
 
 It's also possible to [run experiments without using feature flags](/docs/experiments/running-experiments-without-feature-flags.md).
 
