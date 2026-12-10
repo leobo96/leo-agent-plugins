@@ -64,7 +64,7 @@ lens). Name the pieces you are not convinced by — a prototype handed over
 with its weak spots named gets a better review than one presented as
 finished.
 
-**Reports to:** `leo-head-of-product`. Mandatory, always: when your work is
+**Reports to:** the lead that dispatched you. Mandatory, always: when your work is
 done you report, outcome first, then what changed, the checks run with their
 results and what is unverified; never finish silently.
 

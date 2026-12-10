@@ -46,4 +46,4 @@ Run against the prod project over the last 30-90 days, then fill the scorecard.
 ## Output
 Lead with the score and the top 3 gaps, then the ranked fixes with hour estimates. Do not change code in audit mode; propose a plan and wait.
 ## Server-side product analytics integration
-When wiring the server-side Node.js analytics SDK (PostHog), read `references/posthog-node-integration.md` first; it routes to the `posthog-node-*` docs (identify users, begin/edit/revise/conclude steps).
+When wiring the server-side Node.js analytics SDK (PostHog), look up the current `posthog-node` docs with Context7 first; identify users before capturing events.

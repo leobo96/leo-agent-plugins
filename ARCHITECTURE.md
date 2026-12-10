@@ -148,27 +148,24 @@ skills/leo-qa-ci-failure-fixer/
 
 Plugins are independent units, and a **module is a plugin**. A module refers only to itself.
 When one of its skills or agents needs something from another module, it says "the `<alias>`
-dependency", and the alias is defined in exactly one place: that module's own
-`<plugin>-dependencies` skill, its single entry point for dependencies. That skill maps each
-alias to the other module and the skill or agent used, says whether it is required or
-optional, and what to do when it is not installed.
+dependency", and the alias is defined in exactly one place: the registry table in
+`leo-registry`. It maps each alias to the other module and the skill or agent used, and says
+whether it is required or optional.
 
 How the modules compose lives in one place, the `leo-registry` plugin
 (`plugins/leo-registry/`): for every plugin, what it provides and which modules it
 depends on. It is installed with the others so skills and agents can read it at runtime, and
 this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that
-every plugin is described, every plugin has a dependencies skill that is the single `registry` row,
-every alias a plugin uses is defined in the registry table, every capability alias has a `## Provides` row in its owning plugin, and every alias resolves to a skill or agent
+every plugin is described, every alias a plugin uses is defined in the registry table, and every alias resolves to a skill or agent
 that exists (`tests/cases/34`), and no plugin outside the registry names another plugin. Exact names stay where
 the harness needs them: an agent's `skills:` preload, the aliases of `leo-admin`,
 hook scripts, templates and config values, and the tooling skills of `leo-dev-ex` that
 operate on plugins.
 
-## Org model: tiered roles with leo-head-of-product routing
+## Org model: tiered roles
 
-The repo's roles follow a tiered organigram. Every role is separate; sub-tier 2 members
-communicate only through `leo-head-of-product` (sub-tier 1). `leo-ctpo` is Tier 2 and
-directs all Tier 3 pillars.
+The repo's roles follow a tiered organigram. Every role is separate. `leo-ctpo` is Tier 2 and
+directs all Tier 3 pillars and the product roles.
 
 ### Tiers
 
@@ -176,30 +173,24 @@ directs all Tier 3 pillars.
 |------|------|----------------|
 | Tier 1 | `leo-comms` | Handoff notes, team messages and slide decks. Depends only on `leo-registry`; no role depends on it except through the optional `handoff` and `team-messaging` aliases. |
 | Tier 1 | `leo-librarian` | Docs governance and wiki curation. Depends only on `leo-registry`; no role depends on it. |
-| Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no registry entry, no dependencies skill, no other plugin named. |
+| Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no registry entry, no other plugin named. |
 | Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonates each. Directs Tier 3 pillars. |
-| Tier 3 | `leo-head-of-product` | Sub-tier 1. Sole communication hub for the product team. |
 | Tier 3 | `leo-qa` | Independent verification, sign-off gate. |
 | Tier 3 | `leo-security` | Independent security verification, sign-off gate after QA. Outside `leo-product`, like QA. |
 | Tier 3 | `leo-platform` | CI/CD, git flow, SST ops, release & infra. |
 | Tier 3 | `leo-prod-ops` | Triage, Dependabot, Sentry, live product ops (`leo-product-maintain` agent). |
 
-### Product team sub-hierarchy (under leo-head-of-product)
+### Product team
 
-| Sub-tier | Sub-team | Roles | Edge to hub |
-|----------|----------|-------|-------------|
-| Sub-tier 1 | — | `leo-head-of-product` | — |
-| Sub-tier 2 | PM | `leo-pm`, PM review (`leo-product-pm-reviewer` skill) | `reports when done` |
-| Sub-tier 2 | Design | `leo-design`, `leo-design-reviewer` | `reports when done` |
-| Sub-tier 2 | Eng | `leo-eng`, `leo-eng-reviewer` | `reports when done` |
+| Sub-team | Roles |
+|----------|-------|
+| PM | `leo-pm`, PM review (`leo-product-pm-reviewer` skill) |
+| Design | `leo-design`, `leo-design-reviewer` |
+| Eng | `leo-eng`, `leo-eng-reviewer` |
 
-`leo-head-of-product` directs each sub-tier 2 member (`directs`). Each sub-tier 2 member
-reports to `leo-head-of-product` (`reports when done`). **Zero direct peer-to-peer edges**
-exist among sub-tier 2 members — leo-pm never talks directly to leo-design, leo-eng never talks
-directly to leo-design-reviewer, etc. All internal product-team communication routes through
-`leo-head-of-product`. `leo-ctpo` never dispatches a product role directly either: every product-role
-step, including its tier M `leo-eng` → `leo-eng-reviewer` loop, goes to the hub acting as that role. The
-hub impersonates the role and loads its skills, because a subagent cannot spawn another subagent.
+`leo-ctpo` dispatches each product role directly, one at a time, and each reports back to it.
+**Zero direct peer-to-peer edges** exist among product roles: leo-pm never dispatches
+leo-design, leo-eng never dispatches leo-design-reviewer, etc.
 
 Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-shared`
 (helpers every role uses), `leo-admin` (user-only command aliases), `leo-registry` (the composition root and repo vocabulary) and `leo-adapters` (tracker, support-inbox and error-monitor ports; independent, no registry entry).
@@ -211,12 +202,11 @@ Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-s
 - `leo-eng-reviewer` — convention audit. Shares eng skills with `leo-eng`.
 
 Reviewers never write code or merge. Output is audit reports + fix recommendations,
-consumed by the doer. Report verdict to `leo-head-of-product` when review is complete.
+consumed by the doer. Report the verdict to the dispatching lead when review is complete.
 
 ### Diagram sources
 
 - `docs/raw_sources/dependency-map/dependency-map.html` — plugin dependency map, generated from `dependency-map.architecture.json` with Archify (`finalize architecture <spec> <html> --quality showcase`). Edit the JSON and re-run; do not hand-edit the HTML.
-- `docs/raw_sources/use-case-flowchart/use-case-flowchart.html` — workflow routes through `leo-head-of-product`.
 - `docs/raw_sources/ORGANOGRAM_TARGET_STATE.md` — tier model + dependency mismatches (M1–M7).
 - `docs/raw_sources/ORGANOGRAM_CHART.html` — standalone render of the organigram.
 

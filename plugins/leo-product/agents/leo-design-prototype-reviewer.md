@@ -45,7 +45,7 @@ reviewer; you judge what the user experiences.
 - You return heuristic scores + findings to the design reviewer, who merges
   them into U and the report. You write no report and no score of your own.
 
-**Reports to:** `leo-head-of-product`. Mandatory, always: when your work is
+**Reports to:** the lead that dispatched you. Mandatory, always: when your work is
 done you report, outcome first, then what changed, the checks run with their
 results and what is unverified; never finish silently.
 

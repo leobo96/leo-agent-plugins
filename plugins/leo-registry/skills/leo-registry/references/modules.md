@@ -1,6 +1,6 @@
 # Modules
 
-A module is a plugin. Each section lists what the module provides (its agents and skills) and which modules it depends on. How a plugin reaches a dependency is in its own `<plugin>-dependencies` skill, the single entry point; this file only describes the composition.
+A module is a plugin. Each section lists what the module provides (its agents and skills) and which modules it depends on. Aliases resolve in `registry.md`; this file only describes the composition.
 
 ## `leo-adapters`
 
@@ -8,7 +8,6 @@ Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error 
 
 | Kind | Provides | Use when |
 |---|---|---|
-| skill | `leo-adapters-dependencies` | when you meet "the `<alias>` dependency" in the leo-adapters plugin and need the module and skill or agent it stands for. |
 | skill | `leo-adapters-tracker` | when a skill needs the repo's issue tracker and must not name a vendor: the tracker port and its adapter choice. |
 | skill | `leo-adapters-support-inbox` | when a skill needs the repo's support inbox: the support-inbox port and its adapter choice. |
 | skill | `leo-adapters-error-monitor` | when a skill needs the repo's error-monitoring tool: the error-monitor port and its adapter choice. |
@@ -24,7 +23,6 @@ Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote,
 
 | Kind | Provides | Use when |
 |---|---|---|
-| skill | `leo-admin-dependencies` | when you meet "the `<alias>` dependency" in the leo-admin plugin and need the module and... |
 | skill | `leo-admin-preferences` | when about to ask the user for a confirmation, approval or go-ahead, or when choosing how much to... |
 
 Depends on: `leo-registry`
@@ -36,7 +34,6 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 | Kind | Provides | Use when |
 |---|---|---|
 | skill | `leo-comms-create-slides-artifact` | when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle... |
-| skill | `leo-comms-dependencies` | when you meet "the `<alias>` dependency" in the leo-comms plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency to this plugin. |
 | skill | `leo-comms-handoff` | when writing a handoff note for a human teammate taking over this work - TL;DR, what is done,... |
 | skill | `leo-comms-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
 
@@ -55,7 +52,6 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 | skill | `leo-dev-ex-analytics-tracking-audit` | when auditing, planning or implementing product-analytics tracking for a feature, or when asked... |
 | skill | `leo-dev-ex-command-to-skill-alias` | when converting a user-invoked command into a skill with an alias command. |
 | skill | `leo-dev-ex-cut-text` | when text must get shorter without losing a fact - a skill, agent prompt, CLAUDE.md block, README,... |
-| skill | `leo-dev-ex-dependencies` | when you meet "the `<alias>` dependency" in the leo-dev-ex plugin and need the module and skill or... |
 | skill | `leo-dev-ex-find-enforcement-opportunities` | when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring... |
 | skill | `leo-dev-ex-fold-corpus-rules` | when folding a corpus of rules from any source into their owning skill's references/ as generic,... |
 | skill | `leo-dev-ex-monorepo-health-check` | when auditing monorepo health — typechecking, dependency resolution, lockfile conflicts, workspace... |
@@ -72,7 +68,6 @@ Librarian skills: docs governance — every doc produced is saved in docs/raw_so
 | Kind | Provides | Use when |
 |---|---|---|
 | skill | `leo-librarian-curate-wiki` | when asked to curate or refresh a repo's LLM wiki from its raw sources, proposing each article... |
-| skill | `leo-librarian-dependencies` | when you meet "the `<alias>` dependency" in the leo-librarian plugin and need the module and skill... |
 | skill | `leo-librarian-docs-governance` | when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/... |
 
 Depends on: `leo-registry`
@@ -85,7 +80,6 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 |---|---|---|
 | agent | `leo-platform` | Platform / DevOps agent (release manager). Owns pipeline infrastructure and release tooling: ship... |
 | skill | `leo-platform-backport` | when the base branch must be merged back into the integration branch after a squash, a hotfix or a... |
-| skill | `leo-platform-dependencies` | when you meet "the `<alias>` dependency" in the leo-platform plugin and need the module and skill... |
 | skill | `leo-platform-git-flow-release` | when committing, branching, rebasing, force-pushing, opening or merging a PR, working with git... |
 | skill | `leo-platform-merge-gate` | when a PR is about to be merged or landed and a verdict is needed first. Decides per PR whether to... |
 | skill | `leo-platform-persisted-schema-migration` | when changing a persisted row's stored shape or renaming persisted keys the web reads, or deciding... |
@@ -106,7 +100,6 @@ Product operate & support skills: analytics tracking audit, support articles, er
 | Kind | Provides | Use when |
 |---|---|---|
 | agent | `leo-product-maintain` | Maintainer hand: error tracker triage, Dependabot, customer-support-facing ops. Receives... |
-| skill | `leo-prod-ops-dependencies` | when you meet "the `<alias>` dependency" in the leo-prod-ops plugin and need the module and skill... |
 | skill | `leo-platform-hotfix` | when a fix must reach production without waiting for the next integration-to-base promotion,... |
 | skill | `leo-prod-ops-nonprod-error-triage` | when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal... |
 | skill | `leo-prod-ops-prod-error-triage` | when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact), or when... |
@@ -117,7 +110,7 @@ Depends on: `leo-registry`
 
 ## `leo-product`
 
-Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed). PM and leo-head-of-product impersonate all roles.
+Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
 
 | Kind | Provides | Use when |
 |---|---|---|
@@ -126,9 +119,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | agent | `leo-design` | Designer hand: canvas specs, UI motion, prototype designs, user journey flows and UX rules.... |
 | agent | `leo-eng-reviewer` | Eng-reviewer hand: audits code diffs against committed conventions (convention audit) and reviews... |
 | agent | `leo-eng` | Coder hand: implements backend and frontend code — DDD/CQRS/FCIS backend modules, app routing,... |
-| agent | `leo-head-of-product` | Product team lead and hub: directs every product role (leo-pm, leo-pm-reviewer, leo-design, leo-design-reviewer,... |
 | agent | `leo-pm` | Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and... |
-| skill | `leo-product-dependencies` | when you meet "the `<alias>` dependency" in the leo-product plugin and need the module and skill or... |
 | skill | `leo-product-design-canvas-spec` | when asked to leo-design a canvas component before any implementation - specify slots, props,... |
 | skill | `leo-product-design-color-rules` | when picking, converting or auditing CSS colors in OKLCH - hex or HSL migration, tonal scales and... |
 | skill | `leo-product-design-reviewer-critique-review` | when asked for a leo-design review, critique, UI review, leo-design QA, a score or "is this ready"... |
@@ -176,7 +167,6 @@ Quality assurance skills: independent verification before completion, test archi
 | agent | `leo-qa` | QA hand: independent verification before completion, test architecture and audits, journey walks,... |
 | skill | `leo-qa-ci-failure-fixer` | when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit,... |
 | skill | `leo-qa-debug-bug-fix-verification` | when asked to fix or investigate a bug or failing test, to prove something exists, is still used or... |
-| skill | `leo-qa-dependencies` | when you meet "the `<alias>` dependency" in the leo-qa plugin and need the module and skill or... |
 | skill | `leo-qa-journey-walk` | when a feature with a purchase, redeem, sign-up, invite or transactional email is planned, finished... |
 | skill | `leo-qa-sign-off` | when asked to sign off a PR before shipping to prod — independent QA verification that the change... |
 | skill | `leo-qa-test-architecture-rules` | when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks,... |
@@ -191,7 +181,6 @@ Registry and repo vocabulary: the alias table that binds every dependency alias 
 | Kind | Provides | Use when |
 |---|---|---|
 | skill | `leo-registry` | when you need to see how the modules (plugins) compose: what each provides and which modules it depends on; the alias table that binds every dependency alias to a plugin. |
-| skill | `leo-registry-dependencies` | when you meet "the `<alias>` dependency" in the leo-registry plugin and need the module and skill or agent it stands for. |
 | skill | `leo-registry-repo-concepts` | when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool or a policy key, or a key it needs is not defined in the repo's CLAUDE.md. |
 
 Depends on: no other module.
@@ -204,8 +193,6 @@ Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates co
 |---|---|---|
 | agent | `leo-ctpo` | Tech Lead / EM for code changes in the main session (org-wide orchestrator). Sizes each change... |
 | skill | `leo-ctpo-assign-issue` | when a set of issues or use-cases is owned by leo-ctpo: size each one, decide which role one layer... |
-| skill | `leo-ctpo-dependencies` | when you meet "the `<alias>` dependency" in the leo-ctpo plugin and need the module and... |
-| skill | `leo-ctpo-dependencies` | when you meet "the `<alias>` dependency" in the leo-ctpo plugin and need the module and skill or... |
 | skill | `leo-ctpo-manager-onboard` | when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to... |
 
 Depends on: `leo-registry`
@@ -217,7 +204,6 @@ Security verification skills: pre-launch security sweep, independent security si
 | Kind | Provides | Use when |
 |---|---|---|
 | agent | `leo-security` | Security hand: independent security sweep and the security sign-off gate for a security-relevant... |
-| skill | `leo-security-dependencies` | when you meet "the `<alias>` dependency" in the leo-security plugin and need the module and skill... |
 | skill | `leo-security-pre-launch-sweep` | when a release or a security-relevant change needs a security sweep before ship: ownership checks,... |
 | skill | `leo-security-sign-off` | when asked to sign off a PR or release for security before shipping to prod: independent... |
 
@@ -230,12 +216,11 @@ Shared rules and conventions that apply to every plugin: agent behavior rules, e
 | Kind | Provides | Use when |
 |---|---|---|
 | skill | `leo-shared-agent-behavior-rules` | when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents,... |
-| skill | `leo-shared-dependencies` | when you meet "the `<alias>` dependency" in the leo-shared plugin and need the module and... |
 | skill | `leo-shared-dev-servers` | when starting the dev servers or Storybook for the current worktree, after checking the gitignored... |
 | skill | `leo-shared-engineer-roles` | when the user asks about product engineer vs platform engineer roles, what each does, or how work... |
 | skill | `leo-shared-feature-map` | when starting work in a repo and a feature map exists or is missing, before planning or briefing a... |
 | skill | `leo-shared-impersonate-role` | when a lead agent must carry a role's work itself instead of spawning it, when a brief says to act... |
-| skill | `leo-shared-routing` | when a lead (the orchestrator or a team hub) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions. |
+| skill | `leo-shared-routing` | when a lead (the orchestrator) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions. |
 | skill | `leo-shared-superpowers-stand-ins` | when planning, executing, reviewing or finishing a non-trivial change and the matching... |
 | skill | `leo-shared-whats-next` | when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs,... |
 

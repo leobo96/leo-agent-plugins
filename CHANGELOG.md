@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: simplification umbrella
+Removed the 33 vendored Resend, react-email, Better Auth and PostHog reference files (the skills now point to Context7), the 13 `<plugin>-dependencies` skills (the registry rows now name each capability's target), the product hub agent `leo-head-of-product` (the tech lead dispatches the product roles directly; new aliases `designer` and `design-reviewer`, `product-hub` removed), `scripts/move_skills.sh`, `scripts/create_manifests.py` and `scripts/setup/demo`. The routing references went from 11 files to 5 (`flow`, `checks`, `tier-l`, `outside-requests`, `repo-orchestrator`). Tests 33, 34 and 36 follow.
+
 ## Unreleased: the orchestrator uses Claude in Chrome, not BrowserOS neo
 `leo-ctpo` (0.9.3) lists `mcp__claude-in-chrome__*` in its `tools` line and no longer lists `mcp__browseros-neo__*` (added in 0.9.2, dropped by request). The agent file is the allowlist, so a server missing from it never reaches the main session. Test 36 still holds.
 
