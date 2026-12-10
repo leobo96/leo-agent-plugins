@@ -102,24 +102,6 @@ All must pass.
 
 Commit all changes together.
 
-## Examples (already done)
-
-| Command | Skill plugin | Alias command |
-|---|---|---|
-| the shipping | the platform operator | the shipping |
-| the urgent fix | the maintainer | the urgent fix |
-| the change propagation | the platform operator | the change propagation |
-| the branch retargeting | the platform operator | the branch retargeting |
-| the promotion | the platform operator | the promotion |
-| the issue creation | the product hub | the issue creation |
-| the backend scaffolding | the product hub | the backend scaffolding |
-| the component extraction | the product hub | the component extraction |
-| the dependency update review | the maintainer | the dependency update review |
-| `leo-triage-sentry-prod` | the maintainer | `leo-triage-sentry-prod` |
-| `leo-triage-sentry-nonprod` | the maintainer | `leo-triage-sentry-nonprod` |
-
-Skills that are agent-only (no command alias): the pre work checks, the pr readiness, the test strategy.
-
 ## Commands that stay as commands (no skill)
 
 None today: every command in `plugins/leo-admin/commands/` is an alias. A user-invoked-only command with no corresponding skill would stay a command without an alias and be listed here.
