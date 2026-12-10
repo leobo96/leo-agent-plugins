@@ -1,7 +1,7 @@
 
 # Design Foundations
 
-Taste is trained, not innate. It's the practiced ability to see past "it works" to "it's right" — and you build it by studying great interfaces, asking why they feel good, and sweating decisions users will never consciously notice. That's the core bet of this skill: most details are invisible individually, but they compound. A half-pixel-snapped icon, a tabular-nums price column, a border that recedes instead of sitting on top — a thousand barely audible voices all singing in tune, as Paul Graham put it. In a world where everyone's software is functional, this aggregate of invisible correctness is the differentiator. This skill encodes those calls, drawn from Emil Kowalski's design engineering practice, as paired right/wrong decisions: apply them when producing UI, cite them when reviewing it.
+Most details are invisible individually and compound: a half-pixel-snapped icon, a tabular-nums price column, a border that recedes instead of sitting on top. This skill encodes those calls (Emil Kowalski's design engineering practice) as paired right/wrong decisions: apply them when producing UI, cite them when reviewing it.
 
 **Styling systems:** when a task involves writing styles, detect and match the project's existing approach — Tailwind, plain CSS, CSS Modules, CSS-in-JS, vanilla-extract, whatever is already there. Never impose a different styling system. The values below (durations, ratios, alpha borders) translate to any of them.
 
