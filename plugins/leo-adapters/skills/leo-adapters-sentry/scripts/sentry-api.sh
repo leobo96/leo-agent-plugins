@@ -8,6 +8,6 @@ T=$(grep -E '^token' "$HOME/.sentryclirc" | sed -E 's/token *= *//' | grep '^snt
 [ -n "$T" ] || { echo "no sntryu_ token in ~/.sentryclirc" >&2; exit 1; }
 base="${SENTRY_URL:-https://sentry.io}"
 case "$base" in https://*) ;; *) echo "SENTRY_URL must be https" >&2; exit 2 ;; esac
-args=(-sS -L --fail-with-body -X "$1" -H "Content-Type: application/json" -K -)
+args=(-sS -L --proto-redir =https --fail-with-body -X "$1" -H "Content-Type: application/json" -K -)
 [ $# -ge 3 ] && args+=(-d "$3")
 printf 'header = "Authorization: Bearer %s"\n' "$T" | curl "${args[@]}" "${base%/}/api/0/$2"
