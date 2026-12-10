@@ -153,8 +153,8 @@ dependency", and the alias is defined in exactly one place: that module's own
 alias to the other module and the skill or agent used, says whether it is required or
 optional, and what to do when it is not installed.
 
-How the modules compose lives in one place, the `leo-ctpo` plugin
-(`plugins/leo-ctpo/`): for every plugin, what it provides and which modules it
+How the modules compose lives in one place, the `leo-registry` plugin
+(`plugins/leo-registry/`): for every plugin, what it provides and which modules it
 depends on. It is installed with the others so skills and agents can read it at runtime, and
 this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that
 every plugin is described, every plugin has a dependencies skill that is the single `registry` row,
@@ -174,8 +174,8 @@ directs all Tier 3 pillars.
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
-| Tier 1 | `leo-librarian` | Docs governance and wiki curation. Depends only on `leo-shared`; no role depends on it. |
-| Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Depends only on `leo-shared`; no role depends on it. |
+| Tier 1 | `leo-librarian` | Docs governance and wiki curation. Depends only on `leo-registry`; no role depends on it. |
+| Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no registry entry, no dependencies skill, no other plugin named. |
 | Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonates each. Directs Tier 3 pillars. |
 | Tier 3 | `leo-head-of-product` | Sub-tier 1. Sole communication hub for the product team. |
 | Tier 3 | `leo-qa` | Independent verification, sign-off gate. |
@@ -201,7 +201,7 @@ step, including its tier M `leo-eng` → `leo-eng-reviewer` loop, goes to the hu
 hub impersonates the role and loads its skills, because a subagent cannot spawn another subagent.
 
 Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-shared`
-(helpers every role uses) and `leo-admin` (user-only command aliases).
+(helpers every role uses), `leo-admin` (user-only command aliases), `leo-registry` (the composition root and repo vocabulary) and `leo-adapters` (tracker, support-inbox and error-monitor ports; independent, no registry entry).
 
 ### Sidecar reviewers
 
@@ -221,4 +221,4 @@ consumed by the doer. Report verdict to `leo-head-of-product` when review is com
 
 
 ### Dependency layers
-The module graph is a star: every plugin depends on `leo-ctpo` and on nothing else, and the registry depends on nothing (tested). Plugins also use knowledge aliases that the registry resolves into `leo-shared` (ten of eleven do); that use is optional, goes through the registry and is not a declared dependency, so `leo-shared` is a shared base, not a second root. Dependency is separate from control. Who directs whom is unchanged: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`, and `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills are ordinary plugins reached through registry aliases.
+The module graph is a star: every plugin depends on `leo-registry` and on nothing else, except `leo-guardians` and `leo-adapters`, which are independent, and the registry depends on nothing (tested). Plugins also use knowledge aliases that the registry resolves into `leo-shared` (ten of eleven do); that use is optional, goes through the registry and is not a declared dependency, so `leo-shared` is a shared base, not a second root. Dependency is separate from control. Who directs whom is unchanged: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`, and `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-shared`, reached through registry aliases.

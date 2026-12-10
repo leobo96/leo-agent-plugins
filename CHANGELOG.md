@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: corpus audit cleanup
+Dropped the leftover `leo-soft-skills` folder (fixed 4 red tests), synced 4 marketplace versions and added a per-plugin version test (07), renamed 3 eval folders to their skill names, refreshed ARCHITECTURE tiers and the wiki plugin count, marked old plans superseded, filled `AGENTS.md` repo keys (Base branch `main` now replaces the default protected set; 3 force-push guard tests run in a repo with no values), trimmed one duplicated sentence from `leo-ctpo` (0.9.1). Audit and outcome: `docs/raw_sources/audit-2026-12-10-corpus-audit-and-plan.md`.
+
 ## Unreleased: leo-qa corpus runs use the built artifact
 `unattended-run.md` and `optimal-process.md` step 4: test-optimization and audit work runs on the built app (`next start`), contexts and the reruns of failed specs alike (`E2E_DEV_SERVER` unset, rebuild after product changes); the dev server is only for a coder's quick check of one new spec, and a red there is re-verified on the build before it is classified. `leo-qa` 0.6.7.
 

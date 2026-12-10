@@ -1,3 +1,5 @@
+> **Superseded (historical):** written before the 13-plugin layout (`leo-registry`, `leo-shared`, `leo-ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/leo-registry/skills/leo-registry/references/modules.md` for the current state.
+
 # Harness portability: neutral core, adapters later
 
 Status: draft, awaiting approval. Size: project (umbrella PR, one sub-PR per layer).
