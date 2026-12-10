@@ -75,3 +75,13 @@ T10. **Eval results** are gitignored; local `plugins/*/evals/results/` dirs can 
 
 ### Added to the change plan
 PR 6 becomes: description-load report (measure), T1, T2, T5, T8. PR 7 (docs only): T9 archive. T3 not planned. Nothing is implemented; same "not yet" status.
+
+## Outcome (implemented in the umbrella PR)
+Done: items 1-6 (PRs: cleanup + manifest sync + version test + eval renames; docs refresh + repo keys), T2 in a reduced form.
+- **T2 corrected:** `leo-ctpo.md` is already tight and its rules 0-5 are policy, not copies; only the brief-report sentence was duplicated in `leo-shared-routing/references/plan-route-brief.md`. Cut it for a pointer: 9.9 KB to 9.7 KB (about 150 bytes), not the 6 KB estimated. `leo-ctpo` 0.9.1.
+- **Side effect found:** setting `Base branch: main` in `AGENTS.md` replaces the default protected-branch set (`staging|dev|develop`) for this repo, which broke 3 force-push guard tests that depended on that default; they now run in a repo with no values.
+- **Skipped on purpose:**
+  - T1 (descriptions): about 0.5k tokens per session saved against a risk of changing skill triggering and the "fires" evals; not worth it without an eval run.
+  - T5 (vendored docs): the posthog files carry upstream MIT provenance and are routed by `posthog-node-integration.md`; the email files are indexed by shorthand in `SKILL.md`. Deleting or merging them needs a per-file check against its index row; not done blind.
+  - T8 (shorten big references) and T9 (archive old plans): archive moves would break links in other docs and the docs policy treats raw_sources as source of truth; left for a separate, test-backed pass.
+  - T3: design change, as planned.
