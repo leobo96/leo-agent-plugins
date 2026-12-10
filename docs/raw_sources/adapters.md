@@ -6,7 +6,7 @@ How a skill reaches an outside tool (issue tracker, support inbox, error monitor
 `leo-adapters` is independent: it depends on no module and names none. The registry only points callers at it; the vendor is injected by the repo's vocabulary key.
 
 - A **port** is a vendor-neutral set of operations, such as `tracker`: get-issue, list-issues, save-issue, save-comment and so on. A skill says "the `tracker` dependency" and uses those operation names.
-- An **adapter** binds one port to one product's CLI (Linear, Sentry) or MCP tools (Linear for `tracker`, Intercom for `support-inbox`, Sentry for `error-monitor`). The adapter is the only place MCP tool names, connection steps and vendor quirks live.
+- An **adapter** binds one port to one product's CLI (Linear for `tracker`, Sentry) or MCP tools (Intercom for `support-inbox`, Sentry for `error-monitor`). The adapter is the only place MCP tool names, connection steps and vendor quirks live.
 - The repo chooses the adapter through the vocabulary key it already has (`Tracker`, `Support inbox`, `Error monitoring`). Swapping vendor means one new adapter skill and one changed key; no role skill changes.
 
 ## How a call resolves
@@ -21,7 +21,7 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 ## Permissions
 - An adapter's `allowed-tools` lists only read-only tools. Writes (save-issue, save-comment, create-article, update-article, update-issue) are never allowlisted and always prompt.
 - A skill's `allowed-tools` applies while that skill is active, so the adapter skill must be the one loaded when the call is made.
-- Tool names carry the server's prefix (`mcp__linear__`, `mcp__intercom__`, `mcp__claude_ai_Sentry__`); a workspace's real names carry its server id, so adjust the allowlist if auto-approval does not take effect.
+- Tool names carry the server's prefix (`mcp__intercom__`, `mcp__claude_ai_Sentry__`); a workspace's real names carry its server id, so adjust the allowlist if auto-approval does not take effect.
 
 ## Rules
 - MCP tool names (`mcp__`) appear only in `leo-adapters` (the test `tests/cases/29-capability-wording.sh` and `tests/allowlist-claude-terms.txt` enforce it).

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: Linear work goes through the CLI, not the MCP
+The `updating-issues`, `prd-to-tracker-work`, `vote-loop` and ship `tracker-documentation` references and the adapter's `mechanics.md` name `linear` CLI commands (`issue view`, `issue query`, `issue comment list`, `issue update -s`, `project list`, `milestone list`, `team states`) instead of MCP tool names; `leo-ctpo` no longer lists `mcp__linear__*` or `mcp__claude_ai_Linear__*` in `tools`.
+
 ## Unreleased: Linear and Sentry adapters are CLI-first
 `leo-adapters-linear` binds the tracker port to the `linear` CLI and `leo-adapters-sentry` to `sentry-cli` plus the REST API (personal token in `~/.sentryclirc`, org via `SENTRY_ORG`), because the Sentry MCP returned 403. New `scripts/` for recurring work: Linear `find-duplicates.sh`, `create-issue.sh`, `my-open.sh`; Sentry `sentry-api.sh`, `sentry-issues.sh`, `sentry-issue.sh`, `sentry-resolve.sh`. Reads are allowlisted; creates, updates and resolves prompt.
 

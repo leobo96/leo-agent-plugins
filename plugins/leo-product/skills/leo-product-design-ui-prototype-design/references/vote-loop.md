@@ -8,7 +8,7 @@ Product work, done by the main session (no coders). Copy and issue text in `Issu
 ## 0. Inputs, read in parallel
 
 - The PRD page (Artifact `read`): rules (R…), decisions (G…, A…), email texts (T…), edge cases. Only these are fixed facts.
-- The leo-design issue in the `Tracker` and its table of surfaces (`get_issue`, `list_comments`).
+- The leo-design issue in the `Tracker` and its table of surfaces (`linear issue view`, `linear issue comment list`).
 - The code states the screens must show: the domain deciders of the feature module (for example `decideBuyerEligibility`, `decideRedeemState`) and the existing pages a new screen continues from (for example the `/welcome` buyer home). A variant that ignores an existing page breaks the "no new UX patterns" rule.
 - `Design system doc` and `UI decisions folder`: what is already decided never becomes a variant.
 

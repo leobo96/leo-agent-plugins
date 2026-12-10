@@ -4,4 +4,4 @@ allowed_tools: [Read, Glob, Grep, Skill]
 tags: [trigger]
 ---
 
-our Tracker is Linear: how do I connect its MCP server and which Linear tool serves list-statuses?
+our Tracker is Linear: how do I connect to it and which command serves list-statuses?
