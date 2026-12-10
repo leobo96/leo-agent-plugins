@@ -7,7 +7,7 @@ description: Use when a feature with a PRD page has to become or stay tracker wo
 
 The **PRD page** built by `leo-product-pm-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-product-pm-idea-to-prd`, not into an issue.
 
-Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps are in the `tracker` dependency's adapter. For example, when the `Tracker` is Linear, load `leo-product-pm-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
+Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps (read them before editing issues) are in the `tracker` dependency's adapter. For example, when the `Tracker` is Linear, load `leo-product-pm-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
 
 ## 0. Find the state
 
@@ -36,10 +36,6 @@ Description starts with a "current PRD" line (link and version), a table of what
 ## 5. Build handoff
 
 Implementation leaves this skill: the orchestrator sizes each sub-issue (tier S, M, L) and routes it to coders, milestone by milestone. UI work goes through the repo's UI decision skills; tracking through the repo's tracking guidelines; release through the repo's ship and promotion skills.
-
-## Tracker mechanics that bite
-
-The `tracker` dependency's adapter lists the tracker mechanics that bite; read them before editing issues.
 
 ## Outside step
 Dispatched by the orchestrator or the hub: read the `Outside data` of your brief and list every change you want in the `tracker` dependency under `Outside requests` in your report (port, operation, target, content, reason); do not call the port yourself. Run directly by the person in the main session: call the `tracker` dependency as below.
