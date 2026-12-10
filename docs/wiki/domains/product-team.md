@@ -49,6 +49,6 @@ Le regole presuppongono alcune piccole utility condivise, come una primitiva per
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
 - `plugins/leo-product/agents/`: i sei agenti
-- `plugins/leo-product/skills/`: le 37 skill, compresi `leo-product-eng-pre-launch-sweep` e `leo-product-dependencies`
+- `plugins/leo-product/skills/`: le 37 skill, compresi `leo-product-eng-web-pre-launch-sweep` e `leo-product-dependencies`
 - `plugins/leo-product/evals/`: i casi di attivazione per ogni skill
 - `docs/raw_sources/skills.md`: l’elenco delle skill

@@ -23,9 +23,9 @@ leo-platform	leo-platform-pr-hygiene-gate	run the pre-PR hygiene gate before I o
 leo-platform	leo-platform-preflight-checks	i am starting ticket ENG-123, run the preflight checks for overlapping work and stale base	how many ounces are in a pound?
 leo-platform	leo-platform-promote	open the promotion draft PR from the integration branch to main with a changelog	what is the plural of cactus?
 leo-platform	leo-platform-retarget-branch	my PR is CONFLICTING and needs rebasing, it is the upper PR of a stack	what is the speed of light?
-leo-platform	leo-platform-satellite-app-handoff	we are creating a new internal admin web app that the main app sends users to, set up addresses per stage	what is a palindrome?
+leo-platform	leo-platform-satellite-app-linking	we are creating a new internal admin web app that the main app sends users to, set up addresses per stage	what is a palindrome?
 leo-platform	leo-platform-sst-stage-ops	this change removes a CloudFormation export, plan the two-wave removal	what is the square root of 144?
-leo-prod-ops	leo-prod-ops-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
+leo-prod-ops	leo-platform-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
 leo-prod-ops	leo-prod-ops-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
 leo-prod-ops	leo-prod-ops-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
 leo-prod-ops	leo-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
@@ -66,7 +66,7 @@ leo-product	leo-product-pm-reviewer	review this PRD for quality and acceptance c
 leo-qa	leo-qa-ci-failure-fixer	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
 leo-qa	leo-qa-debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
 leo-qa	leo-qa-journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
-leo-product	leo-product-eng-pre-launch-sweep	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies
+leo-product	leo-product-eng-web-pre-launch-sweep	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies
 leo-qa	leo-qa-sign-off	sign off this PR before shipping to prod: is it tested and safe to release?	what is the largest country by area?
 leo-qa	leo-qa-test-architecture-rules	restructure these vitest tests: choose the right layer and fix the mocks and spies	what is the plural of child?
 leo-qa	leo-qa-test-suite-audit	our test suite is slow and flaky, audit it and speed up CI	what is the capital of Peru?

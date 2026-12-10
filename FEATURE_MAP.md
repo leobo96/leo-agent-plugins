@@ -86,7 +86,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-prod-ops/agents/leo-product-maintain.md`, `plugins/leo-prod-ops/skills/*` (5 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
-- **Entry points:** `plugins/leo-prod-ops/skills/leo-prod-ops-prod-error-triage/SKILL.md`, `plugins/leo-prod-ops/skills/leo-prod-ops-hotfix/SKILL.md`.
+- **Entry points:** `plugins/leo-prod-ops/skills/leo-prod-ops-prod-error-triage/SKILL.md`, `plugins/leo-platform/skills/leo-platform-hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## QA and security sign-off

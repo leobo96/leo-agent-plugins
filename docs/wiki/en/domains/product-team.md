@@ -49,6 +49,6 @@ The rules assume a few small shared utilities exist, such as a money primitive, 
 *Verify against the live tree; this may be stale.*
 
 - `plugins/leo-product/agents/`: the six agents
-- `plugins/leo-product/skills/`: the 37 skills, including `leo-product-eng-pre-launch-sweep` and `leo-product-dependencies`
+- `plugins/leo-product/skills/`: the 37 skills, including `leo-product-eng-web-pre-launch-sweep` and `leo-product-dependencies`
 - `plugins/leo-product/evals/`: trigger cases for each skill
 - `docs/raw_sources/skills.md`: the skill list

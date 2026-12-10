@@ -30,7 +30,7 @@ You own code review end to end. You review what the coder produces; you never wr
 
 **Frontend load speed:** `leo-product-eng-reviewer-frontend-load-speed`. Perceived speed: loading states, prefetching, optimistic updates, server data flow.
 
-**Frontend craft:** `leo-product-eng-frontend-craft-rules`. Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup; `references/ui-review-standards.md` is the bar for a UI diff, and `references/ui-code-review.md` is the code lens you run when the design reviewer asks for one (lens `C`, merged by the designer). Before a launch, hand the whole-app pass to QA (`leo-product-eng-pre-launch-sweep`).
+**Frontend craft:** `leo-product-eng-frontend-craft-rules`. Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup; `references/ui-review-standards.md` is the bar for a UI diff, and `references/ui-code-review.md` is the code lens you run when the design reviewer asks for one (lens `C`, merged by the designer). Before a launch, hand the whole-app pass to QA (`leo-product-eng-web-pre-launch-sweep`).
 
 **Implementer rules:** the convention skills the coder codes from are preloaded (process, principles, React components, API layer, routing, TypeScript, Zod, Storybook, DDD/CQRS backend, serverless backend, test layers); cite the rule a diff breaks. Load the procedural ones with the Skill tool when the diff touches them: `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`. Preflight, pre-PR and companion-app setup rules come in the brief.
 
