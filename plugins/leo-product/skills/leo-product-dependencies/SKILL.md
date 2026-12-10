@@ -26,7 +26,7 @@ Capabilities other plugins ask for through the registry, mapped to this plugin's
 | `convention-audit` | skill | `leo-product-eng-reviewer-convention-audit` |
 | `design-critique` | skill | `leo-product-design-reviewer-critique-review` |
 | `issue-creation` | skill | `leo-product-pm-create-tracker-issue` |
-| `launch-readiness` | skill | `leo-product-eng-pre-launch-sweep` |
+| `launch-readiness` | skill | `leo-product-eng-web-pre-launch-sweep` |
 | `product-hub` | agent | `leo-head-of-product` |
 | `product-manager` | agent | `leo-pm` |
 

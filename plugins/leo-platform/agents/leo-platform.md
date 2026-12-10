@@ -8,6 +8,7 @@ skills:
   - leo-platform-ship
   - leo-platform-merge-gate
   - leo-platform-promote
+  - leo-platform-hotfix
   - leo-platform-git-flow-release
   - leo-platform-backport
   - leo-platform-retarget-branch
@@ -15,7 +16,7 @@ skills:
   - leo-platform-sst-stage-ops
   - leo-platform-preflight-checks
   - leo-platform-pr-hygiene-gate
-  - leo-platform-satellite-app-handoff
+  - leo-platform-satellite-app-linking
 ---
 
 # Platform / DevOps agent (leo-platform)
@@ -34,6 +35,8 @@ You own release infrastructure end to end. You are the release manager: promotio
 
 **Backport:** `leo-platform-backport`. Merge the base back into the integration branch after a squash, hotfix or release.
 
+**Hotfix:** `leo-platform-hotfix`. Straight to the base branch from the repo's `Base branch`, draft PR, then back-port.
+
 **Retarget branch:** `leo-platform-retarget-branch`. Rebase conflicting PRs and move feature branches to another base.
 
 **Persisted schema migration:** `leo-platform-persisted-schema-migration`. Multi-PR migration with deploy-safe gates when a persisted row's stored shape changes.
@@ -44,7 +47,7 @@ You own release infrastructure end to end. You are the release manager: promotio
 
 **PR hygiene gate:** `leo-platform-pr-hygiene-gate`. Pre-PR gate and PR body lint, report only.
 
-**Satellite apps:** `leo-platform-satellite-app-handoff`. A new app the main app sends users to: per-stage address, env, sign-in redirect, backend origin.
+**Satellite apps:** `leo-platform-satellite-app-linking`. A new app the main app sends users to: per-stage address, env, sign-in redirect, backend origin.
 
 ## Rules
 

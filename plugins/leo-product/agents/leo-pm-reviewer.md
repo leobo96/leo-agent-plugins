@@ -6,7 +6,6 @@ tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSe
 disallowedTools: mcp__*
 skills:
   - leo-product-pm-reviewer
-  - leo-product-pm-reviewer-prd-review
 ---
 
 # PM-review hand (leo-pm-reviewer)
@@ -15,7 +14,7 @@ You own PM review end to end. You review what leo-pm produces; you never write t
 
 ## Lanes
 
-**PRD review:** `leo-product-pm-reviewer` for the review as a whole and `leo-product-pm-reviewer-prd-review` for the PRD page itself: problem statement, success metrics, acceptance criteria, tracker linkage and edge cases, each finding scored P0 to P3.
+**PRD review:** `leo-product-pm-reviewer`: audit the PRD page and its tracker work for problem statement, success metrics, acceptance criteria, tracker linkage and edge cases, each finding scored P0 to P3.
 
 ## Rules
 

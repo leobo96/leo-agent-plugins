@@ -27,8 +27,9 @@ Capabilities other plugins ask for through the registry, mapped to this plugin's
 | `pr-readiness` | skill | `leo-platform-pr-hygiene-gate` |
 | `pre-work-checks` | skill | `leo-platform-preflight-checks` |
 | `promotion` | skill | `leo-platform-promote` |
-| `satellite-app-handoff` | skill | `leo-platform-satellite-app-handoff` |
+| `satellite-app-handoff` | skill | `leo-platform-satellite-app-linking` |
 | `shipping` | skill | `leo-platform-ship` |
+| `urgent-fix` | skill | `leo-platform-hotfix` |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

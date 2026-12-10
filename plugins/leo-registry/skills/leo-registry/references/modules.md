@@ -80,7 +80,7 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 | skill | `leo-platform-preflight-checks` | when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix,... |
 | skill | `leo-platform-promote` | when opening or updating a promotion draft PR between long-lived branches (changelog by tracker... |
 | skill | `leo-platform-retarget-branch` | when a PR is CONFLICTING and must be rebased (rebasing the lower branch of a stack silently closes... |
-| skill | `leo-platform-satellite-app-handoff` | when creating a new web app that the main app sends users to (internal tool, admin or companion... |
+| skill | `leo-platform-satellite-app-linking` | when creating a new web app that the main app sends users to (internal tool, admin or companion... |
 | skill | `leo-platform-ship` | when asked to ship or merge and clean up a PR - opens the PR if none exists, runs the local gates,... |
 | skill | `leo-platform-sst-stage-ops` | when a change removes a CloudFormation export (two-wave plan), when an error-monitoring issue is a... |
 
@@ -94,7 +94,7 @@ Product operate & support skills: analytics tracking audit, support articles, er
 |---|---|---|
 | agent | `leo-product-maintain` | Maintainer hand: error tracker triage, Dependabot, customer-support-facing ops. Receives... |
 | skill | `leo-prod-ops-dependencies` | when you meet "the `<alias>` dependency" in the leo-prod-ops plugin and need the module and skill... |
-| skill | `leo-prod-ops-hotfix` | when a fix must reach production without waiting for the next integration-to-base promotion,... |
+| skill | `leo-platform-hotfix` | when a fix must reach production without waiting for the next integration-to-base promotion,... |
 | skill | `leo-prod-ops-nonprod-error-triage` | when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal... |
 | skill | `leo-prod-ops-prod-error-triage` | when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact), or when... |
 | skill | `leo-prod-ops-triage-dependabot` | when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK)... |
@@ -135,7 +135,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | skill | `leo-product-eng-extract-components` | when extracting reusable components or leo-design tokens from an app codebase, consolidating... |
 | skill | `leo-product-eng-frontend-api-layer` | when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for... |
 | skill | `leo-product-eng-frontend-craft-rules` | when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and... |
-| skill | `leo-product-eng-pre-launch-sweep` | when a web app is about to launch or a release needs a pre-launch sweep across accessibility,... |
+| skill | `leo-product-eng-web-pre-launch-sweep` | when a web app is about to launch or a release needs a pre-launch sweep across accessibility,... |
 | skill | `leo-product-eng-react-component-rules` | when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages,... |
 | skill | `leo-product-eng-reviewer-convention-audit` | when auditing the current git diff against this repo's committed conventions (CLAUDE.md,... |
 | skill | `leo-product-eng-reviewer-frontend-load-speed` | when building or reviewing frontend screens for perceived speed (loading states, prefetching,... |
@@ -151,7 +151,6 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 | skill | `leo-product-pm-plg` | when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue,... |
 | skill | `leo-product-pm-prd-to-tracker-work` | when a feature with a PRD page has to become or stay tracker work (milestones, macro issues,... |
 | skill | `leo-product-pm-reviewer` | when reviewing PM output — PRD quality, tracker completeness, acceptance criteria clarity. Sidecar... |
-| skill | `leo-product-pm-reviewer-prd-review` | when auditing a PRD page written by leo-pm, checking problem statement, success metrics, acceptance... |
 
 Depends on: `leo-registry`
 

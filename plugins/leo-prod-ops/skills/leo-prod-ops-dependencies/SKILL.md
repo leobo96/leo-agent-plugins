@@ -22,7 +22,6 @@ Capabilities other plugins ask for through the registry, mapped to this plugin's
 | `dependency-update-review` | skill | `leo-prod-ops-triage-dependabot` |
 | `maintainer` | agent | `leo-product-maintain` |
 | `production-error-handling` | skill | `leo-prod-ops-prod-error-triage` |
-| `urgent-fix` | skill | `leo-prod-ops-hotfix` |
 
 ## When a dependency is not installed
 Optional: say which dependency is missing, skip the step that needs it, and continue. Required: stop the work, report it and ask.

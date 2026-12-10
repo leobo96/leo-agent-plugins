@@ -59,7 +59,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `test-strategy` | knowledge | `leo-qa` | `leo-qa-test-architecture-rules` | optional |
 | `tracker` | capability | `leo-adapters` | - | optional |
 | `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
-| `urgent-fix` | capability | `leo-prod-ops` | - | optional |
+| `urgent-fix` | capability | `leo-platform` | - | optional |
 | `user-journey-check` | capability | `leo-qa` | - | optional |
 | `wiki-curation` | capability | `leo-librarian` | - | optional |
 | `workflow-fallbacks` | knowledge | `leo-shared` | `leo-shared-superpowers-stand-ins` | optional |

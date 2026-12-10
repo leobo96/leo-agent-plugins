@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: skill names and homes made unambiguous
+Renamed `leo-product-eng-pre-launch-sweep` to `leo-product-eng-web-pre-launch-sweep` (it shared a name with the security sweep but covers the UX lens) and `leo-platform-satellite-app-handoff` to `leo-platform-satellite-app-linking` (it is not `leo-shared-handoff`). Moved `leo-prod-ops-hotfix` to `leo-platform` as `leo-platform-hotfix` (it is git-flow work) and the `urgent-fix` alias with it. Folded `leo-product-pm-reviewer-prd-review` into `leo-product-pm-reviewer` (one lane, so one skill). Capability aliases such as `satellite-app-handoff` are unchanged. <!-- renames-skip -->
+
 ## Unreleased: Linear work goes through the CLI, not the MCP
 The `updating-issues`, `prd-to-tracker-work`, `vote-loop` and ship `tracker-documentation` references and the adapter's `mechanics.md` name `linear` CLI commands (`issue view`, `issue query`, `issue comment list`, `issue update -s`, `project list`, `milestone list`, `team states`) instead of MCP tool names; `leo-ctpo` no longer lists `mcp__linear__*` or `mcp__claude_ai_Linear__*` in `tools`.
 
@@ -61,7 +64,7 @@ Behavior cases moved from `plugins/<plugin>/evals/<skill>-<kind>/` to `plugins/<
 `leo-product`, `leo-platform`, `leo-qa`, `leo-security`, `leo-dev-ex`, `leo-prod-ops` and `leo-librarian` now depend only on `leo-constitution` and `leo-soft-skills` (tested). Where a worker needs another role's rule or gate it says it in plain words and the manager's brief supplies the skill (`leo-ctpo-manager-playbook/references/role-words.md` maps each word); the rule is in `leo-constitution-agent-behavior-rules/references/subagents.md`. The test-architecture rules are back in `leo-qa`. Plugin renamed `leo-prodops` to `leo-prod-ops`.
 
 ## Unreleased: dependencies removed batch by batch
-Batches 2 to 8. `leo-soft-skills` (0.6.0) depends only on the constitution; the manager playbook and onboard skills moved to `leo-ctpo` (0.5.0) as `leo-ctpo-manager-playbook` and `leo-ctpo-manager-onboard`. `leo-prod-ops`, `leo-security` and `leo-librarian` (0.3.1, 0.3.1, 0.4.1) inlined or dropped pointer-only dependencies. The pre-launch sweep and the test-architecture rules moved from `leo-qa` (0.6.0) to `leo-product` (0.6.0) as `leo-product-eng-pre-launch-sweep` and `leo-qa-test-architecture-rules`; QA reaches them through the `launch-readiness` and `test-strategy` aliases. Tests enforce that the base plugins depend at most on the constitution; the remaining cycles live in the product, QA, platform, DevEx and tech-lead cluster (see `ARCHITECTURE.md`).
+Batches 2 to 8. `leo-soft-skills` (0.6.0) depends only on the constitution; the manager playbook and onboard skills moved to `leo-ctpo` (0.5.0) as `leo-ctpo-manager-playbook` and `leo-ctpo-manager-onboard`. `leo-prod-ops`, `leo-security` and `leo-librarian` (0.3.1, 0.3.1, 0.4.1) inlined or dropped pointer-only dependencies. The pre-launch sweep and the test-architecture rules moved from `leo-qa` (0.6.0) to `leo-product` (0.6.0) as `leo-product-eng-web-pre-launch-sweep` and `leo-qa-test-architecture-rules`; QA reaches them through the `launch-readiness` and `test-strategy` aliases. Tests enforce that the base plugins depend at most on the constitution; the remaining cycles live in the product, QA, platform, DevEx and tech-lead cluster (see `ARCHITECTURE.md`).
 
 ## Unreleased: master is never back-ported to dev when staging sits between
 `leo-platform` 0.4.1: `leo-platform-backport` always merges the `Base branch` (staging) into the integration branch, never the `Release branch` (master); a request to back-port the release branch stops. Changed: `leo-platform-backport/SKILL.md` and `references/backport-execution.md`.
@@ -128,7 +131,7 @@ New `leo-product` skill `leo-product-pm-reviewer-prd-review`: the PRD audit lane
 `leo-constitution-agent-behavior-rules` gains a "keep replies short" rule under Output and documents, pointing at `leo-dev-ex-cut-text` for trimming existing text.
 
 ## Unreleased: leo-qa-journey-walk
-New skill `leo-qa-journey-walk` (adapted from the SFIAMMER `journey-walk`, credited in `NOTICE.md`): persona by entry-point matrix walked on a deployed stage, plus a launch checklist (emails, reminders, tracking, dates). Report-only; a broken row feeds `leo-platform-merge-gate`. Separate from `leo-product-eng-pre-launch-sweep`, which sweeps UI quality lanes.
+New skill `leo-qa-journey-walk` (adapted from the SFIAMMER `journey-walk`, credited in `NOTICE.md`): persona by entry-point matrix walked on a deployed stage, plus a launch checklist (emails, reminders, tracking, dates). Report-only; a broken row feeds `leo-platform-merge-gate`. Separate from `leo-product-eng-web-pre-launch-sweep`, which sweeps UI quality lanes.
 
 ## 0.2.0: leo-dev-ex-cut-text
 New `leo-dev-ex` skill `leo-dev-ex-cut-text`: shorten a skill, prompt, doc or reply without losing a fact (limits, cut and keep lists, moves, measure-diff-measure method). Preloaded by the `leo-dev-ex` agent. Idea from the cstfu plugin.
@@ -182,7 +185,7 @@ New `plugins/leo-security`, a peer of `leo-qa`, outside `leo-product`: `leo-secu
 `leo-guard-git-footguns`, `leo-guard-lockfiles`, `leo-check-ts-core`, `leo-report-push-sha`, `leo-report-dev-servers` and `leo-load-core` (with `rules/leo-constitution.md`, loaded at SessionStart) moved from the vendored Plannix `.agent-catalog/plugins/leo` into `plugins/leo-guardians`, so the vendored copy can be deleted. The `tests/cases/21` count check no longer double-prints `0`.
 
 ## Unreleased: emil-* skills vendored as frontend and design craft rules
-The 18 `emil-*` skills (Emil Kowalski's design-engineering practice) are consolidated into the existing structure, credited in each skill's `NOTICE.md`. New skills: `leo-product-eng-frontend-craft-rules`, `leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules`, `leo-product-design-typography-rules`, `leo-product-eng-pre-launch-sweep`. Merged as references: component API into `leo-product-eng-react-component-rules`, animation guide, patterns and techniques into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules` (with a short plain-voice section), the live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`. `leo-design` and `leo-eng` preload the new skills; stale `emil-*` names in the critique review's code lens now point to the plugin's skills.
+The 18 `emil-*` skills (Emil Kowalski's design-engineering practice) are consolidated into the existing structure, credited in each skill's `NOTICE.md`. New skills: `leo-product-eng-frontend-craft-rules`, `leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules`, `leo-product-design-typography-rules`, `leo-product-eng-web-pre-launch-sweep`. Merged as references: component API into `leo-product-eng-react-component-rules`, animation guide, patterns and techniques into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules` (with a short plain-voice section), the live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`. `leo-design` and `leo-eng` preload the new skills; stale `emil-*` names in the critique review's code lens now point to the plugin's skills.
 
 ## Unreleased: new leo-soft-skills plugin
 `leo-manager-onboard`, `leo-manager-playbook` and the four constitution soft skills (`leo-shared-core-agent-behavior-rules`, `leo-shared-core-engineer-roles`, `leo-shared-core-repo-concepts`, `leo-shared-core-superpowers-stand-ins`) moved into `plugins/leo-soft-skills/` — a soft-skills plugin outside the role hierarchy that every agent can rely on. `leo-constitution` is now infrastructure-only (hooks, bin, settings, biome-plugins, no skills). `leo-managing-agent` removed. <!-- renames-skip -->
@@ -200,7 +203,7 @@ Twenty-one skill descriptions are reworded so their plain YAML scalar holds no `
 ## Unreleased: leo-product-eng-ddd-cqrs-backend within the skill budget
 `leo-product-eng-ddd-cqrs-backend` moved the handler-layout, handler-file and flows-vs-commands rules into `references/cqrs-and-fcis.md` to stay under the 9.5 KB skill budget.
 
-## Unreleased: leo-platform-satellite-app-handoff
+## Unreleased: leo-platform-satellite-app-linking
 New skill for creating a satellite app that the main app hands users to, stage by stage: the stage comes from the satellite's own env (never from the visitor), one address per stage, env scoped per branch, the hand-off env var on the main app, sign-in redirects and backend CORS origins per stage, verify and rollback. Hosting steps (project settings, branch aliases, env commands, deploys, reading runtime logs) are in `references/vercel.md`; the repo's own satellite names and addresses stay in its `leo-working-with-<repo>` skill.
 
 ## Unreleased: triage skills renamed and split
