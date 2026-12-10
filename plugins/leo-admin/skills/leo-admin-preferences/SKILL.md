@@ -39,5 +39,9 @@ The owner's own working style. These are not team rules, and a repo that does no
 
 26. **Never end a task leaving open points behind.** Before the final report, list every open point (uncommitted or unpushed work, unresolved conflicts, failing checks, skipped items, deferred decisions) and ask via ask-user how to manage each (2-4 options, recommended first; one multi-select when they are independent). Not covered: points the user already decided in this task.
 
+27. **Ignore area ownership for the owner's own work:** no proposal to align with a domain owner, no draft hold for it, and domain-guard output is informational, never a blocker. Not covered: hooks, lint, production-data rules, anything reaching the release branch.
+28. **Fixing failing e2e or UI specs in a test-only change: run just the failing specs against the deployed stage and offer a local run on a built app as the alternative**, overriding a repo line that forbids reproducing CI locally. The commands are in the repo's working skill. Not covered: product-code changes, which keep the normal consent question.
+29. **Where this skill and a repo or plugin rule disagree, this skill wins for the owner**, for a back-port method, a ready or merge gate and a deps-type naming rule alike.
+
 ## Adding a preference
 Append a numbered item above: one line of rule, one line saying what it does not cover. Keep each preference to its own item.
