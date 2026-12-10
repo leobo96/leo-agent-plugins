@@ -29,6 +29,19 @@ Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote,
 
 Depends on: `leo-registry`
 
+## `leo-comms`
+
+Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts.
+
+| Kind | Provides | Use when |
+|---|---|---|
+| skill | `leo-comms-create-slides-artifact` | when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle... |
+| skill | `leo-comms-dependencies` | when you meet "the `<alias>` dependency" in the leo-comms plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency to this plugin. |
+| skill | `leo-comms-handoff` | when writing a handoff note for a human teammate taking over this work - TL;DR, what is done,... |
+| skill | `leo-comms-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
+
+Depends on: `leo-registry`
+
 ## `leo-dev-ex`
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
@@ -212,21 +225,18 @@ Depends on: `leo-registry`
 
 ## `leo-shared`
 
-Soft skills that sit outside the role hierarchy and every agent can rely on: agent behavior rules, engineer roles, repo concepts, superpowers stand-ins, and manager onboarding/playbook.
+Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, superpowers stand-ins, impersonating a role, dev servers, feature map, what's next.
 
 | Kind | Provides | Use when |
 |---|---|---|
 | skill | `leo-shared-agent-behavior-rules` | when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents,... |
-| skill | `leo-shared-create-slides-artifact` | when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle... |
 | skill | `leo-shared-dependencies` | when you meet "the `<alias>` dependency" in the leo-shared plugin and need the module and... |
 | skill | `leo-shared-dev-servers` | when starting the dev servers or Storybook for the current worktree, after checking the gitignored... |
 | skill | `leo-shared-engineer-roles` | when the user asks about product engineer vs platform engineer roles, what each does, or how work... |
 | skill | `leo-shared-feature-map` | when starting work in a repo and a feature map exists or is missing, before planning or briefing a... |
-| skill | `leo-shared-handoff` | when writing a handoff note for a human teammate taking over this work - TL;DR, what is done,... |
 | skill | `leo-shared-impersonate-role` | when a lead agent must carry a role's work itself instead of spawning it, when a brief says to act... |
 | skill | `leo-shared-routing` | when a lead (the orchestrator or a team hub) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions. |
 | skill | `leo-shared-superpowers-stand-ins` | when planning, executing, reviewing or finishing a non-trivial change and the matching... |
 | skill | `leo-shared-whats-next` | when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs,... |
-| skill | `leo-shared-write-team-messages` | when drafting a team-channel message or transactional email copy that introduces a sequence with a... |
 
 Depends on: `leo-registry`

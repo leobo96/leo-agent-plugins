@@ -157,3 +157,6 @@ skill	leo-qa-pre-launch-sweep	leo-product-eng-pre-launch-sweep	word
 skill	leo-product-eng-pre-launch-sweep	leo-product-eng-web-pre-launch-sweep	word
 skill	leo-platform-satellite-app-handoff	leo-platform-satellite-app-linking	word
 skill	leo-prod-ops-hotfix	leo-platform-hotfix	word
+skill	leo-shared-handoff	leo-comms-handoff	word
+skill	leo-shared-write-team-messages	leo-comms-write-team-messages	word
+skill	leo-shared-create-slides-artifact	leo-comms-create-slides-artifact	word

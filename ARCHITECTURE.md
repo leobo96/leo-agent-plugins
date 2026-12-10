@@ -174,6 +174,7 @@ directs all Tier 3 pillars.
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
+| Tier 1 | `leo-comms` | Handoff notes, team messages and slide decks. Depends only on `leo-registry`; no role depends on it except through the optional `handoff` and `team-messaging` aliases. |
 | Tier 1 | `leo-librarian` | Docs governance and wiki curation. Depends only on `leo-registry`; no role depends on it. |
 | Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no registry entry, no dependencies skill, no other plugin named. |
 | Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonates each. Directs Tier 3 pillars. |

@@ -13,13 +13,19 @@
     {
       "name": "leo-shared",
       "source": "./plugins/leo-shared",
-      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, superpowers stand-ins, handoff and team messaging, impersonating a role, dev servers, feature map, slides artifacts.",
-      "version": "0.8.0"
+      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, superpowers stand-ins, impersonating a role, dev servers, feature map, what's next.",
+      "version": "0.9.0"
+    },
+    {
+      "name": "leo-comms",
+      "source": "./plugins/leo-comms",
+      "description": "Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts.",
+      "version": "0.1.0"
     },
     {
       "name": "leo-librarian",
       "source": "./plugins/leo-librarian",
-      "description": "Librarian skills: docs governance \u2014 every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "description": "Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
       "version": "0.4.3"
     },
     {
@@ -43,7 +49,7 @@
     {
       "name": "leo-prod-ops",
       "source": "./plugins/leo-prod-ops",
-      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
+      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
       "version": "0.3.6"
     },
     {
@@ -61,7 +67,7 @@
     {
       "name": "leo-platform",
       "source": "./plugins/leo-platform",
-      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration \u2014 platform/release manager for prod deployments.",
+      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
       "version": "0.4.5"
     },
     {

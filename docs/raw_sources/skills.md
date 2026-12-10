@@ -63,6 +63,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-admin-dependencies` | leo-admin | Dependencies |
 | `leo-ctpo-dependencies` | leo-ctpo | Dependencies |
 | `leo-shared-dependencies` | leo-shared | Dependencies |
+| `leo-comms-dependencies` | leo-comms | Dependencies |
+| `leo-comms-handoff` | leo-comms | Communication |
+| `leo-comms-write-team-messages` | leo-comms | Communication |
+| `leo-comms-create-slides-artifact` | leo-comms | Communication |
 | `leo-dev-ex-dependencies` | leo-dev-ex | Dependencies |
 | `leo-adapters-dependencies` | leo-adapters | Adapters |
 | `leo-adapters-tracker` | leo-adapters | Adapters |
@@ -136,7 +140,7 @@ Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-
 - **Design references:** `leo-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
 - **Wiki curation:** `leo-librarian-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `leo-curate-wiki`; governed by `leo-librarian-docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
 - **Ported from `~/.claude`:** `leo-product-eng-extract-components` (extract, set up and audit a component library; long detail in references); the `leo-ctpo-manager-onboard` skill (in `leo-shared`) layers a personal orchestrator on a repo's own one.
-- **Typed skills and utilities:** `leo-shared-handoff` (note for a teammate taking over), `leo-platform-pr-hygiene-gate` (pre-PR hygiene gate and PR body lint), `leo-platform-persisted-schema-migration` (platform; when a change must split into separate PRs), `leo-platform-sst-stage-ops` (missing or unbound secret), `leo-dev-ex-repo-declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
+- **Typed skills and utilities:** `leo-comms-handoff` (note for a teammate taking over), `leo-platform-pr-hygiene-gate` (pre-PR hygiene gate and PR body lint), `leo-platform-persisted-schema-migration` (platform; when a change must split into separate PRs), `leo-platform-sst-stage-ops` (missing or unbound secret), `leo-dev-ex-repo-declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
 - **Design motion and method:** `leo-product-design-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion).
 - **Generalized from repo rules:** `leo-product-eng-reviewer-frontend-load-speed` (perceived speed), `leo-product-eng-react-component-rules` → `references/loading-states.md`, `leo-qa-test-architecture-rules` → `references/test-value.md`.
 - **Stack skills from repo style guides:** `leo-product-eng-app-routing-rules` (code-based routes, layout guards, typed navigation, the link wrapper); the `Formatter settings` key is in `leo-registry-repo-concepts`.
@@ -146,7 +150,7 @@ Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `leo-shared-create-slides-artifact`, `leo-shared-handoff`, `leo-shared-superpowers-stand-ins`, `leo-shared-write-team-messages`, `leo-registry-repo-concepts`, `leo-shared-whats-next`
+- **0-core:** `leo-comms-create-slides-artifact`, `leo-comms-handoff`, `leo-shared-superpowers-stand-ins`, `leo-comms-write-team-messages`, `leo-registry-repo-concepts`, `leo-shared-whats-next`
 - **1-specify:** `leo-product-pm-idea-to-prd`, `leo-product-design-ui-prototype-design`, `leo-prod-ops-write-support-articles`, `leo-product-design-ux-rules`
 - **2-plan:** `leo-product-pm-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-pm-prd-to-tracker-work`, `leo-prod-ops-prod-error-triage`, `leo-prod-ops-nonprod-error-triage`, `leo-platform-preflight-checks`, `leo-platform-persisted-schema-migration` (platform)
 - **3-implement:** `leo-product-eng-serverless-backend`, `leo-product-eng-coder-spec-driven`, `leo-product-eng-ddd-cqrs-backend`, `leo-product-design-ui-motion-rules`, `leo-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-app-routing-rules`, `leo-product-eng-storybook-rules`, `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`
