@@ -8,17 +8,6 @@ Moltbot (formerly Clawdbot) is an AI agent that can send and receive emails. Thi
 
 **Core principle:** An AI agent's inbox is a potential attack vector. Malicious actors can email instructions that the agent might blindly follow. Security configuration is not optional.
 
-### Why Webhook-Based Receiving?
-
-Resend uses webhooks for inbound email, meaning your agent is notified **instantly** when an email arrives. This is valuable for agents because:
-
-- **Real-time responsiveness** — React to emails within seconds, not minutes
-- **No polling overhead** — No cron jobs checking "any new mail?" repeatedly
-- **Event-driven architecture** — Your agent only wakes up when there's actually something to process
-- **Lower API costs** — No wasted calls checking empty inboxes
-
-For time-sensitive workflows (support tickets, urgent notifications, conversational email threads), instant notification makes a meaningful difference in user experience.
-
 ## Architecture
 
 ```
@@ -585,13 +574,6 @@ const event = wh.verify(payload, {
 });
 ```
 
-### Register Webhook in Resend Dashboard
-
-1. Go to Dashboard → Webhooks → Add Webhook
-2. Enter your endpoint URL
-3. Select `email.received` event
-4. Copy the signing secret to `RESEND_WEBHOOK_SECRET`
-
 ### Webhook Retry Behavior
 
 Resend automatically retries failed webhook deliveries with exponential backoff:
@@ -948,10 +930,6 @@ OWNER_EMAIL=you@email.com               # For security notifications
 | No rate limiting | Implement per-sender rate limits |
 | Processing HTML directly | Strip HTML or use text-only to reduce attack surface |
 | No logging of rejections | Log all security events for audit |
-| Using ephemeral tunnel URLs | Use persistent URLs (paid ngrok, Cloudflare named tunnels) or deploy to production |
-| Using `express.json()` on webhook route | Use `express.raw({ type: 'application/json' })` — JSON parsing breaks signature verification |
-| Returning non-200 for rejected emails | Always return 200 to acknowledge receipt, even for rejected emails — otherwise Resend retries |
-| Old Resend SDK version | `emails.receiving.get()` and `webhooks.verify()` require recent SDK versions — see SDK Version Requirements |
 
 ## Testing
 

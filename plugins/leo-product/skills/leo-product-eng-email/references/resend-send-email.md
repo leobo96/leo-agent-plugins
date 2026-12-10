@@ -212,15 +212,6 @@ Tracking is configured at the **domain level** in the Resend dashboard, not per-
 | **Open tracking** | Inserts 1x1 transparent pixel | Disable for transactional emails - can hurt deliverability |
 | **Click tracking** | Rewrites links through redirect | Disable for sensitive emails (password resets, security alerts) |
 
-**When to enable tracking:**
-- Marketing emails where engagement metrics matter
-- Newsletters and announcements
-
-**When to disable tracking:**
-- Transactional emails (receipts, confirmations, password resets)
-- Security-sensitive emails
-- When maximizing deliverability is priority
-
 Configure via dashboard: Domain → Configuration → Click/Open Tracking
 
 ## Webhooks (Event Notifications)
@@ -314,8 +305,6 @@ Using addresses like `test@gmail.com`, `example@outlook.com`, or `fake@yahoo.com
 
 New domains must gradually increase sending volume to establish reputation.
 
-**Why it matters:** Sudden high volume from a new domain triggers spam filters. ISPs expect gradual growth.
-
 ### Recommended Schedule
 
 **Existing domain**
@@ -362,25 +351,8 @@ Resend automatically manages a suppression list of addresses that should not rec
 
 **What happens:** Resend won't attempt delivery to suppressed addresses. The `email.suppressed` webhook event fires instead.
 
-**Why this matters:** Continuing to send to bounced/complained addresses destroys your reputation. The suppression list protects you automatically.
-
 **Management:** View and manage suppressed addresses in the Resend dashboard under Suppressions.
 
-## Common Mistakes
-
-| Mistake | Fix |
-|---------|-----|
-| Retrying without idempotency key | Always include idempotency key - prevents duplicate sends on retry |
-| Using batch for emails with attachments | Batch doesn't support attachments - use single sends instead |
-| Not validating batch before send | Validate all emails first - one invalid email fails the entire batch |
-| Retrying 400/422 errors | These are validation errors - fix the request, don't retry |
-| Same idempotency key, different payload | Returns 409 error - use unique key per unique email content |
-| Tracking enabled for transactional emails | Disable open/click tracking for password resets, receipts - hurts deliverability |
-| Using "no-reply" sender address | Use real address like `support@` - improves trust signals with email providers |
-| Not verifying webhook signatures | Always verify - attackers can send fake events to your endpoint |
-| Testing with fake emails (test@gmail.com) | Use `delivered@resend.dev` - fake addresses bounce and hurt reputation |
-| Template variable name mismatch | Variable names are case-sensitive - `USER_NAME` ≠ `user_name` |
-| Sending high volume from new domain | Warm up gradually - sudden spikes trigger spam filters |
 
 ## Notes
 

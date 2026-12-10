@@ -12,13 +12,9 @@ Remember that you can find the source code for any dependency in the node_module
 
 Where possible, add calls for PostHog's identify() function on the client side upon events like logins and signups. Use the contents of login and signup forms to identify users on submit. If there is server-side code, pass the client-side session and distinct ID to the server-side code to identify the user. On the server side, make sure events have a matching distinct ID where relevant. 
 
-It's essential to do this in both client code and server code, so that user behavior from both domains is easy to correlate.
-
 You should also add PostHog exception capture error tracking to these files where relevant.
 
 Remember: Do not alter the fundamental architecture of existing files. Make your additions minimal and targeted.
-
-Remember the documentation and example project resources you were provided at the beginning. Read them now.
 
 ## Status
 

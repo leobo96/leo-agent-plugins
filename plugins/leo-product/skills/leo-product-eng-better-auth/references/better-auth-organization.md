@@ -539,45 +539,11 @@ organization({
 - Only the invited email address can accept an invitation
 - Pending invitations can be cancelled by organization admins
 
-## Complete Configuration Example
+## Additional Options
 
 ```ts
-import { betterAuth } from "better-auth";
-import { organization } from "better-auth/plugins";
-import { sendEmail } from "./email";
-
-export const auth = betterAuth({
-  plugins: [
-    organization({
-      // Organization limits
-      allowUserToCreateOrganization: true,
-      organizationLimit: 10,
-      membershipLimit: 100,
-      creatorRole: "owner",
-
-      // Slugs
-      defaultOrganizationIdField: "slug",
-
-      // Invitations
-      invitationExpiresIn: 60 * 60 * 24 * 7, // 7 days
-      invitationLimit: 50,
-      sendInvitationEmail: async (data) => {
-        await sendEmail({
-          to: data.email,
-          subject: `Join ${data.organization.name}`,
-          html: `<a href="https://app.com/invite/${data.invitation.id}">Accept</a>`,
-        });
-      },
-
-      // Hooks
-      hooks: {
-        organization: {
-          afterCreate: async ({ organization }) => {
-            console.log(`Organization ${organization.name} created`);
-          },
-        },
-      },
-    }),
-  ],
+organization({
+  creatorRole: "owner",
+  defaultOrganizationIdField: "slug",
 });
 ```

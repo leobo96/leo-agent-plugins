@@ -706,10 +706,3 @@ TeamInvitation.PreviewProps = {
 } as TeamInvitationProps;
 ```
 
-These patterns demonstrate:
-- Tailwind CSS utility classes for styling
-- Proper component usage with `pixelBasedPreset`
-- TypeScript typing
-- Preview props for testing
-- Responsive layouts
-- Common email scenarios

@@ -13,14 +13,6 @@ Path: basics/javascript-node
 
 A simple Express server demonstrating PostHog Node.js integration for server-side applications (APIs, backends, workers, etc.).
 
-## Purpose
-
-This example serves as:
-
-- **Verification** that the context-mill wizard works for plain Node.js projects
-- **Reference implementation** of PostHog best practices for server-side Node.js code
-- **Working example** you can run and modify
-
 ## Features
 
 - **Event capture** – tracks user actions with `posthog.capture()` on each route

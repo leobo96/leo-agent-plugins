@@ -2,7 +2,7 @@
 
 # Node.js - Docs
 
-If you're working with Node.js (versions 20+), the official `posthog-node` library is the simplest way to integrate your software with PostHog. This library uses an internal queue to make calls fast and non-blocking. It also batches requests and flushes asynchronously, making it perfect to use in any part of your web app or other server-side application that needs performance. And in addition to event capture, [feature flags](/docs/feature-flags.md) are supported as well.
+If you're working with Node.js (versions 20+), the official `posthog-node` library is the simplest way to integrate your software with PostHog. This library uses an internal queue to make calls fast and non-blocking. It also batches requests and flushes asynchronously. And in addition to event capture, [feature flags](/docs/feature-flags.md) are supported as well.
 
 ## Installation
 
@@ -67,7 +67,7 @@ You can find your project token and instance address in the [project settings](h
 | disableGeoip | When true, disables automatic GeoIP resolution for events and feature flags. | true |
 | evaluation_contexts | Evaluation context tags that constrain which feature flags are evaluated. When set, only flags with matching evaluation context tags (or no evaluation context tags) will be returned. This helps reduce unnecessary flag evaluations and improves performance. See evaluation contexts documentation for more details. Available in version 5.10.0+. The legacy parameter evaluation_environments (version 5.9.6+) is also supported for backward compatibility. | undefined |
 
-> **Note:** When using PostHog in an AWS Lambda function or a similar serverless function environment, make sure you set `flushAt` to `1` and `flushInterval` to `0`. Also, remember to always call `await posthog.shutdown()` at the end to flush and send all pending events.
+> **Note:** For AWS Lambda and similar serverless environments, see [Short-lived processes like serverless environments](#short-lived-processes-like-serverless-environments).
 
 ## Capturing events
 
@@ -875,11 +875,3 @@ With the release of V2, the API was kept mostly the same but with some small cha
 2.  The `callback` parameter passed as an optional last argument to most of the methods is no longer supported
 3.  The method signature for `isFeatureEnabled` and `getFeatureFlag` is slightly modified. See the above documentation for each method for more details.
 4.  For specific changes, [see the CHANGELOG](https://github.com/PostHog/posthog-js/blob/main/packages/node/CHANGELOG.md)
-
-### Community questions
-
-Ask a question
-
-### Was this page useful?
-
-HelpfulCould be better

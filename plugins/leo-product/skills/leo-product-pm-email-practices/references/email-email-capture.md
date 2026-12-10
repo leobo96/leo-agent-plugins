@@ -117,11 +117,6 @@ Confirms address belongs to user and is deliverable.
 - "I didn't request this" notice
 - Don't include OTP/2FA codes in subject line or preview text as it discourages opens
 
-**Design:**
-- Mobile-friendly
-- Large, tappable button
-- Clear call-to-action
-
 See [Transactional Emails](./transactional-emails.md) for detailed email design guidance.
 
 ## Related

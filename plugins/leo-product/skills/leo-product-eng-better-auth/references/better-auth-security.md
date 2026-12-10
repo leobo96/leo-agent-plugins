@@ -625,17 +625,4 @@ export const auth = betterAuth({
 });
 ```
 
-## Security Checklist
 
-Before deploying to production:
-
-- [ ] **Secret**: Use a strong, unique secret (32+ characters, high entropy)
-- [ ] **HTTPS**: Ensure `baseURL` uses HTTPS
-- [ ] **Trusted Origins**: Configure all valid origins (frontend, mobile apps)
-- [ ] **Rate Limiting**: Keep enabled with appropriate limits
-- [ ] **CSRF Protection**: Keep enabled (`disableCSRFCheck: false`)
-- [ ] **Secure Cookies**: Enabled automatically with HTTPS
-- [ ] **OAuth Tokens**: Consider `encryptOAuthTokens: true` if storing tokens
-- [ ] **Background Tasks**: Configure for serverless platforms
-- [ ] **Audit Logging**: Implement via `databaseHooks` or `hooks`
-- [ ] **IP Tracking**: Configure headers if behind a proxy

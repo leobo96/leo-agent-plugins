@@ -2,13 +2,6 @@
 
 # Best Practices for Sending Emails with Resend
 
-## Table of Contents
-
-- [Idempotency Keys](#idempotency-keys)
-- [Error Handling](#error-handling)
-- [Retry Logic](#retry-logic)
-- [Batch-Specific Practices](#batch-specific-practices)
-
 ## Idempotency Keys
 
 Use idempotency keys to prevent duplicate emails when retrying failed requests.
@@ -136,19 +129,6 @@ curl -X POST 'https://api.resend.com/emails' \
 | 422 | `unprocessable_entity` | Invalid email format/content | Fix content, don't retry |
 | 429 | `rate_limit_exceeded` | Too many requests | Retry with exponential backoff |
 | 500 | `api_error` | Server error | Retry with exponential backoff |
-
-### Retryable vs Non-Retryable
-
-**Don't retry (fix the request):**
-- 400 - Bad request / validation errors
-- 401 - Invalid API key
-- 403 - Domain not verified
-- 409 - Idempotency conflict (different payload)
-- 422 - Unprocessable entity
-
-**Safe to retry with backoff:**
-- 429 - Rate limited
-- 500 - Server error
 
 ### Node.js
 
@@ -422,30 +402,7 @@ See [batch-email-examples.md](batch-email-examples.md) for complete validation i
 
 For sends larger than 100 emails, chunk into multiple batch requests with unique idempotency keys per chunk.
 
-```typescript
-// Node.js example pattern
-const BATCH_SIZE = 100;
-
-async function sendLargeBatch(emails: Email[], batchPrefix: string) {
-  const chunks: Email[][] = [];
-
-  for (let i = 0; i < emails.length; i += BATCH_SIZE) {
-    chunks.push(emails.slice(i, i + BATCH_SIZE));
-  }
-
-  const results = await Promise.all(
-    chunks.map(async (chunk, index) => {
-      // Each chunk gets its own idempotency key
-      const idempotencyKey = `${batchPrefix}/chunk-${index}`;
-      return resend.batch.send(chunk, { idempotencyKey });
-    })
-  );
-
-  return results;
-}
-```
-
-See [batch-email-examples.md](batch-email-examples.md) for complete chunking implementations in all SDKs.
+See [batch-email-examples.md](batch-email-examples.md) for complete chunking implementations in all SDKs (slice into batches of 100, one idempotency key `<batch-prefix>/chunk-<index>` per chunk).
 
 ### Batch Limitations
 

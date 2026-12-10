@@ -4,14 +4,6 @@
 
 Receive real-time notifications when email events occur (delivered, bounced, opened, etc.).
 
-## When to Use Webhooks
-
-- Track delivery status in your database
-- Remove bounced addresses from mailing lists
-- Trigger follow-up actions when emails are opened/clicked
-- Create alerts for failures or complaints
-- Build custom analytics dashboards
-
 ## Event Types
 
 ### Email Events
@@ -71,13 +63,6 @@ Receive real-time notifications when email events occur (delivered, bounced, ope
 ## Signature Verification
 
 **You MUST verify webhook signatures.** Without verification, attackers can send fake webhooks to your endpoint.
-
-### Why Verification Matters
-
-- Webhooks are unauthenticated HTTP POST requests
-- Anyone who knows your endpoint URL can send fake events
-- Verification ensures the webhook genuinely came from Resend
-- Unique signatures prevent replay attacks
 
 ### Required Headers
 

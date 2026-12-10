@@ -51,8 +51,6 @@ If you already have MX records (e.g., Google Workspace, Microsoft 365):
 support.acme.com.  MX  10  <resend-mx-value>
 ```
 
-If you set up Resend to receive email on a root domain, *all* traffic will be routed to Resend, not to any other mailbox. It's crucial, then, to use a subdomain with inbound emails.
-
 ## Webhook Setup
 
 ### Subscribe to `email.received`
@@ -137,7 +135,6 @@ if (event.type === 'email.received') {
 }
 ```
 
-**Why this design?** Serverless environments have request body size limits. Separating content retrieval supports large emails and attachments.
 
 ## Handling Attachments
 

@@ -94,25 +94,6 @@ Think of transactional emails for everything that would leave you with a paper r
 - Must include unsubscribe mechanism
 - Must identify sender clearly
 
-## When to Use Each Type
-
-### Use Transactional When:
-
-- User needs the email to complete an action
-- Email confirms a transaction or account change
-- Email provides security-related information
-- Email is expected based on user action
-- Content is time-sensitive and actionable
-- You're required to serve a notification for compliance
-
-### Use Marketing When:
-
-- Promoting products or services
-- Sending newsletters or updates
-- Sharing educational content
-- Announcing features or company news
-- Content is not required for a transaction
-
 ## Hybrid Emails: The Gray Area
 
 Some emails mix transactional and marketing content. This isn't best practice and should be avoided.
@@ -165,7 +146,6 @@ Choose an email service that:
 - Provides webhooks for delivery events
 - Supports authentication setup (SPF, DKIM, DMARC)
 
-Services like Resend are designed for transactional emails and provide the infrastructure and tools needed for reliable delivery. They also offer powerful marketing features.
 
 ## Related Topics
 

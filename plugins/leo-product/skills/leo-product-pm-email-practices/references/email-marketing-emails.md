@@ -4,12 +4,6 @@
 
 Promotional emails that require explicit consent and provide value to recipients.
 
-## Core Principles
-
-1. **Consent first** - Explicit opt-in required (especially GDPR/CASL)
-2. **Value-driven** - Provide useful content, not just promotions
-3. **Respect preferences** - Let users control frequency and content types
-
 ## Opt-In Requirements
 
 ### Explicit Opt-In

@@ -2,13 +2,6 @@
 
 # Resend Examples
 
-## Table of Contents
-
-- [Idempotency Keys](#idempotency-keys)
-- [Error Handling](#error-handling)
-- [Retry Logic](#retry-logic)
-- [Complete Examples](#complete-examples)
-
 ## Idempotency Keys
 
 Identical text and code in [resend-send-email-best-practices.md](resend-send-email-best-practices.md#idempotency-keys).
