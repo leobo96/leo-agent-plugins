@@ -5,18 +5,7 @@ branch/worktree name to check just that one.
 **This command fully replaces `/commit-commands:clean_gone`** — it covers both the gone
 class and the outdated class. Don't run the two together.
 
-`clean_gone` is unsound twice over:
-
-1. It greps `git branch -vv` for `[gone]`, which flags only branches whose **tracked
-   upstream ref disappeared** — GitHub's merge-and-delete leaves no local tracking ref
-   on branches pushed without `-u`, so the entire merged-and-deleted class is invisible
-   to it. A real sweep found `[gone]` matched 0 of 56 landed branches.
-2. `[gone]` is a statement about a *remote ref*, never about whether the work landed. A
-   branch whose remote was deleted **before** merging is `[gone]` and unmerged — and
-   `clean_gone` force-deletes it. Deleting on that marker alone is a coin flip.
-
-(Its published step 3 also greps `git branch -v`, which never prints `[gone]` at all —
-only `-vv` does — so run verbatim it silently deletes nothing and reports success.)
+`clean_gone` is unsound: `[gone]` flags only branches whose tracked upstream ref disappeared, so it misses landed branches pushed without `-u` (0 of 56 in a real sweep), and a branch whose remote was deleted **before** merging is `[gone]` and unmerged, yet `clean_gone` force-deletes it.
 
 Invoking this command is the consent to delete branches and worktrees the audit proves
 are landed. It is NOT consent to delete anything unproven — every unlanded, closed-

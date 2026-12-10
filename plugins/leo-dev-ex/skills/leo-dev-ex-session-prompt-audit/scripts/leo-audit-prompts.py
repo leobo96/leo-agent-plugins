@@ -82,7 +82,7 @@ def main():
                     continue
                 for q in result["questions"]:
                     answer = result["answers"].get(q["question"])
-                    key = (sid, q["question"], answer)
+                    key = (sid, q["question"], json.dumps(answer, sort_keys=True))
                     if key in seen_answers:
                         continue
                     seen_answers.add(key)

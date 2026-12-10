@@ -5,7 +5,7 @@ Distilled from gstack (MIT) `plan-eng-review`, itself derived from pstack's arch
 Run only when a plan introduces a new module, service, package or public surface other code calls; otherwise say so in one line.
 
 ## Second shape
-A plan with one design took the first shape that compiled in the author's head. Require a structurally different second shape (another owner for the state, another split of responsibilities, another place for the boundary); a point fix inside the first shape is not one. If none exists, sketch one in five lines (types and signatures, bodies unimplemented) and record it. Compare on interface depth: prefer the shape that hides more behavior behind a smaller public surface. A deep module is not a deep call chain: a chain scatters understanding across layers.
+Require a structurally different second shape (another owner for the state, another split of responsibilities, another place for the boundary); a point fix inside the first shape is not one. If none exists, sketch one in five lines (types and signatures, bodies unimplemented) and record it. Compare on interface depth: prefer the shape that hides more behavior behind a smaller public surface. A deep module is not a deep call chain: a chain scatters understanding across layers.
 
 ## Eight red flags
 Assume the next contributor is an agent that sees only the files it opened, copies the nearest example and takes the shortest path that compiles. Prefer the design where a change that looks right from one file is right for the whole repo. A flag is a finding with a symbol and a reason to revise.

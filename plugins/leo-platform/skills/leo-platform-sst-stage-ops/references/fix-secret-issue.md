@@ -28,4 +28,4 @@ Grep the accessor form of the secret, not only its constant name (nested secrets
 Run `Secret set command` and verify the value landed. Edit the binding through the normal PR flow (the user-invoked `leo-platform-ship`, which cannot be loaded as a skill) and deploy. Never imply the issue is resolved before the deploy.
 
 ## 5. Report
-State both halves separately: bug A (value set on which stage, which run), bug B (bound to which function, which PR), and that the issue keeps firing until the deploy reaches that environment. If only one half shipped, say which, and that the error persists unchanged until the other lands.
+State both halves separately: bug A (value set on which stage, which run), bug B (bound to which function, which PR), and that the issue keeps firing until the deploy reaches that environment. If only one half shipped, say which.

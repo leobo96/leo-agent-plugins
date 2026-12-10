@@ -1,6 +1,6 @@
 # Stored-shape migration execution
 
-Command mechanics behind the `leo-platform-persisted-schema-migration` policy. `SKILL.md` carries the guard rails and workflow; this file carries the exact shell invocations.
+Command mechanics behind the `leo-platform-persisted-schema-migration` policy.
 
 ## "Live in prod" check
 

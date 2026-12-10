@@ -1,7 +1,5 @@
 # Marketing Pages
 
-Guidelines specific to marketing sites, landing pages, blogs, docs, and changelogs.
-
 ## Animations on Marketing Pages
 
 Marketing pages can use more elaborate animations than product UI, but still with restraint.

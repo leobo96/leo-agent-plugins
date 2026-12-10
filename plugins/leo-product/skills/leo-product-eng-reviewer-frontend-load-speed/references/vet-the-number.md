@@ -1,6 +1,6 @@
 # Vet a performance number
 
-Distilled from gstack (MIT) `benchmark` (its seven questions derive from pstack's benchmark checklist, Lauren Tan, MIT); a rewrite, not a copy. A performance number is a claim; test it before anyone acts on it. Answer each question from a run, never from reading code. A one-run ballpark the user asked for is allowed: say it is one run and still answer 4 and 7.
+Distilled from gstack (MIT) `benchmark` (its seven questions derive from pstack's benchmark checklist, Lauren Tan, MIT); a rewrite, not a copy. Answer each question from a run, never from reading code. A one-run ballpark the user asked for is allowed: say it is one run and still answer 4 and 7.
 
 Before running, write the sentence you expect to ship ("LCP 1.6 s to 1.1 s at the median on the dashboard") and read what the script times, counts and ignores. On a busy machine, interleave the two sides and say so.
 

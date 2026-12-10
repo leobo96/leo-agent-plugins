@@ -22,8 +22,3 @@ Adapted from addyosmani/agent-skills `observability-and-instrumentation` (MIT); 
 ## Verify the telemetry before calling it done
 On a personal stage: force the failure, find it in the error tool by the correlation id, and check the fields are structured and the PII rule holds. Fire each new alert once and confirm it reaches the channel and the runbook link works. A feature whose induced failure cannot be located without reading the source is not done.
 
-## Red flags
-- A feature with retries, queues or vendor calls and no new telemetry and no stated on-call question.
-- A log sink fed by several entry points with nothing naming which one wrote a line.
-- An alert on CPU or memory with no alert on the user-facing error rate.
-- A DLQ nobody is alerted on.

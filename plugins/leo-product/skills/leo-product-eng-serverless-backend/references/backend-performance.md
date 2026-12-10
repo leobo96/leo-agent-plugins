@@ -27,8 +27,3 @@ Measure, find the bottleneck, fix one thing, re-measure the same way, guard. A g
 ## Guard
 Guard the number the user feels or the bill moves on, not every number: a latency percentile on the endpoint, the DLQ age, a duration or cost line per function. Where the repo has no such check, say so in the PR; do not add a new script for it (`leo-product-eng-coding-principles`).
 
-## Red flags
-- An optimisation PR with no baseline number.
-- A "fix" that raises concurrency, capacity or a limit without naming what is slow.
-- A cache with no staleness window.
-- A read added inside a loop.

@@ -1,7 +1,5 @@
 # How to author support / Fin content
 
-Follow this approach when producing support / Fin Help Center content.
-
 ## Rule: ground every article in real evidence
 
 Mine actual agent replies/resolutions from conversations; do NOT invent troubleshooting steps.

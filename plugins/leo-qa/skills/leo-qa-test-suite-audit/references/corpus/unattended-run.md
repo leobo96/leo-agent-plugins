@@ -1,6 +1,6 @@
 # Running a score-to-max goal unattended
 
-Read this before starting a corpus goal that must run with nobody answering. It fixes what the run may do alone, what "done" means, and the cycle to follow. Process steps stay in `optimal-process.md`; decisions stay in `decision-rules.md`.
+Read this before starting a corpus goal that must run with nobody answering. Process steps stay in `optimal-process.md`; decisions stay in `decision-rules.md`.
 
 ## Write the goal as a condition a hook can check
 A goal like "complete the wave" cannot be proven, so a Stop hook keeps reading the same verdict ("not complete") and the run stalls. State it as a measurable condition:
@@ -36,7 +36,7 @@ It may not: change product behavior, weaken a claim nothing else asserts, ask th
 - Time and token limits: state them in the goal. At the limit, publish, report the blocked and the untouched rows separately, and say it was a limit.
 
 ## Pitfalls seen in practice
-- A heavy task in another checkout (`turbo run check`) slows the machine: on the dev server the first compile times out ("Timed out waiting 120000ms from config.webServer") and specs fail only under 8 workers. This is the main reason to use the build; on the build, a red that passes alone is load noise, and one that fails alone is real.
+- A heavy task in another checkout (`turbo run check`) slows the machine: on the dev server the first compile times out ("Timed out waiting 120000ms from config.webServer") and specs fail only under 8 workers.
 - macOS `sed -i` needs an empty suffix argument; use a script or the editor instead.
 - A held page clock (`page.clock.install` or `setFixedTime`) must be set before the first `goto`. An offer or date built from the real clock in a mock must take the same fixed `now`.
 - A retry that gives the same two numbers as the first run is a stable result, not a race. Print what produced the number (node, class) in the assertion message before deciding.

@@ -10,7 +10,7 @@ Find checks that sit in a higher layer than they need, and move each to the lowe
 5. **Mocked e2e:** a user flow against faked network.
 6. **Skills, rules, hooks, memory:** read by an LLM or grepped; weakest, advisory, only for what nothing below can see.
 
-A check belongs in the lowest layer that can express it. Higher layers keep only what lower ones cannot see (layout in a real browser, behavior across modules, judgment).
+Higher layers keep only what lower ones cannot see (layout in a real browser, behavior across modules, judgment).
 
 ## Inventory, one query per layer
 - **Lint plugins:** list the plugin files, then count references to each in the lint config; zero is an orphan that never runs. For each, read the override `includes`: a rule scoped to one package does not cover the others.

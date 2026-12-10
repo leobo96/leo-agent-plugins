@@ -7,7 +7,6 @@ Distilled from gstack (MIT) `office-hours`; a rewrite, not a copy. Use when pres
 - Interest is not demand. Evidence ranks: prepaid > signed contract > paid pilot > priced letter of intent > unpriced letter of intent > praise. Waitlists and "interesting" count for nothing.
 - The user's words beat the pitch: if users describe the value differently than the copy does, rewrite the copy.
 - The status quo is the real competitor: the spreadsheet-and-chat workaround. "Nothing exists" usually means the pain is small.
-- Narrow beats wide: the smallest version someone pays for this week.
 - Take a position on every answer and name the evidence that would change it. Avoid "that's interesting" and "you might consider"; say "this is wrong because" or "this works because".
 - Push once, then again: the first answer is the polished one. End with one concrete assignment, not a strategy.
 

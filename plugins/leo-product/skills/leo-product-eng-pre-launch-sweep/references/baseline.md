@@ -1,6 +1,6 @@
 # The Global Baseline
 
-When a project has none of this, ship it first (Phase 4, step 2). It resolves a dozen findings across lanes A, B, C, E, G, and H at once, and it's the floor for any app a phone will open.
+When a project has none of this, ship it first (Phase 4, step 2); it resolves findings across lanes A, B, C, E, G and H at once.
 
 Read before pasting:
 
@@ -157,4 +157,4 @@ Every inspector, control panel, and devtools drawer found in recon sits behind t
 
 ## What the baseline doesn't cover
 
-It sets the floor; it doesn't sweep the app. After it's in, the per-component findings remain: the icon buttons still need names, the `100vh` shells still need `dvh`, the fixed bars still need `env()` padding, the empty states still need to exist. And with the tap highlight gone, any control without an `:active` state now gives no touch feedback at all, so C5 becomes more urgent, not less.
+After it's in, the per-component findings remain: the icon buttons still need names, the `100vh` shells still need `dvh`, the fixed bars still need `env()` padding, the empty states still need to exist. And with the tap highlight gone, any control without an `:active` state now gives no touch feedback at all, so C5 becomes more urgent, not less.

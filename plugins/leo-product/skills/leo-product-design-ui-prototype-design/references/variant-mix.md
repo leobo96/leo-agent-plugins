@@ -1,6 +1,6 @@
 # The Mix Matrix
 
-The picker answers "which direction"; the panel answers "which value"; the matrix answers "which parts". Run it when the user's reaction spans variants — "Scene, but with the trim handles from Trim" — and never make them describe that in prose. A cross-variant merge described in a sentence loses exactly the details that mattered, and the rebuild drifts from what they meant. The matrix makes every part a checkbox with its trade-off next to it.
+The picker answers "which direction"; the panel answers "which value"; the matrix answers "which parts". Run it when the user's reaction spans variants — "Scene, but with the trim handles from Trim" — and never make them describe that in prose. The matrix makes every part a checkbox with its trade-off next to it.
 
 ## When it runs
 

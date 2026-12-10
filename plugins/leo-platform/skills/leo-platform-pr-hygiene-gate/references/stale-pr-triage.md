@@ -2,8 +2,6 @@
 
 Distilled from gstack (MIT) `modernize`; a rewrite, not a copy. Use for a stale branch, often someone else's. Merging the base into your own live branch is `leo-platform-ship`.
 
-An old PR is a claim about a codebase that has since moved. Test the claim against today's base before anything is pushed.
-
 ## Hard rules
 - The verdict comes first. No rebase is pushed and no PR closed until it is written and shown.
 - Never close a PR yourself: CLOSE is a recommendation with reasons; the owner or the asker closes it.

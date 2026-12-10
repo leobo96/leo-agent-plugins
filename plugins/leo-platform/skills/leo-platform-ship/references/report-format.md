@@ -42,16 +42,6 @@ Umbrella sub-PR (squashed into the umbrella, stacked siblings rebased):
 ✅ tracker ABC-3020 (umbrella #4550's issue) ← #4551 linked
 ```
 
-Step 2 ran (no PR existed):
-
-```
-✅ opened #3226 "fix(cash): time out provider requests" → <integ> (draft)
-✅ checks 12/12
-✅ merged #3226 → <integ> (abc1234)
-✅ branch deleted work/provider-timeout (local + remote)
-✅ no back-port owed
-```
-
 Checks failed, merge withheld (step 5 stop — no further steps run):
 
 ```

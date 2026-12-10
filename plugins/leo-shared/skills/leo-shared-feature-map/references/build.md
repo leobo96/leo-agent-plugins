@@ -4,7 +4,7 @@ Read-only except for the map file. Runs once per repo, then the map is kept curr
 
 ## 1. Prepare
 - Work from the repo root. Record `git rev-parse --short HEAD`: every entry is verified at this commit.
-- Tell the developer the scope (whole repo by default) and that the build reads code but changes nothing else.
+- Tell the developer the scope (whole repo by default).
 - Collect the product vocabulary first, so features get product names instead of folder names: the product docs or wiki, the domain map (`Domains`), the e2e journey folders, the tracker's project names.
 
 ## 2. Inventory

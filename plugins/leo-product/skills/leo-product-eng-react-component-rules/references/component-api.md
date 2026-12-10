@@ -216,12 +216,4 @@ For optional sections that take arbitrary JSX, use slot props (`header={<h2>Titl
 - **Swallowing props.** Destructuring everything and forgetting `{...props}` breaks `aria-*`, `data-*`, and testing attributes.
 - **Missing ref forwarding.** Breaks focus management, tooltips, and popover positioning for anyone composing your component.
 
-## Checklist
 
-- [ ] Structure expressed as JSX children, not config objects
-- [ ] Multi-part components use compound parts with context, not prop drilling
-- [ ] Variants + size + `className` escape hatch; no style-prop explosion
-- [ ] Prop names match HTML conventions and are consistent across components
-- [ ] Stateful components support both `value`/`onChange` and `defaultValue`
-- [ ] Refs forwarded, remaining props spread, `type="button"` default
-- [ ] Styling implemented in the project's existing styling system

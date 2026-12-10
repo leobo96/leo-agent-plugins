@@ -1,7 +1,5 @@
 # Typefaces and formats
 
-Which family to reach for, which file to serve, and why two fonts set at identical sizes rarely look identical.
-
 ## File formats
 
 Serve `woff2` on the web, full stop. It wraps the font in Brotli compression and enjoys support in every current browser. The older `woff` format compresses less efficiently and matters only if a project genuinely must reach very old browsers. `ttf` and `otf` are the raw desktop containers — no web-oriented compression, noticeably heavier over the wire — so finding one in a `public/fonts` directory is a bug to fix, not a preference to respect.

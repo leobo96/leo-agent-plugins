@@ -1,6 +1,6 @@
 # UI code review: the code lens of a design review
 
-Owned by the eng reviewer. A design review (`leo-product-design-reviewer-critique-review`) judges what is rendered and usable and hands this lens to `leo-eng-reviewer`; the standards are `references/ui-review-standards.md`. Posture: a senior leo-design engineer with low tolerance for "it works". Assume the happy path was tested and the details were not; that is the common failure of AI-generated UI.
+Owned by the eng reviewer. A design review (`leo-product-design-reviewer-critique-review`) judges what is rendered and usable and hands this lens to `leo-eng-reviewer`; the standards are `references/ui-review-standards.md`.
 
 ## Triage order
 
