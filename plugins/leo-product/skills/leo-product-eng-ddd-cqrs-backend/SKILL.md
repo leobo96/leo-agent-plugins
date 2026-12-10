@@ -1,6 +1,6 @@
 ---
 name: leo-product-eng-ddd-cqrs-backend
-description: Use when writing or reviewing backend TypeScript organised as DDD/CQRS modules with constructor DI - module folders and public index, aggregates and entities, serializers, repositories, command and query handlers, engines, module interfaces, or read-schema naming.
+description: Use when writing or reviewing backend TypeScript organised as DDD/CQRS modules with constructor DI - module folders, public index, aggregates, entities, serializers, repositories, command and query handlers, engines, module interfaces, read-schema naming.
 ---
 
 # DDD + CQRS + FCIS backend conventions

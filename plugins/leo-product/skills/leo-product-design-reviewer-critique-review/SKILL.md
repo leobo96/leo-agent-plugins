@@ -1,6 +1,6 @@
 ---
 name: leo-product-design-reviewer-critique-review
-description: Use when asked for a leo-design review, critique, UI review, leo-design QA, a score or "is this ready" for a screen, flow or prototype, or when checking a leo-design is complete before handoff (designing on a canvas starts in `leo-product-design-ui-prototype-design`).
+description: Use when asked for a leo-design review, critique, UI review, QA, a score or "is this ready" for a screen, flow or prototype, or to check a leo-design is complete before handoff (designing starts in `leo-product-design-ui-prototype-design`).
 ---
 
 # Design review

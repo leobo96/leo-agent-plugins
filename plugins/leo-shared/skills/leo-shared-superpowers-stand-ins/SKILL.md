@@ -1,6 +1,6 @@
 ---
 name: leo-shared-superpowers-stand-ins
-description: Use when planning, executing, reviewing or finishing a non-trivial change and the matching `superpowers:*` skill is NOT in the skill list. Maps every superpowers skill to its stand-in in this plugin, with compact stand-ins for the ones leo has no other skill for.
+description: Use when planning, executing, reviewing or finishing a non-trivial change and the matching `superpowers:*` skill is NOT in the skill list. Maps each superpowers skill to its stand-in, with compact ones where leo has no other skill.
 ---
 
 # Superpowers fallback
