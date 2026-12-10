@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: corpus audit cleanup
+Dropped the leftover `leo-soft-skills` folder (fixed 4 red tests), synced 4 marketplace versions and added a per-plugin version test (07), renamed 3 eval folders to their skill names, refreshed ARCHITECTURE tiers and the wiki plugin count, marked old plans superseded, filled `AGENTS.md` repo keys (Base branch `main` now replaces the default protected set; 3 force-push guard tests run in a repo with no values), trimmed one duplicated sentence from `leo-ctpo` (0.9.1). Audit and outcome: `docs/raw_sources/audit-2026-12-10-corpus-audit-and-plan.md`.
+
 ## Unreleased: ctpo outbox (one place calls the adapters)
 New `references/outside-requests.md` in `leo-shared-routing`: when dispatching roles, `leo-ctpo` puts outside data in the brief (`Outside data`), roles return wanted outside changes as `Outside requests`, `leo-ctpo` applies them and logs `Outside writes`; the person is asked for deletes, bulk (more than 5), unnamed targets and ports without an adapter. The three port-using skills get an `Outside step` (dispatched or direct), `leo-pm` and `leo-product-maintain` mention it in `Reports to`, new test case 36. Agent permissions: every role agent gets `disallowedTools: mcp__*`; the `leo-ctpo` tools line allows each adapter server (`mcp__linear__*`, `mcp__intercom__*`, `mcp__claude_ai_Sentry__*`) and test 36 keeps them in step. Design: `docs/raw_sources/superpowers/specs/2026-12-10-ctpo-outbox-design.md`.
 
