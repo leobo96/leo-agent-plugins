@@ -143,10 +143,6 @@ Regular weight, smaller font, smaller margins:
 <Text className="text-base text-gray-700 mb-3">
 ```
 
-### Hierarchy
-
-Use consistent spacing that respects content hierarchy. Larger margins for headings, smaller for body text.
-
 ## Images
 
 - Only include if user requests

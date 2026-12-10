@@ -19,4 +19,3 @@ Start with the integrity verdict, then the score table, a summary, findings by s
 - Each finding: severity, location (file and line), category, user impact, standard violated, concrete fix.
 - Group repeats into patterns ("hard-coded colors in 15+ components") instead of 15 findings; keep P3 noise low.
 
-Never report an issue without its impact, never give a generic fix, never skip positives, never mark everything P0.

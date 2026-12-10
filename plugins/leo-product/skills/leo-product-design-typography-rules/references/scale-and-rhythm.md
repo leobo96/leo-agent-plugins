@@ -1,7 +1,5 @@
 # Scale and rhythm
 
-Size, leading and tracking carry more of typography's quality than any decorative flourish. Get these three right and most text problems never appear.
-
 ## Units for text
 
 - `rem` — relative to the root font size; the default choice for font sizes because it honors the reader's browser settings.

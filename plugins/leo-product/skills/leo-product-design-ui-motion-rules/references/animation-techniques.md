@@ -24,8 +24,6 @@ Built-in CSS keywords (`ease-out`, `ease-in-out`) are usually too weak to feel i
 --ease-in-out-circ:  cubic-bezier(0.785, 0.135, 0.15, 0.86);
 ```
 
-Why ease-out works for enters: the fast start delivers immediate visual feedback — the element "jumps" toward its destination, then settles. Ease-in inverts that and back-loads the movement, which is why the same duration feels slower and sluggish.
-
 `linear` is only for constant-rate motion: marquees, tickers, and time visualization (a hold-to-delete progress ring should be linear because it *is* time).
 
 ## Springs
@@ -152,6 +150,6 @@ const reduce = useReducedMotion();
 
 ## Final Calibration
 
-Don't ship an animation in the same sitting you wrote it. Come back with fresh eyes — the best motion is refined over days, not hours. And use your own product daily: the animations that become annoying through repetition are the ones to remove. Details that go unnoticed are the goal; users should finish their task, not admire the transition.
+Review an animation in a later sitting, and remove those that annoy through daily use.
 
 Runtime and effects toolkit (View Transitions, scroll-driven, WebGL, workers, fallbacks): `leo-product-eng-frontend-craft-rules`. This file keeps the curves, springs and debugging.

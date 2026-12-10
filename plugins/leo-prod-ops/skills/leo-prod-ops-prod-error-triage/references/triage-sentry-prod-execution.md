@@ -10,10 +10,6 @@ git merge-base --is-ancestor <sha> origin/<release>
 
 and a green production deploy run for that SHA (`Release deploy checks`). A merge to `<base>` alone is not enough.
 
-## Steps
-
-see `references/triage-sentry-prod-execution.md`.
-
 ## Output
 
 Findings per cluster (one line each, from the investigation), the TL;DR table, the plan path, then the ask-user. No per-issue essays in chat — the plan file holds the detail.

@@ -1,7 +1,5 @@
 # Font capabilities: variable axes and OpenType
 
-Modern font files do far more than draw one set of letters. This file covers what's inside them and the CSS that unlocks it.
-
 ## One file, many styles
 
 A **static** font binds a single weight and style to a single file — a family sold as Light, Regular, Semibold and Bold means four separate binaries. A **variable** font packs a continuous design space into one file, so any intermediate value is real: `font-weight: 473` renders an actual 473, not a rounding to the nearest file.

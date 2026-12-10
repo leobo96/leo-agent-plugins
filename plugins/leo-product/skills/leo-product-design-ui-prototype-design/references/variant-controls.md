@@ -1,6 +1,6 @@
 # The Control Panel
 
-The picker answers "which direction"; the panel answers "which value". Add it whenever the brief contains a number you'd otherwise pick for the user — duration, easing, spring bounce, stagger, blur, radius, spacing, opacity, scale, offset. Every one of those is a decision that hasn't been made yet. Hardcode it and the user gets one guess and has to prompt you again to see the next; put it on a slider and they settle it in ten seconds with their eyes.
+The picker answers "which direction"; the panel answers "which value". Add it whenever the brief contains a number you'd otherwise pick for the user — duration, easing, spring bounce, stagger, blur, radius, spacing, opacity, scale, offset.
 
 ## What goes on the panel
 
@@ -23,7 +23,7 @@ The picker answers "which direction"; the panel answers "which value". Add it wh
 >
 ```
 
-A slider that re-renders the whole tree on every input stutters, and the user reads that stutter as the animation feeling bad — then spends ten minutes fixing an animation that was fine all along. Outside React, set them imperatively on the prototype root:
+A slider that re-renders the whole tree on every input stutters, and the user reads that as the animation feeling bad. Outside React, set them imperatively on the prototype root:
 
 ```js
 root.style.setProperty('--duration', `${value}ms`);

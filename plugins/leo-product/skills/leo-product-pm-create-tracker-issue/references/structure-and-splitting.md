@@ -39,8 +39,6 @@ Readable standalone in under a minute.
 constraints, prod evidence, rejected alternatives, verified API shapes, reasoning behind the
 task split. Length is fine here.
 
-Same split for comments: engineer-facing body, `---`, then the `+++ ⚙️ FOR AGENTS` block.
-
 ### Within the visible body
 
 - **TL;DR first.** Lead with a plain-language `## TL;DR` (what's wrong, what this fixes, scope boundary), then a `---`, then the detailed body. A non-author should grasp the issue from the TL;DR alone.

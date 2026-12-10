@@ -1,6 +1,6 @@
 # Lane G — Theming
 
-The lane for the theme nobody opened. Most apps are built in one color scheme and *have* a second one. The second gets a token flip, a glance at the homepage, and ships with invisible cards, unreadable badges, and a logo that disappears. This lane is a defect sweep of the other theme, not a redesign of it. Owning skills: `leo-product-design-visual-foundations-rules` (shadows, borders, dark surfaces) and `leo-product-design-color-rules` (values, contrast).
+This lane is a defect sweep of the other theme, not a redesign of it. Owning skills: `leo-product-design-visual-foundations-rules` (shadows, borders, dark surfaces) and `leo-product-design-color-rules` (values, contrast).
 
 First, from recon, establish which case you're in:
 

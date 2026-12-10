@@ -19,10 +19,6 @@ Follow these steps in order to complete the integration:
 - `node.md` - Node.js - docs
 - `posthog-node.md` - PostHog Node.js SDK
 - `identify-users.md` - Identify users - docs
-- `basic-integration-1.0-begin.md` - PostHog setup - begin
-- `basic-integration-1.1-edit.md` - PostHog setup - edit
-- `basic-integration-1.2-revise.md` - PostHog setup - revise
-- `basic-integration-1.3-conclude.md` - PostHog setup - conclusion
 
 The example project shows the target implementation pattern. Consult the documentation for API details.
 

@@ -7,13 +7,10 @@ disable-model-invocation: true
 
 # Security sign-off gate
 
-Independent security verification that runs before the merge step merges a security-relevant PR to prod. Security does not write code: it verifies that the author's change was checked against the secure coding and that nothing in it is unsafe to release. It checks what QA sign-off does not and never repeats QA's items (tests, layers, CI, typecheck).
+Independent security verification that runs before the merge step merges a security-relevant PR to prod. Security is independent of the author and does not write code: it verifies from the diff and, where the sweep says so, from a deployed stage that the author's change was checked against the secure coding and that nothing in it is unsafe to release. It checks what QA sign-off does not and never repeats QA's items (tests, layers, CI, typecheck).
 
 ## When it is required
 The change touches auth or sessions, a handler or view that loads a record by an id, stored or sent personal data, headers or CORS, a vendor integration or webhook, or adds or upgrades a dependency. A change that touches none of these is signed off as "not applicable" in one line.
-
-## Role
-Independent of the author. The coder follows the secure coding while writing; security verifies from the diff and, where the sweep says so, from a deployed stage.
 
 ## Sign-off checklist
 Repo values (the diff base, the integrations checklist, the audit command) come from the repo's vocabulary (the `repo-vocabulary` dependency); a missing key means say so and stop.

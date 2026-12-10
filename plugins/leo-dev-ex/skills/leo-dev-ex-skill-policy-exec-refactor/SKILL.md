@@ -51,7 +51,3 @@ The refactor rewrites other skills' `SKILL.md` and `references/`, so it never ru
 - Script path is always relative to the skill folder: `scripts/<name>.py`.
 - Bin scripts live near the consumer: if a script in `bin/` (or another plugin's `bin/`) is used by a skill in a different plugin, move it into the using skill's `scripts/` folder so its path resolves identically in every harness. Never reference `${CLAUDE_PLUGIN_ROOT}/bin/<name>.py` or another plugin's `bin/` from a skill's `SKILL.md` or `references/`.
 - No `${CLAUDE_PLUGIN_ROOT}` — Hermes does not substitute it. Use `<skill dir>/scripts/<name>.py` or a variable both harnesses expand.
-
-## Result
-
-After the refactor, `SKILL.md` shrinks (e.g. the pipeline repair 9.6 KB → 5.5 KB), the model reads pure policy, and the mechanics are testable scripts with exit codes.

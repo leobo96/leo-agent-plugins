@@ -142,8 +142,6 @@ If your endpoint returns non-2xx, webhooks will retry with exponential backoff:
 
 ### Best Practices
 
-- **Return 200 quickly** - Process asynchronously to avoid timeouts
-- **Be idempotent** - Handle duplicate deliveries gracefully
 - **Log everything** - Store raw events for debugging
 - **Alert on failures** - Monitor webhook processing errors
 - **Queue for processing** - Use a job queue for complex handling

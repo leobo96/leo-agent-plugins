@@ -215,13 +215,6 @@ When a user requests an email template, ask clarifying questions FIRST if they h
 3. **Style preference** - Professional, casual, or minimal tone
 4. **Production URL** - Where will static assets be hosted in production?
 
-Example response to vague request:
-> Before I create your email template, I have a few questions:
-> 1. What is your primary brand color? (hex code)
-> 2. Do you have a logo file? (PNG or JPG - note: SVG and WEBP don't work reliably in email clients)
-> 3. What tone do you prefer - professional, casual, or minimal?
-> 4. Where will you host static assets in production? (e.g., https://cdn.example.com)
-
 ## Static Files and Images
 
 ### Directory Structure
@@ -304,7 +297,6 @@ Use the Tailwind component for styling if the user is actively using Tailwind CS
 
 ### Email Client Limitations
 - Never use SVG or WEBP - warn users about rendering issues
-- Never use flexbox - use Row/Column components or tables for layouts
 - Never use CSS/Tailwind media queries (sm:, md:, lg:, xl:) - not supported
 - Never use theme selectors (dark:, light:) - not supported
 - Always specify border type (border-solid, border-dashed, etc.)
@@ -387,27 +379,7 @@ const text = await render(<WelcomeEmail name="John" verificationUrl="https://exa
 
 React Email supports sending with any email service provider. If the user wants to know how to send, view the [Sending guidelines](references/SENDING.md).
 
-Quick example using the Resend SDK for Node.js:
-
-```tsx
-import { Resend } from 'resend';
-import { WelcomeEmail } from './emails/welcome';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-
-const { data, error } = await resend.emails.send({
-  from: 'Acme <onboarding@resend.dev>',
-  to: ['user@example.com'],
-  subject: 'Welcome to Acme',
-  react: <WelcomeEmail name="John" verificationUrl="https://example.com/verify" />
-});
-
-if (error) {
-  console.error('Failed to send:', error);
-}
-```
-
-The Node SDK automatically handles the plain-text rendering and HTML rendering for you.
+For a Resend SDK example, see "Send with Resend" in react-email-sending.md (the Node SDK accepts a `react:` prop and renders HTML and plain text for you).
 
 ## Internationalization
 
@@ -506,6 +478,3 @@ See [references/PATTERNS.md](references/PATTERNS.md) for complete examples inclu
 - [React Email GitHub](https://github.com/resend/react-email)
 - [Resend Documentation](https://resend.com/docs/llms.txt)
 - [Email Client CSS Support](https://www.caniemail.com)
-- Component Reference: [references/COMPONENTS.md](references/COMPONENTS.md)
-- Internationalization Guide: [references/I18N.md](references/I18N.md)
-- Common Patterns: [references/PATTERNS.md](references/PATTERNS.md)

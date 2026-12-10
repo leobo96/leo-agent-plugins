@@ -28,13 +28,6 @@ PostHog Node.js SDK allows you to capture events and send them to PostHog from y
 
 - `string`
 
-### Examples
-
-```node
-// Generated example for getLibraryId
-posthog.getLibraryId();
-```
-
 ---
 
 #### enterContext()
@@ -53,13 +46,6 @@ Must be called in the same async scope that makes PostHog calls. Calling this ou
 ### Returns
 
 - `void`
-
-### Examples
-
-```node
-// Generated example for enterContext
-posthog.enterContext();
-```
 
 ---
 
@@ -80,13 +66,6 @@ posthog.enterContext();
         options: PostHogCaptureOptions;
     }>`
 
-### Examples
-
-```node
-// Generated example for prepareEventMessage
-posthog.prepareEventMessage();
-```
-
 ---
 
 #### fetch()
@@ -102,13 +81,6 @@ posthog.prepareEventMessage();
 
 - `Promise<PostHogFetchResponse>`
 
-### Examples
-
-```node
-// Generated example for fetch
-posthog.fetch();
-```
-
 ---
 
 #### getSurveysStateless()
@@ -120,13 +92,6 @@ posthog.fetch();
 ### Returns
 
 - `Promise<SurveyResponse['surveys']>`
-
-### Examples
-
-```node
-// Generated example for getSurveysStateless
-posthog.getSurveysStateless();
-```
 
 ---
 
@@ -143,13 +108,6 @@ posthog.getSurveysStateless();
 
 - `() => void`
 
-### Examples
-
-```node
-// Generated example for on
-posthog.on();
-```
-
 ---
 
 #### optIn()
@@ -160,13 +118,6 @@ posthog.on();
 
 - `Promise<void>`
 
-### Examples
-
-```node
-// Generated example for optIn
-posthog.optIn();
-```
-
 ---
 
 #### optOut()
@@ -176,13 +127,6 @@ posthog.optIn();
 ### Returns
 
 - `Promise<void>`
-
-### Examples
-
-```node
-// Generated example for optOut
-posthog.optOut();
-```
 
 ---
 
@@ -198,13 +142,6 @@ posthog.optOut();
 
 - `Promise<void>`
 
-### Examples
-
-```node
-// Generated example for register
-posthog.register();
-```
-
 ---
 
 #### unregister()
@@ -218,13 +155,6 @@ posthog.register();
 ### Returns
 
 - `Promise<void>`
-
-### Examples
-
-```node
-// Generated example for unregister
-posthog.unregister();
-```
 
 ---
 

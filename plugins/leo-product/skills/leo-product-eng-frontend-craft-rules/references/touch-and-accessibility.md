@@ -1,7 +1,7 @@
 
 # Touch & Accessibility
 
-A large share of users will experience your interface through a thumb, a keyboard, or a screen reader — never a mouse. UI that only works with a fine pointer and perfect vision is broken UI, no matter how polished it looks. The rules below are not enhancements to add later; they are the baseline. Hover should enhance, never enable: if functionality is only reachable via hover, it is unreachable on touch.
+Hover should enhance, never enable: if functionality is only reachable via hover, it is unreachable on touch.
 
 All CSS below is written as plain CSS for clarity. When implementing, match the project's existing styling system (Tailwind, CSS Modules, styled-components, vanilla-extract, etc.) rather than imposing a new one.
 
@@ -233,9 +233,6 @@ Feedback components (errors, confirmations, status) must be visible directly on 
 
 ## Common Mistakes
 
-- **Stuck hover states on mobile** — hover styles applied unconditionally, so a tap leaves the element "hovered" until the next tap elsewhere.
-- **24px icon buttons with 24px hit areas** — visually fine, physically un-tappable.
-- **Videos that open fullscreen on iPhone** — missing `playsinline`.
 - **Tabbing into closed drawers and off-screen carousels** — hidden with `opacity: 0` or `transform` instead of `visibility: hidden`/`inert`, which keeps them focusable.
 - **Focus lost when a dialog closes** — focus falls back to `<body>`, forcing keyboard users to re-tab from the top.
 - **Tooltips with no delay** — flicker on across the page as the cursor passes; or with a delay on every tooltip in a row, making toolbars feel sluggish (use the warm state).

@@ -10,8 +10,6 @@ However, in the frontend of a [web](/docs/libraries/js/features#capturing-events
 
 To link events to specific users, call `identify`:
 
-PostHog AI
-
 ### Web
 
 ```javascript
@@ -19,46 +17,6 @@ posthog.identify(
   'distinct_id',  // Replace 'distinct_id' with your user's unique identifier
   { email: 'max@hedgehogmail.com', name: 'Max Hedgehog' } // optional: set additional person properties
 );
-```
-
-### Android
-
-```kotlin
-PostHog.identify(
-    distinctId = distinctID, // Replace 'distinctID' with your user's unique identifier
-    // optional: set additional person properties
-    userProperties = mapOf(
-        "name" to "Max Hedgehog",
-        "email" to "max@hedgehogmail.com"
-    )
-)
-```
-
-### iOS
-
-```swift
-PostHogSDK.shared.identify("distinct_id", // Replace "distinct_id" with your user's unique identifier
-                           userProperties: ["name": "Max Hedgehog", "email": "max@hedgehogmail.com"]) // optional: set additional person properties
-```
-
-### React Native
-
-```jsx
-posthog.identify('distinct_id', { // Replace "distinct_id" with your user's unique identifier
-    email: 'max@hedgehogmail.com', // optional: set additional person properties
-    name: 'Max Hedgehog'
-})
-```
-
-### Dart
-
-```dart
-await Posthog().identify(
-  userId: 'distinct_id', // Replace "distinct_id" with your user's unique identifier
-  userProperties: {
-    email: "max@hedgehogmail.com", // optional: set additional person properties
-    name: "Max Hedgehog"
-});
 ```
 
 Events captured after calling `identify` are identified events and this creates a person profile if one doesn't exist already.
@@ -114,43 +72,15 @@ This is important if your users are sharing a computer, as otherwise all of thos
 
 You can do that like so:
 
-PostHog AI
-
 ### Web
 
 ```javascript
 posthog.reset()
 ```
 
-### iOS
-
-```swift
-PostHogSDK.shared.reset()
-```
-
-### Android
-
-```kotlin
-PostHog.reset()
-```
-
-### React Native
-
-```jsx
-posthog.reset()
-```
-
-### Dart
-
-```dart
-Posthog().reset()
-```
-
 If you *also* want to reset the `device_id` so that the device will be considered a new device in future events, you can pass `true` as an argument:
 
 Web
-
-PostHog AI
 
 ```javascript
 posthog.reset(true)
@@ -194,11 +124,3 @@ As long as you associate the distinct IDs with `posthog.identify()` or `posthog.
 -   [Identifying users docs](/docs/product-analytics/identify.md)
 -   [How person processing works](/docs/how-posthog-works/ingestion-pipeline#2-person-processing.md)
 -   [An introductory guide to identifying users in PostHog](/tutorials/identifying-users-guide.md)
-
-### Community questions
-
-Ask a question
-
-### Was this page useful?
-
-HelpfulCould be better

@@ -52,8 +52,6 @@ To make several hues feel like one system (the classic "brand + success + warnin
 }
 ```
 
-Three different absolute chromas, one perceived intensity.
-
 ## Dark mode by inversion
 
 Never hand-pick a second palette. Instead, keep one scale and swap which steps the semantic roles point at:

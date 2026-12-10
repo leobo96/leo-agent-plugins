@@ -3,7 +3,7 @@
 Read with the `refactor-module` reference (the order and gates). Folder layout is the `module-layout` reference; entity, serializer and repository rules are in the `aggregates-entities-serializers` reference and the `repositories` reference. This file holds what a refactor decides on top of them.
 
 ## The module surface returns entities (in-process)
-This is the change with the largest blast radius, and the reason the PR is big. Across a serialisation boundary the surface returns snapshots instead (`leo-product-eng-app-routing-rules` → `start-server-functions.md`).
+Across a serialisation boundary the surface returns snapshots instead (`leo-product-eng-app-routing-rules` → `start-server-functions.md`).
 - **The public index exports the entity and the serializer.** The serializer is public only so out-of-module test fixtures can build entities from row literals; that fixture rewrite is most of the blast radius, so budget for it.
 - Loader bundle types change from the row type to the entity; every query handler reading `row.field` becomes `entity.toSnapshot().field`.
 - Commands return `Promise<void>`; the module is not a read-through cache.

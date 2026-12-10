@@ -36,11 +36,7 @@ A committed doc lives in `docs/raw_sources/` once. Multiple wiki pages or agent 
 
 ## Role of the curate-wiki agent
 
-The curate-wiki agent owns the read-from-raw_sources → write-to-wiki direction:
-- Reads `Wiki raw sources` (`docs/raw_sources/`) to find what is new or changed
-- Reads the current wiki page to find what is stale
-- Writes article edits and index-file updates directly, then reports before and after
-- Never writes into raw_sources; never reads from `.docs/`
+It owns the raw_sources → wiki direction (rule 3): finds what is new or stale, writes article and index-file edits directly, then reports before and after.
 
 ## Output
 

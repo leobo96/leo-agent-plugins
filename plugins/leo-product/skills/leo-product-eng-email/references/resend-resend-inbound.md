@@ -8,20 +8,7 @@ Resend processes incoming emails for your domain and sends webhook events to you
 
 ## SDK Version Requirements
 
-This skill requires Resend SDK features for webhook verification (`webhooks.verify()`) and email receiving (`emails.receiving.get()`). Always install the latest SDK version. If the project already has a Resend SDK installed, check the version and upgrade if needed.
-
-| Language | Package | Min Version |
-|----------|---------|-------------|
-| Node.js | `resend` | >= 6.9.2 |
-| Python | `resend` | >= 2.21.0 |
-| Go | `resend-go/v3` | >= 3.1.0 |
-| Ruby | `resend` | >= 1.0.0 |
-| PHP | `resend/resend-php` | >= 1.1.0 |
-| Rust | `resend-rs` | >= 0.20.0 |
-| Java | `resend-java` | >= 4.11.0 |
-| .NET | `Resend` | >= 0.2.1 |
-
-See `send-email` skill's [installation guide](../send-email/references/installation.md) for full installation commands.
+Same as in [resend-agent-email-inbox.md](resend-agent-email-inbox.md#sdk-version-requirements).
 
 ## Quick Start
 
@@ -63,8 +50,6 @@ If you already have MX records (e.g., Google Workspace, Microsoft 365):
 # Example: receive at support.acme.com without affecting acme.com
 support.acme.com.  MX  10  <resend-mx-value>
 ```
-
-If you set up Resend to receive email on a root domain, *all* traffic will be routed to Resend, not to any other mailbox. It's crucial, then, to use a subdomain with inbound emails.
 
 ## Webhook Setup
 
@@ -150,7 +135,6 @@ if (event.type === 'email.received') {
 }
 ```
 
-**Why this design?** Serverless environments have request body size limits. Separating content retrieval supports large emails and attachments.
 
 ## Handling Attachments
 

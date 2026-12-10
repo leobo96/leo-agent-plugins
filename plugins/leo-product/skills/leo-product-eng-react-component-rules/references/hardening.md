@@ -21,4 +21,4 @@ Use when a component or page is built or reviewed: it must hold with imperfect d
 - **Resilience:** clean listeners, timers and subscriptions; debounce search (about 300 ms).
 
 ## Verify
-Force each case above (long text, emoji, offline, forced API error, empty data, 10 rapid clicks) and look at the result, not only the code.
+Force each case above (including 10 rapid clicks) and look at the result, not only the code.

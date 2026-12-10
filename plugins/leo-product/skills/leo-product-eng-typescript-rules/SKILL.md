@@ -12,7 +12,6 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **Justified `<=2`-line cases:** a why that can't be named; an invariant, workaround or bug ref that must travel with the code (`// keep before X: Z depends on the side effect`); an intentional anti-pattern a reviewer would "fix".
 - **A non-obvious side effect earns one comment with the why** (the single exception to zero by default).
 - **No `as` casts** without asking; an `as cast` carries a one-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.
-- **Never assign `undefined`**; omit the key with a conditional spread: `...(x != null && { key: x })`.
 - **Delete on sight, including in code you only edit nearby:**
   - diff narration (`// add null check`)
   - identifier restatement (`// fetch the user` over `fetchUser()`)
@@ -20,7 +19,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
   - fake section scaffolding (`// --- validation ---`)
 - **No history**: no "previously/formerly/used to", phase tags, "scheduled for deletion". One exception: a one-line reference when the historical fact is the reason a live constraint exists and it names that constraint (`// Old clients still send camelCase; accept both until v3 sunsets.`).
 - **Design rationale states the constraint, never the alternatives.** Keep a spacing/token/markup rule a reviewer would otherwise break (`// 8px under the checkbox that reveals it, so the amount reads as belonging to it`).
-- **Before writing a comment ask "does it have a reason to change?"; if yes, skip it.** Rationale, current state and numbers go stale. A documentation need goes into a skill or skill-reference, never a comment.
+- **Skip a comment that has a reason to change**: rationale, current state and numbers go stale.
 
 ## Naming data
 - **Name a constant, API/wire field, glossary entry or locale key for what the data IS, never for the UI that renders it.** `coverage_explainers`, not `coverage_cards`; `disclaimer_text`, not `tooltip_copy`; `is_recommended`, not `show_badge`.
@@ -45,7 +44,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 
 ## Nullish
 - `x == null` when `0` or `""` are valid; a falsy check treats `0` as missing.
-- Conditional spread to omit an absent key, never `key: x ?? undefined` (nor `key: undefined`, nor `cond ? x : undefined`): `...(x != null && { key: x })`. An omitted key and a key set to `undefined` are different objects: the latter serialises into payloads, blanks a default on spread-merge, and defeats `in` checks.
+- **Never assign `undefined`**: omit an absent key with a conditional spread, never `key: x ?? undefined` (nor `key: undefined`, nor `cond ? x : undefined`): `...(x != null && { key: x })`. An omitted key and a key set to `undefined` are different objects: the latter serialises into payloads, blanks a default on spread-merge, and defeats `in` checks.
 - Most common case: a nullable read -> form `defaultValues` hydrate mapper. Absent stays absent so react-hook-form treats the field as untouched. Applies equally to command payloads, projections and test fixtures. Exception: an interface that requires the key present-and-`undefined` (name the reason in a comment).
 - **A function returns `null`, never `undefined`, for "nothing" (not found, not seeded, nothing decided).** `undefined` is the absence of a value, not a result: a `T | null` return makes the empty case explicit and keeps `return undefined` out of the code.
 
@@ -67,6 +66,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 ## References
 - **Typing traps and safe edits** (`references/typing-and-safe-edits.md`): `Extract` over a generic key collapses to an intersection; explicit, fail-closed lists over computed complements; YAGNI on provider-neutral types; no blind literal replace across files.
 - **Monorepo `tsc` speed** (`references/tsc-build-performance.md`): flatten sub-barrels, never package roots; per-symbol exports, no project references.
-- **Mechanical lint rules as plugins** (`references/biome-plugin-pack.md`): detection, where to place, how to install and register Biome lint plugins.
-- **A shared list lives beside its `isXType` guard** (`references/shared-constants-guards.md`): detection, where to place, how to implement per shared list.
-- **Money is one primitive** (`references/money-primitive.md`): detection, where to place, how to implement minor-unit integers with rounding.
+Each file below covers detection, where to place, how to implement.
+- **Mechanical lint rules as plugins** (`references/biome-plugin-pack.md`): install and register Biome lint plugins.
+- **A shared list lives beside its `isXType` guard** (`references/shared-constants-guards.md`): implement per shared list.
+- **Money is one primitive** (`references/money-primitive.md`): implement minor-unit integers with rounding.

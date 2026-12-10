@@ -57,5 +57,6 @@ useMutation({
 - **Exempt: the vendor boundary** itself (the logger adapter, the fetch layer's reporter, the app entry, and session-level `setUser`, which a per-event logger cannot do).
 
 ## References — folded prereq rules
-- **Injected logger context** (`references/fe-logger-context.md`): detection, where to place, how to mount the LoggerProvider and register NoopLoggerProvider.
-- **Shared toast helper** (`references/notifier.md`): detection, where to place, how to implement the Notifier port over the toast library.
+Each file below covers detection, where to place, how to implement.
+- **Injected logger context** (`references/fe-logger-context.md`): mount the LoggerProvider and register NoopLoggerProvider.
+- **Shared toast helper** (`references/notifier.md`): implement the Notifier port over the toast library.

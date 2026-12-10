@@ -1,8 +1,5 @@
 # The journey matrix
 
-Why this exists: a feature built as many PRs passes every per-PR gate and still has no stage that walks it end to end. Specs run as one mocked user, captures show mocked data, and the review reads a diff.
-The result is found by the product owner after launch: a buyer who is not a subscriber lands on the wrong page after paying, a friend types again what the giver already typed, the same button is pressed twice.
-
 ## 1. Rows: persona × entry point
 - **Personas are declared by the spec, per feature.** There is no fixed list and no repo key: each feature names the people in play for it, under a `Personas` heading next to the matrix. First check the spec declares them; a spec that does not goes back to planning before any walk.
 - Every declared persona needs proof: at least one walked row, and the specs that run as it. A declared persona with neither is reported first.

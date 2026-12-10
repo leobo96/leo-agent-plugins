@@ -1,7 +1,7 @@
 
 # Forms & Inputs
 
-Forms are where users do real work, and they notice every rough edge: the label that doesn't focus the input, the page that zooms on iOS, the button that fires twice, the Enter key that does nothing. None of these are hard to fix — they're just easy to forget. Wire up the semantics the platform gives you (`<form>`, `<label>`, `<button>`), then layer on the details below. Where CSS is involved, implement it in the project's existing styling system (Tailwind, CSS Modules, styled-components — whatever is already there); the values matter, the syntax doesn't.
+Forms are where users do real work and notice every rough edge: the label that doesn't focus the input, the page that zooms on iOS, the button that fires twice, the Enter key that does nothing. Wire up the semantics the platform gives you (`<form>`, `<label>`, `<button>`), then layer on the details below. Where CSS is involved, implement it in the project's existing styling system (Tailwind, CSS Modules, styled-components — whatever is already there); the values matter, the syntax doesn't.
 
 ## Core Principles
 
@@ -235,13 +235,3 @@ Use Base UI for accessible component primitives. If it doesn't fit the codebase,
 - [ ] Destructive actions confirmed before executing
 - [ ] Forms prefilled from user data and link context
 - [ ] Styling written in the project's existing styling system
-
-## Common Mistakes
-
-- Icon rendered as a sibling of the input, so clicking it does nothing
-- 14px input text that zooms the whole page on iPhone
-- Submit button that stays enabled and fires the request twice
-- A lone input with no `<form>`, so Enter silently does nothing
-- Error summary at the top of the form instead of next to the broken field; validating on every keystroke, yelling "invalid email" after one character
-- Autofocus on mobile shoving the keyboard into the user's face
-- `<div onClick>` "buttons" invisible to keyboards and screen readers

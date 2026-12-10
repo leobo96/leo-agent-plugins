@@ -55,4 +55,5 @@ export const xBaseSchema = z.object({ ...xRequiredSchema.shape, ...xNullableSche
 - Widening a command schema can silently break forms derived from it (`.shape.data.omit(...)`): grep for derived form schemas when you widen one; see `leo-product-eng-frontend-api-layer`.
 
 ## References — folded prereq rules
-- **unwrapNullable per nullable half** (`references/unwrap-nullable.md`): detection, where to place, how to implement and verify `unwrapNullable` for ADD command schemas.
+Each file below covers detection, where to place, how to implement.
+- **unwrapNullable per nullable half** (`references/unwrap-nullable.md`): implement and verify `unwrapNullable` for ADD command schemas.

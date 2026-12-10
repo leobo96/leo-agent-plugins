@@ -3,9 +3,7 @@
 
 A finished interface is mostly invisible work: text that renders crisply, numbers that don't jiggle, hover states that don't shift layout, focus rings that don't clash, hit areas you never miss. No single one of these is noticeable on its own — their absence is. Apply them as a pass over every component you build or review.
 
-## Match the project's styling system
-
-Check how the project styles things — Tailwind, plain CSS, CSS Modules, or CSS-in-JS — and express every fix in that system. Don't add a global stylesheet to a Tailwind codebase or utility classes to a styled-components one. Tokens (z-index scale, font weights) go wherever the project keeps its design tokens.
+Express every fix in the project's styling system; tokens (z-index scale, font weights) go where the project keeps its design tokens.
 
 ## Core Principles
 

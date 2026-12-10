@@ -3,9 +3,7 @@
 
 Depth in an interface comes from how surfaces meet: the radius where they nest, the shadow or border that separates them, the gradient that fades them out. Most interfaces that feel "off" fail here — mismatched nested radii, harsh solid borders, banded gradients, or light-mode shadows pasted into dark mode. These are cheap to fix and compound into an interface that feels considered.
 
-## Match the project's styling system
-
-Before making changes, check how the project styles things — Tailwind, plain CSS, CSS Modules, or CSS-in-JS — and express every fix in that system. Don't introduce a `styles.css` full of custom classes into a Tailwind codebase, and don't inline Tailwind-style utilities into a styled-components project. Shadow and color tokens belong wherever the project keeps its design tokens (Tailwind `@theme` / config, `:root` variables, or the theme object).
+Express every fix in the project's styling system; shadow and color tokens go where the project keeps its design tokens.
 
 ## Core Principles
 

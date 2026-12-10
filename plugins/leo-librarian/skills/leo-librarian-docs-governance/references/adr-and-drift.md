@@ -1,6 +1,6 @@
 # Engineering decisions (ADR) and doc drift
 
-Adapted from addyosmani/agent-skills `documentation-and-adrs` (MIT). Where a doc lives is `SKILL.md`; this covers what an engineering decision record holds and how to tell a doc is stale.
+Adapted from addyosmani/agent-skills `documentation-and-adrs` (MIT).
 
 ## Engineering decision records
 Write one for a decision that is expensive to reverse: a framework or major dependency, a data model or persisted shape, an auth strategy, an API or event contract, an infrastructure or hosting choice. UI choices that go through a vote follow the repo's UI decision process, not this.

@@ -1,6 +1,6 @@
 ---
 name: leo-dev-ex-analytics-tracking-audit
-description: Use when auditing, planning or implementing product-analytics tracking for a feature, or when asked whether a flow's tracking works, scores or reconciles. Three modes (plan, implement, audit) with a scorecard; needs the repo's `Analytics` key and its tracking guidelines.
+description: Use when auditing, planning or implementing product-analytics tracking for a feature, or when asked whether a flow's tracking works, scores or reconciles. Three modes (plan, implement, audit) with a scorecard; needs the repo's `Analytics` key.
 ---
 
 # Tracking quality

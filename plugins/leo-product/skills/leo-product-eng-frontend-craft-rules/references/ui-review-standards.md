@@ -1,6 +1,6 @@
 # UI Review Standards
 
-The cross-dimensional rule catalog for reviews. Each section names the building skill that owns the topic — defer there for the full treatment. This file exists so a finding can cite an exact threshold without loading five skills.
+The cross-dimensional rule catalog for reviews. Each section names the building skill that owns the topic — defer there for the full treatment.
 
 A finding is a place where the code violates one of these. Rank by the priority order in the review procedure in `references/code-review.md` of `leo-product-design-reviewer-critique-review`: broken interaction and accessibility failures first, polish last.
 

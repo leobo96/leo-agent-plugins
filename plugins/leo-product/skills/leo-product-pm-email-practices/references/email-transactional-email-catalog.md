@@ -4,13 +4,6 @@
 
 A comprehensive catalog of transactional emails organized by category, plus recommended email combinations for different app types.
 
-## When to Use This
-
-- Planning what transactional emails your app needs
-- Choosing the right emails for your app type
-- Understanding what content each email type should include
-- Implementing transactional email features
-
 ## Email Combinations by App Type
 
 Use these combinations as a starting point based on what you're building.

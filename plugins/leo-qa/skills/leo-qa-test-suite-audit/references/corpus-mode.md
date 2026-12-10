@@ -53,24 +53,9 @@ Moved to `references/corpus/optimal-process` unchanged. Read it before this sect
 This section moved to `references/corpus/decision-rules` (rules include: Every listed test is in scope; Critical tests may be changed, split or moved under the product owner's delegation; No new component tests; Unit moves need a seam; Classify before splitting, and split once; Score by reading, always). Read it before working on this topic.
 
 ## Audit data and merge
-- **Artifact data:** one `DATA` object keyed by layer (`core`, `extra`, `cosmetic`, `analytics`, `unit`, `component`, `harness`). Each row is `{t, n, s, j, sc, w, c, x, k}`:
-  - `t`: the full title joined by ` > `.
-  - `n`: the multiplicity (how many listed runs share the row). The page sums it for the tab counts.
-  - `s`: the spec path under the e2e root, without `.spec.ts`.
-  - `j`: the journey.
-  - `sc`: the score, 0-10, or `null` for unscored.
-  - `w`: the goal, shown in the Goal column (for other layers, the reason for the layer).
-  - `c`: `[C1..C5]`.
-  - `x`: why the test is not at 10.
-  - `k`: C4 sites before and after, `[a, b]`, or `null`.
+- **Artifact data:** one `DATA` object keyed by layer (`core`, `extra`, `cosmetic`, `analytics`, `unit`, `component`, `harness`). Each row is `{t, n, s, j, sc, w, c, x, k}`; the key meanings are in `references/corpus/audit-data-and-merge`.
 - **Merge, once per iteration:**
-  1. Build the rows from the fresh `--list`, never from the previous data. Rows absent from the list are dropped, and that includes stale `unit`, `component` and `harness` rows.
-  2. Index the score lines of all passes in chronological order, so the latest wins.
-  3. Match each listed test on (full spec path, full title).
-  4. Fall back to (spec stem, normalised leaf title) only inside the same layer folder.
-  5. For a generated title, match the loop templates of that spec, searching from the newest pass backwards.
-  6. Carry `w` and `k` over from the old row. Keep `n` as the multiplicity; never overwrite it.
-  7. A row still unmatched gets `sc: null` and is shown blank. Score it in the next rescore; never inherit a sibling's score.
+  Steps (build rows from the fresh `--list`, index scores in chronological order, match by path and title then stem, carry over `w` and `k`, unmatched rows get `sc: null`, never inherit a sibling's score): `references/corpus/audit-data-and-merge`.
 - **Publish:**
   - Patch the `DATA` block and the per-layer notes in one script that asserts each replacement.
   - Before publishing, grep the saved file for the new numbers, then publish.

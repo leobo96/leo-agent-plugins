@@ -19,7 +19,6 @@ A verified concrete behavioral defect is critical; never downgrade it to a minor
 | Style, naming or comment nit | never |
 | Defensive-null paranoia where a type or guard narrows it | a live caller or unchecked input reaches null |
 | Invented restriction on authorized use of configured tools | concrete credential leak, public exposure, data loss or opt-out skip |
-| Duplicate root cause | collapse to one finding with primary and secondary anchors |
 
 ## Before reporting
 Re-read every cited line; drop any whose premise fails. Collapse findings from different passes that share a root cause into one (primary `path:line`, `(also: caller.ts:18)`, merged attribution).

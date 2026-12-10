@@ -6,7 +6,7 @@ A contrast number only means something for a specific pairing: the text/icon/con
 
 ## The one-channel repair
 
-Legacy workflows fix contrast by fiddling with all of R, G, and B (or worse, HSL saturation) until a checker turns green. In oklch the problem is one-dimensional: perceived contrast tracks the lightness gap between the pair, while chroma and hue contribute almost nothing. So the repair is always the same move — push the foreground's L away from the background's L, leaving C and H alone so the color keeps its identity.
+In oklch the problem is one-dimensional: perceived contrast tracks the lightness gap between the pair, while chroma and hue contribute almost nothing. So the repair is always the same move — push the foreground's L away from the background's L, leaving C and H alone so the color keeps its identity.
 
 ```css
 /* fails: lavender text nearly as light as its lavender card */

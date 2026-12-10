@@ -50,6 +50,5 @@ Migrating a stylesheet end to end:
 
 1. Sweep hex literals first (they're unambiguous to spot), then the `rgb()`/`rgba()` and `hsl()`/`hsla()` calls.
 2. Inside gradients, touch only the stop colors.
-3. Skip everything on the never-convert list above.
-4. Keep the author's comments, indentation, and declaration order — the diff should show nothing but color values changing.
-5. If a converted value participates in a contrast-critical pair, sanity-check the pair afterward; the conversion is exact, but the audit is cheap.
+3. Keep the author's comments, indentation, and declaration order — the diff should show nothing but color values changing.
+4. If a converted value participates in a contrast-critical pair, sanity-check the pair afterward; the conversion is exact, but the audit is cheap.

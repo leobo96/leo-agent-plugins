@@ -2,43 +2,17 @@
 
 # Node.js - Docs
 
-If you're working with Node.js (versions 20+), the official `posthog-node` library is the simplest way to integrate your software with PostHog. This library uses an internal queue to make calls fast and non-blocking. It also batches requests and flushes asynchronously, making it perfect to use in any part of your web app or other server-side application that needs performance. And in addition to event capture, [feature flags](/docs/feature-flags.md) are supported as well.
+If you're working with Node.js (versions 20+), the official `posthog-node` library is the simplest way to integrate your software with PostHog. This library uses an internal queue to make calls fast and non-blocking. It also batches requests and flushes asynchronously. And in addition to event capture, [feature flags](/docs/feature-flags.md) are supported as well.
 
 ## Installation
 
 Run either `npm` or `yarn` in terminal to add it to your project:
 
-PostHog AI
-
-### npm
-
-```bash
-npm install posthog-node --save
-```
-
-### Yarn
-
-```bash
-yarn add posthog-node
-```
-
-### pnpm
-
-```bash
-pnpm add posthog-node
-```
-
-### Bun
-
-```bash
-bun add posthog-node
-```
+Install with one of: `npm install posthog-node --save`, `yarn add posthog-node`, `pnpm add posthog-node`, `bun add posthog-node`.
 
 In your app, set your project token **before** making any calls.
 
 Node.js
-
-PostHog AI
 
 ```javascript
 import { PostHog } from 'posthog-node'
@@ -67,15 +41,13 @@ You can find your project token and instance address in the [project settings](h
 | disableGeoip | When true, disables automatic GeoIP resolution for events and feature flags. | true |
 | evaluation_contexts | Evaluation context tags that constrain which feature flags are evaluated. When set, only flags with matching evaluation context tags (or no evaluation context tags) will be returned. This helps reduce unnecessary flag evaluations and improves performance. See evaluation contexts documentation for more details. Available in version 5.10.0+. The legacy parameter evaluation_environments (version 5.9.6+) is also supported for backward compatibility. | undefined |
 
-> **Note:** When using PostHog in an AWS Lambda function or a similar serverless function environment, make sure you set `flushAt` to `1` and `flushInterval` to `0`. Also, remember to always call `await posthog.shutdown()` at the end to flush and send all pending events.
+> **Note:** For AWS Lambda and similar serverless environments, see [Short-lived processes like serverless environments](#short-lived-processes-like-serverless-environments).
 
 ## Capturing events
 
 You can send custom events using `capture`:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.capture({
@@ -91,8 +63,6 @@ client.capture({
 Optionally, you can include additional information with the event by including a [properties](/docs/data/events#event-properties.md) object:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.capture({
@@ -111,8 +81,6 @@ If you're aiming for a backend-only implementation of PostHog and won't be captu
 
 Node.js
 
-PostHog AI
-
 ```javascript
 client.capture({
   distinctId: 'distinct_id_of_the_user',
@@ -128,8 +96,6 @@ client.capture({
 The Node SDK captures identified events by default. These create [person profiles](/docs/data/persons.md). To set [person properties](/docs/data/user-properties.md) in these profiles, include them when capturing an event using `$set` and `$set_once`:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.capture({
@@ -147,8 +113,6 @@ For more details on the difference between `$set` and `$set_once`, see our [pers
 To capture [anonymous events](/docs/data/anonymous-vs-identified-events.md) without person profiles, set the event's `$process_person_profile` property to `false`:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.capture({
@@ -168,8 +132,6 @@ In this case, you can use `alias` to assign another distinct ID to the same user
 
 Node.js
 
-PostHog AI
-
 ```javascript
 client.alias({
   distinctId: 'distinct_id',
@@ -186,8 +148,6 @@ We strongly recommend reading our docs on [alias](/docs/data/identify#alias-assi
 Super properties are properties that are automatically included with every event captured by the client. Use `register` to set them:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.register({
@@ -209,8 +169,6 @@ If an event sets a property with the same key as a super property, the event's p
 
 Node.js
 
-PostHog AI
-
 ```javascript
 client.register({ environment: 'production' })
 // This event is captured with environment='staging'
@@ -224,8 +182,6 @@ client.capture({
 To remove a super property, use `unregister`:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.unregister('environment')
@@ -243,8 +199,6 @@ You can enter a context using `withContext`:
 
 Node.js
 
-PostHog AI
-
 ```javascript
 posthog.withContext(
   {
@@ -261,8 +215,6 @@ posthog.withContext(
 Contexts are persisted across function calls. If you enter one and then call a function and capture an event in the called function, it uses the context properties set in the parent context:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 function someFunction() {
@@ -283,8 +235,6 @@ function outerFunction() {
 By default, each context inherits from parent contexts. To disable nesting (where child contexts is fresh and has no properties), pass `{ fresh: true }`:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 posthog.withContext(
@@ -316,8 +266,6 @@ Contexts can be associated with a distinct ID:
 
 Node.js
 
-PostHog AI
-
 ```javascript
 posthog.withContext(
   { distinctId: 'user-123' },
@@ -337,8 +285,6 @@ posthog.withContext(
 
 Node.js
 
-PostHog AI
-
 ```javascript
 posthog.withContext(
   { sessionId: 'some-session' },
@@ -356,24 +302,7 @@ posthog.withContext(
 
 ### Custom context parameters
 
-Node.js
-
-PostHog AI
-
-```javascript
-posthog.withContext(
-  { flightNumber: 'TAC313' },
-  () => {
-    // Associated with flightNumber TAC313
-    posthog.capture({ event: 'flight_cancelled' })
-    // Overrides to PL7714
-    posthog.capture({
-      event: 'flight_cancelled',
-      properties: { flightNumber: 'PL7714' }
-    })
-  }
-)
-```
+Any other key passed to `posthog.withContext({ flightNumber: 'TAC313' }, () => { ... })` is added to events captured inside as a property; a property passed to `capture` overrides it.
 
 ## Feature flags
 
@@ -387,8 +316,6 @@ There are 2 steps to implement feature flags in Node:
 
 Node.js
 
-PostHog AI
-
 ```javascript
 const isFeatureFlagEnabled = await client.isFeatureEnabled('flag-key', 'distinct_id_of_your_user')
 if (isFeatureFlagEnabled) {
@@ -401,8 +328,6 @@ if (isFeatureFlagEnabled) {
 #### Multivariate feature flags
 
 Node.js
-
-PostHog AI
 
 ```javascript
 const enabledVariant = await client.getFeatureFlag('flag-key', 'distinct_id_of_your_user')
@@ -427,8 +352,6 @@ In the event properties, include `$feature/feature_flag_name: variant_key`:
 
 Node.js
 
-PostHog AI
-
 ```javascript
 client.capture({
     distinctId: 'distinct_id_of_your_user',
@@ -449,8 +372,6 @@ Setting `sendFeatureFlags` to `true` will include feature flag information with 
 
 Node.js
 
-PostHog AI
-
 ```javascript
 client.capture({
     distinctId: 'distinct_id_of_your_user',
@@ -464,8 +385,6 @@ client.capture({
 As of version 5.5.0, `sendFeatureFlags` can also accept an options object for more granular control:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.capture({
@@ -499,8 +418,6 @@ This is useful when you need to fetch multiple flag values and don't want to mak
 
 Node.js
 
-PostHog AI
-
 ```javascript
 await client.getAllFlags('distinct_id_of_your_user')
 await client.getAllFlagsAndPayloads('distinct_id_of_your_user')
@@ -521,8 +438,6 @@ To disable it, set the `sendFeatureFlagEvents` argument in your function call, l
 
 Node.js
 
-PostHog AI
-
 ```javascript
 const isFeatureFlagEnabled = await client.isFeatureEnabled(
     'flag-key',
@@ -541,8 +456,6 @@ You can provide properties to evaluate the flag with by using the `person proper
 For example:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 await client.getFeatureFlag(
@@ -601,8 +514,6 @@ You can configure the `feature_flag_request_timeout_ms` parameter when initializ
 
 JavaScript
 
-PostHog AI
-
 ```javascript
 const client = new PostHog('<ph_project_token>', {
         api_host: 'https://us.i.posthog.com',
@@ -613,39 +524,7 @@ const client = new PostHog('<ph_project_token>', {
 
 ### Error handling
 
-When using the PostHog SDK, it's important to handle potential errors that may occur during feature flag operations. Here's an example of how to wrap PostHog SDK methods in an error handler:
-
-JavaScript
-
-PostHog AI
-
-```javascript
-async function handleFeatureFlag(client, flagKey, distinctId) {
-    try {
-        const isEnabled = await client.isFeatureEnabled(flagKey, distinctId);
-        console.log(`Feature flag '${flagKey}' for user '${distinctId}' is ${isEnabled ? 'enabled' : 'disabled'}`);
-        return isEnabled;
-    } catch (error) {
-        console.error(`Error fetching feature flag '${flagKey}': ${error.message}`);
-        // Optionally, you can return a default value or throw the error
-        // return false; // Default to disabled
-        throw error;
-    }
-}
-// Usage example
-try {
-    const flagEnabled = await handleFeatureFlag(client, 'new-feature', 'user-123');
-    if (flagEnabled) {
-        // Implement new feature logic
-    } else {
-        // Implement old feature logic
-    }
-} catch (error) {
-    // Handle the error at a higher level
-    console.error('Feature flag check failed, using default behavior');
-    // Implement fallback logic
-}
-```
+When using the PostHog SDK, it's important to handle potential errors that may occur during feature flag operations. Wrap flag calls (for example `client.isFeatureEnabled(flagKey, distinctId)`) in try/catch and fall back to a default value or the old behavior on error.
 
 ### Local evaluation
 
@@ -657,8 +536,6 @@ For details on how to implement local evaluation, see our [local evaluation guid
 
 Node.js
 
-PostHog AI
-
 ```javascript
 const flagValue = await client.getFeatureFlag('flag-key', 'user distinct id', {groups:{'organization': 'google'}, groupProperties:{'organization': {'is_authorized': True}})
 ```
@@ -668,8 +545,6 @@ const flagValue = await client.getFeatureFlag('flag-key', 'user distinct id', {g
 When initializing PostHog, you can configure the interval at which feature flags are polled (fetched from the server). However, if you need to force a reload, you can use `reloadFeatureFlags`:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 await client.reloadFeatureFlags()
@@ -682,18 +557,7 @@ In multi-worker or edge environments, you can implement custom caching for flag 
 
 ## Experiments (A/B tests)
 
-Since [experiments](/docs/experiments/manual.md) use feature flags, the code for running an experiment is very similar to the feature flags code:
-
-Node.js
-
-PostHog AI
-
-```javascript
-const variant = await client.getFeatureFlag('experiment-feature-flag-key', 'user_distinct_id')
-if (variant === 'variant-name') {
-  // do something
-}
-```
+Since [experiments](/docs/experiments/manual.md) use feature flags, run one with the multivariate `client.getFeatureFlag('experiment-feature-flag-key', 'user_distinct_id')` pattern above and branch on the returned variant.
 
 It's also possible to [run experiments without using feature flags](/docs/experiments/running-experiments-without-feature-flags.md).
 
@@ -704,8 +568,6 @@ Group analytics enable you to associate an event with a group (e.g. teams, organ
 To create a group or update its properties, use `groupIdentify`:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.groupIdentify({
@@ -728,8 +590,6 @@ Once a group is created, you can use the `capture` method and pass in the `group
 
 Node.js
 
-PostHog AI
-
 ```javascript
 client.capture({
   event: 'some_event',
@@ -747,8 +607,6 @@ As of `posthog-node` v3.0, the default now is to disregard the server IP, not ad
 You can go back to previous behavior by setting `disableGeoip` to false in your initialization:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 const posthog = new PostHog('<ph_project_token>', {
@@ -771,8 +629,6 @@ You can also explicitly chose to enable or disable GeoIP for a single capture re
 
 Node.js
 
-PostHog AI
-
 ```javascript
 client.capture({
   distinctId: distinctId,
@@ -787,8 +643,6 @@ You should call `shutdown` on your program's exit to exit cleanly:
 
 Node.js
 
-PostHog AI
-
 ```javascript
 // Stop pending pollers and flush any remaining events
 await client.shutdown()
@@ -802,8 +656,6 @@ You can enable debug mode by calling the `debug()` method in your code. This wil
 
 Node.js
 
-PostHog AI
-
 ```javascript
 client.debug()
 ```
@@ -815,8 +667,6 @@ If you are experiencing issues with the SDK it could be a number of things from 
 The SDK does not throw errors for things happening in the background to ensure it doesn't affect your process. You can however hook into the errors to get more information:
 
 Node.js
-
-PostHog AI
 
 ```javascript
 client.on("error", (err) => {
@@ -837,8 +687,6 @@ Third, we provide a method `shutdown()` which can be awaited to ensure all queue
 
 Node.js
 
-PostHog AI
-
 ```javascript
 export const handler() {
   client.capture({
@@ -857,14 +705,6 @@ export const handler() {
 
 This is also useful for shutting down a standard Node.js app.
 
-## LLM analytics
-
-You can capture LLM usage and performance data by combining the `posthog-node` and `@posthog/ai` libraries. These work with LLM providers like OpenAI and Vercel's AI SDKs. Learn more in our [LLM analytics docs](/docs/llm-analytics.md).
-
-## Error tracking
-
-You can capture errors using the `posthog-node` library. This enables you to see stack traces, source code, and watch associated session recordings to improve your application stability. Learn more in our [error tracking docs](/docs/error-tracking/installation/node.md).
-
 ## Upgrading from V1 to V2
 
 V2.x.x of the Node.js library is completely rewritten in Typescript and is based on a new JS core shared with other JavaScript based libraries with the goal of ensuring new features and fixes reach the different libraries at the same pace.
@@ -875,11 +715,3 @@ With the release of V2, the API was kept mostly the same but with some small cha
 2.  The `callback` parameter passed as an optional last argument to most of the methods is no longer supported
 3.  The method signature for `isFeatureEnabled` and `getFeatureFlag` is slightly modified. See the above documentation for each method for more details.
 4.  For specific changes, [see the CHANGELOG](https://github.com/PostHog/posthog-js/blob/main/packages/node/CHANGELOG.md)
-
-### Community questions
-
-Ask a question
-
-### Was this page useful?
-
-HelpfulCould be better

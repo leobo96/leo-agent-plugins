@@ -15,7 +15,7 @@ CSS now offers per-role control over how lines break:
 - `text-wrap: balance` — equalizes line lengths across the block. Made for headings; a two-line headline splitting 80/20 looks accidental, balanced it looks set.
 - `text-wrap: pretty` — spends a little layout budget to avoid ugly breaks, most visibly the single orphaned word on a final line. Right for standfirsts, card blurbs, empty-state copy.
 
-Together — balance on the heading, pretty on the supporting text — they cover the hero-section problem completely. Neither belongs on long-form paragraphs: browsers cap `balance` at a small line count and bail beyond it, and a fully evened-out paragraph trades away width that reading actually uses.
+Neither belongs on long-form paragraphs: browsers cap `balance` at a small line count and bail beyond it, and a fully evened-out paragraph trades away width that reading actually uses.
 
 ## Overflow protection
 

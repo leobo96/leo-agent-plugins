@@ -76,8 +76,6 @@ body {
 }
 ```
 
-Once, globally, at the layout root — not re-declared per component.
-
 ## Ornamental text
 
 - `::first-letter` — the classic drop-cap hook; support is universal.

@@ -72,7 +72,7 @@ If any step breaks tests:
 
 1. `git checkout -- <affected-files>` to revert
 2. Re-apply the change more carefully
-3. Never skip validation — one broken skill blocks the whole corpus
+
 
 ## Dependency order
 

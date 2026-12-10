@@ -1,6 +1,6 @@
 # Rebase stacked PR execution
 
-Command mechanics behind the `leo-platform-retarget-branch` policy. `SKILL.md` carries the safety rules and failure prevention; this file carries the exact shell invocations. All commands are available via `python3 scripts/rebase-stacked-pr.py`.
+Command mechanics behind the `leo-platform-retarget-branch` policy. All commands are available via `python3 scripts/rebase-stacked-pr.py`.
 
 ## Check before touching anything
 

@@ -1,6 +1,6 @@
 ---
 name: leo-qa-test-architecture-rules
-description: Use when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks, choosing the test layer, or converting a file from interaction assertions (toHaveBeenCalledWith) to result assertions. Result-over-interaction style and layer rules.
+description: Use when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks, choosing the test layer, or converting a file from interaction assertions (toHaveBeenCalledWith) to result assertions. Result-over-interaction and layer rules.
 ---
 
 # Testing conventions
@@ -39,7 +39,7 @@ Read `references/e2e-runs.md` before working on this topic.
 - **Retries are never a fix** (one retry on CI with a trace is only a signal). A test that needs them has a bug to fix.
 
 ## Assertions
-- **Assert results, not interactions in UI tests**: a UI test (components, pages, stories, Playwright) asserts the visible result, never a callback spy. Outside the UI (units, backend, packages) `toHaveBeenCalledWith` is fine when it makes sense: the call IS the contract (a payload leaving the system to a third party, assert the wire shape), a collaborator call whose arguments are the behavior, or the absence of a call is the behavior (`not.toHaveBeenCalled()` proving a guard held, e.g. no double charge). Prefer a result assertion (returned value, persisted state, a recording fake) when one exists naturally, but do not contort a test to avoid a spy that says it best. The `leo-no-called-with-assertion` rule is meant to run on UI tests only: scope it to the UI test globs in the consumer's lint config; it still exempts spies on boundary names (third-party clients such as payments, analytics, chat, CRM and support tools, queues, stores, error reporting, scheduler, notifier, fetch, publish) by name.
+- **Assert results, not interactions in UI tests**: a UI test (components, pages, stories, Playwright) asserts the visible result, never a callback spy. Outside the UI (units, backend, packages) `toHaveBeenCalledWith` is fine when it makes sense: the call IS the contract (a payload leaving the system to a third party, assert the wire shape), a collaborator call whose arguments are the behavior, or the absence of a call is the behavior (`not.toHaveBeenCalled()` proving a guard held, e.g. no double charge). Prefer a result assertion (returned value, persisted state, a recording fake) when one exists naturally, but do not contort a test to avoid a spy that says it best. Scope the `leo-no-called-with-assertion` rule to the UI test globs in the consumer's lint config; it exempts spies on boundary names (third-party clients such as payments, analytics, chat, CRM and support tools, queues, stores, error reporting, scheduler, notifier, fetch, publish) by name.
 - **Judge each `expect`, not the file.** One file may legitimately hold a wire-payload assertion next to internal ones.
 - **Never spy on observability** (`captureException`, `captureMessage`, `logSpy`, `consoleSpy`), not even with `.not.toHaveBeenCalled()`. Inject a `Logger` port, pass a `RecordingLogger`, assert on its `entries`.
 - **Don't test a library.** If the assertion holds only when a third-party package behaves as documented, you are testing the vendor. Extract the logic of your own (unit conversion, attribute mapping, guard) into a pure function and test that.
@@ -67,9 +67,10 @@ Read `references/test-value.md` before touching a failing or flaky test.
 - **Convert interaction assertions to result assertions:** When converting one test file from call assertions to result assertions: read `references/convert-interaction-test.md`.
 
 ## References — folded prereq rules
-- **Fake document client** (`references/fake-document-client.md`): detection, where to place, how to implement the DynamoDB fake client.
-- **Network mock fixture** (`references/playwright-mock-api.md`): detection, where to place, how to implement the Playwright network mock.
-- **Never spy on observability** (`references/biome-no-observability-assertions.md`): detection, where to place, how to register the lint rule for test files.
-- **Don't vi.mock your own modules** (`references/biome-no-mock-own-modules.md`): detection, where to place, how to register the lint rule for test files.
-- **Node and browser vitest configs split** (`references/vitest-node-browser-split.md`): detection, where to place, how to split configs by filename.
+Each file below covers detection, where to place, how to implement.
+- **Fake document client** (`references/fake-document-client.md`): implement the DynamoDB fake client.
+- **Network mock fixture** (`references/playwright-mock-api.md`): implement the Playwright network mock.
+- **Never spy on observability** (`references/biome-no-observability-assertions.md`): register the lint rule for test files.
+- **Don't vi.mock your own modules** (`references/biome-no-mock-own-modules.md`): register the lint rule for test files.
+- **Node and browser vitest configs split** (`references/vitest-node-browser-split.md`): split configs by filename.
 - Twins for external APIs and webhooks: `references/digital-twins.md`.

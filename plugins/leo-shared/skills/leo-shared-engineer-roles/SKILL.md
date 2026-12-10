@@ -57,8 +57,6 @@ Some work is reusable by both roles:
 - Ship PR
 - Promote
 
-User-invoked commands set `disable-model-invocation: true`.
-
 ## Key distinction
 
-The product engineer builds customer-facing features and fixes bugs through the platform. The platform engineer makes the platform itself better — improving skills, setting context, changing the model mix, and watching productivity metrics across the team. They are separate lanes that meet only in the Shared skills: the platform engineer does not do product work, and the product engineer does not manage platform infrastructure.
+The lanes meet only in Shared: the platform engineer does not do product work, and the product engineer does not manage platform infrastructure.

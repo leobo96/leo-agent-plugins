@@ -9,10 +9,6 @@ disable-model-invocation: true
 
 Independent QA verification that runs before the merge step merges a PR to prod. QA does not write code — it verifies that the coder's work is complete, tested, and safe to release.
 
-## Role
-
-QA is independent of the coder. The coder writes code and self-tests; QA verifies independently before anything ships to prod.
-
 ## Sign-off checklist
 
 Before signing off, QA verifies each item:

@@ -44,10 +44,6 @@ Every 5 reviews, or when asked "improve the leo-design review skill":
 4. **Score calibration.** Compare the leo-design score with the user's own verdict ("ship it", "needs work"). Systematic over- or under-scoring means re-anchoring scoring, then re-running Loop A.
 5. Write the change, run Loop A, record metrics before/after in CHANGELOG.md.
 
-## What the first data says (26/11/2026, a decided-flow canvas)
-
-Two independent reviews of the same 10 boards: the rendered gstack-style review (26 findings) and emil-ui-review (23 + nits). The user accepted all findings except where a recorded decision applied. Overlap was 6 findings; the rendered lens alone found the missing app frame (trunk test), the email→page promise chain, contradictory example data; the code lens alone found contrast on wash, touch targets, keyboard contract, fake radio groups, per-row copy state. That is why this skill runs both lenses and why case 1 seeds defects from both sides.
-
 ## Provenance
 
 Sources, merged and rewritten: impeccable `critique` (Nielsen heuristics, cognitive load, personas, P0–P3), gstack `leo-design-review` v2.0.0 (rendered audit, 10 craft categories, AI-slop score, goodwill, trunk test, fix loop; MIT, © 2026 Garry Tan), `emil-ui-review` (code craft bar, accessibility floor, escalation triggers, Blocked/Ship verdict). Credits in NOTICE.

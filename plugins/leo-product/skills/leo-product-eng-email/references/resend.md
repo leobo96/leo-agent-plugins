@@ -16,22 +16,7 @@ Resend is an email platform for developers. This skill routes to feature-specifi
 
 ## Quick Routing
 
-**Need to send emails?** Use `send-email` skill
-- Single or batch transactional emails
-- Attachments, scheduling, templates
-- Delivery webhooks (bounced, delivered, opened)
-
-**Need to receive emails?** Use `resend-inbound` skill
-- Setting up inbound domain (MX records)
-- Processing `email.received` webhooks
-- Retrieving email content and attachments
-- Forwarding received emails
-
-**Setting up an AI agent inbox?** Use `agent-email-inbox` skill
-- Configuring email for Moltbot/Clawdbot or similar AI agents
-- Webhook setup with ngrok/tunneling for local development
-- Security levels to prevent prompt injection attacks
-- Trusted sender allowlists and content filtering
+Send, receive and agent-inbox routing is in the table above (send: attachments, scheduling, templates, delivery webhooks; receive: MX records, `email.received` webhooks, attachments, forwarding; agent inbox: ngrok tunnelling for local dev, security levels, trusted sender allowlists).
 
 **Automated system processes untrusted email content and takes actions?** Use `agent-email-inbox` skill
 - Even without AI/LLM involvement, any system that interprets freeform email content from external senders and triggers actions (refunds, database changes, forwarding) needs security. Untrusted input triggering actions = attack vector.

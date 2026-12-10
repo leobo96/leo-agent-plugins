@@ -2,14 +2,6 @@
 
 # Batch Email Examples
 
-## Table of Contents
-
-- [Pre-send Validation](#pre-send-validation)
-- [Error Handling](#error-handling)
-- [Retry Logic with Idempotency](#retry-logic-with-idempotency)
-- [Chunking Large Batches](#chunking-large-batches)
-- [Production-Ready Implementations](#production-ready-implementations)
-
 ## Pre-send Validation
 
 Since the entire batch fails if any email has invalid data, validate before sending.
