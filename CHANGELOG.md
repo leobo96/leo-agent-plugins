@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: the orchestrator uses Claude in Chrome, not BrowserOS neo
+`leo-ctpo` (0.9.3) lists `mcp__claude-in-chrome__*` in its `tools` line and no longer lists `mcp__browseros-neo__*` (added in 0.9.2, dropped by request). The agent file is the allowlist, so a server missing from it never reaches the main session. Test 36 still holds.
+
 ## Unreleased: the orchestrator may use the BrowserOS neo browser
 `leo-ctpo` (0.9.2) lists `mcp__browseros-neo__*` in its `tools` line. Without it the main session never received the browser tools even when the server was connected, because the agent file is the allowlist. No adapter skill: the server has no port, and test 36 still holds (only the orchestrator lists an outside tool).
 
