@@ -28,7 +28,21 @@ Never by checking it out in the primary checkout. On failure stop and report ins
 ```bash
 git merge --no-ff --no-squash origin/<base> -m "Merge <base> into <integ> (back-port)"
 ```
-On conflict, stop, list the conflicted files and hand back.
+On conflict, list the conflicted files and decide per file, then verify before the merge commit:
+
+**Resolve it yourself** when every conflict is additive or mechanical and the intent of both sides is clear from `git log -p <merge-base>..origin/<base> -- <file>` and `git log -p <merge-base>..origin/<integ> -- <file>`:
+- both sides added entries, rules, fixtures, imports or list items near each other: keep both;
+- both sides edited the same rule or line toward the same goal: combine them into one version that has every change of both, never "ours" or "theirs" wholesale;
+- generated or derived files (lockfile, snapshots, catalog indexes): regenerate with the repo's command instead of editing by hand.
+
+**Stop and hand back** (abort with `git merge --abort`, remove the worktree, list the files and the reason) when any of these hold:
+- the two sides change the same logic in incompatible ways, or a resolution needs a product or behaviour decision;
+- the file is in an area owned by someone other than the developer (the `Domains` key), a persisted schema or shape, auth, money or infra, unless that owner already confirmed;
+- a conflict marker survives in a file you cannot parse or regenerate, or a check below cannot be run.
+
+**Verify before committing a resolution:** no marker left (`git diff --check`), the files parse, the narrowest check covering them passes (the repo's `Lint command` on the files, plus `Related-test command` when tests or fixtures are among them). A failing check means hand back, not commit.
+
+**Show the resolution:** print `git diff origin/<integ> -- <resolved files>` for each resolved file in the report, with one line per file on what was combined. The merge commit message stays `Merge <base> into <integ> (back-port)`; a resolved conflict adds a body line `Conflicts resolved: <files>`.
 
 ## Step 5 — Push and verify
 ```bash
@@ -40,7 +54,7 @@ git log --oneline -3 origin/<integ>
 ```
 
 ## Report
-Report the final `origin/<integ>` tip and the number of commits brought over.
+Report the final `origin/<integ>` tip and the number of commits brought over, plus any conflict you resolved (file, what was combined, the check that passed).
 
 ## Consent boundaries
 Use a real merge commit, never a squash. Run every step from the primary repo with absolute paths. Stop and report if any step fails; never force-push; never stash.
