@@ -1,6 +1,6 @@
 # leo-agent-plugins
 
-Quattordici plugin che fanno lavorare un agente di programmazione come una piccola software house. Un tech lead dimensiona e smista ogni modifica, un team di prodotto la progetta e la costruisce, e verificatori indipendenti la approvano prima del rilascio.
+Tredici plugin che fanno lavorare un agente di programmazione come una piccola software house. Un tech lead dimensiona e smista ogni modifica, un team di prodotto la progetta e la costruisce, e verificatori indipendenti la approvano prima del rilascio.
 
 I plugin servono più repo insieme, quindi le skill parlano per concetti e ogni repo fornisce i propri dati. Gli hook bloccano i pochi errori troppo costosi per affidarli alla memoria. Questo wiki è curato a partire da `docs/raw_sources/` e dalle skill e dagli agenti dei plugin.
 
