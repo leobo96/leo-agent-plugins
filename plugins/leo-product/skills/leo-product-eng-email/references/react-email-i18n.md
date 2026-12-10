@@ -377,23 +377,7 @@ messages/
 └── fr.json          # All French translations
 ```
 
-Or organize by template with separate files:
-
-```
-messages/
-├── en/
-│   ├── welcome-email.json
-│   ├── password-reset.json
-│   └── order-confirmation.json
-├── es/
-│   ├── welcome-email.json
-│   ├── password-reset.json
-│   └── order-confirmation.json
-└── fr/
-    ├── welcome-email.json
-    ├── password-reset.json
-    └── order-confirmation.json
-```
+Or one file per template per locale: `messages/<locale>/<template>.json` (e.g. `messages/en/welcome-email.json`).
 
 ### Translation Keys
 
@@ -643,17 +627,4 @@ With message files:
 }
 ```
 
-```json
-// messages/es.json
-{
-  "order-confirmation": {
-    "preview": "Tu pedido ha sido confirmado",
-    "title": "Pedido Confirmado",
-    "order-number": "Número de pedido",
-    "order-date": "Fecha del pedido",
-    "total": "Total",
-    "view-order": "Ver Pedido",
-    "footer": "¡Gracias por tu compra!"
-  }
-}
-```
+Add one file per locale (`messages/es.json`, …) with the same keys.

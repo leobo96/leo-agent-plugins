@@ -43,14 +43,7 @@ Guidance for building deliverable, compliant, user-friendly emails.
 
 ## Start Here
 
-**New app?**
-Start with the [Catalog](./resources/transactional-email-catalog.md) to plan which emails your app needs (password reset, verification, etc.), then set up [Deliverability](./resources/deliverability.md) (DNS authentication) before sending your first email.
-
-**Spam issues?**
-Check [Deliverability](./resources/deliverability.md) first—authentication problems are the most common cause. Gmail/Yahoo reject unauthenticated emails.
-
-**Marketing emails?**
-Follow this path: [Email Capture](./resources/email-capture.md) (collect consent) → [Compliance](./resources/compliance.md) (legal requirements) → [Marketing Emails](./resources/marketing-emails.md) (best practices).
-
-**Production-ready sending?**
-Add reliability: [Sending Reliability](./resources/sending-reliability.md) (retry + idempotency) → [Webhooks & Events](./resources/webhooks-events.md) (track delivery) → [List Management](./resources/list-management.md) (handle bounces).
+- **New app:** [Catalog](./resources/transactional-email-catalog.md), then [Deliverability](./resources/deliverability.md) (DNS authentication) before the first send.
+- **Spam issues:** [Deliverability](./resources/deliverability.md) first; Gmail/Yahoo reject unauthenticated email.
+- **Marketing:** [Email Capture](./resources/email-capture.md) → [Compliance](./resources/compliance.md) → [Marketing Emails](./resources/marketing-emails.md).
+- **Production sending:** [Sending Reliability](./resources/sending-reliability.md) → [Webhooks & Events](./resources/webhooks-events.md) → [List Management](./resources/list-management.md).
