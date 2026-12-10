@@ -5,7 +5,7 @@ Stop hook: when the turn ends on a question/choice for Leo and `AskUserQuestion`
 Fires on `Stop`. Registered in `hooks/hooks.json`.
 
 ## What it does
-Inspects the conversation transcript. If the last assistant message ended on a question (a line ending in `?`) and did not call `AskUserQuestion`, the hook blocks the turn and instructs Claude to call `AskUserQuestion` with 2–4 options (recommended first), never a prose question.
+Inspects the conversation transcript. If the last assistant message ended on a question (a line ending in `?`) or proposes a next action or a CI wait in prose ("Next:", "next step", "tell me when", "want me to", "let me know", "I can ... if you", "waiting on CI", a background watch; code spans ignored) and did not call `AskUserQuestion`, the hook blocks the turn and instructs Claude to call `AskUserQuestion` with 2–4 options (recommended first), never a prose question.
 
 ## What it allows
 - Turns where Leo's last question was already answered via `AskUserQuestion`

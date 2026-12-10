@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 . "$(dirname "$0")/../leo-lib.sh"; leo_skip_vendored_dup "$0"
-# Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUserQuestion.
+# Stop hook: when the turn ends on a question, a proposed next action ("Next:", "want me to") or a CI wait in prose, and AskUserQuestion was not used, block once and make Claude re-ask through AskUserQuestion.
 input=$(cat)
 
 [ "$(jq -r '.stop_hook_active // false' <<<"$input")" = "true" ] && exit 0
@@ -23,7 +23,9 @@ verdict=$(jq -rs '
       | ($text | split("\n") | map(select(test("\\S"))) | .[-12:]
           | map(gsub("[\\s*_`\"'"'"')]+$"; ""))
           | any(.[]; endswith("?"))) as $asks
-      | if $asks then "ask" else "ok" end
+      | ($text | gsub("```[^`]*```"; " ") | gsub("`[^`\\n]*`"; " ") | ascii_downcase
+          | test("\\bnext:|\\bthen:|\\bnext up\\b|\\bnext step\\b|\\btell me when\\b|\\bsay so\\b|\\bwant me to\\b|\\blet me know\\b|\\bi can\\b[^.\\n]{0,80}\\bif you\\b|\\b(waiting|watching)\\b[^.\\n]{0,60}\\b(ci|checks?|watch|background)\\b|\\bbackground (watch|command)\\b|⏳")) as $proposes
+      | if ($asks or $proposes) then "ask" else "ok" end
     end
 ' "$transcript" 2>/dev/null)
 
@@ -31,5 +33,5 @@ verdict=$(jq -rs '
 
 jq -n '{
   decision: "block",
-  reason: "Leo'"'"'s rule: every decision that needs his answer goes through the AskUserQuestion tool with 2-4 options (recommended first), never a prose question. Your last message ended on a question without calling it. Call AskUserQuestion now with that question and its options; do not repeat the earlier text. If it was rhetorical or purely informational, reply with one short line saying so and stop."
+  reason: "Leo'"'"'s rule: every decision that needs his answer goes through the AskUserQuestion tool with 2-4 options (recommended first), never a prose question. Your last message ended on a question, a proposed next action or a wait on CI in prose without calling it. Call AskUserQuestion now with that question and its options; do not repeat the earlier text. If it was rhetorical or purely informational, reply with one short line saying so and stop."
 }'

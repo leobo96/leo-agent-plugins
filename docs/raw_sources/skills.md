@@ -56,6 +56,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-prod-ops-nonprod-error-triage` | leo-prod-ops | Product Ops |
 | `leo-prod-ops-prod-error-triage` | leo-prod-ops | Product Ops |
 | `leo-prod-ops-triage-dependabot` | leo-prod-ops | Product Ops |
+| `leo-prod-ops-triage-inbox` | leo-prod-ops | Product Ops |
+| `leo-prod-ops-triage-pr-comments` | leo-prod-ops | Product Ops |
 | `leo-prod-ops-write-support-articles` | leo-prod-ops | Product Ops |
 | `leo-platform-ship` | leo-platform | platform |
 | `leo-admin-preferences` | leo-admin | Personal |
@@ -110,7 +112,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-ctpo-assign-issue` | leo-ctpo | Tech Lead / EM |
 | `leo-librarian-docs-governance` | leo-librarian | Librarian (docs governance) |
 
-Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-prod-ops-nonprod-error-triage` and `leo-prod-ops-prod-error-triage`, and `leo-add-skill-to-organization` aliases `leo-dev-ex-add-skill-to-organization`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`.
+Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-prod-ops-nonprod-error-triage` and `leo-prod-ops-prod-error-triage`, and `leo-add-skill-to-organization` aliases `leo-dev-ex-add-skill-to-organization`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-prod-ops-triage-inbox` and `leo-prod-ops-triage-pr-comments`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`.
 
 ## Skill notes
 

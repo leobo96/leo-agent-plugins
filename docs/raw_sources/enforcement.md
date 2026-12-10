@@ -85,4 +85,4 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | PostToolUse | `Write\|Edit` | `leo-prereqs.py` |  | hook-only |
 | PostToolUse | `Write\|Edit` | `leo-guard-new-suppression.sh` | Warns (never blocks) when a Write/Edit adds a lint or type suppression or a skipped test. | hook-only |
 | PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |
-| Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUs | `../leo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md` |
+| Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question, a proposed next action ("Next:", "want me to") or a CI wait in prose, and AskUserQuestion was n | `../leo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md` |
