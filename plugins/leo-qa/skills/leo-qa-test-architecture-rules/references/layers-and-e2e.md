@@ -82,6 +82,7 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - A product id or a count formula is mirrored in the spec (`Math.min(...)` in the expected value): derive it from the product export, or it drifts.
   - `networkidle`, a fixed wait or a count read before the list settled: poll the real condition.
   - A URL matched by regex: build the exact href with the app's URL helper.
+  - A test that asserts the absence of retired copy with a regex (a counter the product no longer has): the text has no glossary key, so delete the test when another assertion (one row in the list) already says the same.
 - **C5, wrong layer.**
   - Styling, layout, a skeleton or motion is checked in the browser: `cosmetic/` or a visual test.
   - Formatting or branching logic runs through the browser: unit test.
