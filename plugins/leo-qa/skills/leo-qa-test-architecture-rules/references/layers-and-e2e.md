@@ -67,6 +67,8 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - Only a spy, a request, a URL or an attribute is asserted, with no result on screen or in the sent payload.
   - An absence (`toHaveCount(0)`, `toBeHidden`) with no positive gate proving the page rendered: wait for a visible landmark first, then assert the absence.
   - An element or image is asserted to exist, not to show the right thing.
+  - The assertion already held before the action (a masked value shown before and after a save): the test can pass without the action working. Assert something only the action changes (the form closed, the Edit button back).
+  - A negative check over a whole region (`not.toContainText("$")`) with nothing positive beside it: first assert the thing you expect instead (the euro sign).
 - **C2, more than one claim.**
   - One test checks a count, a name and the absence of a link: split it, or keep the claim the title names.
   - A flow asserts at every step: only the landing is the claim (a flow that ends in one landing is one claim).
