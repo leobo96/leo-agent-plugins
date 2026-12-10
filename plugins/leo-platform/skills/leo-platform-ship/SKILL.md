@@ -18,14 +18,15 @@ Invoking this skill is the consent to commit, push and open the PR when none exi
 - **Error-monitoring issues the shipped work fixes:** with a `Release branch`, leave them open and linked: `leo-platform-promote` resolves them once the release deploy is green. Without one, resolve them yourself now (resolved in next release, reason = PR and tracker ID) when `Error monitoring` is set (the production error handling); the confirmed ship is the consent.
 
 ## Steps
-- **1. Sweep every worktree** — see `references/ship-execution.md`.
-- **2. No open PR yet? Commit and open one first** — see `references/open-pr.md` and `references/ship-execution.md`.
-- **3. Local gates, including the quality gate verdict (tier M/L) and the security gate verdict for a security-relevant diff** — see `references/ship-execution.md`.
-- **4. Resolve the PR and read its state** — see `references/ship-execution.md`.
+Steps 1, 3, 4, 6b and 7 are detailed in `references/ship-execution.md`; the others cite their own file.
+- **1. Sweep every worktree.**
+- **2. No open PR yet? Commit and open one first** — see `references/open-pr.md` and `ship-execution.md`.
+- **3. Local gates, including the quality gate verdict (tier M/L) and the security gate verdict for a security-relevant diff**.
+- **4. Resolve the PR and read its state.**
 - **5. Wait for checks, then merge** — see `references/wait-and-merge.md`. The merge needs a verdict from `leo-platform-merge-gate` first: `STOP` or `HUMAN-REVIEW` (a domain owner, a missing green run on the head SHA, missing PR-body evidence) ends the run, and invoking this skill never overrides them.
 - **6. Clean up branch and worktree** — see `references/cleanup.md`.
-- **6b. Rebase the umbrella's other sub-PRs** (umbrella sub-PR only) — see `references/ship-execution.md`.
-- **7. Back-port if the base owes one** — see `references/ship-execution.md`.
+- **6b. Rebase the umbrella's other sub-PRs** (umbrella sub-PR only).
+- **7. Back-port if the base owes one.**
 - **7b. Open the promotion PR if none is open** (base `<base>`, with a `Release branch`) — see `references/promotion-pr.md`.
 - **8. Document in the tracker** — read `references/tracker-documentation.md` before touching the tracker; creating or attaching to a project still asks.
 
