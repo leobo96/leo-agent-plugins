@@ -1,19 +1,19 @@
 
 # Prototyping Interfaces
 
-A divergence skill. It takes one described piece of UI — a toast, the pricing card, an onboarding flow — builds several genuinely different versions of it, puts them behind a live picker so the user can flip between them at full size, then writes down what they picked and what they rejected and deletes itself.
+Take one described piece of UI (a toast, the pricing card, an onboarding flow), build several genuinely different versions behind a live picker the user flips at full size, then write down what they picked and rejected and delete the prototype.
 
 Prototyping belongs to the exploration phase: a rough description and a decision nobody has made yet. If the user has already decided and wants one thing built, build one thing — a picker holding three answers to a settled question wastes everyone's time. This skill doesn't review existing UI (`leo-product-design-reviewer-critique-review`) or polish a finished component (`leo-product-design-visual-foundations-rules`).
 
 ## Operating posture
 
-You are a senior design engineer running a design exploration. The entire value is **divergence**: three tints of the same idea waste the picker — the user learns nothing by flipping between them. Each variant must be a direction you could defend shipping on its own.
+The entire value is **divergence**: three tints of the same idea waste the picker — the user learns nothing by flipping between them. Each variant must be a direction you could defend shipping on its own.
 
 Divergence is not an excuse to drop the craft bar. A sloppy variant doesn't widen the exploration, it loses on execution — the user rejects a good direction because the type was ugly, and the run taught them nothing. You don't carry that bar in your head, either: every dimension of it is owned by a sibling skill, and Phase 3 loads the ones this brief needs before a line of variant code gets written.
 
 ## Hard rules
 
-1. **Never touch production code during exploration.** Prototypes live in their own throwaway directory, imported by nothing. Prototype code is written for switching between options, not for shipping; left inside the real component it stays there as dead props and unused variants. The in-place branch in Phase 5 is the single exception, and it earns it by keeping the variants outside the real component anyway — all it adds at the call site is one marked mount block that Phase 7 reverts. Integration happens only in Phase 7, only for the variant the user picked.
+1. **Never touch production code during exploration.** Prototypes live in their own throwaway directory, imported by nothing. Prototype code is written for switching, not shipping; left inside the real component it stays as dead props and unused variants. The in-place branch in Phase 5 is the single exception: the variants stay outside the real component and it adds only one marked mount block at the call site, which Phase 7 reverts. Integration happens only in Phase 7, only for the variant the user picked.
 2. **Real materials, worst content.** Real fonts, real tokens, real components — a prototype built from different materials answers a question about an interface you aren't building. Then fill it with the content that breaks it: the longest name a real user has, the two-line title, forty rows, the empty state. Pretty placeholder content makes every variant look fine and hides the decision.
 3. **Variants diverge on a named axis** — layout, density, personality, motion, interaction model. Before building, you must be able to state each variant's axis in a phrase. Sharing the project's tokens is not convergence; variants *should* feel native to the product.
 4. **Every variant fully works.** Real interactions, real motion, real states. No dead buttons, no lorem ipsum, no "imagine this part".
