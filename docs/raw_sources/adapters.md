@@ -49,3 +49,4 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 - The person is asked, naming the requesting agent, before a delete, more than 5 changes in one run, a target the brief did not name, or a port with no adapter.
 - A skill run directly by the person in the main session still calls the port itself, as in "How a call resolves" above.
 - Role agents and role skills carry no outside tool; test `tests/cases/36-outside-requests.sh` enforces it. The rule is in the `routing` skill's `references/outside-requests.md`.
+- Agent permissions: every role agent has `disallowedTools: mcp__*`. `leo-ctpo`'s `tools:` line allows each adapter's server as `mcp__<server>__*` (a frontmatter cannot point at an adapter skill), and writes still prompt because the adapters pre-approve reads only. Adding an adapter for a new server means adding its `mcp__<server>__*` to `leo-ctpo`'s tools line; test case 36 checks every adapter has its entry.

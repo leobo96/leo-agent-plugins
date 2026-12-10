@@ -3,6 +3,7 @@ name: leo-head-of-product
 description: Product team lead and hub: directs every product role (leo-pm, leo-pm-reviewer, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer), receives their reports, and relays work between them; can impersonate any of them to carry a slice end to end.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
+disallowedTools: mcp__*
 ---
 
 # Product team lead (leo-head-of-product)

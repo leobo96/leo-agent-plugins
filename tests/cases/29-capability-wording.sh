@@ -2,7 +2,7 @@
 echo "== capability wording (no Claude-only tool or model names in skill text)"
 ALLOW="$SRC/tests/allowlist-claude-terms.txt"
 TERMS='AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__'
-found=$(grep -rnE "$TERMS" "$SRC/plugins" "$SRC/scripts" 2>/dev/null | grep -vE '/evals/|/tests/' | grep -vE ':[0-9]+:(tools|model|allowed-tools):' | cut -d: -f1 | sed "s|$SRC/||" | sort -u)
+found=$(grep -rnE "$TERMS" "$SRC/plugins" "$SRC/scripts" 2>/dev/null | grep -vE '/evals/|/tests/' | grep -vE ':[0-9]+:(tools|disallowedTools|model|allowed-tools):' | cut -d: -f1 | sed "s|$SRC/||" | sort -u)
 allowed=$(grep -vE '^(#|$)' "$ALLOW" 2>/dev/null | sort -u)
 check "no file outside the allowlist names a Claude-only tool or model" "$(comm -23 <(printf '%s\n' "$found") <(printf '%s\n' "$allowed") | grep -v '^$' | tr '\n' ' ')" ""
 check "every allowlist entry still needs its exception" "$(comm -13 <(printf '%s\n' "$found") <(printf '%s\n' "$allowed") | grep -v '^$' | tr '\n' ' ')" ""

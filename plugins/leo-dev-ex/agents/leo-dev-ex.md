@@ -3,6 +3,7 @@ name: leo-dev-ex
 description: DevEx agent. Improves agent capabilities and codebase health: add rules, find enforcement opportunities, fold corpus rules into skills, monorepo health check, repo declutter cleanup, session prompt audit. Reviews of dev-ex output go to leo-dev-ex-reviewer.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch
+disallowedTools: mcp__*
 skills:
   - leo-dev-ex-add-rule
   - leo-dev-ex-cut-text

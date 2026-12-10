@@ -3,6 +3,7 @@ name: leo-pm
 description: Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and hands design and implementation needs to leo-head-of-product, the product team's hub. Never writes production code and never dispatches another product role directly.
 model: inherit
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
+disallowedTools: mcp__*
 skills:
   - leo-product-pm-idea-to-prd
   - leo-product-pm-prd-to-tracker-work

@@ -3,6 +3,7 @@ name: leo-pm-reviewer
 description: PM-review hand: audits the PM work product (PRD pages, tracker completeness, acceptance-criteria clarity, tracker linkage and edge cases) and outputs a scored PRD audit report. Sidecar oversight of leo-pm — never downstream, never writes production code.
 model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
+disallowedTools: mcp__*
 skills:
   - leo-product-pm-reviewer
   - leo-product-pm-reviewer-prd-review
