@@ -43,4 +43,7 @@ check "repo values resolve in a path with spaces" "$(. "$HOOKS/leo-lib.sh"; leo_
 # Without jq the PreToolUse guards fail closed; Stop and PostToolUse hooks do not.
 NOJQ="$(mktemp -d)"; ln -s "$(command -v bash)" "$NOJQ/bash"; ln -s "$(command -v dirname)" "$NOJQ/dirname"; ln -s "$(command -v cat)" "$NOJQ/cat"
 check "force-push guard blocks when jq is missing" "$(echo '{}' | PATH="$NOJQ" bash "$(hp $FP)" >/dev/null 2>&1; echo $?)" "2"
+
+check "worktree-rm guard blocks a quoted worktree path" "$(brc leo-guard-worktree-rm.sh 'rm -rf "$HOME/x/.claude/worktrees/x"')" "2"
+check "worktree-rm guard blocks cd into worktrees then rm" "$(brc leo-guard-worktree-rm.sh 'cd .claude/worktrees && rm -rf x')" "2"
 rm -rf "$BYP" "$NOJQ"

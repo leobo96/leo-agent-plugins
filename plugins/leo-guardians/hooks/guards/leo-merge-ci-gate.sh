@@ -14,8 +14,11 @@ ask() {
   jq -nc --arg r "$1" '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"ask",permissionDecisionReason:$r}}'
   exit 0
 }
+# --auto counts only as a real flag: not inside a quoted string and not in a trailing comment.
+case " $(leo_cmd_norm "$cmd" | sed 's/#.*//') " in
+  *" --auto "*) exit 0 ;;
+esac
 case "$cmd" in
-  *"--auto"*) exit 0 ;;
   *"skip-ci-gate"*) ask "[leo] This merge skips the CI gate (skip-ci-gate). Confirm the developer asked to skip CI." ;;
 esac
 # A leading `cd <dir> &&` changes the repo the merge runs in.
