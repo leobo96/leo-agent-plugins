@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-qa corpus runs use the built artifact
+`unattended-run.md` and `optimal-process.md` step 4: test-optimization and audit work runs on the built app (`next start`), contexts and the reruns of failed specs alike (`E2E_DEV_SERVER` unset, rebuild after product changes); the dev server is only for a coder's quick check of one new spec, and a red there is re-verified on the build before it is classified. `leo-qa` 0.6.7.
+
 ## Unreleased: leo-qa corpus goal can run unattended
 New `references/corpus/unattended-run.md` in `leo-qa-test-suite-audit`: the goal is written as a condition a Stop hook can check (every row at max or carrying a blocked record: cause, owner, unblocking change), the run's standing grants (read-only scorer agents, spec and helper edits, layer moves, test ids and glossary keys, commit and push to the working branch, no questions), the cycle (worklist, static gate, context coverage check, all contexts in the background, triage together, rerun failed alone, independent rescore, artifact each iteration), the stop rule and the pitfalls seen in the first long run. `optimal-process.md` step 4 asks nothing in an unattended run. `leo-qa` 0.6.6.
 
