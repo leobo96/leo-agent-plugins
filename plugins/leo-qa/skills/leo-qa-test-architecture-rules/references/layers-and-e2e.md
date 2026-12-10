@@ -95,4 +95,6 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - Styling, layout, a skeleton or motion is checked in the browser: `cosmetic/` or a visual test.
   - Formatting or branching logic runs through the browser: unit test.
   - A spec sits in `core/` that no release should block on, or an `extra/` spec guards a critical journey.
+  - One test of a behaviour spec asserts a position (`boundingBox`, `scrollTop`, a poll on either): keep the behaviour claim there (the notice shows), and move the position to a `cosmetic/` spec. Put the shared mocks and walk in `e2e/_shared/` so both specs call one helper, and register the new spec in `contexts.json`.
+  - A chip or button name repeats on one screen (two «Non lo so»): give each an accessible name that says its field in the UI, not `.last()` in the test.
 - **Before you give up on a row.** A row is a «ceiling» only for a documented technical reason (the regex is the claim; the figure's spacing varies by page). «It needs a product decision» is not a reason: decide, add the marker, name or text in the product, and record the decision where the team keeps them.
