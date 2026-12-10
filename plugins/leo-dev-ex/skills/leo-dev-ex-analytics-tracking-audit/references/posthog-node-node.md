@@ -302,22 +302,7 @@ posthog.withContext(
 
 ### Custom context parameters
 
-Node.js
-
-```javascript
-posthog.withContext(
-  { flightNumber: 'TAC313' },
-  () => {
-    // Associated with flightNumber TAC313
-    posthog.capture({ event: 'flight_cancelled' })
-    // Overrides to PL7714
-    posthog.capture({
-      event: 'flight_cancelled',
-      properties: { flightNumber: 'PL7714' }
-    })
-  }
-)
-```
+Any other key passed to `posthog.withContext({ flightNumber: 'TAC313' }, () => { ... })` is added to events captured inside as a property; a property passed to `capture` overrides it.
 
 ## Feature flags
 
