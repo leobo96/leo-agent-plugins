@@ -1,39 +1,36 @@
 ---
 name: leo-adapters-linear
-description: Use when the repo's `Tracker` is Linear and a tracker operation is needed: connecting Linear's MCP server, which Linear tool serves each port operation, and the tool permissions.
-allowed-tools: 'mcp__linear__get_issue, mcp__linear__list_issues, mcp__linear__list_comments, mcp__linear__list_projects, mcp__linear__list_teams, mcp__linear__list_issue_statuses, mcp__linear__list_issue_labels, mcp__linear__get_attachment, mcp__linear__extract_images'
+description: Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions.
+allowed-tools: 'Bash(linear issue query:*), Bash(linear issue view:*), Bash(linear issue comment list:*), Bash(linear issue mine:*), Bash(linear team:*), Bash(linear project:*), Bash(linear label:*), Bash(linear auth whoami:*), Bash(linear schema:*)'
 ---
 
 # Linear adapter
 
-Binds the tracker port to Linear's MCP tools.
-
-## Connect
-Use the **Linear plugin** MCP server (`plugin:linear:linear`, backed by `https://mcp.linear.app/mcp`). The plugin ships it but it is OAuth-gated and does not auto-connect:
-
-1. In the terminal, run `/mcp` to find the Linear server's current state.
-2. Connect it there so the OAuth browser flow can complete; this must happen interactively in the terminal, not from within a chat turn.
-3. Re-run once the server shows as connected.
-
-Tool names are Linear's official remote-MCP tools; use whatever exact names the connected server exposes.
+Binds the tracker port to the `linear` CLI (installed, logged in with `linear auth login`). The CLI is the default; do not use Linear's MCP tools. `linear skill show` prints the CLI's own agent guide, and `linear <cmd> --help` lists flags.
 
 ## Operations
-| Port operation | Linear tool | Kind |
+| Port operation | Command | Kind |
 |---|---|---|
-| get-issue | `get_issue` | read |
-| list-issues | `list_issues` | read |
-| list-comments | `list_comments` | read |
-| list-projects | `list_projects` | read |
-| list-teams | `list_teams` | read |
-| list-statuses | `list_issue_statuses` | read |
-| list-labels | `list_issue_labels` | read |
-| get-attachment | `get_attachment` | read |
-| extract-images | `extract_images` | read |
-| save-issue | `save_issue` | write |
-| save-comment | `save_comment` | write |
+| get-issue | `linear issue view <ID>` | read |
+| list-issues | `linear issue query --team <KEY> [--search T] [-s STATE] [-l LABEL]` | read |
+| list-comments | `linear issue comment list <ID>` | read |
+| list-projects | `linear project list` | read |
+| list-teams | `linear team list` | read |
+| list-labels | `linear label list` | read |
+| save-issue (create) | `linear issue create --team <KEY> -t T --description-file F` | write |
+| save-issue (update) | `linear issue update <ID> [-s STATE] [-d D]` | write |
+| save-comment | `linear issue comment add <ID> ...` | write |
+| anything else | `linear api` (raw GraphQL), `linear schema` | read/write |
+
+`linear issue list` no longer exists (removed in 4.0): use `query` or `mine`.
+
+## Scripts (`scripts/`)
+- `find-duplicates.sh <TEAM> <text>`: search a team for an issue before creating one.
+- `create-issue.sh <TEAM> <title> <description-file>`: duplicate check on the title's key words, then create; prints the ID and URL.
+- `my-open.sh [TEAM]`: your open issues.
 
 ## Permissions
-The read-only calls are allowlisted in this skill's `allowed-tools`. The mutating calls are intentionally not allowlisted: they change state in Linear and always prompt. Tool names carry the server's prefix (`mcp__linear__`); a workspace's actual names carry its server id, so adjust the allowlist if auto-approval does not take effect.
+Reads are allowlisted in `allowed-tools`. `create`, `update`, `comment add`, `delete`, `archive` and `api` mutations are not allowlisted and always prompt. Write issue text from a file (`--description-file`), real newlines, no `#n` for table rows.
 
 ## Mechanics
 Read `references/mechanics.md` before editing in Linear.

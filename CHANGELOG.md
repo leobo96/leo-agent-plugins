@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: Linear and Sentry adapters are CLI-first
+`leo-adapters-linear` binds the tracker port to the `linear` CLI and `leo-adapters-sentry` to `sentry-cli` plus the REST API (personal token in `~/.sentryclirc`, org via `SENTRY_ORG`), because the Sentry MCP returned 403. New `scripts/` for recurring work: Linear `find-duplicates.sh`, `create-issue.sh`, `my-open.sh`; Sentry `sentry-api.sh`, `sentry-issues.sh`, `sentry-issue.sh`, `sentry-resolve.sh`. Reads are allowlisted; creates, updates and resolves prompt.
+
 ## Unreleased: corpus audit cleanup
 Dropped the leftover `leo-soft-skills` folder (fixed 4 red tests), synced 4 marketplace versions and added a per-plugin version test (07), renamed 3 eval folders to their skill names, refreshed ARCHITECTURE tiers and the wiki plugin count, marked old plans superseded, filled `AGENTS.md` repo keys (Base branch `main` now replaces the default protected set; 3 force-push guard tests run in a repo with no values), trimmed one duplicated sentence from `leo-ctpo` (0.9.1). Audit and outcome: `docs/raw_sources/audit-2026-12-10-corpus-audit-and-plan.md`.
 

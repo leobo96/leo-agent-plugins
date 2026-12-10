@@ -8,6 +8,4 @@ plugins/leo-guardians/hooks/guards/leo-require-ask-user-question.md
 plugins/leo-dev-ex/skills/leo-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py
 scripts/setup/demo/index.html
 scripts/setup/settings/leo-settings.template.json
-plugins/leo-adapters/skills/leo-adapters-linear/SKILL.md
 plugins/leo-adapters/skills/leo-adapters-intercom/SKILL.md
-plugins/leo-adapters/skills/leo-adapters-sentry/SKILL.md

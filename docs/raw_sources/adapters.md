@@ -6,7 +6,7 @@ How a skill reaches an outside tool (issue tracker, support inbox, error monitor
 `leo-adapters` is independent: it depends on no module and names none. The registry only points callers at it; the vendor is injected by the repo's vocabulary key.
 
 - A **port** is a vendor-neutral set of operations, such as `tracker`: get-issue, list-issues, save-issue, save-comment and so on. A skill says "the `tracker` dependency" and uses those operation names.
-- An **adapter** binds one port to one product's MCP tools (Linear for `tracker`, Intercom for `support-inbox`, Sentry for `error-monitor`). The adapter is the only place MCP tool names, connection steps and vendor quirks live.
+- An **adapter** binds one port to one product's CLI (Linear, Sentry) or MCP tools (Linear for `tracker`, Intercom for `support-inbox`, Sentry for `error-monitor`). The adapter is the only place MCP tool names, connection steps and vendor quirks live.
 - The repo chooses the adapter through the vocabulary key it already has (`Tracker`, `Support inbox`, `Error monitoring`). Swapping vendor means one new adapter skill and one changed key; no role skill changes.
 
 ## How a call resolves
@@ -50,3 +50,5 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 - A skill run directly by the person in the main session still calls the port itself, as in "How a call resolves" above.
 - Role agents and role skills carry no outside tool; test `tests/cases/36-outside-requests.sh` enforces it. The rule is in the `routing` skill's `references/outside-requests.md`.
 - Agent permissions: every role agent has `disallowedTools: mcp__*`. `leo-ctpo`'s `tools:` line allows each adapter's server as `mcp__<server>__*` (a frontmatter cannot point at an adapter skill), and writes still prompt because the adapters pre-approve reads only. Adding an adapter for a new server means adding its `mcp__<server>__*` to `leo-ctpo`'s tools line; test case 36 checks every adapter has its entry.
+
+- Linear and Sentry are CLI-first (`linear`, `sentry-cli` plus the REST scripts in the adapter's `scripts/`); their MCP servers can be denied access (Sentry 403), the CLIs use the developer's own login.
