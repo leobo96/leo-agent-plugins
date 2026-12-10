@@ -23,7 +23,7 @@ leo_hook_cwd() { leo_hook_field "$1" '.cwd'; }
 leo_repo_value() {
   local key root f v
   key=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]'); root="${2:-$(leo_root)}"
-  for f in $(leo_claude_md "$root"); do
+  while IFS= read -r f; do
     v=$(awk -v k="$key" '
       /^## /{ s = ($0 ~ /^## Orchestrator/); next }
       s && /^[-*] \*\*/ {
@@ -32,7 +32,7 @@ leo_repo_value() {
         if (name == k) { val=substr(line, i+3); sub(/^ +/, "", val); print val; exit }
       }' "$f")
     [ -n "$v" ] && { printf '%s' "$v" | grep -Eiq '^n/a( |$|[-:,;.])' && return 1; printf '%s' "$v"; return 0; }
-  done
+  done < <(leo_claude_md "$root")
   # Cold keys live in .claude/repo-values.json, a flat {"Key": "value"} map that is not loaded into every session.
   if [ -f "$root/.claude/repo-values.json" ] && command -v jq >/dev/null 2>&1; then
     v=$(jq -r --arg k "$key" 'to_entries[] | select((.key | ascii_downcase) == $k) | .value' "$root/.claude/repo-values.json" 2>/dev/null | head -1)
@@ -62,10 +62,10 @@ leo_base_branch() {
   local root="${1:-$(leo_root)}" base="" f b
   base=$(leo_repo_token "Base branch" "$root")
   if [ -z "$base" ]; then
-    for f in $(leo_claude_md "$root"); do
+    while IFS= read -r f; do
       base=$(grep -Eio '(PRs? targets?|base branch( is)?:?|resolved base( is)?:?)[^`]{0,12}`[A-Za-z0-9._/-]+`' "$f" | head -1 | grep -Eo '`[^`]+`' | tr -d '`')
       [ -n "$base" ] && break
-    done
+    done < <(leo_claude_md "$root")
   fi
   [ -z "$base" ] && base=$(git -C "$root" symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
   if [ -z "$base" ]; then
@@ -84,7 +84,7 @@ leo_protected_branches() {
     [ -n "$b" ] && set=1 && out="$out|$b"
   done
   [ -z "${set:-}" ] && out="|staging|dev|develop"
-  printf '%s' "main|master$out" | sed 's/[.[\*^$()+?{]/\\&/g'
+  printf '%s' "main|master$out" | sed 's/[].[\*^$()+?{}\\]/\\&/g'
 }
 # leo_tracker_tool: lower-case first word of the Tracker value (linear, jira, github...). Empty = no tracker, tracker hooks stay inert.
 leo_tracker_tool() { leo_repo_value "Tracker" "$@" | awk '{print tolower($1)}' | tr -d ',;.`'; }
@@ -93,10 +93,10 @@ leo_tracker_key() {
   local root="${1:-$(leo_root)}" key f
   key=$(leo_repo_token "Tracker key" "$root"); [ -z "$key" ] && key="${LEO_LINEAR_KEY:-}"
   if [ -z "$key" ]; then
-    for f in $(leo_claude_md "$root"); do
+    while IFS= read -r f; do
       key=$(grep -Eio 'team `[A-Z][A-Z0-9]*`' "$f" | head -1 | grep -Eo '`[^`]+`' | tr -d '`')
       [ -n "$key" ] && break
-    done
+    done < <(leo_claude_md "$root")
   fi
   printf '%s' "$key"
 }
@@ -126,4 +126,20 @@ leo_skip_vendored_dup() {
   case "$1" in */.agent-catalog/plugins/leo/*|*/.agent-catalog/plugins/leo-core-plugin/*) ;; *) return 0 ;; esac
   jq -e '[.enabledPlugins // {} | to_entries[] | select(.key | startswith("leo-guardians@") or startswith("leo-core-plugin@")) | .value] | any' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" >/dev/null 2>&1 && exit 0
   return 0
+}
+
+# leo_require_jq: PreToolUse guards need jq to read the hook input; without it they would see an empty command and allow everything. Fail closed with a message instead. Not for Stop or PostToolUse hooks (exit 2 there would trap the session).
+leo_require_jq() {
+  command -v jq >/dev/null 2>&1 && return 0
+  echo "[leo] Blocked: jq is not installed, so the guard hooks cannot read the command. Install jq (brew install jq)." >&2
+  exit 2
+}
+# leo_cmd_norm "<command>": the command with quotes made safe to scan. A quoted word without spaces, ;&| $ or backtick (and not starting with -) loses its quotes ("main" -> main); every other quoted string is dropped, so a commit message cannot trigger a flag match. Quoted strings that span lines are not handled.
+leo_cmd_norm() {
+  printf '%s' "$1" | sed -E "s/\"([^\"[:space:];&|\$\`-][^\"[:space:];&|\$\`]*)\"/\1/g; s/'([^'[:space:];&|-][^'[:space:];&|]*)'/\1/g; s/\"[^\"]*\"//g; s/'[^']*'//g"
+}
+# leo_cmd_segments "<command>": one shell segment per line, each keeping its trailing ; & or | (a trailing & means a background job). && and || count as ;, and redirects such as 2>&1 are removed first.
+leo_cmd_segments() {
+  printf '%s\n' "$1" | sed -E 's/[0-9]*>&[0-9-]*//g; s/&>/>/g; s/&&/;/g; s/\|\|/;/g' | sed -E 's/([;&|])/\1\
+/g'
 }

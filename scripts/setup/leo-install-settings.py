@@ -88,7 +88,12 @@ def load_hook_template():
 
 
 def registered_commands(groups):
-    return {hook.get("command") for group in groups if isinstance(group, dict) for hook in group.get("hooks", [])}
+    commands = set()
+    for group in groups:
+        if not isinstance(group, dict) or not isinstance(group.get("hooks"), list):
+            continue
+        commands.update(hook.get("command") for hook in group["hooks"] if isinstance(hook, dict))
+    return commands
 
 
 def add_hooks(settings, wanted):
@@ -98,12 +103,16 @@ def add_hooks(settings, wanted):
         sys.exit("refusing: hooks must be an object")
     for event, groups in wanted.items():
         existing = hooks.setdefault(event, [])
+        if not isinstance(existing, list):
+            sys.exit(f"refusing: hooks.{event} must be a list, found {type(existing).__name__}")
         known = registered_commands(existing)
         for group in groups:
             fresh = [hook for hook in group.get("hooks", []) if hook.get("command") not in known]
             if not fresh:
                 continue
-            match = next((item for item in existing if item.get("matcher") == group.get("matcher")), None)
+            match = next((item for item in existing
+                          if isinstance(item, dict) and isinstance(item.get("hooks", []), list)
+                          and item.get("matcher") == group.get("matcher")), None)
             if match is None:
                 existing.append({**{key: value for key, value in group.items() if key != "hooks"}, "hooks": fresh})
             else:
@@ -179,6 +188,8 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(args.target)), exist_ok=True)
     write_atomic(args.target, merged)
     print(f"WROTE {args.target} ({len(changes)} key(s), {len(hook_changes)} hook(s))")
+    if hook_changes:
+        print(f"NOTE the hooks point at this checkout ({os.path.dirname(SETUP)}). If you move or delete it the guards stop working without any error: re-run this script from the new location.")
 
 
 if __name__ == "__main__":

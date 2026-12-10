@@ -21,7 +21,7 @@ Binds the error-monitor port to `sentry-cli` and Sentry's REST API, authenticate
 Short IDs (`BACKENDV2-37P`) are not accepted by the REST issue endpoint: `sentry-issues.sh` prints the numeric `id` next to the short ID; use that.
 
 ## Scripts (`scripts/`)
-- `sentry-api.sh <METHOD> <path> [json]`: authed call to `https://sentry.io/api/0/<path>`; token never printed.
+- `sentry-api.sh <METHOD> <path> [json]`: authed call to `$SENTRY_URL/api/0/<path>` (default `https://sentry.io`; set `SENTRY_URL` to the region host, e.g. `https://us.sentry.io`); token never printed or shown in `ps`; HTTP errors exit non-zero.
 - `sentry-issues.sh <query> [period]`: id, shortId, status, count, title (default `is:unresolved`, `14d`).
 - `sentry-issue.sh <numeric-id>`: one issue's summary.
 - `sentry-resolve.sh <numeric-id> <mode>`: resolve in next release, now, or reopen.

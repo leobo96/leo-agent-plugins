@@ -56,7 +56,7 @@ FAKEBIN="$WORK/fakebin"; mkdir -p "$FAKEBIN"
 printf '#!/usr/bin/env bash\necho "build fail 1m"\nexit 1\n' > "$FAKEBIN/gh"; chmod +x "$FAKEBIN/gh"
 gate_pr() { cmdin "$1" | PATH="$FAKEBIN:$PATH" bash "$HOOKS/guards/leo-merge-ci-gate.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
 check "merge gate denies a merge with failing checks" "$(gate_pr 'gh pr merge 1 --squash')" "deny"
-check "merge gate honours skip-ci-gate" "$(gate_pr 'gh pr merge 1 --squash # skip-ci-gate')" ""
+check "merge gate turns skip-ci-gate into a question for the developer" "$(gate_pr 'gh pr merge 1 --squash # skip-ci-gate')" "ask"
 check "merge gate ignores other commands" "$(gate_pr 'gh pr view 1')" ""
 printf '#!/usr/bin/env bash\nprintf "%%s\n" "$*" > "%s/args"\necho "build fail 1m"\nexit 1\n' "$WORK" > "$FAKEBIN/gh"
 gate_args() { gate_pr "$1" >/dev/null; cat "$WORK/args"; }
