@@ -1,7 +1,7 @@
 
 # Forms & Inputs
 
-Forms are where users do real work, and they notice every rough edge: the label that doesn't focus the input, the page that zooms on iOS, the button that fires twice, the Enter key that does nothing. None of these are hard to fix — they're just easy to forget. Wire up the semantics the platform gives you (`<form>`, `<label>`, `<button>`), then layer on the details below. Where CSS is involved, implement it in the project's existing styling system (Tailwind, CSS Modules, styled-components — whatever is already there); the values matter, the syntax doesn't.
+Forms are where users do real work and notice every rough edge: the label that doesn't focus the input, the page that zooms on iOS, the button that fires twice, the Enter key that does nothing. Wire up the semantics the platform gives you (`<form>`, `<label>`, `<button>`), then layer on the details below. Where CSS is involved, implement it in the project's existing styling system (Tailwind, CSS Modules, styled-components — whatever is already there); the values matter, the syntax doesn't.
 
 ## Core Principles
 
