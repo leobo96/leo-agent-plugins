@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: the orchestrator may use the BrowserOS neo browser
+`leo-ctpo` (0.9.2) lists `mcp__browseros-neo__*` in its `tools` line. Without it the main session never received the browser tools even when the server was connected, because the agent file is the allowlist. No adapter skill: the server has no port, and test 36 still holds (only the orchestrator lists an outside tool).
+
 ## Unreleased: leo-comms plugin
 New plugin `leo-comms` takes the communication skills out of `leo-shared`: `leo-shared-handoff` is now `leo-comms-handoff`, `leo-shared-write-team-messages` is `leo-comms-write-team-messages` and `leo-shared-create-slides-artifact` is `leo-comms-create-slides-artifact`. The `handoff` and `team-messaging` aliases now resolve to `leo-comms`. `leo-shared` keeps the rules and helpers every agent relies on (0.9.0); `leo-comms` is 0.1.0. <!-- renames-skip -->
 
