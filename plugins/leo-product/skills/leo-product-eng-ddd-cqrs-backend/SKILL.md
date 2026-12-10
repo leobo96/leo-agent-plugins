@@ -39,7 +39,7 @@ Adapter for a vendor (SDK, HTTP API, webhook): read `references/third-party-inte
 - **Engines are static classes of pure math**; lookups and mappings are not engines. Return raw domain values; scaling and formatting are presentation.
 - **Per-command folder** `core/commands/<name>/<name>.ch.ts`, one class each; the route switches on the discriminator into named module methods, ending with an exhaustiveness guard.
 - **Name commands and queries as use cases in the product's own words (screaming architecture).** Someone new must grasp the processes by reading the `commands/` and `queries/` folder names alone (`buy-gift-pack`, `give-roadmap-to-friend-by-email`), never a CRUD verb, technical verb or storage noun. 4-5 words beat a short name that hides the use case.
-- **No try/catch in application or domain code:** errors propagate and are caught once in the wiring layer (router, listener, cron entry), which maps, reports and isolates per item. Handlers stay pure; no failure is swallowed mid-flow.
+- **No try/catch in application or domain code:** errors propagate and are caught once in the wiring layer (router, listener, cron entry), which maps, reports and isolates per item. No failure is swallowed mid-flow.
 - **A no-op is decided inside the command, not by a pre-check in the effect or route.** The handler returns the `noop` outcome itself, so every caller gets the same guard and the wiring stays a one-line call.
 - **An adapter fetches and maps; a rule over the fetched facts is a pure function in `core/domain`.** What counts as a paid plan or a first-year window is decided there and called by the adapter or view, testable without I/O.
 - **Optimistic-lock retry belongs to the wiring layer.** A handler lets `ConcurrentUpdateError` propagate; listener redelivery or the cron rerun replays the whole load-decide-save.
@@ -47,10 +47,10 @@ Adapter for a vendor (SDK, HTTP API, webhook): read `references/third-party-inte
 - **A port whose answer depends on time takes `now` as a required parameter.** An adapter never defaults it to the clock, so the answer is reproducible.
 - **A mutator never mints randomness.** A token or id a mutation needs is generated in the handler and passed in; only `static create` mints its own id.
 - **No `process.env` in `core/`.** Stage, flags and config are read by the wiring layer or the adapter that needs them, never by a handler, entity or engine.
-- **Every command handler is load a bundle, then a pure decision, then save and publish.** `execute` reads as those three visible steps: all facts read up front into one bundle, entity/engine/VO methods decide without I/O, then one save and publish; no read after a decision, no write before validation.
-- **Every query handler is load a bundle, then a pure projection, then return.** All facts read up front into one bundle; shaping, filtering and derivation is a pure function over it (no read after a decision, no I/O or logging in the projection); the same shape as a command minus save and publish.
+- **A command handler reads as three visible steps: load a bundle, pure decision, save and publish.** All facts are read up front into one bundle, entity/engine/VO methods decide without I/O, then one save and publish; no read after a decision, no write before validation.
+- **A query handler is the same minus save and publish: load a bundle, pure projection, return.** Shaping, filtering and derivation is a pure function over the bundle, with no read after a decision and no I/O or logging.
 - **Never log in the application layer (handlers, flows), above all not once per loop item.** A sweep collects failures as data and throws one error carrying ids and error names; the wiring layer logs once. Logger port, levels and aggregate log: `leo-product-eng-serverless-backend` (Lambda handlers).
-- Handler files and module writes follow the same shape; layout, file contents and flows-vs-commands detail: `references/cqrs-and-fcis.md`.
+- Layout, file contents, flows-vs-commands: `references/cqrs-and-fcis.md`.
 
 ## Before wiring or designing
 Grep a repo's writers and other consumers before wiring it into a new read, trace data provenance before reusing another module's read model, and leo-design from what the frontend caller sends: `references/design-evidence.md`.
@@ -65,8 +65,5 @@ Grep a repo's writers and other consumers before wiring it into a new read, trac
 Read `references/refactor-module.md` (order, gates, scope per PR) and `references/refactor-target-shape.md` (surface, repo primitives, entity, `Money`, handlers) before moving a module onto this shape.
 
 ## References — folded prereq rules
-- **Module boundary guard** (`references/guard-module-boundary.md`): detection, where to place, how to implement the boundary guard test.
-- **Module cycle guard** (`references/guard-module-cycles.md`): detection, where to place, how to implement the DAG cycle guard test.
-- **Repository naming guard** (`references/guard-repository-naming.md`): detection, where to place, how to implement the naming guard test.
-- **Cross-module query guard** (`references/guard-cross-module-queries.md`): detection, where to place, how to implement the composed-views guard test.
+- **Guard tests** (detection, placement, implementation): `references/guard-module-boundary.md` (module boundary), `guard-module-cycles.md` (DAG cycles), `guard-repository-naming.md` (repository naming), `guard-cross-module-queries.md` (composed views).
 - **Module and event-sourced subdomain generators**: use `leo-product:leo-product-eng-scaffold-backend-module`.

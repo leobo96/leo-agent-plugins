@@ -26,7 +26,7 @@ Read `references/branches-and-merges.md` before working on this topic.
 - **Pushing `main` of the plugin repo itself asks by default**: commit only your own edits (stage by explicit path or hunk, leave others' uncommitted changes), then ask via ask-user before the push. A user whose saved preferences waive it (the `owner-preferences` dependency, auto-push) gets the push straight away, never asked.
 
 ## Rebase and force-push
-Read `references/rebase-and-force-push.md` before rebasing, force-pushing or resolving a conflicting PR. The rule that matters most: force-push only with `--force-with-lease`, only on your own feature branch, never on a shared or stacked branch.
+Read `references/rebase-and-force-push.md` before rebasing, force-pushing or resolving a conflicting PR. Force-push only on your own feature branch, never on a shared or stacked branch.
 
 ## Git safety
 Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file mis-push, deleted untracked files).
@@ -38,7 +38,7 @@ Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file 
 - **A fresh worktree needs the repo's offline frozen install** (the `Install command`, plus any untracked local config the repo's hooks need, copied from the primary repo) in the same command that creates it, before any commit or push: the repo's pre-commit and pre-push hooks (when `Typecheck policy` is `pre-push hook`) run the lint and the root `Typecheck command`, and a bare worktree fails them with TS2307 "Cannot find module". This covers back-port, vendor-sync and hotfix temp worktrees too; never answer with `--no-verify`. The same-command rule covers every worktree you create, including a coder's feature worktree and a one-line rule edit: install before applying a patch or committing, and on a hook failure install and retry instead of bypassing (the one exception: an umbrella sub-PR coder's detached worktree, and the detached worktrees of the umbrella sub-PR rebase, commit and push with hooks off, `references/branches-and-merges.md`, `leo-platform-ship` step 6b).
 
 ## Worktree hygiene
-- **Dirty worktrees are a precondition, not a blocker:** before a back-port or merge, check every worktree for uncommitted changes. Never auto-stash — a stash pop can restore unrelated changes. If a dirty tree blocks a back-port or merge, report the exact blocking files and stop.
+- **Dirty worktrees are a precondition, not a blocker:** before a back-port or merge, check every worktree for uncommitted changes. Never auto-stash (see Git safety). If a dirty tree blocks a back-port or merge, report the exact blocking files and stop.
 - **Local base branch behind remote:** if the local `Base branch` is behind `origin/<base>` (as of the last fetch, no network needed), branch from and diff against `origin/<base>`, never the stale local branch.
 - **Merge preconditions (warn only):** merging a PR, deleting a branch, or removing a worktree from a dirty tree or from inside a worktree — verify first. A PR labelled HOLD means its deploy gate must be met before merging. A worktree with running dev servers holds its ports — kill them by PID before removing the worktree.
 

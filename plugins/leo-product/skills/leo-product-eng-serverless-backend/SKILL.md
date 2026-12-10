@@ -67,14 +67,15 @@ Details in `references/`; read the one matching the file you touch.
 - **After a cross-package contract change (schema, engine input, exported type), force a fresh root check**.
 
 ## References — folded prereq rules
-- **Static error messages** (`references/internal-error.md`): detection, where to place, how to implement and verify an error class.
-- **Log through an injected Logger port** (`references/logger-port.md`): detection, where to place, how to implement and verify the Logger seam.
-- **Env vars declared once** (`references/env-name-list.md`): detection, where to place, how to implement and validate a central env name list.
-- **Bind secrets lazily** (`references/lazy-secret.md`): detection, where to place, how to implement lazy secret binding.
-- **Endpoint ships with its API-client request** (`references/api-client-request.md`): detection, where to place, how to add an API-client request with a route.
-- **Pre-push type check** (`references/pre-push-typecheck.md`): detection, where to place, how to add a root type-check hook before push.
-- **Only the logger adapter imports the SDK** (`references/vendor-logger-adapter.md`): detection, where to place, how to build the vendor logger adapter.
-- **Wrap every handler** (`references/lambda-handler-wrapper.md`): detection, where to place, how to wrap a serverless entry in the observability wrapper.
-- **Restrict vendor SDK imports** (`references/biome-no-vendor-sdk-import.md`): detection, where to place, how to register the lint rule exempting the adapter.
-- **Composition-root construction stays in wiring** (`references/biome-no-registry-outside-wiring.md`): detection, where to place, how to register the lint rule with exclusions.
-- **Generated update expressions** (`references/dynamodb-update-expression.md`): detection, where to place, how to implement positional-alias update expressions.
+Each file covers detection, where to place, how to implement.
+- **Static error messages** (`references/internal-error.md`): implement and verify an error class.
+- **Log through an injected Logger port** (`references/logger-port.md`): implement and verify the Logger seam.
+- **Env vars declared once** (`references/env-name-list.md`): implement and validate a central env name list.
+- **Bind secrets lazily** (`references/lazy-secret.md`): implement lazy secret binding.
+- **Endpoint ships with its API-client request** (`references/api-client-request.md`): add an API-client request with a route.
+- **Pre-push type check** (`references/pre-push-typecheck.md`): add a root type-check hook before push.
+- **Only the logger adapter imports the SDK** (`references/vendor-logger-adapter.md`): build the vendor logger adapter.
+- **Wrap every handler** (`references/lambda-handler-wrapper.md`): wrap a serverless entry in the observability wrapper.
+- **Restrict vendor SDK imports** (`references/biome-no-vendor-sdk-import.md`): register the lint rule exempting the adapter.
+- **Composition-root construction stays in wiring** (`references/biome-no-registry-outside-wiring.md`): register the lint rule with exclusions.
+- **Generated update expressions** (`references/dynamodb-update-expression.md`): implement positional-alias update expressions.

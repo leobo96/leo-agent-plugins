@@ -5,7 +5,7 @@ description: Use when extracting reusable components or leo-design tokens from a
 
 # Component Library: Extract and Set Up
 
-Merges impeccable `extract`, emil-component-leo-design, shadcn, Vercel composition patterns, Figma library, Anthropic leo-design-system skills and industry standards (Metz/AHA, Atomic Design, DTCG tokens, WAI-ARIA APG, WCAG 2.2, Changesets). Detail and sources: [references/standards.md](references/standards.md).
+Sources and standards (Metz/AHA, Atomic Design, DTCG, WAI-ARIA APG, WCAG 2.2, Changesets): [references/standards.md](references/standards.md).
 
 **Core rule:** extract on the 3rd same-intent use (promoting a component to the shared library is a separate step, once a second unrelated domain needs it: `leo-product-eng-react-component-rules`); a wrong abstraction costs more than duplication. Extend the repo's existing library and conventions; never impose a new system.
 
@@ -70,15 +70,10 @@ zsh traps when scripting counts: `"<$t[ >]"` is parsed as a subscript, write `"<
 
 | Mistake | Fix |
 |---|---|
-| Extracting at 1-2 uses "for later" | Wait for the 3rd. |
-| Merging look-alikes with different intent | Keep separate. |
 | Token for every value | Only values with semantic meaning. |
 | Audit of the whole system for a narrow request | Audit the target area only. |
-| New library or token set beside the existing one | Extend the existing. |
-| Old implementations left after migration | Delete them; prove with knip. |
 | Extracting the highest-count cluster first | Count is not intent: `flex flex-col gap-md` is a utility, a 13x identical overlay body is a component. |
 | Building a wrapper when one exists | Search the app's shared dirs for the wrapper before proposing a new one (e.g. `FormOverlay` already existed). |
-| Claiming done without the grep/typecheck evidence | Step 8 is required. |
 
 ## References
 - `references/standards.md`: sources and industry standards behind these rules.

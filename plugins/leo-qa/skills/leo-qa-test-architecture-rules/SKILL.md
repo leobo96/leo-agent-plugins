@@ -67,9 +67,10 @@ Read `references/test-value.md` before touching a failing or flaky test.
 - **Convert interaction assertions to result assertions:** When converting one test file from call assertions to result assertions: read `references/convert-interaction-test.md`.
 
 ## References — folded prereq rules
-- **Fake document client** (`references/fake-document-client.md`): detection, where to place, how to implement the DynamoDB fake client.
-- **Network mock fixture** (`references/playwright-mock-api.md`): detection, where to place, how to implement the Playwright network mock.
-- **Never spy on observability** (`references/biome-no-observability-assertions.md`): detection, where to place, how to register the lint rule for test files.
-- **Don't vi.mock your own modules** (`references/biome-no-mock-own-modules.md`): detection, where to place, how to register the lint rule for test files.
-- **Node and browser vitest configs split** (`references/vitest-node-browser-split.md`): detection, where to place, how to split configs by filename.
+Each file below covers detection, where to place, how to implement.
+- **Fake document client** (`references/fake-document-client.md`): implement the DynamoDB fake client.
+- **Network mock fixture** (`references/playwright-mock-api.md`): implement the Playwright network mock.
+- **Never spy on observability** (`references/biome-no-observability-assertions.md`): register the lint rule for test files.
+- **Don't vi.mock your own modules** (`references/biome-no-mock-own-modules.md`): register the lint rule for test files.
+- **Node and browser vitest configs split** (`references/vitest-node-browser-split.md`): split configs by filename.
 - Twins for external APIs and webhooks: `references/digital-twins.md`.
