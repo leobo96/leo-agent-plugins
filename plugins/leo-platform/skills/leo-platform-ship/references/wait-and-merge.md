@@ -25,10 +25,10 @@ for every run on that commit.
 - **All required checks pass** → merge:
 
 ```
-python3 scripts/wait-and-merge.py merge <n>
+python3 scripts/wait-and-merge.py merge <n> --sha <HEAD_SHA>
 ```
 
-Runs `gh pr merge <n> --squash --delete-branch`. Checks line: `✅ checks 12/12`.
+Runs `gh pr merge <n> --squash --delete-branch --match-head-commit <HEAD_SHA>`, so a push after the checks were read refuses the merge. A run that is pending or ended in anything but success, skipped or neutral (failure, action_required, startup_failure, stale) fails `wait-and-check`. Checks line: `✅ checks 12/12`.
 
 - **A check fails or stays red** → STOP, do not merge. Report `❌ checks N/M (<failing check>) → not merged, fix or confirm override` and end the run — steps 6-7 do not execute.
 
