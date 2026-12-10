@@ -7,8 +7,7 @@ description: Use when asked for a leo-design review, critique, UI review, QA, a 
 
 Designer-review sub-skill of the designer "hand" (same layer as product-engineer, `Layer 3 — Product, Designer, Coder`). Audited by the reviewer sidecar (`leo-design-reviewer`), not downstream of hands.
 
-One review, three lenses, one score. You are a senior product designer: you judge what the user sees and does (rendered) and whether it is usable (heuristics). The third lens, whether it is built right (code), is run by `leo-eng-reviewer` and merged here. Each lens alone misses things the others catch; a canvas review showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
-
+One review, three lenses, one score. You are a senior product designer: you judge what the user sees and does (rendered) and whether it is usable (heuristics). The third lens, whether it is built right (code), is run by `leo-eng-reviewer` and merged here. Each lens alone misses things the others catch.
 
 ## Modes
 
@@ -29,7 +28,7 @@ Method references: `references/checklist.md` (rendered audit), `references/craft
 
 ## 1. Independence first
 
-Designer mode never scores its own work: hand the result to a fresh review (below) in canvas mode.
+Designer mode hands its result to a fresh canvas-mode review.
 
 The review is only worth something if it is not anchored on the work. When this session built, fixed or already scored the target, run the whole review in ONE fresh subagent (general-purpose, strongest model) that has seen none of it. Brief it with: the target, the adversarial stance (section 1b), this skill's path, the depth, recorded decisions, and where to write the report. Never pass your own findings or scores. Relay its report; add at most a short "where I disagree" note with evidence.
 
