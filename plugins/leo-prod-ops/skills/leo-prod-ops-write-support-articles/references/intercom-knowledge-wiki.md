@@ -3,8 +3,8 @@
 This skill also maintains a continuously-refined knowledge wiki that lives entirely in
 Intercom (no repo, no local markdown). Karpathy layers map onto Intercom-native structures:
 
-- **Raw sources** (immutable evidence): (a) conversations, queried live via MCP, never
-  copied (PII stays in Intercom); (b) existing published articles, read in place via MCP;
+- **Raw sources** (immutable evidence): (a) conversations, queried live via the `support-inbox` dependency (`fin` CLI), never
+  copied (PII stays in Intercom); (b) existing published articles, read in place via the same CLI;
   (c) the **"Raw sources" collection** (id from the wrapper) of draft `[RAW]` articles for material
   with no other Intercom home (data-model, authoring approach, deflection strategy).
 - **Wiki** (refined, cross-linked): published Help Center articles in topic collections;
@@ -15,7 +15,7 @@ Intercom (no repo, no local markdown). Karpathy layers map onto Intercom-native 
 
 ### Refinement loop (manual + Claude, on-demand)
 
-1. **Ingest** — mine new resolved tickets via MCP (they stay in Intercom); drop any new
+1. **Ingest** — mine new resolved tickets via the CLI (they stay in Intercom); drop any new
    docs/notes as `[RAW]` drafts into the Raw sources collection.
 2. **Refine** — read the raw sources (conversations + `[RAW]` drafts) plus the existing
    published articles; create/update draft wiki articles grounded in cited evidence, add or

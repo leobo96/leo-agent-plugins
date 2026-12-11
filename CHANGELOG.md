@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: adapters use CLIs, not MCP
+`leo-ctpo` keeps only the Chrome driver MCP; the Intercom adapter drops its MCP fallback. New adapters `leo-adapters-context7` (`ctx7`), `leo-adapters-slack` and `leo-adapters-airtable` (curl scripts, token through stdin). `leo-setup.py apply --configure-tools` reads the repo's gitignored `.env` (`SLACK_TOKEN`, `AIRTABLE_TOKEN`, `SENTRY_AUTH_TOKEN`, `INTERCOM_TOKEN`, `LD_ACCESS_TOKEN`) and configures Slack, Airtable, `sentry-cli`, `fin` and `ldcli`; it reports key names and statuses, never a token.
+
 ## Unreleased: triage-inbox runs to completion
 The triage-inbox skill now investigates every row before its first report and asks nothing mid-run: reference data and a customer's own records are read read-only in the same run, a staging reproduction and a recompute of any moving number are required checks, resolved rows and created issues follow autonomy rules (log-only rows resolved in the monitor, one parent issue per run with sub-issues, specs with a "Next concrete steps" section). The Intercom adapter pulls only `Dev ticket` tickets (`fin tickets search`) and records where the customer's text lives; the root-cause checks moved to `references/triage-inbox-execution.md` to keep `SKILL.md` under 9.5 KB.
 

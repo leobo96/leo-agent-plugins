@@ -1,6 +1,6 @@
 # Step 8: document in the tracker
 
-Every shipped PR ends up as a tracker issue inside a project. Runs only after a successful merge (a step-5 stop skips it). Use the repo's `Tracker` (its MCP tools; tracker-specific mechanics are in the matching skill, for example the issue creation); resolve every team, status and project ID with the list tools, never guess one. Project naming, status and labels come from the repo's tracker conventions. A tracker failure never undoes the merge: `❌ tracker ... (<reason>)`.
+Every shipped PR ends up as a tracker issue inside a project. Runs only after a successful merge (a step-5 stop skips it). Use the repo's `Tracker` (through the `tracker` dependency, CLI first; tracker-specific mechanics are in the matching skill, for example the issue creation); resolve every team, status and project ID with the list commands, never guess one. Project naming, status and labels come from the repo's tracker conventions. A tracker failure never undoes the merge: `❌ tracker ... (<reason>)`.
 
 ### 8a. Is the PR part of multi-PR work?
 

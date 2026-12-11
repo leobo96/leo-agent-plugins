@@ -76,6 +76,9 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-adapters-intercom` | leo-adapters | Adapters |
 | `leo-adapters-sentry` | leo-adapters | Adapters |
 | `leo-adapters-launchdarkly` | leo-adapters | Adapters |
+| `leo-adapters-context7` | leo-adapters | Adapters |
+| `leo-adapters-slack` | leo-adapters | Adapters |
+| `leo-adapters-airtable` | leo-adapters | Adapters |
 | `leo-librarian-dependencies` | leo-librarian | Dependencies |
 | `leo-platform-dependencies` | leo-platform | Dependencies |
 | `leo-prod-ops-dependencies` | leo-prod-ops | Dependencies |

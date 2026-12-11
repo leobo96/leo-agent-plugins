@@ -4,7 +4,7 @@ A module is a plugin. Each section lists what the module provides (its agents an
 
 ## `leo-adapters`
 
-Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry) that binds a port to that product's MCP tools. MCP tool names live only here.
+Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry, Context7, Slack, Airtable) that binds a port to that product's CLI CLI commands live only here.
 
 - skill `leo-adapters-tracker`
 - skill `leo-adapters-support-inbox`
@@ -13,6 +13,9 @@ Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error 
 - skill `leo-adapters-intercom`
 - skill `leo-adapters-sentry`
 - skill `leo-adapters-launchdarkly`
+- skill `leo-adapters-context7`
+- skill `leo-adapters-slack`
+- skill `leo-adapters-airtable`
 
 Depends on: none (independent; callers reach its ports through the registry)
 

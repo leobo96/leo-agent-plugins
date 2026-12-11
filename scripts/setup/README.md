@@ -18,7 +18,7 @@ python3 scripts/setup/leo-setup.py scan       # JSON report, writes nothing
 python3 scripts/setup/leo-setup.py apply ...  # JSON result, writes
 ```
 
-Agent flags for `apply`: `--root <repo>`, `--set "Key=value"`, `--install <prereq-id>`, `--ignore <prereq-id>`, `--path "<prereq-id>=<path>"`, `--install-plugin <name|all>`, `--global-settings` (also merges the settings template into `~/.claude/settings.json`: default agent `leo-ctpo`, model, permissions; backs the file up first), `--dry-run`.
+Agent flags for `apply`: `--root <repo>`, `--set "Key=value"`, `--install <prereq-id>`, `--ignore <prereq-id>`, `--path "<prereq-id>=<path>"`, `--install-plugin <name|all>`, `--configure-tools` (reads the repo's gitignored `.env` and configures Slack, Airtable, `sentry-cli`, `fin` and `ldcli`; keys `SLACK_TOKEN`, `AIRTABLE_TOKEN`, `SENTRY_AUTH_TOKEN`, `INTERCOM_TOKEN`, `LD_ACCESS_TOKEN`; prints statuses, never a token; see `leo-configure-tools.py`), `--global-settings` (also merges the settings template into `~/.claude/settings.json`: default agent `leo-ctpo`, model, permissions; backs the file up first), `--dry-run`.
 
 `scan` returns `keys` (with each key's `home`), `complete`, `undefinedKeys`, `missingPrereqs`, `missingPlugins`, `pluginsNotEnabledLocally`, `hooks` and `featureMap`.
 
