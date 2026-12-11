@@ -39,8 +39,9 @@ Depends on: `leo-registry`
 
 ## `leo-copywriter`
 
-Copywriting skills for Leo's personal surfaces: one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score) with one reference per content type. Scope today is personal-site copy and work notes. Housed in leo-agent-plugins for now; intended to move to its own repository later.
+Copywriting skills for Leo's personal surfaces, as a builder/reviewer split: a copy builder that drafts from a brief and claim ledger, and one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score), each with one reference per content type. Scope today is personal-site copy and work notes. Housed in leo-agent-plugins for now; intended to move to its own repository later.
 
+- skill `leo-copywriter-copy-builder`
 - skill `leo-copywriter-copy-reviewer`
 
 Depends on: `leo-registry`

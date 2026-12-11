@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-copywriter copy builder
+`leo-copywriter` is now 0.2.0: `leo-copywriter-copy-builder` joins the reviewer, completing the builder/reviewer split. The builder drafts personal-site copy and work notes from a brief and claim ledger only (missing proof becomes a marked placeholder, never prose), hands off draft plus brief/claims/blockers, and never scores its own draft; the reviewer judges in a fresh context, max two rounds. The `copy-build` capability alias resolves to the builder.
+
 ## Unreleased: leo-copywriter plugin
 New plugin `leo-copywriter` (0.1.0, fifteen plugins) holds `leo-copywriter-copy-reviewer`: one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score) with one reference per content type, scoped to personal-site copy and work notes. It is housed in `leo-agent-plugins` for now and is intended to move to its own repository later. The `copy-review` capability alias resolves to it.
 

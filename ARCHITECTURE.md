@@ -193,7 +193,7 @@ directs all Tier 3 pillars and the product roles.
 leo-design, leo-eng never dispatches leo-design-reviewer, etc.
 
 Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-shared`
-(helpers every role uses), `leo-admin` (user-only command aliases), `leo-registry` (the composition root and repo vocabulary) and `leo-adapters` (tracker, support-inbox and error-monitor ports; independent, no registry entry) and `leo-copywriter` (personal copy review for the site and work notes; housed here for now, intended to move to its own repository later).
+(helpers every role uses), `leo-admin` (user-only command aliases), `leo-registry` (the composition root and repo vocabulary) and `leo-adapters` (tracker, support-inbox and error-monitor ports; independent, no registry entry) and `leo-copywriter` (personal copy builder/reviewer split for the site and work notes; housed here for now, intended to move to its own repository later).
 
 ### Sidecar reviewers
 

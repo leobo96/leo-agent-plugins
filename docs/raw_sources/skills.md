@@ -118,6 +118,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-librarian-curate-wiki` | leo-librarian | Librarian (wiki curation) |
 | `leo-ctpo-assign-issue` | leo-ctpo | Tech Lead / EM |
 | `leo-librarian-docs-governance` | leo-librarian | Librarian (docs governance) |
+| `leo-copywriter-copy-builder` | leo-copywriter | Personal copy |
 | `leo-copywriter-copy-reviewer` | leo-copywriter | Personal copy |
 
 Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-prod-ops-nonprod-error-triage` and `leo-prod-ops-prod-error-triage`, and `leo-add-skill-to-organization` aliases `leo-dev-ex-add-skill-to-organization`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-prod-ops-triage-inbox` and `leo-prod-ops-triage-pr-comments`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`.
@@ -149,7 +150,7 @@ Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-
 - **Design motion and method:** `leo-product-design-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion).
 - **Generalized from repo rules:** `leo-product-eng-reviewer-frontend-load-speed` (perceived speed), `leo-product-eng-react-component-rules` → `references/loading-states.md`, `leo-qa-test-architecture-rules` → `references/test-value.md`.
 - **Stack skills from repo style guides:** `leo-product-eng-app-routing-rules` (code-based routes, layout guards, typed navigation, the link wrapper); the `Formatter settings` key is in `leo-registry-repo-concepts`.
-- **Personal copy:** `leo-copywriter-copy-reviewer` (hard copy review for the personal site and work notes; one engine, one reference per content type). The `leo-copywriter` plugin is housed in this repo for now and is intended to move to its own repository later.
+- **Personal copy:** `leo-copywriter-copy-builder` (drafts personal-site copy and work notes from a brief and claim ledger; only ledger claims may appear) and `leo-copywriter-copy-reviewer` (hard copy review; one engine, one reference per content type). Builder/reviewer split: the reviewer runs in a fresh context, max two rounds. The `leo-copywriter` plugin is housed in this repo for now and is intended to move to its own repository later.
 - **Moved out:** the resume/cover-letter skills live in the separate `leo-personal-life-plugin` repository.
 
 ## Skills by phase
