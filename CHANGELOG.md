@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: simplification umbrella 5
+The `skips/prompt.md` of `leo-prod-ops-triage-inbox` and `leo-prod-ops-triage-pr-comments` are symlinks to the identical file of `leo-prod-ops-triage-dependabot` (`claude plugin eval` still passes). Other duplicate groups span plugins, and a link into another plugin would break when plugins are packaged separately, so they stay as copies; `NOTICE.md` files stay real files.
+
 ## Unreleased: simplification umbrella 4
 Merged the critique-review `scoring-canvas`, `scoring-static` and `scoring-built-ui` files into `scoring-modes.md` (references updated) and condensed the security-rules SKILL.md. `claude plugin eval` trigger cases pass 3/3 for critique-review, visual-foundations, pre-launch-sweep, extract-components, prototype-design and typescript-rules; the typescript-rules `quality` case scores 0.00 before and after this work (the skill is not loaded for a code-only prompt).
 
