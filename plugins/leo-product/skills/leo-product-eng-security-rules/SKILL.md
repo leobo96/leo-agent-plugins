@@ -8,7 +8,7 @@ description: Use when writing or reviewing code that takes untrusted input, load
 Adapted from addyosmani/agent-skills `security-and-hardening` (MIT), cut to what this repo does not already enforce. Project rules override these wherever they conflict.
 
 ## Already owned elsewhere (do not restate)
-Vendor webhooks, retries, idempotency, secrets and PII in logs: `INTEGRATIONS_GUIDE.md` and `INTEGRATIONS_REVIEW_CHECKLIST.md` (`leo-product-eng-ddd-cqrs-backend`). Sessions, CSRF, trusted origins, auth rate limits: `leo-product-eng-better-auth`. Secrets at runtime: `leo-product-eng-serverless-backend`. Plan-time threat lens: `leo-product-eng-coding-principles` (this skill is the same thinking at code time). Schema parsing at the boundary: `leo-product-eng-zod-schema-rules`.
+Vendor webhooks, retries, idempotency, secrets and PII in logs: `INTEGRATIONS_GUIDE.md` and `INTEGRATIONS_REVIEW_CHECKLIST.md` (`leo-product-eng-ddd-cqrs-backend`). Sessions, CSRF, trusted origins, auth rate limits: `leo-product-eng-auth`. Secrets at runtime: `leo-product-eng-serverless-backend`. Plan-time threat lens: `leo-product-eng-coding-principles` (this skill is the same thinking at code time). Schema parsing at the boundary: `leo-product-eng-zod-schema-rules`.
 
 ## Threat model before the code
 Read `references/threat-and-ownership.md` when a change adds an endpoint, handler, listener, import or any path that takes data you did not produce.

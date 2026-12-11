@@ -11,7 +11,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-product-pm-create-tracker-issue` | leo-product | leo-pm |
 | `leo-product-pm-reviewer` | leo-product | leo-pm |
 | `leo-product-pm-email-practices` | leo-product | leo-design |
-| `leo-product-eng-better-auth` | leo-product | leo-eng |
+| `leo-product-eng-auth` | leo-product | leo-eng |
 | `leo-product-eng-email` | leo-product | leo-eng |
 | `leo-product-pm-plg` | leo-product | leo-pm |
 | `leo-product-design-canvas-spec` | leo-product | leo-design |

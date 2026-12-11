@@ -27,7 +27,7 @@ If no mode is specified, ask which mode the user needs.
 ### Workflow
 
 1. **Gather context** — Ask the user for:
-   - The feature/issue/initiative (or read it from Linear if a ticket ID is provided)
+   - The feature/issue/initiative (or read it with the `tracker` dependency if a ticket ID is provided)
    - Target user segment
    - Current state (new feature, existing feature expansion, or new product)
 

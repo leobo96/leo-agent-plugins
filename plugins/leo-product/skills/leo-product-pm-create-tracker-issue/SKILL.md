@@ -5,7 +5,7 @@ description: Use when authoring a tracker issue in two parts (engineer view, the
 
 # Create Issue
 
-How to author issues in the repo's tracker. The `Tracker` (e.g. Linear, Jira, GitHub Issues), its `Tracker key` (the issue-id prefix) and the `Issue language` come from the repo's vocabulary; when one is unset, ask the user once via ask-user and suggest saving the answer under that key.
+How to author issues in the repo's tracker. The `Tracker` (its adapter is chosen by the `tracker` dependency), its `Tracker key` (the issue-id prefix) and the `Issue language` come from the repo's vocabulary; when one is unset, ask the user once via ask-user and suggest saving the answer under that key.
 
 ## Prerequisite: the `tracker` dependency
 
@@ -15,7 +15,7 @@ Before authoring, load the `tracker` dependency (it picks the adapter for the re
 
 - **No parent and no named project: ask which project** via ask-user, `Chores` recommended first (the user accepted it about 95% of the time, but wants the question).
 - **Inherit team / project / assignee / cycle from the parent** issue or PR. A follow-up split from `<KEY>-NNN` (the `Tracker key`) lands on the same team + project; assignee `"me"` unless told otherwise. Read the parent (get-issue) before creating.
-- **Link the source PR and the parent issue** (Linear: `links: [{ url, title }]` and `relatedTo: ["<KEY>-NNN"]`). Don't fabricate a relation when there's no genuine parent/PR — omit it (or ask) rather than link a loosely-related recent issue; a misleading relation is noise.
+- **Link the source PR and the parent issue** (the adapter says how to attach a link and a relation). Don't fabricate a relation when there's no genuine parent/PR — omit it (or ask) rather than link a loosely-related recent issue; a misleading relation is noise.
 - **Priority**: deferred polish/follow-up = Medium even when the parent was High. Don't inherit priority blindly.
 - **Title: an action verb plus the outcome, in plain language, short enough to scan on a board.** Start with the verb, in the `Issue language` ("Let customers who bought only the plan change their email"). Someone who never worked on the feature must understand who benefits and what changes: name the person (customer, advisor, buyer) and the outcome, not the mechanism ("Plan-only settings gating" is wrong). No internal jargon (KPI, engine, wrapper, anchor, read model, allowlist, gating), no file or function names, no audit codes.
 - **A title never carries state.** No "verified on staging", "merged", "still closed", counts or dated outcomes: the status field and the comments say that. A title has no reason to change while the issue is open.
@@ -23,7 +23,7 @@ Before authoring, load the `tracker` dependency (it picks the adapter for the re
 
 ## Rules that keep issues from going stale
 
-Drawn from Linear's own method pages and community practice (Linear "Write issues not user stories", parent/sub-issue docs, bug-report templates). Apply them to every issue and comment.
+Drawn from issue-tracker method pages and community practice (writing issues rather than user stories, parent/sub-issue docs, bug-report templates). Apply them to every issue and comment.
 
 1. **The description says what the issue is and has no reason to change.** Goal, scope, acceptance criteria. Never the issue's status, progress, "state at <date>", open/closed tables or counts that move. Before writing a line ask: does it have a reason to change? If yes it goes in a comment.
 2. **Comments are the log.** Status moves, evidence, decisions and test results go in comments, one per change. Put the decision itself in the comment, not only in a chat thread.
@@ -42,7 +42,7 @@ Read `references/structure-and-splitting.md` before working on this topic.
 ## Tracker status and issue body
 
 - **Human-only statuses:** never move an issue to a human-only status (set in the repo's vocabulary → `Human-only statuses`). Leave the status alone; don't propose it. A state given as an ID can't be checked against the human-only list — pass it by name, or confirm it isn't one of them.
-- **New issue body:** a new issue (no id) needs a description with: a `TL;DR` opening, a `---` separator after it, a collapsible `+++ ... AGENTS` (or `AGENTI`) block closed by `+++`, no `<details>`/`<summary>` (they don't collapse in Linear), and no local path references (dot-claude plans dir, temp dir, home dir, private dir — inline the content instead).
+- **New issue body:** a new issue (no id) needs a description with: a `TL;DR` opening, a `---` separator after it, a collapsible `+++ ... AGENTS` (or `AGENTI`) block closed by `+++`, no `<details>`/`<summary>` (they don't collapse in the tracker's editor), and no local path references (dot-claude plans dir, temp dir, home dir, private dir — inline the content instead).
 
 ## Language
 

@@ -11,7 +11,7 @@ Source: Zach Lloyd introduces both terms at about 6:55 in his video, in the "Pro
 
 Product engineers are still responsible for building useful things for customers. They build features, fix bugs, and do product engineering.
 
-The difference is that they do this work **through the platform**: they put work into it from the tools they already use, such as Slack, Linear or Jira, and GitHub PR comments. All of that work lands in one central place where it is recorded.
+The difference is that they do this work **through the platform**: they put work into it from the tools they already use, such as team chat, the issue tracker and PR comments. All of that work lands in one central place where it is recorded.
 
 In this repo, the product engineer lane runs, with the owner of each step:
 - **Ideate and plan:** idea → PRD → tracker work

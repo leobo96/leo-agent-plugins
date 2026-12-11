@@ -59,7 +59,7 @@ Create `plugins/<owner-plugin>/skills/<skill>/references/<id>.md` with:
 ```
 
 **Apply the vocabulary technique:** replace product names with concept keys:
-- Sentry → `Error monitoring`
+- the error-monitoring product → `Error monitoring`
 - DynamoDB → `Database`
 - SST/CDK/serverless → `IaC tool`
 - Playwright → `E2E test runner`

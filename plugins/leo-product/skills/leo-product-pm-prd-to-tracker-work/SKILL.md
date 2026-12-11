@@ -7,12 +7,12 @@ description: Use when a feature with a PRD page has to become or stay tracker wo
 
 The **PRD page** built by `leo-product-pm-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-product-pm-idea-to-prd`, not into an issue.
 
-Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps (read them before editing issues) are in the `tracker` dependency's adapter. For example, when the `Tracker` is Linear, load `leo-product-pm-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
+Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps (read them before editing issues) are in the `tracker` dependency's adapter. Whatever the `Tracker` is, load `leo-product-pm-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
 
 ## 0. Find the state
 
 1. **Locate the feature**: the page link or the tracker project from the argument; otherwise ask once (ask-user). The page link is in the project resources; the project is in the page's info block.
-2. **Read**, in parallel: the page (Artifact `read`) and its decisions (`ArtifactData` `list` on `decisions`), the project (`linear project view <P>`), its milestones (`linear milestone list`), its issues (`linear issue query --project <P> --json`, fields `parentId`, `projectMilestone`, `dueDate`, `status`).
+2. **Read**, in parallel: the page (Artifact `read`) and its decisions (`ArtifactData` `list` on `decisions`), the project, its milestones and its issues through the `tracker` dependency (list-projects, list-issues filtered by project; fields `parentId`, `projectMilestone`, `dueDate`, `status`; the adapter names the milestone call).
 3. Say in one line which stages run: 1 runs when the project has no milestones or the page changed the plan; 2–5 run when the page version is newer than the one the project description cites.
 
 ## 1. Propose the milestones, confirm, then create
@@ -20,7 +20,7 @@ Read `references/milestones.md` before working on this topic.
 
 ## 2. Macro issues and sub-issues
 
-- **Macro issue per milestone**: TL;DR with the milestone, its gate and what comes before and after; sub-issue table listing every direct child (issue, what, due); what needs a decision; verification for the milestone; the agent part lists the milestone order and the decisions the children implement. Write issue IDs as plain `<KEY>-…` text in a full rewrite; the tracker may store them as tags (for example Linear), so patches on rows that contain IDs fail or garble the table.
+- **Macro issue per milestone**: TL;DR with the milestone, its gate and what comes before and after; sub-issue table listing every direct child (issue, what, due); what needs a decision; verification for the milestone; the agent part lists the milestone order and the decisions the children implement. Write issue IDs as plain `<KEY>-…` text in a full rewrite; the tracker may store them as tags, so patches on rows that contain IDs fail or garble the table.
 - **A new requirement** becomes a child of the macro of the milestone it belongs to, never a child of another child.
 - **Sub-issues** split by package (backend, frontend), each with its due date. Work due before launch gets its own small sub-issue.
 - **A new decision from the page** changes issues: update the affected rows with a patch, or comment in two parts on issues someone is working on.

@@ -25,8 +25,8 @@ The **series name** is the umbrella PR's title, else the shared title prefix of 
 Multi-PR work outside the repo's bug-backlog project: steps 1–2 check the umbrella PR and every sibling,
 not just the shipped PR (8a).
 
-1. Branch name (`headRefName`) or PR body contains an issue ID (`ABC-123`) → `linear issue view <ID>`; that's it.
-2. Else search: `linear issue query --search` with the PR number and title keywords; an issue already linking this
+1. Branch name (`headRefName`) or PR body contains an issue ID (`ABC-123`) → the `tracker` dependency's get-issue on that ID; that's it.
+2. Else search: the `tracker` dependency's list-issues with a text search on the PR number and title keywords; an issue already linking this
    PR URL is it.
 3. Else create it (ship's consent covers this, no ask) following
    the issue creation: in the repo's `Issue language`, TL;DR + two-part body (engineer part =
@@ -41,12 +41,12 @@ Then attach the PR link(s) (shipped PR + back-port commit when step 7 produced o
 
 Skip when the issue already has a project.
 
-- **Multi-PR** → `linear project list` with the series name. Found → set it on the issue (no ask: the
+- **Multi-PR** → the `tracker` dependency's list-projects, matching the series name. Found → set it on the issue (no ask: the
   series already decided it). Not found → `ask-user` proposing a new project: name per
   conventions, the repo's tracker team, status `In Progress` (work has started), lead `me`, description =
   outcome + list of the series' PRs. Options: create it (Recommended) / pick an existing one /
   leave unattached. Create only on an explicit yes, then set it on the issue.
-- **Single PR** → `linear project list` (active statuses: Backlog, Planned, In Progress) and rank by fit
+- **Single PR** → the `tracker` dependency's list-projects (active statuses: Backlog, Planned, In Progress) and rank by fit
   against the PR title, touched paths and the issue's area. `ask-user` with the top ≤3
   candidates (best first, one-line why each) plus the `Housekeeping project` (the catch-all for CI, tooling and
   housekeeping PRs; suggest it instead of "leave unattached", and rank it first for such PRs). Never create a project
@@ -54,8 +54,8 @@ Skip when the issue already has a project.
 
 ### 8d. Status
 
-- Base `<base>`, PR naming one issue → move the issue to the `Status after base merge` value (`linear team states` to confirm it
-  exists for the team, then `linear issue update <ID> -s <state>`). Status missing → `❌ tracker <ID> not moved (no
+- Base `<base>`, PR naming one issue → move the issue to the `Status after base merge` value (the `tracker` dependency's list-statuses confirms it
+  exists for the team, then save-issue sets the status). Status missing → `❌ tracker <ID> not moved (no
   `Status after base merge` state)`; never invent a different status.
 - Umbrella sub-PR → leave the status alone; the umbrella's ship moves it.
 - Series PR without an umbrella, outside the repo's bug-backlog project → move the shared issue only when this
@@ -73,6 +73,6 @@ Skip when the issue already has a project.
 - **Partial step of an issue** (the issue stays open after this PR, e.g. tags added now, wiring
   later) → same rule: key out of the branch name and title, `Part of <KEY>-123` in the body, PR attached
   through `links` with the title `#<n> <what>`. The non-closing wording links without moving the issue, so
-  there is nothing to reset afterwards; if the issue moved anyway, `linear issue view` and set it back to its earlier
+  there is nothing to reset afterwards; if the issue moved anyway, get-issue and set it back to its earlier
   status. Only the PR that finishes the issue carries its key in the branch or title.
 

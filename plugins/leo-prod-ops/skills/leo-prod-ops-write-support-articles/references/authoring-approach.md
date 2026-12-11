@@ -1,4 +1,4 @@
-# How to author support / Fin content
+# How to author support content for the inbox's AI agent
 
 ## Rule: ground every article in real evidence
 
@@ -9,7 +9,7 @@ flag the gap for product input.
 **Why:** evidence-based sourcing ("mine the agents' actual replies") prevents wrong self-serve
 advice — e.g. wrongly telling users they can delete errored connections themselves, or pointing
 securities-import issues to the cash-only connections page. Wrong self-serve advice
-makes Fin worse, not better.
+makes the AI agent worse, not better.
 
 ## How to apply
 
@@ -20,11 +20,11 @@ makes Fin worse, not better.
 - Split articles by actual use case, not surface similarity (connection vs import are separate
   flows).
 - Publish articles as **drafts** in the support inbox for review before going live.
-- Fin guardrails to bake into articles: never promise timelines; never treat a genuine bug as a
+- AI-agent guardrails to bake into articles: never promise timelines; never treat a genuine bug as a
   feature request (bugs still route to dev).
 
-## Fin-retrieval article shape
+## AI-agent retrieval article shape
 
-Real customer symptom phrasings (so Fin matches the question) → genuine self-serve steps (the
+Real customer symptom phrasings (so the AI agent matches the question) → genuine self-serve steps (the
 actual agent resolution) → escalation fallback (what to send support, and when). Cross-reference
 related articles where a symptom spans flows.

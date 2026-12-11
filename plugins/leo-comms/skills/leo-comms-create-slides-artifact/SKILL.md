@@ -35,6 +35,8 @@ Read `references/clarity-presentation-design.md` and `references/storytelling-ag
 - Every content slide title is an action title: a complete sentence stating the so what, never a topic label.
 - One slide per role, topic or decision; one idea per slide; at most five items in a list. Prefer an assertion with visual evidence to bullets.
 - Diagram or chart first. For every structure, flow, matrix, layering or number, plan a diagram or chart before any list, and start from the repo's own diagrams when they exist. Follow `references/diagrams-and-charts.md`.
+- Decision decks (a problem and a recommendation): slide 1 is the results summary, slide 2 the problem with its constraint, then the evidence that leads to the recommendation in a straight line, and the recommended solution as the last main slide. Other options tested go in an appendix slide with one line of result each, or are left out; they never interrupt the line from problem to recommendation.
+- Section dividers: a dark slide with only the section name as a large heading, no eyebrow, lede, footer or illustration, before every section after the first. Each divider starts its entry in the index `sections`.
 - Put long tables near the end and split any that would pass 824 px of height.
 
 ## 5. Write and publish

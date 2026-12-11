@@ -2,8 +2,7 @@
 name: leo-design-prototype-reviewer
 description: Prototype-review hand: exercises interactive prototype artifacts and scores Nielsen's behavioral heuristics (H3, H5, H7, H9, H10) plus observable interaction behaviour — keyboard and focus as experienced, interaction states, error flows. Never scores stills; never judges code.
 model: inherit
-tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
-disallowedTools: mcp__*
+tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
   - leo-product-design-reviewer-critique-review
   - leo-product-design-ux-rules

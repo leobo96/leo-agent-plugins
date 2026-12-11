@@ -47,7 +47,7 @@ Read `references/polling-and-ci-waits.md` before waiting on CI or a background j
 
 ## PR keys and parent links
 
-- **One Linear key per PR:** a PR title, body or branch must not name 2+ distinct `<TEAM>-NNNN` keys, or a "part of/parent" + key. A bare key links the PR and can cascade Linear status to all sub-issues. Name only the issue this PR closes; refer to the parent by URL in a code span.
+- **One tracker key per PR:** a PR title, body or branch must not name 2+ distinct `<TEAM>-NNNN` keys, or a "part of/parent" + key. A bare key links the PR and can cascade the status to all sub-issues. Name only the issue this PR closes; refer to the parent by URL in a code span.
 
 ## Deeper references
 - `references/branches-and-merges.md`: merge shape per branch type, hotfix flow, back-port by merge, landed-branch checks, divergent bases, umbrella PRs, direct pushes of test/CI fixes.

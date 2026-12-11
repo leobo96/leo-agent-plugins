@@ -39,7 +39,7 @@ leo-product	leo-product-design-user-journey-flow-design	design the user journey 
 leo-product	leo-product-design-ux-rules	review this add/edit/remove entity form for empty states, validation and destructive action patterns	who painted the Mona Lisa?
 leo-product	leo-product-design-visual-foundations-rules	this screen looks off, audit hierarchy, spacing and radii	how many continents are there?
 leo-product	leo-product-eng-app-routing-rules	add a new route with a layout guard in our TanStack Router code-based route tree	what is the opposite of hot?
-leo-product	leo-product-eng-better-auth	implement email and password sign-in with two-factor using Better Auth	what is the currency of Canada?
+leo-product	leo-product-eng-auth	implement email and password sign-in with two-factor using Better Auth	what is the currency of Canada?
 leo-product	leo-product-eng-coder-spec-driven	implement a new endpoint that returns a customer's invoices; research first, write a spec, then implement and verify	how many legs does a spider have?
 leo-product	leo-product-eng-coding-principles	should I add a new abstraction and a config flag for this? review the scope of my change	what is the smallest prime number?
 leo-product	leo-product-eng-ddd-cqrs-backend	add a command handler and repository to our DDD/CQRS invoices module	what is the longest river in Africa?

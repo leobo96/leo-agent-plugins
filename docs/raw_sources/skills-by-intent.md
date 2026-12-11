@@ -38,7 +38,7 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 | Frontend: components, API layer, routing, speed | `leo-product-eng-react-component-rules`, `-frontend-api-layer`, `-app-routing-rules`, `-frontend-craft-rules` |
 | Language and schema rules | `leo-product-eng-typescript-rules`, `-zod-schema-rules` |
 | Stories and i18n glossary | `leo-product-eng-storybook-rules` |
-| Auth, email, untrusted input | `leo-product-eng-better-auth`, `-email`, `-security-rules` |
+| Auth, email, untrusted input | `leo-product-eng-auth`, `-email`, `-security-rules` |
 | Extract components or design tokens from an app | `leo-product-eng-extract-components` |
 
 ## Verify and review

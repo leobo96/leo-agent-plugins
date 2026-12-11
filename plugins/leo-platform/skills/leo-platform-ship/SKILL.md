@@ -29,7 +29,7 @@ Steps 1, 3, 4, 6b and 7 are detailed in `references/ship-execution.md`; the othe
 - **7. Back-port if the base owes one.**
 - **7b. Open the promotion PR if none is open** (base `<base>`, with a `Release branch`) — see `references/promotion-pr.md`.
 - **8. Document in the tracker** — read `references/tracker-documentation.md` before touching the tracker; creating or attaching to a project still asks.
-- **9. Finishing asks after delegated implementation** (Linear, Sentry, Intercom notes, a PR that already exists): read `references/finish-after-delegated.md`; its outside writes are comments and notes only, never customer replies.
+- **9. Finishing asks after delegated implementation** (tracker, error monitor and support-inbox notes, a PR that already exists): read `references/finish-after-delegated.md`; its outside writes are comments and notes only, never customer replies.
 
 ## Report
 Read `references/report-format.md` before reporting. Checks run: see `references/ship-execution.md` for how to run and report each check.
