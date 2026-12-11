@@ -13,7 +13,7 @@
     {
       "name": "leo-shared",
       "source": "./plugins/leo-shared",
-      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, superpowers stand-ins, impersonating a role, dev servers, feature map, what's next.",
+      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.",
       "version": "0.9.0"
     },
     {

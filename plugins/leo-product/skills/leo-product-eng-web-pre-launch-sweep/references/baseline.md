@@ -6,7 +6,7 @@ Read before pasting:
 
 - **Merge, don't append.** Most projects have half of this already. Add the missing lines to the existing root rules; never create a second global stylesheet or a second viewport tag.
 - **Project idiom.** In a Tailwind project this goes in the base layer of the global CSS, using the project's tokens. `var(--gray-12)` below stands for "the project's strongest neutral"; substitute the real token.
-- **Every value marked `←` is read from the project, never invented** (Hard Rule 8). If the project doesn't have it, leave the line out and put it on the human list.
+- **Every value marked `←` is read from the project, never invented** (Hard Rule 6). If the project doesn't have it, leave the line out and put it on the human list.
 - **Conditional lines are marked.** Pasting `color-scheme: light dark` into a light-only app creates the bug in G1.
 
 ## Head
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 ```
 
-`viewport-fit=cover` is what makes `env(safe-area-inset-*)` non-zero. `interactive-widget=resizes-content` makes the software keyboard shrink the layout viewport on Android Chrome, so `100dvh` and bottom-pinned inputs react the way they do on iOS. Neither `maximum-scale` nor `user-scalable` appears, ever.
+`viewport-fit=cover` makes `env(safe-area-inset-*)` non-zero; `interactive-widget=resizes-content` makes the Android Chrome keyboard shrink the layout viewport (as on iOS). Neither `maximum-scale` nor `user-scalable` ever appears.
 
 ## Root CSS
 
@@ -103,58 +103,20 @@ p { text-wrap: pretty; }
 
 ## The two gates
 
-These aren't rules to paste. They're the two places the rest of the stylesheet has to move into, and doing it at the token or config level fixes every instance at once.
+Not rules to paste: the two places the stylesheet has to move into, fixed at the token or config level so every instance is fixed at once.
 
-**Hover.** Every `:hover` rule lives behind a capability query, so a tap never leaves a control stuck in its hover state.
+**Hover.** Every `:hover` rule lives behind `@media (hover: hover) and (pointer: fine) { .button:hover { background: var(--gray-3); } }`, so a tap never leaves a control stuck hovered. Tailwind v4's `hover:` does this already; Tailwind v3 needs `module.exports = { future: { hoverOnlyWhenSupported: true } }`.
 
-```css
-@media (hover: hover) and (pointer: fine) {
-  .button:hover { background: var(--gray-3); }
-}
-```
-
-Tailwind v4's `hover:` variant does this already. Tailwind v3: one line in the config.
-
-```js
-// tailwind.config.js
-module.exports = { future: { hoverOnlyWhenSupported: true } };
-```
-
-**Reduced motion.** Movement swaps to opacity; feedback stays. If the project's animations run through shared keyframes or duration tokens, make the swap there.
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  .modal   { animation-name: fade-in; }      /* was scale-in */
-  .drawer  { transition-property: opacity; } /* was transform */
-}
-```
-
-```jsx
-// Motion: honor the OS setting app-wide. The default is "never".
-<MotionConfig reducedMotion="user">{children}</MotionConfig>
-```
-
-Never the blanket `* { animation: none !important; transition: none !important; }`. It removes the fades that tell the user something happened.
+**Reduced motion.** Movement swaps to opacity; feedback stays. If animations run through shared keyframes or duration tokens, swap there: `@media (prefers-reduced-motion: reduce) { .modal { animation-name: fade-in; } .drawer { transition-property: opacity; } }`. With Motion, `<MotionConfig reducedMotion="user">{children}</MotionConfig>` (the default is "never"). Never the blanket `* { animation: none !important; transition: none !important; }`: it removes the fades that tell the user something happened.
 
 ## Theme provider
 
-```jsx
-// next-themes: no flash on load (it injects the blocking script), no color ripple on toggle
-<ThemeProvider attribute="class" disableTransitionOnChange>
-  {children}
-</ThemeProvider>
-```
-
-Only when the project already uses `next-themes`. Match its existing `attribute`.
+Only when the project already uses `next-themes` (match its existing `attribute`): `<ThemeProvider attribute="class" disableTransitionOnChange>{children}</ThemeProvider>`, which injects the blocking script (no flash on load) and stops the color ripple on toggle.
 
 ## Dev-only mounts
 
-```jsx
-{process.env.NODE_ENV === "development" && <Lapse />}
-```
-
-Every inspector, control panel, and devtools drawer found in recon sits behind this gate, imported dynamically so the package stays out of the production bundle (H9).
+Every inspector, control panel and devtools drawer found in recon sits behind `{process.env.NODE_ENV === "development" && <Lapse />}`, imported dynamically so the package stays out of the production bundle (H9).
 
 ## What the baseline doesn't cover
 
-After it's in, the per-component findings remain: the icon buttons still need names, the `100vh` shells still need `dvh`, the fixed bars still need `env()` padding, the empty states still need to exist. And with the tap highlight gone, any control without an `:active` state now gives no touch feedback at all, so C5 becomes more urgent, not less.
+Per-component findings remain: icon buttons still need names, `100vh` shells still need `dvh`, fixed bars still need `env()` padding, empty states still need to exist. And with the tap highlight gone, any control without an `:active` state gives no touch feedback at all, so C5 becomes more urgent.

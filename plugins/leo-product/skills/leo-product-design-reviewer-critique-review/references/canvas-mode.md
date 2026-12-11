@@ -20,6 +20,6 @@ Render: open and look at every board you score; size, line length and contrast a
 Every finding: rule ID, board and element or screenshot, fix, confidence. Never edits.
 
 ## Score
-See `scoring-canvas`. Score = round(0.5 U + 0.5 C), capped at 59 with any P0. Not comparable with built-UI mode scores.
+See `scoring-modes` (Canvas). Score = round(0.5 U + 0.5 C), capped at 59 with any P0. Not comparable with built-UI mode scores.
 
 Baseline file: `leo-design-baseline.json` with `"reviewer": "canvas"`. Stability target: spread of 6 points or less over repeated independent runs.

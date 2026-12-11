@@ -39,7 +39,7 @@ The `routing` dependency, under its `references/`. Read the matching one before:
 - **S:** at most 3 files, one module, no new abstraction, dependency, schema, persisted shape or infra change, exact edit known. No plan doc, coder or reviewer: one-line plan, edit directly, run the narrow checks, report. A backend logic, schema or handler change is tier M.
 - **M:** one module or package, known approach. The 5-bullet plan, then one `coder` dependency dispatch, then one `code-reviewer` dependency dispatch only when the diff is risky (auth, ownership, personal data, schema, persisted shape, shared module, ambiguous spec). A change crossing backend and frontend is one coder run.
 - **L:** feature or open design question. `superpowers:brainstorming`, `superpowers:writing-plans`, the user's go-ahead (via `ask-user`), then implement; one umbrella PR (read `references/tier-l.md`).
-- **Bugs and red tests:** `superpowers:systematic-debugging` first; report root causes and wait for the go-ahead (via `ask-user`) before editing code. When a `superpowers:*` skill is not listed, use its stand-in from the `workflow-fallbacks` dependency.
+- **Bugs and red tests:** `superpowers:systematic-debugging` first; report root causes and wait for the go-ahead (via `ask-user`) before editing code.
 
 **1. Plan first.** Tier M or L: 5 bullets (scope, architecture plus one alternative, behavior change, tests, PR split), then wait for the go-ahead (via `ask-user`) before any edit at tier L. Tier M with no destructive, shared-state or schema step: show the plan and proceed without waiting. Tier S: one line and proceed.
 
