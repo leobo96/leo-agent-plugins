@@ -1,6 +1,6 @@
 ---
 name: leo-prod-ops-triage-inbox
-description: Use when asked to triage error monitoring, the support inbox and failing CI together, or "what's broken", "morning triage", "inbox triage", "check prod and CI". Opens a tracker umbrella issue, deep-investigates every item with a comment each, ranks and groups them into spec sub-issues, saves a global plan of action, then stops with an emoji summary. Never implements.
+description: Use when asked to triage error monitoring, the support inbox and failing CI together, or "what's broken", "morning triage", "inbox triage", "check prod and CI". Files a tracker umbrella issue, investigates each item, groups them into spec sub-issues with a global plan, then stops. Never implements.
 argument-hint: "[--since 7d]"
 ---
 
@@ -14,7 +14,7 @@ Values: the repo's vocabulary keys `Error monitoring`, `Support inbox`, `Tracker
 Pull the three sources in parallel, then hand off per row: error monitoring to `leo-prod-ops-prod-error-triage` and `leo-prod-ops-nonprod-error-triage`; support tickets to `leo-prod-ops-write-support-articles` when recurring, else a bug row; failing CI to the CI-failure fixing skill. See `references/triage-inbox-execution.md`. Zero items across all sources: report that, create nothing, stop.
 
 ## 2. Open the umbrella issue (first write)
-Load the `tracker` dependency and follow `leo-product-pm-create-tracker-issue`. Create one umbrella issue titled for the outcome ("Fix what broke in prod, support and CI on <date>"). Visible part: TL;DR and the list of collected items. Agent block: the **draft plan of action** (sources pulled, how the items will be investigated, grouped and fixed); step 6 replaces it with the final plan. Check for an existing open umbrella for the same period first and reuse it: a re-run adds comments only for items it has no comment for yet, and updates a sub-issue rather than duplicating it. Link or update existing tracker issues for the same monitor id, message or spec name instead of creating new ones.
+Load the `tracker` dependency and follow the `issue-creation` dependency. Create one umbrella issue titled for the outcome ("Fix what broke in prod, support and CI on <date>"). Visible part: TL;DR and the list of collected items. Agent block: the **draft plan of action** (sources pulled, how the items will be investigated, grouped and fixed); step 6 replaces it with the final plan. Check for an existing open umbrella for the same period first and reuse it: a re-run adds comments only for items it has no comment for yet, and updates a sub-issue rather than duplicating it. Link or update existing tracker issues for the same monitor id, message or spec name instead of creating new ones.
 
 ## 3. Investigate every item, one comment each
 Never stop after the top item and never ask which is next. Items are independent, so investigate them in parallel with read-only subagents, one brief per item; you write the comments and own every claim. For each item run a deep, read-only investigation, in order: already fixed on the base or release branch; lifetime evidence of the issue itself; history of the same key in the log (an earlier fix with a gap is the usual cause of a repeat); the emitting code and its caller; existing tracker work, linked and not duplicated. Verify each claim with a read-only look before believing it.
