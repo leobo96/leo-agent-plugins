@@ -1,1 +1,7 @@
-../../../../../scripts/evals/shared/skips-prompt-1.md
+---
+max_turns: 4
+allowed_tools: [Read, Glob, Grep, Skill]
+tags: [no-trigger]
+---
+
+name three primary colors

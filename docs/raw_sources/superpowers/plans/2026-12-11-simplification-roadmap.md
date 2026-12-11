@@ -12,7 +12,7 @@ Constraints: base branch `main`; related tests `bash tests/run.sh`; no typecheck
 | #183 | Second pass | one `tests/skill-structure-check.sh` replaces 109 identical eval scripts; 11 per-guard `.md`; setup inventory docs; module generators and the scaffold-backend-module skill; `leo-shared-superpowers-stand-ins`; `leo-dev-ex-skill-policy-exec-refactor`; `leo-eng-reviewer` loads convention skills on demand; many reference condenses (mobile-native, sweep-method, animation guide, typography, unslop, standards, variant-picker, evals) |
 | #185 | Sweep lanes | accessibility and performance lanes |
 | #186 | Scoring | critique-review `scoring-canvas`, `scoring-static`, `scoring-built-ui` merged into `scoring-modes.md`; security-rules trimmed |
-| #187, #188 | Eval fixtures | identical `skips/prompt.md` files shared by symlink (within leo-prod-ops, and across plugins through `scripts/evals/shared/`) |
+| #187, #188 | Eval fixtures | identical `skips/prompt.md` files shared by symlink; the cross-plugin links of #188 were reverted (see exceptions), the two inside leo-prod-ops stay |
 | #189 | Sweep and QA | remaining sweep lanes, baseline, QA corpus-mode, layer-placement and import-time references |
 | #190 | QA rubric | one copy of the rubric and classes in `references/corpus/rubric-and-classes.md` |
 
@@ -22,5 +22,5 @@ Result: about 410k words on `main` before to about 320k after (excluding `docs/`
 
 - **QA corpus folder stays near 7.5k words**, not 3k: what is left is procedure, schema and paste-in briefs that subagents rely on; duplicated and narrative text is already cut. Decided with the user.
 - **`NOTICE.md` files stay real files** (a licence notice travels with its skill).
-- **Cross-plugin eval symlinks** point at `scripts/evals/shared/`; if a packaging step drops them, copy the shared file back into the case folder.
+- **No cross-plugin symlinks.** A link into another plugin or a repo-level folder dangles when one plugin is copied on its own, and `claude plugin eval` then cannot load the case; tested in an isolated copy. Symlinks stay only inside one plugin, where they resolve in isolation.
 - **Known unrelated failure:** the typescript-rules `quality` eval case scores 0.00 before and after this work (the skill is not loaded for a code-only prompt).
