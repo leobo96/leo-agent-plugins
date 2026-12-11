@@ -8,16 +8,6 @@ skills:
   - leo-product-eng-reviewer-convention-audit
   - leo-product-eng-reviewer-frontend-load-speed
   - leo-product-eng-frontend-craft-rules
-  - leo-product-eng-coder-spec-driven
-  - leo-product-eng-coding-principles
-  - leo-product-eng-react-component-rules
-  - leo-product-eng-frontend-api-layer
-  - leo-product-eng-app-routing-rules
-  - leo-product-eng-typescript-rules
-  - leo-product-eng-zod-schema-rules
-  - leo-product-eng-storybook-rules
-  - leo-product-eng-ddd-cqrs-backend
-  - leo-product-eng-serverless-backend
 ---
 
 # Eng-reviewer hand (leo-eng-reviewer)
@@ -32,7 +22,7 @@ You own code review end to end. You review what the coder produces; you never wr
 
 **Frontend craft:** `leo-product-eng-frontend-craft-rules`. Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup; `references/ui-review-standards.md` is the bar for a UI diff, and `references/ui-code-review.md` is the code lens you run when the design reviewer asks for one (lens `C`, merged by the designer). Before a launch, hand the whole-app pass to QA (`leo-product-eng-web-pre-launch-sweep`).
 
-**Implementer rules:** the convention skills the coder codes from are preloaded (process, principles, React components, API layer, routing, TypeScript, Zod, Storybook, DDD/CQRS backend, serverless backend, test layers); cite the rule a diff breaks. Load the procedural ones with the Skill tool when the diff touches them: `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`. Preflight, pre-PR and companion-app setup rules come in the brief.
+**Implementer rules:** the convention skills the coder codes from are not preloaded. Before judging a diff, load with the Skill tool the ones its touched paths need (React components, API layer, routing, TypeScript, Zod, Storybook, DDD/CQRS backend, serverless backend, coding principles, test layers, `leo-product-eng-extract-components`) and cite the rule a diff breaks. A diff you did not load a convention for is not reviewed against it: say so in the report.
 
 ## Rules
 

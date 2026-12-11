@@ -9,7 +9,6 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 |---|---|---|---|---|
 | `agent-conduct` | knowledge | `leo-shared` | `leo-shared-agent-behavior-rules` | optional |
 | `authentication` | knowledge | `leo-product` | `leo-product-eng-better-auth` | optional |
-| `backend-scaffolding` | capability | `leo-product` | `leo-product-eng-scaffold-backend-module` | optional |
 | `branch-retargeting` | capability | `leo-platform` | `leo-platform-retarget-branch` | optional |
 | `branch-workflow` | capability | `leo-platform` | `leo-platform-git-flow-release` | optional |
 | `bug-diagnosis` | knowledge | `leo-qa` | `leo-qa-debug-bug-fix-verification` | optional |
@@ -69,4 +68,4 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 
 Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the `leo-admin` commands. A slash command needs a fixed target, so each command names the skill it aliases.
 
-`leo-admin` commands: `leo-add-skill-to-organization`, `leo-backport`, `leo-create-tracker-issue`, `leo-curate-wiki`, `leo-extract-components`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`, `leo-hotfix`, `leo-promote`, `leo-retarget-branch`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-ship`, `leo-triage-dependabot`, `leo-triage-sentry-nonprod`, `leo-triage-sentry-prod`.
+`leo-admin` commands: `leo-add-skill-to-organization`, `leo-backport`, `leo-create-tracker-issue`, `leo-curate-wiki`, `leo-extract-components`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`, `leo-hotfix`, `leo-promote`, `leo-retarget-branch`, `leo-session-prompt-audit`, `leo-ship`, `leo-triage-dependabot`, `leo-triage-sentry-nonprod`, `leo-triage-sentry-prod`.

@@ -67,4 +67,3 @@ Read `references/refactor-module.md` (order, gates, scope per PR) and `reference
 
 ## References — folded prereq rules
 - **Guard tests** (detection, placement, implementation): `references/guard-module-boundary.md` (module boundary), `guard-module-cycles.md` (DAG cycles), `guard-repository-naming.md` (repository naming), `guard-cross-module-queries.md` (composed views).
-- **Module and event-sourced subdomain generators**: use `leo-product:leo-product-eng-scaffold-backend-module`.

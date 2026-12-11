@@ -127,7 +127,6 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 - skill `leo-product-eng-react-component-rules`
 - skill `leo-product-eng-reviewer-convention-audit`
 - skill `leo-product-eng-reviewer-frontend-load-speed`
-- skill `leo-product-eng-scaffold-backend-module`
 - skill `leo-product-eng-security-rules`
 - skill `leo-product-eng-serverless-backend`
 - skill `leo-product-eng-storybook-rules`
