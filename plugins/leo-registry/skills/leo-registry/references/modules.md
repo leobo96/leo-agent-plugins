@@ -118,7 +118,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 - skill `leo-product-design-ux-rules`
 - skill `leo-product-design-visual-foundations-rules`
 - skill `leo-product-eng-app-routing-rules`
-- skill `leo-product-eng-better-auth`
+- skill `leo-product-eng-auth`
 - skill `leo-product-eng-coder-spec-driven`
 - skill `leo-product-eng-coding-principles`
 - skill `leo-product-eng-ddd-cqrs-backend`

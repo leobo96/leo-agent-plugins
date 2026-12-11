@@ -8,7 +8,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | Alias | Type | Plugin | Name | Need |
 |---|---|---|---|---|
 | `agent-conduct` | knowledge | `leo-shared` | `leo-shared-agent-behavior-rules` | optional |
-| `authentication` | knowledge | `leo-product` | `leo-product-eng-better-auth` | optional |
+| `authentication` | knowledge | `leo-product` | `leo-product-eng-auth` | optional |
 | `branch-retargeting` | capability | `leo-platform` | `leo-platform-retarget-branch` | optional |
 | `branch-workflow` | capability | `leo-platform` | `leo-platform-git-flow-release` | optional |
 | `bug-diagnosis` | knowledge | `leo-qa` | `leo-qa-debug-bug-fix-verification` | optional |
@@ -30,6 +30,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `interface-copy` | knowledge | `leo-product` | `leo-product-design-ui-copy-rules` | optional |
 | `issue-creation` | capability | `leo-product` | `leo-product-pm-create-tracker-issue` | optional |
 | `launch-readiness` | capability | `leo-product` | `leo-product-eng-web-pre-launch-sweep` | optional |
+| `library-docs` | capability | `leo-adapters` | `leo-adapters-context7` | optional |
 | `local-servers` | knowledge | `leo-shared` | `leo-shared-dev-servers` | optional |
 | `maintainer` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |
 | `owner-preferences` | knowledge | `leo-admin` | `leo-admin-preferences` | optional |

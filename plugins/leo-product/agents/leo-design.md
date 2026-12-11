@@ -2,8 +2,7 @@
 name: leo-design
 description: Designer hand: canvas specs, UI motion, prototype designs, user journey flows and UX rules. Canvas-first — never writes production code. Outputs leo-design documents for the coder to implement; every output is audited by the design reviewer.
 model: inherit
-tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
-disallowedTools: mcp__*
+tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
   - leo-product-design-canvas-spec
   - leo-product-design-ui-motion-rules

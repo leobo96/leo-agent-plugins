@@ -23,4 +23,4 @@ Findings per cluster (one line each, from the investigation), the TL;DR table, t
 ## Also covers
 
 - **Triage error-monitoring issues:** When listing and categorizing unresolved error-monitoring issues: read `references/triage-errors.md`.
-- **Error-monitoring tool specifics:** When the triage needs the tool's query and field details: read `references/sentry.md`.
+- **Error-monitoring tool specifics:** When the triage needs the tool's query and field details: read the triage notes of the `error-monitor` dependency's adapter (load it first).

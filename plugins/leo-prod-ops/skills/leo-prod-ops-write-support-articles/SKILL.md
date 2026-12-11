@@ -32,7 +32,7 @@ See `references/authoring-approach.md` for the full authoring rules.
 6. **Publish, measure, scale:** publish and enable for the AI agent on the pilot queue, measure deflection, then roll to the next team and older conversations.
 
 ## Knowledge wiki
-Read `references/intercom-knowledge-wiki.md` before building or refining the wiki.
+Read `references/support-knowledge-wiki.md` before building or refining the wiki.
 
 ## Outside step
 Dispatched by the orchestrator: read the `Outside data` of your brief and list every change you want in the `support-inbox` dependency under `Outside requests` in your report (port, operation, target, content, reason); do not call the port yourself. Run directly by the person in the main session: call the `support-inbox` dependency as below.

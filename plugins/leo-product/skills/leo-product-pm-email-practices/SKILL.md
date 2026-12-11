@@ -5,14 +5,12 @@ description: Use when deciding product email strategy before any template is bui
 
 # Email practices (product)
 
-Read only the reference that matches the decision. Product decisions only (what to send, to whom, under which law); the visual and copy pass of a chosen email uses `leo-product-design-ui-copy-rules`, implementation lives in `leo-product-eng-email`.
+Product decisions only (what to send, to whom, under which law). The visual and copy pass of a chosen email uses `leo-product-design-ui-copy-rules`; implementation lives in `leo-product-eng-email`. Read only the reference that matches the decision.
 
 | Decision | Reference |
 |---|---|
-| Overview and routing | `references/email-best-practices.md` |
-| Which email types to send | `references/email-email-types.md` |
-| Transactional emails and catalog | `references/email-transactional-emails.md`, `references/email-transactional-email-catalog.md` |
-| Marketing emails | `references/email-marketing-emails.md` |
-| Capture forms | `references/email-email-capture.md` |
-| Lists and unsubscribes | `references/email-list-management.md` |
-| Legal compliance | `references/email-compliance.md` |
+| Transactional or marketing, consent, unsubscribe, law by region | `references/types-and-compliance.md` |
+| Which transactional emails an app needs, and how each is written | `references/transactional-catalog.md` |
+| Capture forms, marketing content, suppression, list hygiene, metrics | `references/capture-and-lists.md` |
+
+Not legal advice: a legal question goes to a lawyer, and the strictest applicable rule (usually GDPR) wins when the audience is international.

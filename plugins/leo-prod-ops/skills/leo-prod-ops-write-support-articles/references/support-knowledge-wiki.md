@@ -1,28 +1,28 @@
-## Knowledge wiki (Karpathy pattern, all-in-Intercom)
+## Knowledge wiki (Karpathy pattern, all-in-the-inbox)
 
 This skill also maintains a continuously-refined knowledge wiki that lives entirely in
-Intercom (no repo, no local markdown). Karpathy layers map onto Intercom-native structures:
+the repo's `Support inbox` (no repo, no local markdown). Karpathy layers map onto the inbox's native structures:
 
-- **Raw sources** (immutable evidence): (a) conversations, queried live via the `support-inbox` dependency (`fin` CLI), never
-  copied (PII stays in Intercom); (b) existing published articles, read in place via the same CLI;
+- **Raw sources** (immutable evidence): (a) conversations, queried live via the `support-inbox` dependency , never
+  copied (PII stays in the inbox); (b) existing published articles, read in place through the same dependency;
   (c) the **"Raw sources" collection** (id from the wrapper) of draft `[RAW]` articles for material
-  with no other Intercom home (data-model, authoring approach, deflection strategy).
+  with no other home in the inbox (data-model, authoring approach, deflection strategy).
 - **Wiki** (refined, cross-linked): published Help Center articles in topic collections;
-  Fin retrieves from these.
-- **index / catalog**: Intercom collections.
+  the inbox's AI agent retrieves from these.
+- **index / catalog**: the inbox's collections.
 - **log**: the append-only **"Refinement log"** draft article (id from the wrapper).
 - **schema**: this skill.
 
 ### Refinement loop (manual + Claude, on-demand)
 
-1. **Ingest** — mine new resolved tickets via the CLI (they stay in Intercom); drop any new
+1. **Ingest** — mine new resolved tickets through the `support-inbox` dependency (they stay in the inbox); drop any new
    docs/notes as `[RAW]` drafts into the Raw sources collection.
 2. **Refine** — read the raw sources (conversations + `[RAW]` drafts) plus the existing
    published articles; create/update draft wiki articles grounded in cited evidence, add or
    repair cross-links, and append a Refinement-log entry. Where evidence is thin: set
    expectations + route to support, flag the gap — never invent. Where a theme is a genuine
    bug (not self-serve), flag it to dev in the log — do NOT author a self-serve article.
-3. **No separate publish step** — author as draft → human review → publish. All in Intercom.
+3. **No separate publish step** — author as draft → human review → publish. All in the inbox.
 
 Before authoring, reconcile against existing coverage (`list_articles`): if a category is
 already covered by a live article, refine that article rather than create a duplicate

@@ -21,7 +21,7 @@ Every issue description AND every substantive comment is split in two:
 +++
 ```
 
-**The agent part is a collapsible `+++ title` ... `+++` block, never `<details>`/`<summary>`.** Linear's editor
+**The agent part is a collapsible `+++ title` ... `+++` block, never `<details>`/`<summary>`.** The tracker's editor
 turns `+++ Title` into a collapsible section (closed by `+++` on its own line), while raw HTML is stored verbatim
 and shows as literal text. A new issue needs the `+++ ... AGENTS`
 (or `AGENTI`) block, and `<details>`/`<summary>` are not allowed. A top-level `#` heading is not accepted in its place.
@@ -51,4 +51,4 @@ task split. Length is fine here.
 
 - Prefer **independent issues over a blocking chain.** When two issues share prerequisite ("common") work, make ONE issue fully own that shared change so both can land in any order — don't create issue B `blockedBy` issue A just to share a schema edit.
 - Note the single shared touchpoint explicitly (e.g. "both touch `profile.fact.ts` — whichever lands first owns it, the other reuses") to flag the merge-race.
-- Use a plain relation (Linear: `relatedTo`), not `blocks`/`blockedBy`, unless there's a true hard ordering dependency.
+- Use a plain relation (the adapter names it), not `blocks`/`blockedBy`, unless there's a true hard ordering dependency.

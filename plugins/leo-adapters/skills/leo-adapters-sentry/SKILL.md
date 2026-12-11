@@ -27,4 +27,4 @@ Short IDs (`BACKENDV2-37P`) are not accepted by the REST issue endpoint: `sentry
 - `sentry-resolve.sh <numeric-id> <mode>`: resolve in next release, now, or reopen.
 
 ## Permissions
-Reads are allowlisted. `sentry-resolve.sh` mutates and always prompts. Log-only fixes resolve in next release; with a `Release branch`, fixed-bug issues stay open until the promotion deploy is green.
+Read `references/triage.md` for query, environment, token and write details when triaging. Reads are allowlisted. `sentry-resolve.sh` mutates and always prompts. Log-only fixes resolve in next release; with a `Release branch`, fixed-bug issues stay open until the promotion deploy is green.

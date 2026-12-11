@@ -5,7 +5,7 @@ Check each, one line per result (PASS/FAIL + evidence):
 
 ## Checks
 
-1. **No parent issue key.** Body must not link a parent/umbrella key of the repo's `Tracker` (for example "part of KEY-123", "closes KEY-123" for a parent). A parent link can move it to the `Status after base merge` and auto-close all sub-issues. Look up each key with the tracker's tool (Linear: MCP `get_issue`); FAIL if it has children. Skip this check when `Tracker` is unset.
+1. **No parent issue key.** Body must not link a parent/umbrella key of the repo's `Tracker` (for example "part of KEY-123", "closes KEY-123" for a parent). A parent link can move it to the `Status after base merge` and auto-close all sub-issues. Look up each key with the `tracker` dependency's get-issue; FAIL if it has children. Skip this check when `Tracker` is unset.
 2. **Attribution.** Last line is the attribution line for PR bodies given in the session's system-reminder (none given: no check).
 3. **Base.** `baseRefName` is the `Base branch` (never the `Release branch` unless a promotion PR).
 4. **Draft.** `isDraft` is true unless told otherwise.

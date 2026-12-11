@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: better-auth skill renamed
+`leo-product-eng-better-auth` is now `leo-product-eng-auth` (it holds library-independent auth rules plus the Better Auth docs lookup); the `authentication` alias follows. <!-- renames-skip -->
+
+## Unreleased: email and auth skills keep the general rules, the vendored email corpus goes
+The 8 files vendored from a third-party email skill (38 KB, licence unclear) in `leo-product-pm-email-practices` are replaced by three vendor-neutral references written for this repo: `types-and-compliance`, `transactional-catalog` and `capture-and-lists`. `leo-product-eng-email` no longer names a provider: it holds the sending, webhook, suppression, deliverability and testing rules and points at the repo's provider through `library-docs`. `leo-product-eng-better-auth` gains the library-independent session, credential, authorization and secret rules.
+
+## Unreleased: the browser for every role that may need it, vendors out of non-adapter skills
+`mcp__claude-in-chrome__*` (plus `ToolSearch`, which loads it) is now in the `tools` line of leo-eng, leo-eng-reviewer, leo-design, leo-design-reviewer, both prototype agents, leo-qa, leo-security, leo-platform and leo-product-maintain; their `disallowedTools: mcp__*` is removed because it would block it. leo-pm, leo-pm-reviewer and both dev-ex agents keep the deny. Test 36 allows only the browser server outside the orchestrator. Outside the adapters, `linear`, `sentry-cli` and `fin` commands and vendor names became port operations (`tracker`, `error-monitor`, `support-inbox`) or vocabulary keys; the Sentry triage notes moved into `leo-adapters-sentry`, the wiki reference is `support-knowledge-wiki.md`, the internal-note command lives in the Intercom adapter, and a new `library-docs` alias points at the Context7 adapter.
+
 ## Unreleased: CTPO names adapters by capability, Linear states syntax
 `leo-ctpo` no longer names adapter skills (the registry check `tests/cases/34` flagged four names, and the agent file passes the 10 KB check again); the outside-systems block names capabilities, CLIs and aliases only. In `leo-adapters-linear` the list-statuses command is `linear team states <KEY>` (the team is positional, not `--team`).
 

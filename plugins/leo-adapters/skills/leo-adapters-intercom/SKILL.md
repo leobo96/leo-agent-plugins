@@ -20,6 +20,8 @@ Binds the support-inbox port to Intercom's official CLI, `@intercom/cli` (binary
 | create-article | `fin articles create ...` | write |
 | update-article | `fin articles update ...` | write |
 
+A customer draft goes in as an internal note, never a reply: `fin conversations reply <id> -f type=admin -f message_type=note -f message=<text> --idempotency-key <key>`.
+
 `fin conversations reply`, `delete` and every `create`, `update` and `delete` command change state in Intercom.
 
 ## Sign-in

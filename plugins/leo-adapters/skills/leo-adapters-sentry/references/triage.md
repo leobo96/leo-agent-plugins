@@ -1,4 +1,4 @@
-# Sentry specifics
+# Sentry triage specifics
 
 - **Tool access:** the `error-monitor` dependency, whose Sentry adapter uses `sentry-cli` plus the REST API; do not use the claude.ai Sentry MCP, its org access can be denied (403). The org slug is the repo's `Error monitoring org`.
 - **Credential for scripts:** a personal user token (`sntryu_`) with `org:read`, `project:read` and `event:read`, stored outside the repo (for example `~/.claude/.sentry-triage-token`). Organization tokens (`sntrys_`) carry no read scopes; mint a user token under account API auth tokens.
