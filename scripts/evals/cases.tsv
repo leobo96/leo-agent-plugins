@@ -1,7 +1,6 @@
 leo-shared	leo-shared-agent-behavior-rules	i need a big refactor of the whole auth module, just start	what is the capital of Portugal?
 leo-shared	leo-shared-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
 leo-registry	leo-registry-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
-leo-shared	leo-shared-superpowers-stand-ins	i want to plan a non-trivial change but the superpowers writing-plans skill is not installed, what do I use instead?	rename the variable foo to bar in a JavaScript snippet
 leo-ctpo	leo-ctpo-assign-issue	here are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
 leo-dev-ex	leo-dev-ex-add-rule	add a rule to our skills: never use single-letter variable names	write a haiku about the sea
 leo-dev-ex	leo-dev-ex-add-skill-to-organization	i wrote a new skill, which plugin and role agent should own it?	list three uses of the SQL GROUP BY clause
@@ -12,7 +11,6 @@ leo-dev-ex	leo-dev-ex-fold-corpus-rules	fold this folder of rule docs into the o
 leo-dev-ex	leo-dev-ex-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
 leo-dev-ex	leo-dev-ex-repo-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
 leo-dev-ex	leo-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
-leo-dev-ex	leo-dev-ex-skill-policy-exec-refactor	split this skill's policy from its execution commands, the policy/exec pattern	what does the git status command do?
 leo-librarian	leo-librarian-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
 leo-librarian	leo-librarian-docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
 leo-platform	leo-platform-backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?

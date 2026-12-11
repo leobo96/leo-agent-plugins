@@ -49,7 +49,6 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `leo-dev-ex-monorepo-health-check`
 - skill `leo-dev-ex-repo-declutter-cleanup`
 - skill `leo-dev-ex-session-prompt-audit`
-- skill `leo-dev-ex-skill-policy-exec-refactor`
 
 Depends on: `leo-registry`
 
@@ -186,7 +185,7 @@ Depends on: `leo-registry`
 
 ## `leo-shared`
 
-Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, superpowers stand-ins, impersonating a role, dev servers, feature map, what's next.
+Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.
 
 - skill `leo-shared-agent-behavior-rules`
 - skill `leo-shared-dev-servers`
@@ -194,7 +193,6 @@ Shared rules and conventions that apply to every plugin: agent behavior rules, e
 - skill `leo-shared-feature-map`
 - skill `leo-shared-impersonate-role`
 - skill `leo-shared-routing`
-- skill `leo-shared-superpowers-stand-ins`
 - skill `leo-shared-whats-next`
 
 Depends on: `leo-registry`

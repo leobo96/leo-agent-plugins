@@ -17,10 +17,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Core behavior rules
 
-- **What:** the always-on rules every agent follows: behavior, engineer roles, repo vocabulary, superpowers stand-ins.
+- **What:** the always-on rules every agent follows: behavior, engineer roles, repo vocabulary.
 - **Backend:** `plugins/leo-shared/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
-- **Terms:** vocabulary key: a named repo value such as Base branch; stand-in: a skill replacing a missing superpowers skill.
+- **Terms:** vocabulary key: a named repo value such as Base branch.
 - **Entry points:** `plugins/leo-registry/skills/leo-registry-repo-concepts/SKILL.md`, `plugins/leo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 

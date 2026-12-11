@@ -62,7 +62,6 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `urgent-fix` | capability | `leo-platform` | `leo-platform-hotfix` | optional |
 | `user-journey-check` | capability | `leo-qa` | `leo-qa-journey-walk` | optional |
 | `wiki-curation` | capability | `leo-librarian` | `leo-librarian-curate-wiki` | optional |
-| `workflow-fallbacks` | knowledge | `leo-shared` | `leo-shared-superpowers-stand-ins` | optional |
 
 ## Exact-name exceptions
 
