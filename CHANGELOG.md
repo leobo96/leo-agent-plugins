@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: simplification umbrella 2
+The 109 identical `eval/*-eval.sh` scripts are replaced by one `tests/skill-structure-check.sh` that test 27 runs on every skill; 5 skills with behavioral smoke tests keep their own eval. Removed the 11 per-guard `.md` files (the guard contract table has one line each), the folded `scripts/setup/prereqs/inventory` docs, and the "Use when" cells of `modules.md` (each skill's description says it). `CHANGELOG.md` keeps the latest 10 entries. Routed six orphaned references from their SKILL.md, trimmed `animation-guide.md` to the rules the motion SKILL.md lacks (and dropped its reduced-motion rule that contradicted it).
+
 Only the latest 10 entries are kept here; older history is in `git log` (`git log -p -- CHANGELOG.md`).
 
 ## Unreleased: simplification umbrella
@@ -29,5 +32,3 @@ Dropped the leftover `leo-soft-skills` folder (fixed 4 red tests), synced 4 mark
 ## Unreleased: leo-qa corpus runs use the built artifact
 `unattended-run.md` and `optimal-process.md` step 4: test-optimization and audit work runs on the built app (`next start`), contexts and the reruns of failed specs alike (`E2E_DEV_SERVER` unset, rebuild after product changes); the dev server is only for a coder's quick check of one new spec, and a red there is re-verified on the build before it is classified. `leo-qa` 0.6.7.
 
-## Unreleased: leo-qa corpus goal can run unattended
-New `references/corpus/unattended-run.md` in `leo-qa-test-suite-audit`: the goal is written as a condition a Stop hook can check (every row at max or carrying a blocked record: cause, owner, unblocking change), the run's standing grants (read-only scorer agents, spec and helper edits, layer moves, test ids and glossary keys, commit and push to the working branch, no questions), the cycle (worklist, static gate, context coverage check, all contexts in the background, triage together, rerun failed alone, independent rescore, artifact each iteration), the stop rule and the pitfalls seen in the first long run. `optimal-process.md` step 4 asks nothing in an unattended run. `leo-qa` 0.6.6.
