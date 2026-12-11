@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: simplification umbrella 9
+Reverted the cross-plugin `skips/prompt.md` symlinks of umbrella 6: in an isolated copy of one plugin the link dangled and `claude plugin eval` could not load the case ("Couldn't load 1 case file"). The seven files are real copies again and `scripts/evals/shared/` is gone. Links inside one plugin (the two leo-prod-ops ones) resolve in isolation and stay.
+
 ## Unreleased: simplification umbrella 8
 The QA test-suite-audit rubric, calibration and class definitions now live once in `references/corpus/rubric-and-classes.md`; `corpus-mode.md`, the read-pass and classifier briefs (which tell their subagents to read it, via a `{{skill dir}}` placeholder) and the refresh procedure point to it instead of repeating them.
 
