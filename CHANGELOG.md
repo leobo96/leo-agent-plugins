@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: simplification umbrella 3
+Condensed the pre-launch sweep accessibility and performance lanes (same checks, IDs, severities and hunts; shorter wording and fewer code samples).
+
 ## Unreleased: LaunchDarkly adapter
 New `leo-adapters-launchdarkly` skill binds flag reads and writes to `ldcli` (token in `~/.config/ldcli` or `LD_ACCESS_TOKEN`, project and environment via `LD_PROJECT` and `LD_ENV`). `ld-flag-get.sh` is allowlisted; `ld-flag-set.sh` and any `ldcli flags update` prompt. The skill records why a progressive rollout does not fit a flag read as a percentage with one fixed context.
 
