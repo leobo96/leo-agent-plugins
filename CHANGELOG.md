@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: CTPO names adapters by capability, Linear states syntax
+`leo-ctpo` no longer names adapter skills (the registry check `tests/cases/34` flagged four names, and the agent file passes the 10 KB check again); the outside-systems block names capabilities, CLIs and aliases only. In `leo-adapters-linear` the list-statuses command is `linear team states <KEY>` (the team is positional, not `--team`).
+
 ## Unreleased: the Linear adapter covers more operations
 `leo-adapters-linear` gains rows for list-statuses (`linear team states`), attachments, image extraction, comment update and moving status, and allowlists `linear cycle` and `linear user` for reads.
 
