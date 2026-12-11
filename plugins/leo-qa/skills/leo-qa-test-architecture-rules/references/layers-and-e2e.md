@@ -96,6 +96,7 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - Focus asserted with a `:focus` CSS locator: name the element you expect (role and accessible name) and assert `toBeFocused()` on it.
   - A test id on an element that can carry a role: give the list, group or section an accessible name in the UI (a labelled `section`, `fieldset` or `ol`) and select by role. For a decorative image, expose a marker only when the image is shown, and keep its alt empty.
   - A test that asserts the absence of retired copy with a regex (a counter the product no longer has): the text has no glossary key, so delete the test when another assertion (one row in the list) already says the same.
+  - An absence matched by one retyped value of a family (`getByText(/gennaio/)` as «no date on the page»): it passes whatever the page prints, and it hid a real date. Match every member (all twelve month names from the date formatter) inside the region the claim is about, and run it once to see what it finds.
   - An absence matched with `exact` on a fragment of a longer sentence (the sentence is never exactly that text): the absence passes whatever the page shows. Match the whole rendered string, or assert the positive row instead.
   - A step that waits on a value the claim is not about (a link's `href` before the click, a heading before an absence): split the claim into its own test and keep the wait as a commented gate in the test that needs it.
 - **C5, wrong layer.**
