@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: the Linear adapter covers more operations
+`leo-adapters-linear` gains rows for list-statuses (`linear team states`), attachments, image extraction, comment update and moving status, and allowlists `linear cycle` and `linear user` for reads.
+
 ## Unreleased: adapters use CLIs, not MCP
 `leo-ctpo` keeps only the Chrome driver MCP; the Intercom adapter drops its MCP fallback. New adapters `leo-adapters-context7` (`ctx7`), `leo-adapters-slack` and `leo-adapters-airtable` (curl scripts, token through stdin). `leo-setup.py apply --configure-tools` reads the repo's gitignored `.env` (`SLACK_TOKEN`, `AIRTABLE_TOKEN`, `SENTRY_AUTH_TOKEN`, `INTERCOM_TOKEN`, `LD_ACCESS_TOKEN`) and configures Slack, Airtable, `sentry-cli`, `fin` and `ldcli`; it reports key names and statuses, never a token.
 
