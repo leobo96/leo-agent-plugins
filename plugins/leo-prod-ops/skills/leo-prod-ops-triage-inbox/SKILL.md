@@ -1,41 +1,47 @@
 ---
 name: leo-prod-ops-triage-inbox
-description: Use when asked to triage error monitoring, the support inbox and failing CI together, or "what's broken", "morning triage", "inbox triage", "check prod and CI". Ranks every item across the three sources, root-causes each one, then writes a report and files one tracker parent issue with a sub-issue per row and a global plan. Never implements.
+description: Use when asked to triage error monitoring, the support inbox and failing CI together, or "what's broken", "morning triage", "inbox triage", "check prod and CI". Opens a tracker umbrella issue, deep-investigates every item with a comment each, ranks and groups them into spec sub-issues, saves a global plan of action, then stops with an emoji summary. Never implements.
 argument-hint: "[--since 7d]"
 ---
 
 # Triage inbox
 
-Dispatcher over three sources: error monitoring, the support inbox and CI. It ranks, investigates every row, then ends in a report and a tracker issue tree. It stops there: no worktree, no code edit, no branch, no PR. The per-source skills do the root-causing; a later, separate run implements from the issues. A source that is not authorized is listed as "unavailable" and skipped, never guessed.
+Dispatcher over three sources: error monitoring, the support inbox and CI. It opens an umbrella issue, documents every item in it, ranks and groups the items into spec sub-issues, saves a global plan, then stops. It never implements: no worktree, no code edit, no branch, no PR. The per-source skills do the root-causing; a later, separate run implements from the issues. A source that is not authorized is listed as "unavailable" and skipped, never guessed.
 
 Values: the repo's vocabulary keys `Error monitoring`, `Support inbox`, `Tracker`, `Tracker key`, `Base branch`, `Release branch`, `Issue language`. Any repo-specific query value comes from the repo's own working skill. Commands are in `references/triage-inbox-execution.md`.
 
 ## 1. Collect (read-only, no ask)
 Pull the three sources in parallel, then hand off per row: error monitoring to `leo-prod-ops-prod-error-triage` and `leo-prod-ops-nonprod-error-triage`; support tickets to `leo-prod-ops-write-support-articles` when recurring, else a bug row; failing CI to the CI-failure fixing skill. See `references/triage-inbox-execution.md`.
 
-## 2. Rank
-One table, highest first: source, item, evidence, impact, class. Class is one of regression, outdated, flaky, unclear, log-only, support-question. Verify each claim with a read-only look before believing it.
-- Same root cause across sources is one row; the same title with different ids is one row listing every id, "same root cause" only after comparing stack traces.
-- Evidence that is search metadata only goes under "Unverified"; its class is a guess. Zero users plus an error-level log from our own code is `log-only`.
-- Rank by prod user or revenue impact, then CI red on the base or release branch, then customer-reported, then non-prod errors.
+## 2. Open the umbrella issue (first write)
+Load the `tracker` dependency and follow `leo-product-pm-create-tracker-issue`. Create one umbrella issue titled for the outcome ("Fix what broke in prod, support and CI on <date>"). Visible part: TL;DR and the list of collected items. Agent block: the **draft plan of action** (sources pulled, how the items will be investigated, grouped and fixed); step 6 replaces it with the final plan. Check for an existing open umbrella for the same period first and reuse it.
 
-## 3. Investigate every row
-Every row gets a read-only root cause or an explicit "unclear, missing: <what>". Never stop after the top row and never ask which row is next. Per row, in order: already fixed on the base or release branch; lifetime evidence of the issue itself; history of the same key in the log (an earlier fix with a gap is the usual cause of a repeat); the emitting code and its caller; existing tracker work, linked and not duplicated.
+## 3. Investigate every item, one comment each
+Never stop after the top item and never ask which is next. For each item run a deep, read-only investigation, in order: already fixed on the base or release branch; lifetime evidence of the issue itself; history of the same key in the log (an earlier fix with a gap is the usual cause of a repeat); the emitting code and its caller; existing tracker work, linked and not duplicated. Verify each claim with a read-only look before believing it.
 
-Each row ends as: fix (names files and the test layer), resolve (log-only), quarantine (flaky, with a tracker issue), defer (issue proposed via ask-user), answer the customer, or already fixed (names the commit).
+Then leave one comment on the umbrella per item: source and id, evidence, root cause with `file:line` or "unclear, missing: <what>", class, impact, proposed outcome. Classes: regression, outdated, flaky, unclear, log-only, support-question. Outcomes: fix (names files and the test layer), resolve (log-only), quarantine (flaky), defer, answer the customer, already fixed (names the commit).
+- Search metadata alone is "Unverified" and its class is a guess. Zero users plus an error-level log from our own code is `log-only`.
+- Customer data: ticket ids only, no personal data.
 
-## 4. Report
-Write one report from the investigation, in the `Issue language`: the ranked table with root cause, evidence and outcome per row, what is unverified, what was skipped as unavailable. Save it as a tracker document linked to the parent issue (a comment on the parent when the tracker has no documents). Inline everything: no local paths in it.
+## 4. Rank
+Once every item has its comment, rank them in one table on the umbrella: source, item, evidence, impact, class, outcome. Order: prod user or revenue impact, then CI red on the base or release branch, then customer-reported, then non-prod errors.
 
-## 5. File the issues (the only write)
-Load the `tracker` dependency and follow `leo-product-pm-create-tracker-issue` for every issue. Check for existing issues first (monitor id, message, spec name) and link or update them instead of duplicating.
-- **Parent issue:** one per run, titled for the outcome ("Fix what broke in prod, support and CI on <date>"). Visible part: TL;DR, the children by key, the report link. Its agent block holds the **global plan**: fix order, dependencies between rows, what can run in parallel, rows that need a prod go or a schema step, the suggested tier and agent route per row, the checks to run at the end.
-- **One sub-issue per row** whose outcome is fix, quarantine or defer. Resolve (log-only), answer-the-customer and already-fixed rows are listed in the report, not filed, unless a reply or resolution is still owed.
-- **Each sub-issue is enriched as a spec**, so an implementer needs no re-investigation. Visible part: the problem (who is hit, what they see), the impact numbers, yes/no acceptance criteria. Agent block: root cause with `file:line`, emitting code and caller, the evidence (issue ids, run ids, stack-trace excerpt, ticket ids without personal data), the fix approach, files to touch, test layer, risks and edge cases, the prior fix in the log if any, and the checks that prove it.
-- Priority from the rank; team, project and assignee from the parent; labels for the class. Never move an issue to a human-only status.
+## 5. Group and spec
+Group items that share a root cause, across sources too: the same title with different ids is one group, "same root cause" only after comparing stack traces. For each group whose outcome is fix, quarantine or defer, create a sub-issue of the umbrella as a spec so an implementer needs no re-investigation. Resolve, answer-the-customer and already-fixed items get no sub-issue and are listed in the plan.
+- Visible part: the problem (who is hit, what they see), impact numbers, yes/no acceptance criteria.
+- Agent block: every item id in the group, root cause with `file:line`, emitting code and caller, evidence, fix approach, files to touch, test layer, risks and edge cases, the prior fix if any, the checks that prove it.
+- Priority from the rank; team, project and assignee from the umbrella; a label for the class. Never move an issue to a human-only status.
 
-## 6. Stop
-Do not implement. Do not open a worktree, branch or PR. Do not resolve monitor issues or reply to customers: list those as "to do after the fix" in the report and the parent's agent block. Implementation starts only from a new instruction that names the parent issue.
+## 6. Global plan of action
+When every group is spec'd, write the plan and save it in the umbrella's agent block, replacing the draft: fix order, dependencies, what runs in parallel, rows that need a prod go or a schema step, then the build mechanics:
+- one umbrella PR into the `Base branch`, opened as a draft;
+- one worktree per sub-issue, branched off the umbrella branch, each squashed into it; sub-PRs never run CI;
+- the checks to run at the end, and the "to do after the fix" list (resolve monitor issues, customer replies).
+
+Ask via ask-user how to implement, recommended first: subagent-driven (one coder per sub-issue) or the main agent. Record the answer in the plan.
+
+## 7. Stop and report
+Do not implement. Do not open a worktree, branch or PR: the plan only describes them. Do not resolve monitor issues or reply to customers. Implementation starts only from a new instruction that names the umbrella issue.
 
 ## Chat output
-Result first: the parent issue link, the report link, the ranked table with root cause and outcome per row, the sub-issue keys, what is unverified. Close with one ask-user, recommended first: start implementing from the parent issue, adjust the plan, or stop.
+A short summary with emoji, result first: 🧾 umbrella issue link, 🔎 items investigated, 🧩 groups and sub-issue keys, 🔥 top of the ranking, ⚠️ what is unverified, 🗺️ the plan and the chosen implementation mode. Then one ask-user, recommended first: yes, give me a prompt to paste in a new session that implements from the umbrella issue, or no.

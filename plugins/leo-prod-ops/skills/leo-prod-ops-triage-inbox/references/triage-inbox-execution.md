@@ -14,7 +14,7 @@
 
 ## Issue tree
 - The `tracker` dependency's adapter does the calls; issue text rules come from `leo-product-pm-create-tracker-issue` (TL;DR, `---`, collapsible agents block, Issue language, no local paths, no status in the description).
-- Create the parent first, then the sub-issues with the parent set, then edit the parent's description once to list the children by key. Save the report document and link it on the parent.
-- A sub-issue has one outcome and one task. Same root cause across sources is one sub-issue listing every id.
-- Statuses and comments carry progress; the description never does.
+- Order: umbrella first (draft plan), one comment per item, then the sub-issues with the umbrella as parent, then one edit of the umbrella's agent block with the final plan and the children by key.
+- A sub-issue has one outcome and one task; a group of items with the same root cause is one sub-issue listing every id.
+- Statuses and comments carry progress; descriptions never do.
 - Read-only everywhere else: no repo write, no worktree, no monitor or support-inbox write.
