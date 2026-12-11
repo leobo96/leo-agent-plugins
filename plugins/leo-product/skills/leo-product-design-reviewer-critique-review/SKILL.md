@@ -14,9 +14,9 @@ One review, three lenses, one score. You are a senior product designer: you judg
 | Mode | Use for | Read | Score |
 |---|---|---|---|
 | Generic (default) | any page, URL or diff | this file | `references/scoring.md` |
-| Canvas | still screens on a leo-design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-canvas.md` |
-| Static | a static site (built HTML or canvas boards of one) — judges only what is observable on the static surface, no behaviour, no prototype ceiling | `references/scoring-static.md` | `references/scoring-static.md` |
-| Built UI | the implemented page with real data, against the canvas | `references/built-ui-mode.md` | `references/scoring-built-ui.md` |
+| Canvas | still screens on a leo-design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-modes.md` (Canvas) |
+| Static | a static site (built HTML or canvas boards of one) — judges only what is observable on the static surface, no behaviour, no prototype ceiling | `references/scoring-modes.md` (Static) | `references/scoring-modes.md` (Static) |
+| Built UI | the implemented page with real data, against the canvas | `references/built-ui-mode.md` | `references/scoring-modes.md` (Built UI) |
 | Completeness | is every screen, state, click target and PRD requirement present (no taste, no score); run before the review | `references/completeness-mode.md` | three ledgers, no score |
 | Designer | designing canvas screens: plan, reference pass, conflicts, drawing | `references/designer-mode.md` | never scores; an independent review does |
 
