@@ -39,6 +39,7 @@ Group items that share a root cause, across sources too: the same title with dif
 ## 6. Global plan of action
 When every group is spec'd, write the plan and save it in the umbrella's agent block, replacing the draft: fix order, dependencies, what runs in parallel, rows that need a prod go or a schema step, then the build mechanics:
 - one umbrella PR into the `Base branch`, opened as a draft;
+- every follow-up of the umbrella (an item left open, a decision settled later, a second pass) goes into that same umbrella PR, never a second PR and never left undone: when an item needs a decision, ask it, then finish the item in the umbrella PR;
 - one worktree per sub-issue, branched off the umbrella branch, each squashed into it; sub-PRs never run CI;
 - the checks to run at the end, and the "to do after the fix" list (customer replies).
 
