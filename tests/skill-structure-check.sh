@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# Eval for leo-product-design-ui-prototype-design — SKILL.md frontmatter, references resolution, script syntax.
-# Run standalone: bash this file from any cwd.
+# Structural check for one skill: SKILL.md frontmatter, references resolve, script syntax.
+# Usage: bash tests/skill-structure-check.sh <skill-dir>   (run from any cwd)
 set -u
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-product-design-ui-prototype-design"
+SKILL_DIR="$(cd "${1:?usage: skill-structure-check.sh <skill-dir>}" && pwd)"
+SKILL="$(basename "$SKILL_DIR")"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

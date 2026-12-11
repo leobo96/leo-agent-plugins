@@ -1,6 +1,6 @@
 # UI Animation Patterns
 
-Exact recipes for the common interface components. All values assume the defaults from animation-guide.md: `ease-out` for enter/exit, exits faster than enters, transform/opacity only, and a `prefers-reduced-motion` path for everything. Adapt the syntax to the project's stack (CSS, Tailwind, Motion) — keep the values.
+Exact recipes for the common interface components. All values assume the defaults from SKILL.md: `ease-out` for enter/exit, exits faster than enters, transform/opacity only, and a `prefers-reduced-motion` path for everything. Adapt the syntax to the project's stack (CSS, Tailwind, Motion) — keep the values.
 
 ## Modal / Dialog
 

@@ -96,17 +96,14 @@ the Grit checks.
 
 ## Evals
 
-Every skill carries `eval/<skill>-eval.sh`: a standalone shell script (run it from any
-cwd) that checks SKILL.md frontmatter, that every `references/` link resolves, and that
-every file in `scripts/` passes a syntax check (`py_compile` for Python, `bash -n` for
-shell, `node --check` for mjs). Skills with executable mechanics add a behavioral smoke
-test — e.g. `leo-dev-ex-add-rule` asserts dry-run writes nothing, the real run applies,
-and a re-run is idempotent; `leo-product-eng-reviewer-convention-audit` asserts it surfaces an added line from a
-diff.
+Every skill is checked by `tests/skill-structure-check.sh <skill-dir>`: SKILL.md frontmatter,
+every `references/` link resolves, and every file in `scripts/` passes a syntax check
+(`py_compile` for Python, `bash -n` for shell, `node --check` for mjs). Skills with executable
+mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `leo-dev-ex-add-rule`
+asserts dry-run writes nothing, the real run applies, and a re-run is idempotent.
 
-Case `tests/cases/27-skill-evals.sh` runs every `eval/*-eval.sh` and fails the suite on
-any non-zero exit, so add an eval for every new skill and keep it in step with the skill's
-mechanics.
+Case `tests/cases/27-skill-evals.sh` runs the structural check on every skill and every
+`eval/*-eval.sh`, and fails the suite on any non-zero exit.
 
 Separately, each plugin's `evals/` folder holds behavior cases for `claude plugin eval`:
 `<skill>/fires/` (a prompt that must load the skill) and `<skill>/skips/` (one that must not),
@@ -118,6 +115,6 @@ each with a `prompt.md` and graders. Cases are grouped one folder per skill beca
 1. Bump the version in both manifests (`plugins/<plugin>/.claude-plugin/plugin.json` and
    `plugins/<plugin>/plugin.json`) and in `.claude-plugin/marketplace.json`; `tests/cases/07`
    checks all three agree.
-2. Add a `CHANGELOG.md` entry. A line that names an old name carries
+2. Add a `CHANGELOG.md` entry (the file keeps the latest 10; older ones live in git). A line that names an old name carries
    `<!-- renames-skip -->` so the rename script leaves it alone.
 3. Commit and push; the plugin's own repo takes direct pushes, no PR.

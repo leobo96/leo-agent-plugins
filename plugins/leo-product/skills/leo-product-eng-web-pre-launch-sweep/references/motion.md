@@ -37,7 +37,7 @@ Constant motion (spinner, marquee)? → linear
 ease-in alone                       → only as the exit half of an enter/exit pair
 ```
 
-Use the project's easing tokens when they exist (Hard Rule 7). When they don't, a strong default for entrances is `cubic-bezier(0.32, 0.72, 0, 1)`.
+Use the project's easing tokens when they exist (Hard Rule 5). When they don't, a strong default for entrances is `cubic-bezier(0.32, 0.72, 0, 1)`.
 
 ## F3. UI animation stays under 300ms — SHOULD FIX
 

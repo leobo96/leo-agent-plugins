@@ -827,58 +827,6 @@
           "re": "check|typecheck|tsc"
         }
       }
-    },
-    {
-      "id": "module-generator",
-      "kind": "generator",
-      "mode": "ASK",
-      "skills": [
-        "leo-product-eng-scaffold-backend-module"
-      ],
-      "rule": "New backend modules come from the generator, never hand-written",
-      "path": "scripts/",
-      "template": "templates/module-generator",
-      "applies": {
-        "anyFile": [
-          "*.ch.ts",
-          "*.qh.ts"
-        ]
-      },
-      "detect": {
-        "fileExists": [
-          "scripts/gen-module.ts"
-        ]
-      },
-      "triggers": {
-        "path": [
-          "*/internal/*"
-        ],
-        "re": "."
-      }
-    },
-    {
-      "id": "es-module-generator",
-      "kind": "generator",
-      "mode": "ASK",
-      "skills": [
-        "leo-product-eng-scaffold-backend-module"
-      ],
-      "rule": "New event-sourced subdomains come from the generator, never hand-written",
-      "requires": [
-        "module-generator"
-      ],
-      "path": "scripts/",
-      "template": "templates/es-module-generator",
-      "applies": {
-        "anyDep": [
-          "@aws-sdk/client-dynamodb"
-        ]
-      },
-      "detect": {
-        "fileExists": [
-          "scripts/gen-es-module.ts"
-        ]
-      }
     }
   ]
 }

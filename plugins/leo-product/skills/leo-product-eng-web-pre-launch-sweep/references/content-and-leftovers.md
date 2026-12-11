@@ -4,7 +4,7 @@ Two halves. **Content** is the text and type a visitor reads: whether it's real,
 
 This lane finds more blockers per minute than any other, because nothing in it shows up as a bug. The app works. It just says "Lorem ipsum" on the pricing page and logs the session token to the console.
 
-Hard Rule 8 governs the content half: you can delete a fake testimonial, but you can't write a real one. Missing real content goes on the human list.
+Hard Rule 6 governs the content half: you can delete a fake testimonial, but you can't write a real one. Missing real content goes on the human list.
 
 ## Content
 
@@ -112,7 +112,7 @@ A dynamic import behind the gate keeps the package out of the production bundle;
 
 **Hunt for:** route directories with those names; pages imported by nothing and linked from nowhere; a `sitemap` that lists them.
 
-Hard Rule 9: finding them is the job; deleting them is not. prototype directories are throwaway by design and the user usually wants them gone; `emil-build-a-tool` leaves tools in place on purpose. Gate them out of production and let the user decide:
+Hard Rule 7: finding them is the job; deleting them is not. prototype directories are throwaway by design and the user usually wants them gone; `emil-build-a-tool` leaves tools in place on purpose. Gate them out of production and let the user decide:
 
 ```ts
 // in the route

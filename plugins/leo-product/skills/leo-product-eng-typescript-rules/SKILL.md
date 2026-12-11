@@ -6,20 +6,11 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 # TypeScript core conventions
 
 ## Comments
-- **Zero by default.** A comment earns its slot only when a competent reader is confused without it: a non-obvious why that a clearer name, smaller function or extracted constant can't carry. Author reasoning belongs in the PR or commit.
-- **Zero in every file type** (YAML, shell, git hooks), not only TypeScript: before reporting, grep the diff for added comment lines and remove them; documentation goes in a skill or reference.
-- **Hard limit: 2 lines**, for `//`, `/* */` and JSDoc alike. A longer explanation goes to a doc, with a one-line pointer at the call site.
-- **Justified `<=2`-line cases:** a why that can't be named; an invariant, workaround or bug ref that must travel with the code (`// keep before X: Z depends on the side effect`); an intentional anti-pattern a reviewer would "fix".
-- **A non-obvious side effect earns one comment with the why** (the single exception to zero by default).
-- **No `as` casts** without asking; an `as cast` carries a one-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.
-- **Delete on sight, including in code you only edit nearby:**
-  - diff narration (`// add null check`)
-  - identifier restatement (`// fetch the user` over `fetchUser()`)
-  - work-marking (`// new`, `// updated to handle X`)
-  - fake section scaffolding (`// --- validation ---`)
-- **No history**: no "previously/formerly/used to", phase tags, "scheduled for deletion". One exception: a one-line reference when the historical fact is the reason a live constraint exists and it names that constraint (`// Old clients still send camelCase; accept both until v3 sunsets.`).
-- **Design rationale states the constraint, never the alternatives.** Keep a spacing/token/markup rule a reviewer would otherwise break (`// 8px under the checkbox that reveals it, so the amount reads as belonging to it`).
-- **Skip a comment that has a reason to change**: rationale, current state and numbers go stale.
+- **Zero by default, in every file type** (TypeScript, YAML, shell, hooks). A comment earns its slot only when a competent reader is confused without it: a non-obvious why that a clearer name, smaller function or constant can't carry. Author reasoning belongs in the PR or commit. Before reporting, grep the diff for added comment lines and remove them.
+- **Hard limit 2 lines** (`//`, `/* */`, JSDoc). Longer goes to a doc with a one-line pointer. Allowed: a why that can't be named; an invariant, workaround or bug ref that must travel with the code; an intentional anti-pattern a reviewer would "fix"; a non-obvious side effect (with the why). A doc comment may exceed 2 lines only for an external contract the code depends on (a site's markup, a title format a regex parses), kept beside the code that changes with it.
+- **No `as` casts** without asking; an `as cast` that stays carries a one-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.
+- **Delete on sight, also in code you only edit nearby:** diff narration (`// add null check`), identifier restatement, work-marking (`// new`), fake section scaffolding (`// --- validation ---`), and history ("previously", "formerly", phase tags). One exception: a one-line reference when the historical fact is why a live constraint exists and it names that constraint (`// Old clients still send camelCase; accept both until v3 sunsets.`).
+- **Design rationale states the constraint, never the alternatives.** Skip a comment whose content goes stale (current state, numbers).
 
 ## Naming data
 - **Name a constant, API/wire field, glossary entry or locale key for what the data IS, never for the UI that renders it.** `coverage_explainers`, not `coverage_cards`; `disclaimer_text`, not `tooltip_copy`; `is_recommended`, not `show_badge`.
@@ -44,9 +35,8 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 
 ## Nullish
 - `x == null` when `0` or `""` are valid; a falsy check treats `0` as missing.
-- **Never assign `undefined`**: omit an absent key with a conditional spread, never `key: x ?? undefined` (nor `key: undefined`, nor `cond ? x : undefined`): `...(x != null && { key: x })`. An omitted key and a key set to `undefined` are different objects: the latter serialises into payloads, blanks a default on spread-merge, and defeats `in` checks.
-- Most common case: a nullable read -> form `defaultValues` hydrate mapper. Absent stays absent so react-hook-form treats the field as untouched. Applies equally to command payloads, projections and test fixtures. Exception: an interface that requires the key present-and-`undefined` (name the reason in a comment).
-- **A function returns `null`, never `undefined`, for "nothing" (not found, not seeded, nothing decided).** `undefined` is the absence of a value, not a result: a `T | null` return makes the empty case explicit and keeps `return undefined` out of the code.
+- **Never assign `undefined`:** omit an absent key with a conditional spread, `...(x != null && { key: x })`, never `key: x ?? undefined`, `key: undefined` or `cond ? x : undefined`. An omitted key and a key set to `undefined` differ: the latter serialises into payloads, blanks a default on spread-merge and defeats `in` checks. Most common case: a nullable read to form `defaultValues` mapper, where absent must stay absent so react-hook-form treats the field as untouched; also command payloads, projections and fixtures. Exception: an interface requiring the key present-and-`undefined` (name why in a comment).
+- **A function returns `null`, never `undefined`, for "nothing"** (not found, not decided): `T | null` makes the empty case explicit.
 
 ## Collections
 - **Map over object accumulators:** group, tally or index with `reduce` into a `Map`; an object only for a record with fixed known keys or an external API shape.
@@ -60,7 +50,6 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **Never destructure a function's or handler's input parameter** (`const { recipientPlan } = input`, `({ a, b }: Input)`); read `input.recipientPlan`, so every field names the object it comes from.
 
 - **Lookup maps keyed by a union use `satisfies Record<Union, V>`,** so a new member fails the build. **Type a nested element by indexing its parent** (`Snapshot["films"][number]`), not with a parallel type that can drift.
-- **A doc comment may exceed 2 lines only when it documents an external contract the code depends on** (a site's markup, a title format a regex parses) and lives with the code that changes with it.
 - **Extracting something shared means grepping for and replacing every occurrence** in the same change.
 
 ## References

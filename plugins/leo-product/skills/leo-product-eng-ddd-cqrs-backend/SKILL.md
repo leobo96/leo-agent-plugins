@@ -51,6 +51,7 @@ Adapter for a vendor (SDK, HTTP API, webhook): read `references/third-party-inte
 - **A query handler is the same minus save and publish: load a bundle, pure projection, return.** Shaping, filtering and derivation is a pure function over the bundle, with no read after a decision and no I/O or logging.
 - **Never log in the application layer (handlers, flows), above all not once per loop item.** A sweep collects failures as data and throws one error carrying ids and error names; the wiring layer logs once. Logger port, levels and aggregate log: `leo-product-eng-serverless-backend` (Lambda handlers).
 - Layout, file contents, flows-vs-commands: `references/cqrs-and-fcis.md`.
+- Idempotency for commands and webhooks (key derivation, atomic claim): `references/idempotency.md`.
 
 ## Before wiring or designing
 Grep a repo's writers and other consumers before wiring it into a new read, trace data provenance before reusing another module's read model, and leo-design from what the frontend caller sends: `references/design-evidence.md`.
@@ -66,4 +67,3 @@ Read `references/refactor-module.md` (order, gates, scope per PR) and `reference
 
 ## References — folded prereq rules
 - **Guard tests** (detection, placement, implementation): `references/guard-module-boundary.md` (module boundary), `guard-module-cycles.md` (DAG cycles), `guard-repository-naming.md` (repository naming), `guard-cross-module-queries.md` (composed views).
-- **Module and event-sourced subdomain generators**: use `leo-product:leo-product-eng-scaffold-backend-module`.

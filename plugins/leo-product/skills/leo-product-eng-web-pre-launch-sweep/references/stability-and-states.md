@@ -26,7 +26,7 @@ if (projects.length === 0) {
 
 Size the empty state to the dimensions of the filled state, so completing the action doesn't shift the layout. A search or filter that returns nothing is a different empty state: say what was searched and offer to clear it.
 
-The branch is a fix. The words are content: if the project has no empty-state copy to follow, write the branch with the closest existing pattern and flag the copy for the human list (Hard Rule 8).
+The branch is a fix. The words are content: if the project has no empty-state copy to follow, write the branch with the closest existing pattern and flag the copy for the human list (Hard Rule 6).
 
 ## E2. Failed requests render something useful — BLOCKER
 

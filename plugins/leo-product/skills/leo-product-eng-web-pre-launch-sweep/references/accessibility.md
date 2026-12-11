@@ -137,7 +137,7 @@ Specific cases:
 - **Animated GIF/AVIF**: `<picture>` with a `media="(prefers-reduced-motion: no-preference)"` source and a static `<img>` fallback.
 - **Looping animation**: pause it on a representative frame, not frame 0: `animation-play-state: paused; animation-delay: -0.4s`.
 
-The blanket `* { animation: none !important; transition: none !important; }` is a finding, not a fix (Hard Rule 6). It removes the fades that tell the user something happened.
+The blanket `* { animation: none !important; transition: none !important; }` is a finding, not a fix (Hard Rule 4). It removes the fades that tell the user something happened.
 
 Verify with DevTools → Rendering → *Emulate CSS media feature prefers-reduced-motion*. The common failure is a "reduced" variant that still moves because one transform lives in a shared class.
 

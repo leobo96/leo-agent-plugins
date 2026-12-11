@@ -27,7 +27,7 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 **Schemas:** `leo-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-product-eng-typescript-rules` (naming, constants, enums, money).
 
-**Other:** `leo-product-eng-scaffold-backend-module`, `leo-product-eng-extract-components`. Preflight, pre-PR and companion-app setup rules come in the brief.
+**Other:** `leo-product-eng-extract-components`. Preflight, pre-PR and companion-app setup rules come in the brief.
 
 ## Testing and debugging
 

@@ -1,6 +1,6 @@
 # Animation Techniques Reference
 
-Deeper material behind the animation-guide.md rules: the easing curve library, spring configuration, interruptibility, performance, and debugging fixes.
+Deeper material behind the SKILL.md rules: the easing curve library, spring configuration, interruptibility, performance, and debugging fixes.
 
 ## Easing Curve Library
 

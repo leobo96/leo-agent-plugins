@@ -10,7 +10,7 @@ Source of truth: `references/concepts.md` of the `repo-vocabulary` dependency.
 4. Open the skill with the keys it needs on one line, so the undefined-key protocol runs before any work.
 5. Attribution of a vendored source (author, license) stays, in `NOTICE.md` or the frontmatter. Nothing else may name a product.
 
-## 2. Policy/exec refactor (`leo-dev-ex-skill-policy-exec-refactor`)
+## 2. Policy/exec refactor
 1. **Policy stays in `SKILL.md`:** when to use, rules, consent boundary, output contract, guard rails. If it reads as a rule, it stays.
 2. **Mechanism moves out:** every shell invocation, flag, query, id and inline path goes to `references/<topic>.md` (procedures) or `scripts/` (code with exit codes and structured output). `SKILL.md` says when to read each reference.
 3. Each reference pointer names its trigger: "before X, read `references/y.md`".

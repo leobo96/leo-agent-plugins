@@ -1,325 +1,54 @@
-
 # Feeling Native On Mobile
 
-Remove, one by one, the tells that make a web app feel like a website on a phone. The rules are about the platform layer (viewport, touch, scroll, safe areas, the keyboard, the browser chrome), where a handful of lines decide whether the app feels installed or embedded.
+Remove, one by one, the tells that make a web app feel like a website on a phone: viewport, touch, scroll, safe areas, the keyboard, the browser chrome. Motion design is `leo-product-design-ui-motion-rules`; a whole-app pre-launch pass is `leo-product-eng-web-pre-launch-sweep`, which runs a subset of this as its mobile lane. The CSS below is plain CSS; write it in the project's styling system. The values matter, the syntax doesn't.
 
-It does not design motion (that's `leo-product-design-ui-motion-rules`), cover keyboard and screen-reader access (that's `leo-product-eng-frontend-craft-rules`), or sweep a whole app before launch (that's `leo-product-eng-web-pre-launch-sweep`, which runs a subset of this skill as its mobile lane).
+## Rules
 
-All CSS below is plain CSS for clarity. When implementing, write it in the project's existing styling system (Tailwind, CSS Modules, CSS-in-JS). The values matter, the syntax doesn't.
+1. **The phone is the source of truth.** Device emulation reproduces none of these bugs. If you cannot run it on hardware, say which fixes you verified from code and which need a device (USB, dev server on the LAN IP, Safari Web Inspector or `chrome://inspect`; an older phone, keyboard open, landscape once, installed PWA if it is a target).
+2. **CSS or a meta tag first, JavaScript last.** `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh`, never user-agent or width sniffing, never a `useIsTouchDevice()` hook.
+3. **Touch and mouse coexist** (iPad trackpads, touch laptops): gate by capability.
+4. **Never disable zoom** (`user-scalable=no`, `maximum-scale=1`): it locks out low-vision users. Fix the input font size (item 4) instead.
+5. **Apply each fix where its reason applies**: `user-select: none` on a button is right, on body text a defect.
 
-## Operating Posture
+## Symptom table
 
-A desktop browser with the device toolbar on is not a phone, and most "janky on mobile" reports are not animation problems: they are a 300ms tap delay, a gray flash on tap, or a hover state that won't let go.
-
-The user's phone is the source of truth. If you can't run it on hardware, say which fixes you verified from code and which need a real device.
-
-Two failure modes, and the first is worse:
-
-1. **Fixing what the desktop shows you.** The bugs in this skill don't reproduce in Chrome's device emulation. If you only test there, you ship all of them.
-2. **Reaching for JavaScript when CSS or a meta tag does it.** Almost every item here is one declaration. A `useIsTouchDevice()` hook to hide hover states is the wrong tool; a media query is the right one.
-
-## Hard Rules
-
-1. **Every fix ships with the reason.** Each rule below has a why. Apply it where the why applies, not globally out of habit: `user-select: none` on body text is a defect, on a button it's correct.
-2. **Media queries over device sniffing.** `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh`. The platform tells you what it can do. Never branch on user agent strings or screen width to guess at touch.
-3. **Touch and mouse are not exclusive.** iPads with trackpads, laptops with touchscreens, phones with a mouse. Write for both at once and gate by capability, not by device.
-4. **Never disable zoom.** `user-scalable=no` and `maximum-scale=1` are accessibility failures. Safari ignores them for pinch zoom anyway while other browsers obey and lock low-vision users out. Fix the input font size instead, which is what was causing the zoom.
-5. **Test on hardware before calling it done.** Connect the phone, open the dev server by IP, use Safari's Web Inspector or Chrome remote debugging. Emulation cannot reproduce sticky hover, tap delay, rubber-banding, safe areas, or the keyboard.
-
-## The Symptom Table
-
-Start here. Match what the user is seeing, then read the matching section for the why and the exact code.
-
-| Problem | Solution | Section |
+| Problem | Solution | Item |
 | --- | --- | --- |
-| Hover state stuck after tap | Wrap in `@media (hover: hover) and (pointer: fine)` | 1 |
-| Gray/blue flash on tap | Kill `-webkit-tap-highlight-color` | 2 |
-| Layout has the wrong height | `100dvh` (app) or `100svh` (hero) | 3 |
-| Page zooms into input | Input font size 16px at the minimum | 4 |
-| Tap feels laggy | Feedback on pointer-down + `touch-action: manipulation` | 5 |
+| Hover stuck after tap | `@media (hover: hover) and (pointer: fine)` | 1 |
+| Gray/blue flash on tap | `-webkit-tap-highlight-color: transparent` | 2 |
+| Wrong height | `100dvh` (app) or `100svh` (hero) | 3 |
+| Page zooms into input | Input font size 16px minimum | 4 |
+| Tap feels laggy | Feedback on press + `touch-action: manipulation` | 5 |
 | Taps miss small buttons | 44px hit area through a pseudo-element | 6 |
-| Pull-to-refresh hijacks scroll | `overscroll-behavior: none` on `html, body` | 7 |
+| Pull-to-refresh hijacks scroll | `overscroll-behavior` | 7 |
 | Content stops at the notch | `viewport-fit=cover` + `env(safe-area-inset-*)` | 8 |
-| Keyboard covers the input or the CTA | `interactive-widget=resizes-content` + `dvh` | 9 |
-| Keyboard opens by itself | No `autoFocus` on coarse pointers | 9 |
+| Keyboard covers input or CTA; opens by itself | `interactive-widget=resizes-content` + `dvh`; no `autoFocus` on coarse pointers | 9 |
 | Long-press selects button text | `user-select: none` on controls only | 10 |
-| Carousel scrolls vertically | `touch-action: pan-y` on the gesture surface | 11 |
-| Video opens fullscreen or won't autoplay | `muted` + `playsinline` | 12 |
-| Status bar color doesn't match | `theme-color` per color scheme | 13 |
-| Anchor links land under the sticky header | `scroll-margin-top` | 14 |
-| Right in Chrome, wrong on phone | Test on real hardware | 15 |
-
-## The Fixes
-
-### 1. Hover state stuck after tap
-
-Touch has no hover, so browsers fake one: the first tap on an element applies `:hover` and leaves it there until the user taps somewhere else. A button that scales up on hover stays scaled up after being tapped. Gate every hover style behind a capability query.
-
-```css
-@media (hover: hover) and (pointer: fine) {
-  .button:hover {
-    background: var(--gray-3);
-    transform: scale(1.02);
-  }
-}
-```
-
-Both conditions matter. `(hover: hover)` means the primary input can hover. `(pointer: fine)` means it's precise, like a mouse, which rules out styluses and the odd Android device that claims hover support. In Tailwind v4 the `hover:` variant already compiles to `@media (hover: hover)`; in v3 set `future.hoverOnlyWhenSupported`.
-
-Touch users still need press feedback. Give it to them through `:active` (section 5), which works on every input type. And nothing may be reachable through hover alone: a row action that only appears on hover doesn't exist on a phone. Render it always at lower emphasis, or reveal it on `:focus-within` too.
-
-### 2. Gray/blue flash on tap
-
-iOS Safari and Android Chrome paint a translucent highlight over any tapped element that has a click handler. It's the single loudest "this is a website" signal, and it fights whatever press feedback you designed.
-
-```css
-html {
-  -webkit-tap-highlight-color: transparent;
-}
-```
-
-Set it once, globally. Then make sure every tappable element has its own `:active` state, because you've just removed the only feedback the browser was giving.
-
-### 3. Layout has the wrong height
-
-`100vh` on mobile is the *largest* viewport, the height with the browser chrome collapsed. On page load the URL bar is visible, so a `100vh` element overflows by the height of that bar, and a bottom-pinned button sits under it. Use the dynamic and small units instead:
-
-```css
-/* App shell, drawers, anything that should track the visible area as chrome shows/hides */
-.app { height: 100dvh; }
-
-/* Heroes and first screens: the smallest the viewport gets, so nothing is ever cut off */
-.hero { min-height: 100svh; }
-```
-
-`dvh` resizes as the URL bar collapses, which is right for an app shell but causes layout shifts on marketing content mid-scroll. `svh` is stable and never overflows, which is right for a hero. `lvh` is the old `vh` and you almost never want it. In Tailwind: `h-dvh`, `min-h-svh`; `h-screen` and `min-h-screen` are `100vh` and carry the bug. Keep a `100vh` fallback line above only if the project's support matrix demands it.
-
-### 4. Page zooms into the input
-
-iOS Safari zooms the page when focus lands on an input whose font size is under 16px, and it does not zoom back out on blur. The user is left looking at a cropped, drifted layout. This is the reason people reach for `maximum-scale=1`, which is the wrong fix (Hard Rule 4).
-
-```css
-input, textarea, select {
-  font-size: 16px; /* the minimum; 1rem at the default root size */
-}
-```
-
-If the design calls for smaller text in inputs on desktop, scale it up only where it matters:
-
-```css
-@media (pointer: coarse) {
-  input, textarea, select { font-size: 16px; }
-}
-```
-
-In Tailwind: `text-base md:text-sm`. `text-sm` alone on an input is the bug.
-
-While you're in the inputs, set the keyboard: `inputmode="numeric"` for codes, `inputmode="decimal"` for amounts, `type="email"` and `type="tel"` for their fields, `autocapitalize="none"` and `autocorrect="off"` on usernames and codes, `autocomplete="one-time-code"` on verification inputs so iOS offers the SMS code, `enterkeyhint="send"` / `"search"` / `"done"` so the return key says what it does. The rest of form behavior lives in `leo-product-eng-frontend-craft-rules`.
-
-### 5. Tap feels laggy
-
-Two separate causes stack here.
-
-**The 300ms click delay.** Browsers wait after a tap to see whether a second tap is coming, because double-tap zooms. Modern browsers skip the wait when the viewport is `width=device-width`, but not in every case (iOS Safari still delays on some elements). `touch-action: manipulation` tells the browser this element never double-tap-zooms, so it fires `click` immediately:
-
-```css
-button, a, input, [role="button"], .tappable {
-  touch-action: manipulation;
-}
-```
-
-**Feedback on release instead of press.** Native buttons respond the instant your finger lands. A web button that only changes on `click` responds when your finger *leaves*, which reads as lag even at 0ms. Style `:active`, and if you need JavaScript for the visual, listen to `pointerdown`, not `click`:
-
-```css
-.button {
-  transition: transform 100ms var(--ease-out), background 100ms;
-}
-.button:active {
-  transform: scale(0.97);
-  background: var(--gray-4);
-}
-```
-
-The *feedback* fires on press; the *action* still fires on `click`, so the user can cancel by sliding their finger off. Keep press feedback at 100–160ms and `ease-out`, never below `scale(0.95)`. If the codebase already has easing tokens (see `leo-product-design-ui-motion-rules`), use them. Don't fork a new curve.
-
-### 6. Taps miss small buttons
-
-A finger pad covers about 44px. A 24px icon button with a 24px hit area gets mis-tapped, and the user blames themselves, then the app. The visual can stay small; the hit area can't.
-
-```css
-.icon-button {
-  position: relative;
-  width: 24px;
-  height: 24px;
-}
-.icon-button::before {
-  content: "";
-  position: absolute;
-  inset: -10px; /* 24 + 10 + 10 = 44 */
-}
-```
-
-In Tailwind: `relative before:absolute before:-inset-2.5`. Two hit areas must never overlap. If an extended area collides with a neighbor, shrink both to the largest non-colliding size, or add spacing. Checkbox and radio rows get one `<label>` wrapping the control and the text, so the gap between them isn't a dead zone.
-
-### 7. Pull-to-refresh hijacks scroll
-
-Scrolling past the top of the page triggers pull-to-refresh on Android Chrome and the whole-page rubber band on iOS. Fine on a document. Wrong in an app with its own scroll containers, a drawer the user drags down, or a canvas.
-
-```css
-html, body {
-  overscroll-behavior: none;
-}
-```
-
-Then, on any inner scrollable (a sheet's content, a chat list, a sidebar), stop scroll from chaining to the page when it hits the end:
-
-```css
-.sheet-content {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-```
-
-`contain` keeps the container's own bounce (which feels native) but stops the page behind it from moving. Use `none` on the root, `contain` on children. Never reach for a `touchmove` + `preventDefault()` listener for this. It blocks scrolling entirely and makes the listener non-passive, which costs frames.
-
-When a modal or sheet is open, the page behind it must not scroll. Use a dialog primitive that locks scroll (Base UI, Radix, vaul) rather than `overflow: hidden` on `body`, which iOS Safari has a long history of ignoring for touch scrolling.
-
-### 8. Content stops at the notch
-
-By default the browser letterboxes your page inside the safe area, leaving the notch, Dynamic Island, and home-indicator zones the body's background color. A native app paints edge to edge and pads its *content* away from those zones. Two steps:
-
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-```
-
-```css
-.app-header {
-  padding-top: env(safe-area-inset-top);
-}
-.bottom-bar {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.sheet {
-  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-}
-.sidebar {
-  padding-left: env(safe-area-inset-left); /* landscape puts the notch on the side */
-}
-```
-
-`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Give `env()` a fallback (`env(safe-area-inset-bottom, 0px)`) when the value is used in a `calc`. In Next.js the meta tag is the `viewport` export: `viewportFit: "cover"`.
-
-### 9. The keyboard covers the input, or opens by itself
-
-The software keyboard takes roughly half the screen, and the two platforms disagree about what happens to the layout. iOS shrinks the *visual* viewport and scrolls the focused input into view. Android Chrome by default overlays the keyboard on top of the page, so a bottom-pinned composer or a fixed CTA ends up underneath it.
-
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-```
-
-`interactive-widget=resizes-content` makes the keyboard shrink the layout viewport on Android Chrome, so `100dvh` and bottom-pinned inputs react the way they do on iOS. With that in place a chat composer at the bottom of a `100dvh` flex column stays above the keyboard with no JavaScript.
-
-A fixed bottom CTA also covers the last field of a form. Pad the scroll container by the CTA's height plus the safe area, so the final input can scroll clear of it:
-
-```css
-.form-scroll {
-  padding-bottom: calc(var(--cta-height) + env(safe-area-inset-bottom, 0px));
-}
-```
-
-And never open the keyboard for the user. `autoFocus` on a touch device pops the keyboard the moment the screen appears and shoves the layout up before they've read it. Autofocus the first input in a modal on desktop only:
-
-```jsx
-const isCoarse =
-  typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
-
-<input autoFocus={!isCoarse} />
-```
-
-### 10. Long-press selects button text
-
-Hold a finger on a web button and iOS selects its label, or pops the copy/share callout on a link. Native controls never do that. Text that is a *control* shouldn't be selectable; text that is *content* must stay selectable.
-
-```css
-button, [role="button"], .tab, .chip, .drag-handle {
-  user-select: none;
-  -webkit-user-select: none;   /* Safari still needs the prefix */
-  -webkit-touch-callout: none; /* no long-press callout on links/images used as controls */
-}
-```
-
-Never put `user-select: none` on `body`. Users copy addresses, error messages, and order numbers; that is content.
-
-### 11. Carousel scrolls vertically
-
-A horizontal swipe on a carousel is ambiguous to the browser. It doesn't know whether you're scrolling the page or the track, so it guesses, and the guess is often the page jittering up while the carousel moves. Tell it which axes the element owns:
-
-```css
-.carousel {
-  touch-action: pan-y; /* the carousel handles horizontal; the browser keeps vertical */
-}
-.drag-surface {
-  touch-action: none;  /* a custom gesture (a drag-to-dismiss sheet, a slider) owns every axis */
-}
-.vertical-sheet-handle {
-  touch-action: pan-x; /* the sheet handles vertical drags; horizontal stays with the browser */
-}
-```
-
-The values name what the *browser* may still do. `pan-y` on a horizontal carousel means "browser, you keep vertical panning; I'm handling horizontal". `none` means the element handles everything. Use it only on elements that really do, or the user won't be able to scroll past them.
-
-If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` on slides. The browser's own physics beat a hand-rolled spring, and `touch-action` becomes unnecessary. Gesture-driven motion that you do hand-roll (drag-to-dismiss, sheets) uses springs so it keeps the finger's velocity; see `leo-product-design-ui-motion-rules`.
-
-### 12. Video opens fullscreen or won't autoplay
-
-Without `muted`, iOS refuses to autoplay. Without `playsinline`, it hijacks the screen with the fullscreen player the moment the video starts.
-
-```html
-<video autoplay muted playsinline loop>
-  <source src="video.mp4" type="video/mp4" />
-</video>
-```
-
-Under `prefers-reduced-motion: reduce`, don't autoplay; show controls instead (`autoPlay={!prefersReducedMotion} controls={prefersReducedMotion}`). Pause it when it scrolls out of view. A looping video below the fold drains a phone battery for nothing; the IntersectionObserver pattern is in `leo-product-eng-frontend-craft-rules`.
-
-### 13. Status bar color doesn't match
-
-The status bar and the browser chrome take their color from `theme-color`. One value means light mode gets a dark bar or dark mode gets a white one. Give each scheme its own:
-
-```html
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
-<meta name="color-scheme" content="light dark" />
-```
-
-Match the value to the color at the very top of your page: the header background, not the brand color. In Next.js set it through the `viewport` export (`themeColor: [{ media, color }]`). If the app switches theme with a class rather than the OS setting, update the tag from JavaScript on toggle. For an installed PWA, `apple-mobile-web-app-status-bar-style` and the manifest's `theme_color`/`background_color` are the same decision. Read the colors from the project's tokens. Never invent them.
-
-### 14. Anchor links land under the sticky header
-
-An in-page link scrolls its target to the very top of the viewport, which is exactly where the sticky header sits. On a phone the header is a bigger share of the screen, so the heading the user asked for is fully hidden.
-
-```css
-[id] {
-  scroll-margin-top: 64px; /* the sticky header's height */
-}
-```
-
-Cap the sticky header itself. An 80px header on a 375×667 phone in landscape leaves almost no content.
-
-### 15. Right in Chrome, wrong on phone
-
-Nothing above reproduces in device emulation. Sticky hover, the tap highlight, the URL bar's effect on `vh`, input zoom, the click delay, overscroll, safe areas, the software keyboard: every one is a real-hardware behavior.
-
-- Connect the phone over USB, run the dev server on `0.0.0.0`, open it by the machine's LAN IP.
-- iOS: Safari → Develop → the device. Android: `chrome://inspect`.
-- Test on a phone that's a few years old, not the newest one on your desk. Test with the keyboard open. Test in landscape once.
-- Test as an installed PWA if that's a target; standalone mode changes viewport, safe areas, and status bar behavior.
-
-The Xcode Simulator is a step up from emulation but still misses touch feel. Real hardware is the bar.
+| Carousel scrolls vertically | `touch-action: pan-y` | 11 |
+| Video fullscreen or no autoplay | `muted` + `playsinline` | 12 |
+| Status bar color wrong | `theme-color` per scheme | 13 |
+| Anchor lands under sticky header | `scroll-margin-top` | 14 |
+
+## Fixes
+
+1. **Sticky hover.** Touch fakes hover on first tap and keeps it. Put every `:hover` rule inside `@media (hover: hover) and (pointer: fine)` (Tailwind v4's `hover:` already does; v3 needs `future.hoverOnlyWhenSupported`). Give touch users `:active` feedback, and never make an action reachable only on hover: render it always at lower emphasis or reveal it on `:focus-within` too.
+2. **Tap flash.** Set `-webkit-tap-highlight-color: transparent` once on `html`, then give every tappable its own `:active` state.
+3. **Height.** `100vh` is the largest viewport, so it overflows under the URL bar. App shell and drawers: `height: 100dvh` (tracks the chrome). Heroes and first screens: `min-height: 100svh` (never cut off, no shift mid-scroll). `lvh` is the old `vh`. Tailwind: `h-dvh`, `min-h-svh`; `h-screen` carries the bug.
+4. **Input zoom.** iOS zooms on focus when the font is under 16px and does not zoom back. `input, textarea, select { font-size: 16px }` (Tailwind `text-base md:text-sm`; `text-sm` alone is the bug). Set the keyboard too: `inputmode="numeric"` or `"decimal"`, `type="email"` or `"tel"`, `autocapitalize="none"` and `autocorrect="off"` on usernames and codes, `autocomplete="one-time-code"` on verification inputs, `enterkeyhint="send|search|done"`.
+5. **Lag.** Two causes. (a) The click delay: `touch-action: manipulation` on `button, a, input, [role="button"]`. (b) Feedback on release: style `:active` (`transform: scale(0.97)` plus a background change, 100 to 160 ms ease-out, never below `scale(0.95)`; reuse the project's easing tokens); if JavaScript must draw it, listen to `pointerdown`. The action still fires on `click`, so the user can slide off to cancel.
+6. **Small targets.** The visual may stay small, the hit area is 44px: a `::before` with `position: absolute; inset: -10px` on a 24px icon button (Tailwind `relative before:absolute before:-inset-2.5`). Hit areas must never overlap a neighbor: shrink both or add spacing. Checkbox and radio rows are one `<label>` around control and text.
+7. **Overscroll.** `html, body { overscroll-behavior: none }`; inner scrollers (sheet content, chat list, sidebar) get `overflow-y: auto; overscroll-behavior: contain`. Never `touchmove` + `preventDefault()` (it blocks scrolling and makes the listener non-passive). Lock page scroll behind a modal with a dialog primitive (Base UI, Radix, vaul), not `overflow: hidden` on `body`, which iOS ignores for touch.
+8. **Safe areas.** Add `viewport-fit=cover` to the viewport meta, then pad fixed headers, bottom bars, toasts and sheets with `env(safe-area-inset-top|bottom|left|right)`, for example `padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px))`. Without the meta tag every `env()` is `0px`. Landscape puts the notch on the side.
+9. **Keyboard.** Add `interactive-widget=resizes-content` so Android Chrome shrinks the layout viewport like iOS; a composer at the bottom of a `100dvh` flex column then stays above the keyboard with no JavaScript. Pad a scroll container above a fixed CTA by the CTA height plus the safe area so the last field scrolls clear. Never open the keyboard unasked: `<input autoFocus={!isCoarse} />` with `isCoarse = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches`.
+10. **Selection.** On controls only (`button, [role="button"], .tab, .chip, .drag-handle`): `user-select: none; -webkit-user-select: none; -webkit-touch-callout: none`. Never on `body`: users copy addresses, errors and order numbers.
+11. **Gestures.** `touch-action` names what the browser may still do: `pan-y` on a horizontal carousel, `pan-x` on a vertical sheet handle, `none` only on a surface that really owns every axis (the user cannot scroll past it otherwise). For a native-scroll carousel prefer `scroll-snap-type: x mandatory` with `scroll-snap-align: start`; hand-rolled drag gestures use springs (`leo-product-design-ui-motion-rules`).
+12. **Video.** `<video autoplay muted playsinline loop>`. Under `prefers-reduced-motion: reduce` do not autoplay and show `controls`. Pause when scrolled out of view (IntersectionObserver pattern in this skill).
+13. **Status bar.** One `theme-color` meta per scheme (`media="(prefers-color-scheme: light|dark)"`) plus `<meta name="color-scheme" content="light dark">`. Match the color at the very top of the page (the header background), not the brand color. Next.js: the `viewport` export. A class-based theme toggle must update the tag from JavaScript.
+14. **Anchors.** `[id] { scroll-margin-top: <sticky header height> }`. Keep the sticky header short: 80px on a 375x667 landscape phone leaves almost no content.
 
 ## Baseline
 
-When starting a mobile-facing app, this is the floor. Ship it before the first component:
+The floor before the first component:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -334,69 +63,30 @@ html {
   -webkit-text-size-adjust: 100%; /* no font inflation in landscape */
   overscroll-behavior: none;      /* drop on a scrolling document where pull-to-refresh is welcome */
 }
-
-input, textarea, select {
-  font-size: 16px;
-}
-
-button, a, input, [role="button"] {
-  touch-action: manipulation;
-}
-
-button, [role="button"] {
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  /* all :hover rules live here */
-}
+input, textarea, select { font-size: 16px; }
+button, a, input, [role="button"] { touch-action: manipulation; }
+button, [role="button"] { user-select: none; -webkit-user-select: none; }
+@media (hover: hover) and (pointer: fine) { /* all :hover rules live here */ }
 ```
 
-In a Next.js app the meta tags are the `viewport` export in the root layout:
+Next.js: the same values as the `viewport` export in the root layout (`width: "device-width"`, `initialScale: 1`, `viewportFit: "cover"`, `interactiveWidget: "resizes-content"`, `themeColor: [{ media, color }, ...]`).
 
-```ts
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  interactiveWidget: "resizes-content",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
-};
-```
-
-## Never Ship
-
-Self-check before you finish.
+## Never ship
 
 | Never | Instead |
 | --- | --- |
-| `user-scalable=no` or `maximum-scale=1` | 16px inputs, which fix the cause |
-| Ungated `:hover` | `@media (hover: hover) and (pointer: fine)` |
-| An action reachable only through hover | Always rendered, or revealed on `:focus-within` too |
-| `100vh` / `h-screen` for an app shell or bottom-pinned UI | `100dvh` |
-| `100dvh` on a marketing hero | `100svh` (no layout shift on scroll) |
+| `user-scalable=no` or `maximum-scale=1` | 16px inputs |
+| Ungated `:hover`, or an action reachable only on hover | The media query; always render the action or add `:focus-within` |
+| `100vh` / `h-screen` for an app shell or bottom-pinned UI; `100dvh` on a hero | `100dvh`; `100svh` |
 | Press feedback on `click` only | `:active` / `pointerdown` |
-| A 24px hit area on a 24px icon | Pseudo-element out to 44px, never overlapping a neighbor |
-| `touchmove` + `preventDefault()` to stop overscroll | `overscroll-behavior` |
-| `overflow: hidden` on `body` as the scroll lock | A dialog primitive that locks scroll |
-| `user-select: none` on `body` | Only on controls |
-| `touch-action: none` on something the user needs to scroll past | `pan-x` / `pan-y` |
-| `env(safe-area-inset-*)` without `viewport-fit=cover` | Add the meta tag or the value is `0` |
-| `autoFocus` with no pointer gate | Desktop only, through `(pointer: coarse)` |
-| Autoplay video without `muted playsinline` | Both attributes, and no autoplay under reduced motion |
-| One `theme-color` for both schemes | One per `prefers-color-scheme` |
-| User-agent sniffing to detect touch | `(hover)` / `(pointer)` media queries |
+| A 24px hit area on a 24px icon | 44px pseudo-element, non-overlapping |
+| `touchmove` + `preventDefault()`; `overflow: hidden` on `body` as scroll lock | `overscroll-behavior`; a dialog primitive |
+| `user-select: none` on `body`; `touch-action: none` on something users scroll past | Controls only; `pan-x` / `pan-y` |
+| `env(safe-area-inset-*)` without `viewport-fit=cover` | Add the meta tag |
+| `autoFocus` with no pointer gate | Desktop only |
+| Autoplay video without `muted playsinline` | Both, and none under reduced motion |
+| One `theme-color` for both schemes; user-agent sniffing | One per scheme; `(hover)` / `(pointer)` queries |
 
 ## Output
 
-Apply the fixes. Then, in at most a few lines:
-
-- **What was wrong**: the symptom matched from the table, and the one-line why.
-- **What changed**: file and declaration, one line each.
-- **What needs a phone**: which fixes you could verify from code and which the user must confirm on hardware, with what to look for ("open the drawer on an iPhone and confirm the bottom padding clears the home indicator").
-
-Don't pad this into a report.
+Apply the fixes, then in a few lines: **what was wrong** (the symptom and the one-line why), **what changed** (file and declaration), **what needs a phone** (what you verified from code and what to confirm on hardware, for example "open the drawer on an iPhone and confirm the bottom padding clears the home indicator").

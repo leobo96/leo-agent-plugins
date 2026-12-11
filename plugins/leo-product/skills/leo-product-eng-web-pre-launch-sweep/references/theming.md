@@ -53,7 +53,7 @@ Fix: point each at the project's existing token. Icons use `currentColor` so the
 <svg fill="none" stroke="currentColor">…</svg>
 ```
 
-Never scatter new per-component `dark:` overrides to patch these. If the project flips a numbered variable scale at the theme root, the fix is using the variable (Hard Rule 7). A raster logo with dark text needs a second asset or an SVG; that's the human list.
+Never scatter new per-component `dark:` overrides to patch these. If the project flips a numbered variable scale at the theme root, the fix is using the variable (Hard Rule 5). A raster logo with dark text needs a second asset or an SVG; that's the human list.
 
 ## G5. Elevation survives the dark theme — SHOULD FIX
 
@@ -85,7 +85,7 @@ A transparent PNG screenshot with dark text, a diagram drawn for a white page, a
 </picture>
 ```
 
-That works when the theme follows the OS. With a class-based toggle, render both and hide one by theme class. A missing second asset can't be invented (Hard Rule 8); flag it.
+That works when the theme follows the OS. With a class-based toggle, render both and hide one by theme class. A missing second asset can't be invented (Hard Rule 6); flag it.
 
 ## G7. Third-party surfaces follow the theme — SHOULD FIX
 

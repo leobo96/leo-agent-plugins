@@ -77,6 +77,3 @@ This section moved to `references/corpus/decision-rules` (rules include: Every l
 
 ## Costs and sizing (approximate, from the first run on about 3,100 Playwright tests)
 This section moved to `references/corpus/costs-and-sizing` (rules include: Final layout; A read wave; C2 analysis; Re-bucketing 20 journeys; An apply or split wave; Context regrouping). Read it before working on this topic.
-
-## What went wrong in the first run (evidence; each points to the step that now prevents it)
-This section moved to `references/corpus/first-run-evidence` (rules include: Reading the corpus three times; A brief with a literal placeholder; Scores by script; Helpers not opened, long specs partly read; Duplicate core; Stem-only matching). Read it before working on this topic.
