@@ -80,6 +80,7 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - A request is not mocked, or a mock returns what the real backend never would.
   - A value of the session (name, id, date) is retyped in the spec instead of taken from the fixture the mock is built from.
   - A timer, `Date.now()` or the current month sits in an expected value.
+  - A fixture's id or key is a string literal repeated across specs (one roadmap id typed in 30 files): export it once from the fixture (`ROADMAP_ID`) and import it. Do the same for a storage key or a limit the product owns: export the product constant from a file the spec can import (not from a component file that pulls in the router).
 - **C4, not deterministic or retyped.**
   - A regex built from copy: take the exact string from the glossary with `exact`. A regex is right only when the pattern is the claim (an amount whose space before the currency sign varies, an order across several texts).
   - A literal copies product copy, ids or amounts: import the glossary key, the product constant or the fixture value.
@@ -98,5 +99,6 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - Formatting or branching logic runs through the browser: unit test.
   - A spec sits in `core/` that no release should block on, or an `extra/` spec guards a critical journey.
   - One test of a behaviour spec asserts a position (`boundingBox`, `scrollTop`, a poll on either): keep the behaviour claim there (the notice shows), and move the position to a `cosmetic/` spec. Put the shared mocks and walk in `e2e/_shared/` so both specs call one helper, and register the new spec in `contexts.json`.
+  - Two regions on one page share a name (a block headed «Chi sei» inside a section headed «Chi sei»): a role query is ambiguous. Give the inner one its own accessible name in the UI; until then keep its test id with a one-line reason, and do not scope by a name the page also uses elsewhere.
   - A chip or button name repeats on one screen (two «Non lo so»): give each an accessible name that says its field in the UI, not `.last()` in the test.
 - **Before you give up on a row.** A row is a «ceiling» only for a documented technical reason (the regex is the claim; the figure's spacing varies by page). «It needs a product decision» is not a reason: decide, add the marker, name or text in the product, and record the decision where the team keeps them.
