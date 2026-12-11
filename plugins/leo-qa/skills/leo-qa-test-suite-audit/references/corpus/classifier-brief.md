@@ -10,17 +10,7 @@ You classify Playwright tests **by reading them**. No scripts, no edits, no Play
 - **Your files:** `{{chunk file}}`.
 - **How to read:** read every spec in full, in chunks of about 400 lines; never only the start and end. Open the helpers when a claim depends on them.
 
-**Classes (decided with the product owner; do not re-decide):**
-- **core:** the main happy path of ONE user goal, the single test whose failure means the goal is broken for a real user.
-  - A goal is a spec name, and it has exactly ONE core test across the whole repo (`leo-qa-test-architecture-rules`).
-  - For `.t0`/`@critical` specs, the core test is the one carrying the critical claim.
-  - Do not propose a core test for a spec whose goal already has a core test in `{{spec root}}/ui/<journey>/core/`. Check by spec name before proposing.
-- **extra (default):** validation, error and empty states, navigation, keyboard, URL state, display preferences, secondary parts of a goal, one claim of a split.
-- **cosmetic:** layout, geometry, computed style, paint, skeleton timing, DOM position, and markup checks waiting for visual regression.
-- **analytics:** events and vendor calls leaving the app.
-- **unit:** the whole claim is pure logic, a payload or a count that vitest can assert once extracted.
-- **component:** the whole claim is one component's attribute, label, field state or DOM count.
-- An attribute that IS the user-visible outcome (a link's destination) is not demoted.
+**Classes:** read `{{skill dir}}/references/corpus/rubric-and-classes.md` first and apply its class definitions exactly (one core test per goal across the whole repo; do not propose a core test for a spec whose goal already has one in `{{spec root}}/ui/<journey>/core/`).
 
 **Output:**
 - For each `test()`, append one JSON line to `{{output file}}`:
