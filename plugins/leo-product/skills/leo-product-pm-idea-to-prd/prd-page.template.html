@@ -139,6 +139,17 @@ pre.flow { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; bac
 .dec .dctx { padding: 0 16px 10px; font-size: 14px; color: var(--muted); }
 .dec .dctx p { margin: 0 0 6px; }
 .dec .dctx .code-now { color: var(--fg); }
+.dec .pts { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 8px; }
+.dec .pts li { display: grid; grid-template-columns: 4.5rem minmax(0,1fr); gap: 2px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.dec .pts .pt { grid-row: span 2; font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+.dec .pts .pwhat { color: var(--fg); }
+.dec .pts .pfix { color: var(--ok); }
+.dec .pts .pfix::before { content: "\2192  "; }
+.dec .nowl { margin: 6px 0 0; padding-left: 18px; }
+.dec .nowl li { margin: 0 0 4px; }
+.prev { padding: 0 16px 14px; }
+.prev .prev-subj { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.prev iframe { display: block; width: 100%; height: 760px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 .dec form { border-top: 1px solid var(--line); padding: 14px 16px; display: grid; gap: 14px; }
 .dec fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
 .dec legend, .dec label.lbl { font-size: 13px; font-weight: 600; margin-bottom: 4px; padding: 0; }
@@ -431,6 +442,8 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
         { key: "text", type: "textarea", label: "Nuovo testo, se da cambiare" }
       ] }
   ];
+  // Anteprime rese: chiave -> HTML completo (es. l'email renderizzata dal template reale con nomi di esempio). Vuoto se nessuna card ne ha.
+  var PREVIEWS = {};
   var OWNER_LABEL = { tech: "Decide: {{referente tecnico}}", mkt: "Decide: Marketing ({{owner}})" };
 
   var saved = {};          // id -> body salvato
@@ -466,9 +479,37 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
     card.appendChild(head);
 
     var ctx = el("div", { class: "dctx" });
-    ctx.appendChild(el("p", null, d.ctx));
-    if (d.now) ctx.appendChild(el("p", { class: "code-now" }, d.now));
+    [].concat(d.ctx).forEach(function (t) { ctx.appendChild(el("p", null, t)); });
+    if (d.points) {
+      var ol = el("ol", { class: "pts" });
+      d.points.forEach(function (p) {
+        var li = el("li");
+        li.appendChild(el("span", { class: "pt" }, p.mail));
+        li.appendChild(el("span", { class: "pwhat" }, p.what));
+        li.appendChild(el("span", { class: "pfix" }, p.fix));
+        ol.appendChild(li);
+      });
+      ctx.appendChild(ol);
+    }
+    if (d.now) {
+      var nowItems = [].concat(d.now);
+      if (nowItems.length > 1) {
+        var ul = el("ul", { class: "code-now nowl" });
+        nowItems.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+        ctx.appendChild(ul);
+      } else ctx.appendChild(el("p", { class: "code-now" }, nowItems[0]));
+    }
     card.appendChild(ctx);
+    // Anteprima resa (email, schermata): HTML già renderizzato in PREVIEWS, una per chiave di `preview`.
+    [].concat(d.preview || []).forEach(function (key) {
+      if (typeof PREVIEWS === "undefined" || !PREVIEWS[key]) return;
+      var pv = el("div", { class: "prev" });
+      pv.appendChild(el("p", { class: "prev-subj" }, "Oggetto: " + (typeof d.subject === "object" ? d.subject[key] : d.subject)));
+      var fr = el("iframe", { title: "Anteprima di " + key, sandbox: "", loading: "lazy" });
+      fr.srcdoc = PREVIEWS[key];
+      pv.appendChild(fr);
+      card.appendChild(pv);
+    });
 
     var form = el("form", { novalidate: "" });
     d.fields.forEach(function (f) {
