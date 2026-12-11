@@ -12,6 +12,7 @@ Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error 
 - skill `leo-adapters-linear`
 - skill `leo-adapters-intercom`
 - skill `leo-adapters-sentry`
+- skill `leo-adapters-launchdarkly`
 
 Depends on: none (independent; callers reach its ports through the registry)
 
