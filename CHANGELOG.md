@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-copywriter plugin
+New plugin `leo-copywriter` (0.1.0, fifteen plugins) holds `leo-copywriter-copy-reviewer`: one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score) with one reference per content type, scoped to personal-site copy and work notes. It is housed in `leo-agent-plugins` for now and is intended to move to its own repository later. The `copy-review` capability alias resolves to it.
+
 ## Unreleased: better-auth skill renamed
 `leo-product-eng-better-auth` is now `leo-product-eng-auth` (it holds library-independent auth rules plus the Better Auth docs lookup); the `authentication` alias follows. <!-- renames-skip -->
 

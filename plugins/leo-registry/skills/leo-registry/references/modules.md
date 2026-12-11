@@ -37,6 +37,14 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 
 Depends on: `leo-registry`
 
+## `leo-copywriter`
+
+Copywriting skills for Leo's personal surfaces: one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score) with one reference per content type. Scope today is personal-site copy and work notes. Housed in leo-agent-plugins for now; intended to move to its own repository later.
+
+- skill `leo-copywriter-copy-reviewer`
+
+Depends on: `leo-registry`
+
 ## `leo-dev-ex`
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.

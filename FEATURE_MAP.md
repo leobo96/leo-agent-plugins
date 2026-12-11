@@ -13,7 +13,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - Default owner: Leo.
 
 ## Contents
-- [Core behavior rules](#core-behavior-rules) · [Guard hooks](#guard-hooks) · [Lint rules](#lint-rules) · [Admin commands](#admin-commands) · [Manager and routing](#manager-and-routing) · [Product team](#product-team) · [Platform and release](#platform-and-release) · [Product operations](#product-operations) · [QA and security sign-off](#qa-and-security-sign-off) · [DevEx](#devex) · [Docs governance](#docs-governance) · [Soft skills](#soft-skills) · [Composition root and personal preferences](#composition-root-and-personal-preferences)
+- [Core behavior rules](#core-behavior-rules) · [Guard hooks](#guard-hooks) · [Lint rules](#lint-rules) · [Admin commands](#admin-commands) · [Manager and routing](#manager-and-routing) · [Product team](#product-team) · [Platform and release](#platform-and-release) · [Product operations](#product-operations) · [QA and security sign-off](#qa-and-security-sign-off) · [DevEx](#devex) · [Docs governance](#docs-governance) · [Soft skills](#soft-skills) · [Composition root and personal preferences](#composition-root-and-personal-preferences) · [Personal copy review](#personal-copy-review)
 
 ## Core behavior rules
 
@@ -122,6 +122,14 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-shared/skills/*` (9 skills, including impersonating a role), `plugins/leo-comms/skills/*` (3 skills).
 - **Entry points:** `plugins/leo-shared/skills/leo-shared-feature-map/SKILL.md`, `plugins/leo-comms/skills/leo-comms-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
+
+## Personal copy review
+
+- **What:** hard copy review for Leo's personal surfaces: one review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0–P3, score) with one reference per content type; scope today is personal-site copy and work notes that do not pretend to be citable articles. The plugin is housed in this repo for now and is intended to move to its own repository later.
+- **Backend:** `plugins/leo-copywriter/skills/leo-copywriter-copy-reviewer` (SKILL.md plus references for personal site, work notes, sweeps, claim ledger, scoring and anti-slop).
+- **Specs:** `plugins/leo-copywriter/evals`, `plugins/leo-copywriter/skills/leo-copywriter-copy-reviewer/eval`.
+- **Entry points:** `plugins/leo-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md`, `plugins/leo-copywriter/README.md`.
+- **Verified:** 2026-12-11 · confidence medium
 
 ## Router, registry and personal preferences
 
