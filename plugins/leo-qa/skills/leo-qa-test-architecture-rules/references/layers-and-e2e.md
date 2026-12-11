@@ -69,6 +69,9 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - An element or image is asserted to exist, not to show the right thing.
   - The assertion already held before the action (a masked value shown before and after a save): the test can pass without the action working. Assert something only the action changes (the form closed, the Edit button back).
   - A negative check over a whole region (`not.toContainText("$")`) with nothing positive beside it: first assert the thing you expect instead (the euro sign).
+  - A state read back after an action is also the default state (a box «not checked» after a refusal): first wait for the record the action leaves (the cookie, the saved row), then read the state back.
+  - A link is proven by its `href` attribute alone: click it and assert the landing, unless the link leaves the app.
+  - A count of presses or retries in a loop that mirrors the product's own flow is asserted (`presses === path.indexOf(...)`): walk a bounded loop and assert the screen it ends on.
 - **C2, more than one claim.**
   - One test checks a count, a name and the absence of a link: split it, or keep the claim the title names.
   - A flow asserts at every step: only the landing is the claim (a flow that ends in one landing is one claim).
@@ -87,6 +90,7 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - A CSS, `:focus` or `img[src]` locator, `.first()`/`nth`, or a test id where a role and accessible name exist. Fix a missing name in the UI (a `section` or `fieldset` with a label), not in the test.
   - A product id or a count formula is mirrored in the spec (`Math.min(...)` in the expected value): derive it from the product export, or it drifts.
   - `networkidle`, a fixed wait or a count read before the list settled: poll the real condition.
+  - Nothing is proven to have been sent by a fixed wait on a request spy (`hasReceived(..., 1500)`): assert what the screen shows when the request did not go (the button still enabled, the result absent behind a positive gate) and drop the spy.
   - A URL matched by regex: build the exact href with the app's URL helper.
   - `page.url()` read once, right after a landmark shows: the router can still rewrite the URL (strip a hash, add a param). Wait on the URL condition with `toHaveURL`, then read it.
   - Focus asserted with a `:focus` CSS locator: name the element you expect (role and accessible name) and assert `toBeFocused()` on it.
