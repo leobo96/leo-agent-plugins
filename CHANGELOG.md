@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: simplification umbrella 6
+The identical `skips/prompt.md` files that spanned plugins (3 across leo-adapters and leo-platform, 4 across leo-admin, leo-registry and leo-shared) are symlinks to `scripts/evals/shared/skips-prompt-1.md` and `skips-prompt-2.md`. `claude plugin eval` follows the links; if a packaging step does not, copy the shared file back into the case folder.
+
 ## Unreleased: simplification umbrella 5
 The `skips/prompt.md` of `leo-prod-ops-triage-inbox` and `leo-prod-ops-triage-pr-comments` are symlinks to the identical file of `leo-prod-ops-triage-dependabot` (`claude plugin eval` still passes). Other duplicate groups span plugins, and a link into another plugin would break when plugins are packaged separately, so they stay as copies; `NOTICE.md` files stay real files.
 
