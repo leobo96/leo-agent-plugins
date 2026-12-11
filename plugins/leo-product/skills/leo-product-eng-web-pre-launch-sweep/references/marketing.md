@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
 }
 ```
 
-The title template and per-route wiring are a fix. The words are content: take the title from the page's `<h1>` and the description from existing copy (the hero subhead, the post excerpt). If there's nothing to take them from, flag it (Hard Rule 8). Without `metadataBase`, relative OG image URLs resolve to `localhost` in production.
+The title template and per-route wiring are a fix. The words are content: take the title from the page's `<h1>` and the description from existing copy (the hero subhead, the post excerpt). If there's nothing to take them from, flag it (Hard Rule 6). Without `metadataBase`, relative OG image URLs resolve to `localhost` in production.
 
 ## I2. Shared links have a preview — SHOULD FIX, BLOCKER for a launch that depends on sharing
 

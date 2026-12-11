@@ -6,7 +6,7 @@ Read before pasting:
 
 - **Merge, don't append.** Most projects have half of this already. Add the missing lines to the existing root rules; never create a second global stylesheet or a second viewport tag.
 - **Project idiom.** In a Tailwind project this goes in the base layer of the global CSS, using the project's tokens. `var(--gray-12)` below stands for "the project's strongest neutral"; substitute the real token.
-- **Every value marked `←` is read from the project, never invented** (Hard Rule 8). If the project doesn't have it, leave the line out and put it on the human list.
+- **Every value marked `←` is read from the project, never invented** (Hard Rule 6). If the project doesn't have it, leave the line out and put it on the human list.
 - **Conditional lines are marked.** Pasting `color-scheme: light dark` into a light-only app creates the bug in G1.
 
 ## Head

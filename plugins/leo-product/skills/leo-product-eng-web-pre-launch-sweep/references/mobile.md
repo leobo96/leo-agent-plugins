@@ -212,7 +212,7 @@ One `theme-color` means light mode gets a dark bar or dark mode gets a white one
 <meta name="color-scheme" content="light dark" />
 ```
 
-In Next.js: the `viewport` export's `themeColor: [{ media, color }]`. If theme is toggled by class, update the tag from JavaScript on toggle. Read the colors from the project's tokens; if they aren't obvious, put this on the human list rather than guessing (Hard Rule 8).
+In Next.js: the `viewport` export's `themeColor: [{ media, color }]`. If theme is toggled by class, update the tag from JavaScript on toggle. Read the colors from the project's tokens; if they aren't obvious, put this on the human list rather than guessing (Hard Rule 6).
 
 ## C19. Test on hardware — always
 
