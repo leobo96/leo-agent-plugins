@@ -7,20 +7,19 @@ The plugins form a star. Workers know nothing about each other. A manager (`leo-
 ```mermaid
 flowchart TD
     U([User]) --> CTPO[leo-ctpo<br/>tech lead / manager]
-    CTPO -->|brief| HOP[leo-head-of-product<br/>product hub]
+    CTPO -->|brief| PM[PM]
+    CTPO -->|brief| DES[designer]
+    CTPO -->|brief| DR[design reviewer]
+    CTPO -->|brief| ENG[coder]
+    CTPO -->|brief| ER[code reviewer]
     CTPO -->|brief| QA[leo-qa]
     CTPO -->|brief| SEC[leo-security]
     CTPO -->|brief| PLAT[leo-platform]
     CTPO -->|brief| PROD[leo-prod-ops]
     CTPO -->|brief| DEX[leo-dev-ex]
     CTPO -->|brief| LIB[leo-librarian]
-    HOP --> PM[PM]
-    HOP --> DES[designer]
-    HOP --> DR[design reviewer]
-    HOP --> ENG[coder]
-    HOP --> ER[code reviewer]
     CONST[(leo-shared<br/>shared rules, vocabulary)]
-    QA & SEC & PLAT & PROD & DEX & LIB & HOP -.reads.-> CONST
+    QA & SEC & PLAT & PROD & DEX & LIB & PM & DES & DR & ENG & ER -.reads.-> CONST
 ```
 
 - Solid arrows are work going down and a report coming back up.
@@ -37,7 +36,7 @@ flowchart TD
 | `leo-ctpo` | every worker (its `<plugin>-dependencies` skill maps each alias) |
 | `leo-ctpo` | the full list of modules and what each provides |
 
-Inside `leo-product`, the PM, designer, design reviewer, coder and code reviewer name only the head of product. They refer to one another by role words ("the coder", "the code reviewer").
+Inside `leo-product`, the PM, designer, design reviewer, coder and code reviewer are dispatched one at a time by `leo-ctpo` and report back to it. They refer to one another by role words ("the coder", "the code reviewer").
 
 ## 3. Role words and the brief
 
@@ -65,16 +64,16 @@ If the brief does not name the skill, the worker does not guess. It skips that s
 sequenceDiagram
     participant U as User
     participant M as leo-ctpo
-    participant H as leo-head-of-product
+    participant C as coder
+    participant R as code reviewer
     participant Q as leo-qa
     participant S as leo-security
     participant P as leo-platform
     U->>M: add an invite flow
-    M->>H: brief: act as the coder; conventions skill; goal, files, acceptance
-    H->>H: impersonates the coder, implements
-    H-->>M: files changed, checks, open risks
-    M->>H: brief: act as the code reviewer
-    H-->>M: findings, none blocking
+    M->>C: brief: conventions skill; goal, files, acceptance
+    C-->>M: files changed, checks, open risks
+    M->>R: brief: review this diff
+    R-->>M: findings, none blocking
     M->>Q: brief: QA sign-off for this diff
     Q-->>M: PASS
     M->>S: brief: security sign-off (it touches auth)
@@ -84,20 +83,20 @@ sequenceDiagram
     M-->>U: outcome first, then what changed
 ```
 
-Why the head of product impersonates instead of spawning: a subagent cannot spawn another subagent. The hub carries the role itself, so it stays one dispatch deep.
+`leo-ctpo` dispatches each product role itself, one at a time, so every role stays one dispatch deep. There is no product hub agent.
 
 ## 5. Example: product roles never talk directly
 
 ```mermaid
 flowchart LR
-    DES[designer] -- report --> HOP[head of product]
-    HOP -- design doc in the brief --> ENG[coder]
-    ENG -- report --> HOP
-    HOP -- diff in the brief --> ER[code reviewer]
-    ER -- findings --> HOP
+    DES[designer] -- report --> CTPO[leo-ctpo]
+    CTPO -- design doc in the brief --> ENG[coder]
+    ENG -- report --> CTPO
+    CTPO -- diff in the brief --> ER[code reviewer]
+    ER -- findings --> CTPO
 ```
 
-The designer never hands a spec to the coder. It reports to the head of product, who passes the spec on in the next brief.
+The designer never hands a spec to the coder. It reports to `leo-ctpo`, which passes the spec on in the next brief.
 
 ## 6. Example: a missing dependency
 
