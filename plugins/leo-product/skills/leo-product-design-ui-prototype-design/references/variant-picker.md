@@ -1,113 +1,62 @@
-
 # Prototyping Interfaces
 
 Take one described piece of UI (a toast, the pricing card, an onboarding flow), build several genuinely different versions behind a live picker the user flips at full size, then write down what they picked and rejected and delete the prototype.
 
-Prototyping belongs to the exploration phase: a rough description and a decision nobody has made yet. If the user has already decided and wants one thing built, build one thing — a picker holding three answers to a settled question wastes everyone's time. This skill doesn't review existing UI (`leo-product-design-reviewer-critique-review`) or polish a finished component (`leo-product-design-visual-foundations-rules`).
+This belongs to exploration: a rough description and a decision nobody has made yet. If the user has decided, build one thing. It does not review existing UI (`leo-product-design-reviewer-critique-review`) or polish a finished component (`leo-product-design-visual-foundations-rules`).
 
-## Operating posture
+## Posture and hard rules
 
-The entire value is **divergence**: three tints of the same idea waste the picker — the user learns nothing by flipping between them. Each variant must be a direction you could defend shipping on its own.
+The value is **divergence**: three tints of one idea teach nothing. Each variant is a direction you could defend shipping on its own, and divergence is no excuse for a sloppy variant (a good direction rejected for ugly type teaches nothing). Phase 3 loads the sibling skills that own each craft dimension before any variant code is written.
 
-Divergence is not an excuse to drop the craft bar. A sloppy variant doesn't widen the exploration, it loses on execution — the user rejects a good direction because the type was ugly, and the run taught them nothing. You don't carry that bar in your head, either: every dimension of it is owned by a sibling skill, and Phase 3 loads the ones this brief needs before a line of variant code gets written.
-
-## Hard rules
-
-1. **Never touch production code during exploration.** Prototypes live in their own throwaway directory, imported by nothing. Prototype code is written for switching, not shipping; left inside the real component it stays as dead props and unused variants. The in-place branch in Phase 5 is the single exception: the variants stay outside the real component and it adds only one marked mount block at the call site, which Phase 7 reverts. Integration happens only in Phase 7, only for the variant the user picked.
-2. **Real materials, worst content.** Real fonts, real tokens, real components — a prototype built from different materials answers a question about an interface you aren't building. Then fill it with the content that breaks it: the longest name a real user has, the two-line title, forty rows, the empty state. Pretty placeholder content makes every variant look fine and hides the decision.
-3. **Variants diverge on a named axis** — layout, density, personality, motion, interaction model. Before building, you must be able to state each variant's axis in a phrase. Sharing the project's tokens is not convergence; variants *should* feel native to the product.
-4. **Every variant fully works.** Real interactions, real motion, real states. No dead buttons, no lorem ipsum, no "imagine this part".
-5. **The picker is chrome, not a contestant.** Its markup, styles, and behavior are specified in [variant-picker-harness.md](variant-picker-harness.md) — copy them verbatim. Its look is not a design decision and never adapts to the project.
-6. **The output is a decision, not code.** Every run ends with the chosen values and the rejected options written down (Phase 7), then the surface deleted.
+1. **Never touch production code during exploration.** Prototypes live in a throwaway directory imported by nothing. The only exception is the in-place branch (Phase 5): the variants stay outside the real component and it gets one marked mount block at the call site, reverted in Phase 7. Integration happens only in Phase 7, only for the picked variant.
+2. **Real materials, worst content.** Real fonts, tokens and components, filled with the content that breaks it: the longest real name, the two-line title, forty rows, the empty state.
+3. **Variants diverge on a named axis** (layout, density, personality, motion, interaction model); state each axis in a phrase before building. Sharing the project's tokens is not convergence.
+4. **Every variant fully works:** real interactions, motion and states; no dead buttons or lorem ipsum.
+5. **The picker is chrome, not a contestant.** Copy its markup, styles and behavior verbatim from [variant-picker-harness.md](variant-picker-harness.md); its look never adapts to the project.
+6. **The output is a decision, not code:** chosen values and rejected options written down (Phase 7), then the surface deleted.
 
 ## Workflow
 
-### Phase 1 — Scope
+**Phase 1, scope.** One thing per run. If the description spans several components ("the dashboard"), pick the highest-leverage piece, say which and why, and offer the rest as follow-up runs. Restate the brief in one sentence.
 
-One thing per run. If the description spans multiple components ("the dashboard"), narrow it: pick the single highest-leverage piece, say which and why, and offer the rest as follow-up runs. Restate the brief in one sentence — what the thing is, where it lives, what it must do.
+**Phase 2, recon.** Stack (write every variant in its styling system and motion library); materials (colors, radii, spacing, fonts, easing and duration tokens, components to reuse); personality (playful consumer app or crisp dashboard bounds the boldest variant); context (background, neighbors, sizes); baseline (an existing piece is variant 1, unchanged). No project at all: go to the standalone branch in Phase 5 with a restrained default (neutral grays, one accent, system font stack).
 
-### Phase 2 — Recon
+**Phase 3, loadout.** Load these before writing variant code, by what the brief involves, and apply them to every variant equally:
 
-Map the ground the variants stand on:
-
-- **Stack** — framework, styling system (Tailwind, CSS Modules, vanilla), motion library if any. Write every variant in that system.
-- **Materials** — the project's colors, radii, spacing, fonts, easing and duration tokens, and the existing components worth reusing.
-- **Personality** — playful consumer app or crisp dashboard? This bounds how far the boldest variant may go.
-- **Context** — where the piece renders: against what background, beside what neighbors, at what sizes.
-- **Baseline** — if the piece already exists, the current implementation is variant 1, unchanged. Every other variant is then measured against something real instead of against a memory.
-
-No project at all (empty directory, pure exploration)? Skip to the standalone branch in Phase 5 and pick a restrained default: neutral grays, one accent, system font stack.
-
-### Phase 3 — Loadout
-
-The brief decides which sibling skills you take into the run. Load them **now**, before writing variant code — they are what makes each variant look designed instead of assembled, and retrofitting craft after the picker is built means editing every variant.
-
-| When the brief involves | Load |
+| Brief involves | Load |
 | --- | --- |
-| Text as the design — headlines, editorial, docs, data tables, a type scale | `leo-product-design-typography-rules` |
+| Text as the design (headlines, editorial, docs, data tables, a type scale) | `leo-product-design-typography-rules` |
 | Palette, accent, theme, dark mode, contrast | `leo-product-design-color-rules` |
-| Cards, modals, dropdowns, elevation, borders, glass, anything that stacks | `leo-product-design-visual-foundations-rules` |
-| Motion — entrances, exits, gestures, drag, press and hover feedback | `leo-product-design-ui-motion-rules` |
-| Inputs, buttons, validation, signup, checkout, settings | `leo-product-eng-frontend-craft-rules` |
-| A hero, pricing table, landing page, blog, or changelog | `leo-product-design-visual-foundations-rules` |
-| Long lists, heavy media, anything that could feel slow | `leo-product-eng-frontend-craft-rules` |
+| Cards, modals, dropdowns, elevation, borders, glass, hero, pricing table, landing page, blog | `leo-product-design-visual-foundations-rules` |
+| Motion (entrances, exits, gestures, drag, press and hover feedback) | `leo-product-design-ui-motion-rules` |
+| Inputs, buttons, validation, signup, checkout, settings, long lists, heavy media | `leo-product-eng-frontend-craft-rules` |
 | The API of the component being promoted (Phase 7 only) | `leo-product-eng-react-component-rules` |
 
-**Every run, no exceptions:** `leo-product-design-visual-foundations-rules` before building (hierarchy, spacing, restraint — it owns the calls that decide whether any of this reads as designed), then `leo-product-design-visual-foundations-rules` and `leo-product-eng-frontend-craft-rules` before the user ever sees the picker.
+Every run: `leo-product-design-visual-foundations-rules` before building (hierarchy, spacing, restraint), and it and `leo-product-eng-frontend-craft-rules` again before the user sees the picker. If a skill is not installed, say so and proceed; do not invent its rules. Done when you can name each loaded skill and the dimension it owns in this run.
 
-Invoke each skill by name; if one isn't installed, say so and proceed rather than inventing its rules. The loadout applies to *every* variant equally — the quiet variant gets the same type craft as the loud one, or the comparison is rigged.
+**Phase 4, directions.** Default 3 variants, up to 5 when asked or the space is wide. List each with a name that describes the direction ("Quiet", "Editorial", "Playful", "Dense", never "Option A") and its axis. Two directions that differ only in accent color or copy are one direction: replace one.
 
-**Completion criterion:** you can name each loaded skill and the dimension it owns in this run, and no variant was written from memory of a rule you could have looked up.
+**Phase 5, harness.** Branches by what exists:
+- **Project with a dev server (default):** an isolated route (`/proto/<slug>` or the framework's equivalent), one file per variant plus a small harness file; no types, no tests; nothing in production imports it.
+- **No project or static context:** one self-contained HTML file with inline CSS and JS.
+- **Context that cannot be faked:** the in-place picker below.
 
-### Phase 4 — Choose directions
+Picker markup, styles, keyboard wiring and placement come verbatim from [variant-picker-harness.md](variant-picker-harness.md). The harness shows one variant at a time, full size, in realistic surroundings (a toast needs a page behind it, a card needs siblings, a button needs a form); never side-by-side thumbnails. Switching is instant.
 
-Default **3 variants**; up to 5 when the user asks or the design space is genuinely wide. More than 5 dilutes the comparison.
+*In-place branch.* Only when the surrounding state genuinely cannot be reproduced in an isolated route (a step deep in an authenticated flow, a cell in a live data table, layout that depends on real parent or server state). State the reason out loud, then hold all four: (1) variants still live in the throwaway directory and the real component imports none of them; (2) one mount block at the call site, fenced in greppable comments naming the prototype, never props, conditionals or variant branches inside the real component; (3) dev-only and fails closed: gate on the environment, not on a flag someone could ship enabled, and render the real component when the gate is unavailable; (4) real neighbors, still the worst content.
 
-Before writing code, list the set: a name and an axis for each. Names describe the direction — "Quiet", "Editorial", "Playful", "Dense" — never "Option A/B/C". If two directions would differ only in accent color or copy, they are one direction; replace one with a real alternative (different layout, different interaction model, different motion story).
+When the brief has numbers (duration, easing, spring, blur, radius, offset), add the control panel from [variant-controls.md](variant-controls.md): an undecided number belongs on a slider.
 
-**Completion criterion:** every variant has a name and a stated axis, and no two variants share an axis position.
+**Phase 6, verify and hand off.** Flip through every variant yourself: each renders, each interaction responds, the console is clean. Run the `leo-product-design-reviewer-critique-review` flag-on-sight items over each (`transition: all`, unlabeled icon buttons, sub-16px inputs, animated layout properties, missing reduced-motion); screenshot each if browser tooling exists. Present the set and **stop, the choice is the user's**:
 
-### Phase 5 — Build the harness
-
-Three branches, by what exists:
-
-- **A project with a dev server** — the default. An isolated route (`/proto/<slug>`, or the framework's equivalent), one file per variant plus a small harness file. No types, no tests, no careful naming; it's getting deleted. Nothing in production imports from it.
-- **No project / static context** — a single self-contained HTML file with inline CSS and JS that opens straight in a browser.
-- **Context that can't be faked** — the in-place picker, below.
-
-The picker's markup, styles, keyboard wiring, and placement come from [variant-picker-harness.md](variant-picker-harness.md), verbatim — load it now and build exactly that. Beyond the picker, the harness renders **one variant at a time, full size, in realistic surrounding context** — a toast needs a page behind it, a card needs siblings, a button needs a form. Side-by-side thumbnails distort spacing and scale; never judge UI at postage-stamp size. Switching is **instant**: flipping happens a hundred times a session, so the variant swap gets no animation.
-
-#### The in-place branch
-
-Reach for it only when the surrounding state genuinely can't be reproduced in an isolated route — a step deep inside an authenticated flow, a cell inside a live data table, a piece whose layout depends on real parent or server state. Faking that context in `/proto` is either a day of scaffolding or a lie, and a variant judged against a lie is worse than no prototype. Everything short of that bar takes the isolated route: an in-place picker is a live wire running through code you ship.
-
-State the reason out loud before you build ("the empty state only appears after a real sync, so this runs in place"). Then hold all four:
-
-1. **Variants still live outside production.** Same throwaway directory, one file per variant. The real component imports none of them.
-2. **One mount block, clearly marked.** The call site gets a single dev-only block that swaps the real element for the picker, fenced in comments naming the prototype so it's greppable and revertible in one edit. It never sprawls into props, conditionals, or new variant branches inside the real component — the moment you're editing the real component to accommodate a variant, you're on the wrong branch.
-3. **Dev-only, and it fails closed.** Gate on the environment, not on a flag someone could ship enabled. If the gate is unavailable, the real component renders.
-4. **Real neighbors, still worst content.** In-place buys you true surroundings; it doesn't excuse pretty data. Drive the flow to the longest name, the forty rows, the empty state.
-
-**When the brief has numbers in it** — a duration, an easing, a spring, a blur, a radius, an offset — add the control panel from [variant-controls.md](variant-controls.md). Any number you would otherwise hardcode is a decision that hasn't been made yet, and it belongs on a slider where the user can settle it in ten seconds instead of ten prompts.
-
-### Phase 6 — Verify and hand off
-
-Run the harness and flip through every variant yourself before showing it: every variant renders, every interaction responds, the console is clean. Take the `leo-product-design-reviewer-critique-review` escalation list over each one — its flag-on-sight items (`transition: all`, unlabeled icon buttons, sub-16px inputs, animating layout properties, missing reduced-motion) are exactly the mistakes a fast prototype ships. Screenshot each variant if browser tooling is available.
-
-Then present the set and **stop — the choice belongs to the user**:
-
-| # | Variant | Axis | When it's the right choice | Its cost |
+| # | Variant | Axis | When it is the right choice | Its cost |
 | --- | --- | --- | --- | --- |
-| 1 | Quiet | Minimal motion, borders over shadows | The product is a daily-use tool | Least memorable |
+| 1 | Quiet | Minimal motion, borders over shadows | A daily-use tool | Least memorable |
 | 2 | Editorial | Large type, generous whitespace | The moment deserves weight | Eats vertical space |
 
-Close with where the picker is running (URL or file path) and the keys to flip.
+Close with where the picker runs (URL or file path) and the keys to flip. Never pre-pick a favorite in the table; if asked, answer from the product's personality and frequency of use.
 
-**Completion criterion:** every variant is reachable from the picker and behaves correctly, no console errors, and the table names each variant's cost honestly.
-
-### Phase 7 — Promote and write the decision
-
-When the user picks, write the decision down first — it's the only artifact that survives:
+**Phase 7, promote and write the decision.** First write the decision, the only artifact that survives:
 
 ```md
 Dropdown entrance — decided from /proto/dropdown
@@ -117,19 +66,17 @@ Dropdown entrance — decided from /proto/dropdown
 - Rejected: slide-down felt heavy at 200ms and jittery below it
 ```
 
-The rejected options are the part everyone skips and the part that saves the most time — without them the same discussion happens again in three weeks. Then integrate the winner where it belongs, following the project's conventions (file layout, naming, tokens; `leo-product-eng-react-component-rules` if it becomes a shared component), and tear the surface down: delete the prototype directory and route, and on the in-place branch revert the mount block too. Grep for the fence comments and confirm nothing is left — a dev-only picker that survives the run is exactly the dead code hard rule 1 exists to prevent. If the user wants another round instead, keep the harness and run Phase 4 again, diverging *around* the direction they gravitated to.
+The rejected options are the part that saves the most time. Then integrate the winner following the project's conventions (`leo-product-eng-react-component-rules` if it becomes a shared component) and delete the prototype directory and route, and on the in-place branch the mount block too. Grep for the fence comments and confirm nothing is left.
 
 ## Invocation variants
 
 | Invocation | Behavior |
 | --- | --- |
-| `<description>` | Full workflow: scope → recon → loadout → 3 variants → picker → wait for choice |
+| `<description>` | Full workflow: scope, recon, loadout, 3 variants, picker, wait for choice |
 | `<description> x5` | Same, with that many variants (capped at 5) |
 | `tune <variant>` | Keep one variant, put its numbers on the control panel from [variant-controls.md](variant-controls.md) |
-| `riff <variant>` | New round: keep the harness, generate a fresh set diverging around that variant's direction |
+| `riff <variant>` | New round: keep the harness, generate a fresh set diverging around that variant |
 | `keep <variant>` | Write the decision, promote that variant, delete the prototype surface |
-| `keep <variant>, leave the picker` | Promote, but keep the prototype surface around |
+| `keep <variant>, leave the picker` | Promote, but keep the prototype surface |
 
-## Tone
-
-Sell each variant honestly — one line on when it wins, one on what it costs. Never pre-pick a favorite in the table; if the user asks which you'd choose, answer from the product's personality and how often the thing is used, not from aesthetics alone. If two variants converged while you built them, cut one and say so: a picker with two truly distinct directions beats one padded to three.
+If two variants converged while you built them, cut one and say so: two distinct directions beat three padded ones.
