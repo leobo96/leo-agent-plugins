@@ -113,4 +113,8 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - A text assertion on a figure that appears in two regions (a share shown in both a summary and a section): scope it with `getByRole("region", { name })` or strict mode fails.
   - A helper left behind after its only assertion was removed (a class check through `evaluate`): delete it and its imports.
   - A `biome-ignore lint/plugin` placed on a `getByTestId` line: Biome reports it unused; the rule covers only `.first()`, CSS and xpath calls. A test id kept for lack of a role needs a plain ceiling comment saying why.
+  - A route typed as a literal (`"/entra?next_url=..."`, `"/track/wealth"`, `"/affiliate"`) in `goto`, `toHaveURL` or an assertion: take it from `urls.*`. This is the most common C3 defect in a corpus.
+  - A link proven by its `href` alone: click it and assert the landing (URL anchor plus the heading). Keep `href` only for a link that leaves the app.
+  - Two tests that differ only by the assertion they hold, or a test whose second claim repeats the heading already asserted: merge or drop the duplicate.
+  - Parallel agents on one worktree share one Next dev server per `apps/web` directory: a second server dies with "Another next dev server is already running" and every goto is refused. Run verification agents one at a time, or give each its own worktree.
 - **Before you give up on a row.** A row is a «ceiling» only for a documented technical reason (the regex is the claim; the figure's spacing varies by page). «It needs a product decision» is not a reason: decide, add the marker, name or text in the product, and record the decision where the team keeps them.
