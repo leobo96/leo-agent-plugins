@@ -126,3 +126,9 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
 - A toggle that exists on one wizard step disappears after the next: assert the claim in the step where the control lives, and check the page before moving a gate.
 - A hint rendered once per widget is not once per row: count the region, not the rows.
 - A reviewer pass that greps instead of reading the file in full misses both of the above: brief scorers and fixers to read each file end to end, and cap a batch near 25 rows, because agents given about 95 rows stop after a handful.
+- Splitting a test by its claims is cheap when the setup is a helper: put the shared steps in `const openX = async (page) => …`, then one test per claim; an absence test repeats the positive gate of its sibling (`toBeVisible()` on the landmark) before `toHaveCount(0)`.
+- A route typed twice (`**/api/auth/sign-in/email-otp`, a regex of it) belongs to one exported constant next to the other route constants of the fixtures; a regex route is also a C4 miss.
+- A helper that asserts every step of a flow and a test that asserts the last step again make the test vacuous: gate only the steps in between and leave the landing to the test.
+- A core spec holds one test: when a rescore says «second test in a core spec», move the rest to the extra spec of the journey (add it to the `extra-*` glob in `contexts.json`) and keep the shared helpers in `_shared/`.
+- Before a field-error test claims «beside the field», check the product wires `aria-errormessage`; `toHaveAccessibleErrorMessage` fails on a plain text error, and then a dialog-scoped message with a Ceiling comment is the honest score.
+- A run command that expands an empty file list runs the whole suite and leaves servers behind: test the list is not empty (`test -s list && run $(cat list)`), and kill leftovers by PID.
