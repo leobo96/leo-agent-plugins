@@ -9,3 +9,6 @@
 | An issue's status should be one the repo lists in `Human-only statuses` | human-only: say so, never change it (the owner of the rule is `Human-only statuses`) |
 | An issue already has its own children | fold it into the milestone's macro (stage 1): children re-parented, content moved, marked duplicate |
 | A patch on a table row with issue IDs garbles the table | rewrite the whole description instead of patching it |
+
+## Assignee, cycle and parent on create
+`linear issue create` takes `--assignee @me` (the signed-in developer), `--cycle active` (the team's current cycle; `next`, `previous`, a number or an offset also work) and `--parent <ISSUE>`. The same flags exist on `linear issue update`, so an issue created earlier is fixed with `linear issue update <ID> --assignee @me --cycle active --parent <UMBRELLA>`. A team with cycles switched off rejects `--cycle`: report that, do not retry. Check with `linear cycle list --team <KEY>`.
