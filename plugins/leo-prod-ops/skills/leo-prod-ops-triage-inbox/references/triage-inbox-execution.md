@@ -12,9 +12,9 @@
 4. For a red spec: the failure block, the page snapshot and screenshot from the report artifact (download into its own new scratchpad directory), the same spec on the previous green run, the diff between the two heads.
 5. List tracker issues by monitor id, message or spec name before proposing a new one.
 
-## Umbrella build
-- Temp worktree off a freshly fetched base, never a shared checkout; install dependencies there and run the linter from inside it (a "no files processed" edit-hook note in a scratchpad worktree is a path issue, not a lint error).
-- Load each row's hand-off skill and the repo's conventions and testing skills before editing.
-- Narrow checks per row, then the repo's root typecheck. No e2e without consent.
-- Before every commit run `git status --short` and stage each edited path by name: a leftover ` M` line is a file that will miss the commit. After the push, read the CI result on the pushed SHA before calling it done.
-- The PR body follows the repo template, one section per row with its root cause, plus "Not in this PR" for deferred rows.
+## Issue tree
+- The `tracker` dependency's adapter does the calls; issue text rules come from `leo-product-pm-create-tracker-issue` (TL;DR, `---`, collapsible agents block, Issue language, no local paths, no status in the description).
+- Create the parent first, then the sub-issues with the parent set, then edit the parent's description once to list the children by key. Save the report document and link it on the parent.
+- A sub-issue has one outcome and one task. Same root cause across sources is one sub-issue listing every id.
+- Statuses and comments carry progress; the description never does.
+- Read-only everywhere else: no repo write, no worktree, no monitor or support-inbox write.
