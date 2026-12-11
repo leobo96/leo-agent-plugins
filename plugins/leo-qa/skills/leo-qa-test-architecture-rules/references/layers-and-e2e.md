@@ -121,3 +121,8 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
 - **Before you give up on a row.** A row is a «ceiling» only for a documented technical reason (the regex is the claim; the figure's spacing varies by page). «It needs a product decision» is not a reason: decide, add the marker, name or text in the product, and record the decision where the team keeps them.
 - A spec that waits for a vendor-bound request (analytics, signup-context event) fails on a dev server that has the external providers off, while it passes on deployed staging. Judge it with the providers on (`NEXT_PUBLIC_DISABLE_EXTERNAL_PROVIDERS=false`) before calling it a product defect.
 - A typed route (`goto("/track/wealth")`, `/roadmap/<id>/report`) belongs to `urls.*`; one-off ids retyped in several specs belong to the shared fixture.
+- A scripted bulk edit can leave a helper calling itself (`const x = (p) => x(p)`): run every touched spec once, never only Biome and `tsc`.
+- A control's accessible name is often title plus description (checklist items, list cards, the sale button with its price): `exact: true` on the title alone never matches. Read the real name from the page, or build it from the same glossary keys.
+- A toggle that exists on one wizard step disappears after the next: assert the claim in the step where the control lives, and check the page before moving a gate.
+- A hint rendered once per widget is not once per row: count the region, not the rows.
+- A reviewer pass that greps instead of reading the file in full misses both of the above: brief scorers and fixers to read each file end to end, and cap a batch near 25 rows, because agents given about 95 rows stop after a handful.
