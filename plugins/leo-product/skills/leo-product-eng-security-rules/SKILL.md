@@ -8,11 +8,7 @@ description: Use when writing or reviewing code that takes untrusted input, load
 Adapted from addyosmani/agent-skills `security-and-hardening` (MIT), cut to what this repo does not already enforce. Project rules override these wherever they conflict.
 
 ## Already owned elsewhere (do not restate)
-- **Vendor webhooks, retries, idempotency keys, secrets and PII in logs:** the repo's `INTEGRATIONS_GUIDE.md` and `INTEGRATIONS_REVIEW_CHECKLIST.md` (`leo-product-eng-ddd-cqrs-backend`). Handler-side idempotency: the same skill.
-- **Sessions, CSRF, trusted origins, auth rate limits:** `leo-product-eng-better-auth`.
-- **Secrets at runtime:** `leo-product-eng-serverless-backend`.
-- **Plan-time threat lens:** `leo-product-eng-coding-principles`. This skill is the same thinking at code time.
-- **Schema parsing at the boundary:** `leo-product-eng-zod-schema-rules`.
+Vendor webhooks, retries, idempotency, secrets and PII in logs: `INTEGRATIONS_GUIDE.md` and `INTEGRATIONS_REVIEW_CHECKLIST.md` (`leo-product-eng-ddd-cqrs-backend`). Sessions, CSRF, trusted origins, auth rate limits: `leo-product-eng-better-auth`. Secrets at runtime: `leo-product-eng-serverless-backend`. Plan-time threat lens: `leo-product-eng-coding-principles` (this skill is the same thinking at code time). Schema parsing at the boundary: `leo-product-eng-zod-schema-rules`.
 
 ## Threat model before the code
 Read `references/threat-and-ownership.md` when a change adds an endpoint, handler, listener, import or any path that takes data you did not produce.
@@ -21,12 +17,12 @@ Read `references/threat-and-ownership.md` when a change adds an endpoint, handle
 - **Write the abuse case next to the use case and make it the first test.** "How would I misuse this?" becomes a failing test before the implementation.
 
 ## Authorization is on the resource, not the route
-- **A permission middleware proves who the caller is and what role they hold. It does not prove the record they asked for is theirs.** Every handler that loads a record by an id from the request checks that it belongs to the caller (or that the caller's role covers it), after loading it and before returning or changing it.
-- **Take the owner from the session, never from the request body or path.** A client-supplied user or account id is input, not identity.
-- **A miss and a forbidden look the same to the caller** (same status, same body), so ids cannot be probed.
+- **A permission middleware proves who the caller is and their role, not that the requested record is theirs.** Every handler that loads a record by a request id checks, after loading and before returning or changing it, that it belongs to the caller or the caller's role covers it.
+- **Take the owner from the session, never from the body or path:** a client-supplied user or account id is input, not identity.
+- **A miss and a forbidden look the same** (same status, same body), so ids cannot be probed.
 - **Every ownership check has a denied test:** a second user's id returns the not-found or forbidden shape and changes nothing.
-- **A list or query is scoped by the owner in the key condition or query, not filtered after the read.** Fetch-all-then-filter leaks through counts, errors and timing, and costs the whole read.
-- **A new read model or composed view repeats the check;** a module that exposes data to another module states who may read it.
+- **Scope a list or query by owner in the key condition or query,** not by filtering after the read (it leaks through counts, errors and timing, and costs the whole read).
+- **A new read model or composed view repeats the check;** a module exposing data to another module states who may read it.
 
 ## Three tiers
 - **Always:** validate input at the boundary with a schema and reject, never coerce; use the parsed value downstream; generic error bodies with detail in the log; strip internal fields (hashes, tokens, internal ids) before any response; set security headers and an explicit CORS origin list.

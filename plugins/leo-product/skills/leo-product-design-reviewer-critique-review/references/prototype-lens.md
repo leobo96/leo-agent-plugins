@@ -16,7 +16,7 @@ Run the prototype lens only when BOTH hold:
   read.
 
 Static sites, still canvases and targets without flows do not trigger it:
-their heuristics are n/a by mode (scoring-canvas.md, scoring-static.md), and
+their heuristics are n/a by mode (scoring-modes.md), and
 running the lens would add cost for nothing to judge.
 
 ## Who runs it
