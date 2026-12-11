@@ -16,59 +16,15 @@ Open the file that matches the problem at hand:
 - [polish-and-accessibility.md](polish-and-accessibility.md) — underlines, selection, carets, decorative treatments, size and contrast floors
 - [tailwind-map.md](tailwind-map.md) — every property above, translated to Tailwind
 
-## The rules
+## Rules in one place
 
-### Files and features
+The reasoning behind each rule lives in the topical files above; this file holds the audit path.
 
-**Ship `woff2` and nothing else.** It carries Brotli compression and every browser that matters accepts it. `woff` earns a place only when truly ancient browsers are a hard requirement; `ttf` and `otf` are uncompressed desktop formats that don't belong on a web server. Loading strategy — preloading, `font-display`, subsetting — is the project's own decision; this skill takes no position on it.
-
-**Forbid synthesized styles.** Ask for a bold or italic you never loaded and the browser fabricates one by thickening or slanting the real glyphs. That's an emergency fallback, not a rendering mode you want. Declare `font-synthesis: none` so a missing file surfaces as an obvious regression instead of a quietly ugly imitation.
-
-**Reach for the high-level property before the raw tag.** Write `font-weight: 620`, never `font-variation-settings: "wght" 620`; `font-optical-sizing: auto`, never a hand-set `"opsz"`; `font-variant-numeric: tabular-nums`, never `font-feature-settings: "tnum" 1`. High-level properties still do something sensible when a fallback font renders; the low-level ones silently stop working. The escape hatches exist solely for what has no property of its own — a custom axis like Fraunces' `"WONK" 1`, or a numbered stylistic set like `"ss03" 1`.
-
-**Fixed-width digits on anything that updates.** Most fonts draw a narrow 1 and a wide 4, so a live timer, price or counter nudges its neighbors on every tick. `font-variant-numeric: tabular-nums` gives all digits one width and the jitter disappears.
-
-### Hierarchy
-
-**Two typefaces cover most products; treat three as the ceiling.** Marketing surfaces can afford more voice than product UI, but every added face, weight and size dilutes hierarchy instead of strengthening it. When pairing, chase contrast rather than resemblance — a serif display face over a sans text face signals intent, while two lookalike sans-serifs just look like a version-control accident.
-
-**Every size comes from a scale.** Define a small fixed set of sizes and treat departures from it as exceptions needing justification; scattered one-off values decay fast as a codebase grows. Solo, generic names such as `text-sm` are workable if the usage rules are written down. On a team, name steps after roles — `text-caption`, `text-body-lg` — because a role name enforces its own usage in a way a size name cannot.
-
-**Leading follows role.** Display sizes want tight leading, in the neighborhood of `1.1`; body copy reads best between `1.5` and `1.6`. Always write line-height unitless so it tracks the font size — a hard-coded `24px` line-height breaks the moment the size changes.
-
-**Tracking follows size.** Big display type usually tightens: a touch of negative letter-spacing. Tiny uppercase labels open up: a touch of positive spacing keeps the capitals from clumping. Body text at reading sizes gets neither.
-
-### Lines and breaking
-
-**Cap the measure.** The eye loses its return path on long lines. Hold reading columns to roughly 45–75 characters, with about 65 as the sweet spot — `max-width: 65ch` states that directly, and Tailwind's `max-w-prose` is defined as exactly `65ch`. A rem-based cap works too; what matters is that the cap exists and the rendered line count lands in range.
-
-**Pick a wrap mode per role.** Headings get `text-wrap: balance`, which evens out the lines. Standfirsts and card descriptions get `text-wrap: pretty`, which stops a lone word from stranding on the last line. Long-form body text gets neither — `balance` gives up after a handful of lines anyway, and balancing a full paragraph burns horizontal space for no reading benefit.
-
-**Guard against overflow.** Anywhere a URL, token or user-supplied word could punch out of its box, add `overflow-wrap: break-word`. Anywhere a mid-label break would read as a bug — badges, buttons, key-value labels — pin it with `white-space: nowrap`.
-
-**Truncation must leave a path to the full text.** One line: `white-space: nowrap`, `overflow: hidden`, `text-overflow: ellipsis`. Several lines: `line-clamp`. Either way you're hiding content, so when the hidden part carries meaning, expose it through a tooltip, a details view, or an expand affordance.
-
-### Copy and characters
-
-**Casing is presentation, not data.** Keep strings in natural sentence case and let `text-transform` shout or capitalize them. Copy typed in caps has to be rewritten at the next redesign; a transformed string just gets a new class.
-
-**Type real punctuation.** Curly quotes in prose (code keeps straight ones), an en dash for spans like `Mon–Fri` or `1998–2004`, an em dash for asides, the single `…` character instead of three periods. Glue units to their values with `&nbsp;` (`42&nbsp;GB`), and mark legal break points inside long words with `&shy;`.
-
-### Finish
-
-**Tune the underline.** Browser-default underlines land at an arbitrary position and thickness. Take both from the font's own metrics via `text-decoration-thickness: from-font` and `text-underline-position: from-font`, or set thickness, `text-underline-offset` and `text-decoration-skip-ink` by hand. A dotted line (`text-decoration-style: dotted`) is the established cue for "hover for more" — abbreviations, defined terms. And if the underline animates in any way beyond a color fade, draw it as its own element; color is the only piece of a native underline that animates dependably.
-
-**Treat selection as a design surface.** A tinted `::selection` quietly carries the brand into reading — keep the pairing legible. Put `user-select: none` on control labels, where selection reads as a glitch, and check that select-all captures only genuine content. Apps chasing a native feel typically kill selection everywhere except copy-worthy content.
-
-**Smooth once, at the root.** macOS lays ink on thick. Set `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale` — Tailwind's `antialiased` covers both — a single time on the root layout and let inheritance do the rest.
-
-**Write direction-neutral CSS.** Use logical properties wherever a physical one exists: `margin-inline-start` over `margin-left`, `text-align: start` over `left`. Declare `lang` so hyphenation dictionaries and quote styles resolve correctly, and put `dir="rtl"` on right-to-left content.
-
-### Accessibility floors
-
-**Inputs never dip below 16px on phones.** Mobile Safari auto-zooms the page into any focused field set smaller than `16px`. Size input text at `16px` on small viewports and shrink only at larger breakpoints (`text-base md:text-sm`). Never patch this with `maximum-scale=1` in the viewport meta — Safari disregards it for pinch zoom while other browsers obey it and lock zooming out entirely, a WCAG failure.
-
-**Respect the minimums.** Body copy sits at `16px`, the web's default for a reason. Dense UI text may drop to `14px` (controls, menus — though inputs keep `16px` on mobile per the rule above), `13px` for captions, and almost never below `12px`. Contrast under WCAG AA: regular text needs `4.5:1` against its background; text around `24px` and larger may drop to `3:1`. Also assume readers will zoom, bump the root font size, or override line spacing — nothing should shatter when they do.
+- **Use the high-level property, not the raw tag:** `font-weight: 620` not `"wght" 620`, `font-optical-sizing: auto`, `font-variant-numeric: tabular-nums` not `"tnum" 1`. High-level properties still behave when a fallback font renders; raw tags silently stop working. Raw tags are for custom axes and numbered sets only.
+- **Ship `woff2` only**; loading strategy (preload, `font-display`, subsetting) is the project's decision, not this skill's. Declare `font-synthesis: none` so a missing weight file shows as a regression, not a faked bold.
+- **Two typefaces cover most products, three is the ceiling;** pair for contrast, not resemblance. Every size comes from a scale; on a team name the steps by role (`text-caption`, `text-body-lg`).
+- **Casing is presentation:** keep strings in sentence case and use `text-transform`.
+- **Smooth once at the root** (`antialiased`), **write direction-neutral CSS** (logical properties, `lang`, `dir="rtl"`), tune underlines from the font's metrics, keep `::selection` legible and `user-select: none` on control labels only.
 
 ## Auditing existing code
 
