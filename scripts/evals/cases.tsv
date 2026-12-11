@@ -89,3 +89,4 @@ leo-adapters	leo-adapters-error-monitor	which operations exist to search grouped
 leo-adapters	leo-adapters-linear	our Tracker is Linear: how do I connect its MCP server and which Linear tool serves list-statuses?	translate good morning to Italian
 leo-adapters	leo-adapters-intercom	our Support inbox is Intercom: which Intercom tool lists articles and what is not pre-approved?	what is 17 times 23?
 leo-adapters	leo-adapters-sentry	our Error monitoring is Sentry: which Sentry tool serves search-issues and which call always prompts?	name three primary colors
+leo-adapters	leo-adapters-launchdarkly	I need to change a LaunchDarkly flag so it serves 10 to everybody: which script does it and why not a progressive rollout?	name the capital of Peru

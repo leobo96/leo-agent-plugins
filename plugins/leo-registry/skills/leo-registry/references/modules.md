@@ -14,6 +14,7 @@ Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error 
 | skill | `leo-adapters-linear` | when the repo's Tracker is Linear: connection, tool mapping, permissions and Linear mechanics. |
 | skill | `leo-adapters-intercom` | when the repo's Support inbox is Intercom: tool mapping, permissions and Intercom API notes. |
 | skill | `leo-adapters-sentry` | when the repo's Error monitoring is Sentry: tool mapping and permissions. |
+| skill | `leo-adapters-launchdarkly` | when the repo uses LaunchDarkly flags and one must be read or changed: `ldcli` commands, scripts, permissions. |
 
 Depends on: none (independent; callers reach its ports through the registry)
 

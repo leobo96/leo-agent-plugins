@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: LaunchDarkly adapter
+New `leo-adapters-launchdarkly` skill binds flag reads and writes to `ldcli` (token in `~/.config/ldcli` or `LD_ACCESS_TOKEN`, project and environment via `LD_PROJECT` and `LD_ENV`). `ld-flag-get.sh` is allowlisted; `ld-flag-set.sh` and any `ldcli flags update` prompt. The skill records why a progressive rollout does not fit a flag read as a percentage with one fixed context.
+
 ## Unreleased: simplification umbrella
 Removed the 33 vendored Resend, react-email, Better Auth and PostHog reference files (the skills now point to Context7), the 13 `<plugin>-dependencies` skills (the registry rows now name each capability's target), the product hub agent `leo-head-of-product` (the tech lead dispatches the product roles directly; new aliases `designer` and `design-reviewer`, `product-hub` removed), `scripts/move_skills.sh`, `scripts/create_manifests.py` and `scripts/setup/demo`. The routing references went from 11 files to 5 (`flow`, `checks`, `tier-l`, `outside-requests`, `repo-orchestrator`). Tests 33, 34 and 36 follow.
 
