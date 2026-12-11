@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: simplification umbrella 7
+Condensed the remaining pre-launch sweep lanes (motion, forms, marketing, stability and states, mobile, content and leftovers, theming) and the baseline reference, and the QA test-suite-audit `corpus-mode.md` (its moved-section stubs became one reference list), `layer-placement-mode.md` and `import-time-mode.md`. Check IDs, severities, hunt lines and hard values are kept. The QA corpus briefs stay as they are: they are pasted into subagents that do not load `corpus-mode.md`, so their repeated rubric and class text is deliberate.
+
 ## Unreleased: simplification umbrella 6
 The identical `skips/prompt.md` files that spanned plugins (3 across leo-adapters and leo-platform, 4 across leo-admin, leo-registry and leo-shared) are symlinks to `scripts/evals/shared/skips-prompt-1.md` and `skips-prompt-2.md`. `claude plugin eval` follows the links; if a packaging step does not, copy the shared file back into the case folder.
 
