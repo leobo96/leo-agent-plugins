@@ -16,7 +16,7 @@ Binds the tracker port to the `linear` CLI (installed, logged in with `linear au
 | list-comments | `linear issue comment list <ID>` | read |
 | list-projects | `linear project list` | read |
 | list-teams | `linear team list` | read |
-| list-statuses | `linear team states --team <KEY>` | read |
+| list-statuses | `linear team states <KEY>` | read |
 | list-labels | `linear label list` | read |
 | get-attachment | `linear issue view <ID>` (attachments are listed in the view); upload with `linear issue attach <ID> <FILE>`, link with `linear issue link <ID> <URL>` | read / write |
 | extract-images | `linear issue view <ID>` and `linear issue comment list <ID>` print image URLs; download them with `curl` | read |
