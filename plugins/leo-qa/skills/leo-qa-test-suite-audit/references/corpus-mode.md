@@ -44,36 +44,16 @@ Related rules, not restated here:
 
 An attribute that is the user-visible outcome (a link's destination) is not demoted to cosmetic, unit or component.
 
-## Optimal process
-For a goal that runs unattended, also read `references/corpus/unattended-run.md` (what "done" means, the standing grants, the blocked-row record).
-
-Moved to `references/corpus/optimal-process` unchanged. Read it before this section; do not work from memory.
-
-## Decision rules agreed with the user
-This section moved to `references/corpus/decision-rules` (rules include: Every listed test is in scope; Critical tests may be changed, split or moved under the product owner's delegation; No new component tests; Unit moves need a seam; Classify before splitting, and split once; Score by reading, always). Read it before working on this topic.
-
-## Audit data and merge
-- **Artifact data:** one `DATA` object keyed by layer (`core`, `extra`, `cosmetic`, `analytics`, `unit`, `component`, `harness`). Each row is `{t, n, s, j, sc, w, c, x, k}`; the key meanings are in `references/corpus/audit-data-and-merge`.
-- **Merge, once per iteration:**
-  Steps (build rows from the fresh `--list`, index scores in chronological order, match by path and title then stem, carry over `w` and `k`, unmatched rows get `sc: null`, never inherit a sibling's score): `references/corpus/audit-data-and-merge`.
-- **Publish:**
-  - Patch the `DATA` block and the per-layer notes in one script that asserts each replacement.
-  - Before publishing, grep the saved file for the new numbers, then publish.
-  - The full algorithm and the check list are in `references/corpus/audit-data-and-merge`.
-
-## Reusable artifacts (`references/corpus/`)
-- **`read-pass-brief`:** the scorer and classifier with C2 verdicts. Mode A is step 2; Mode B is the step 4 rescore of changed specs.
-- **`apply-pass-brief`:** one coder per journey. It covers the re-bucketing moves, the C2 splits with classified parts, trims, quality fixes and unit moves. The step 4 residual split pass reuses it with only the remaining rows.
-- **`classifier-brief`:** reclassification only, for example after a rebase or outside changes.
-- **`audit-data-and-merge`:** the row schema, the merge algorithm, and the publish checks.
-- **Not a template:** an end-check script that calls Playwright directly. That was a workaround for contexts that had not been regenerated. Validate through the context task (step 7).
+## Where the rest lives (`references/corpus/`)
+Read the matching file before working on its topic; do not work from memory.
+- **`optimal-process`:** the ordered steps 0-8 with done-conditions. For an unattended goal also read **`unattended-run`** (what "done" means, the standing grants, the blocked-row record).
+- **`decision-rules`:** every listed test is in scope; critical tests may be changed, split or moved under the product owner's delegation; no new component tests; unit moves need a seam; classify before splitting and split once; score by reading, always.
+- **`audit-data-and-merge`:** the `DATA` object keyed by layer (`core`, `extra`, `cosmetic`, `analytics`, `unit`, `component`, `harness`), the row schema `{t, n, s, j, sc, w, c, x, k}`, the merge algorithm run once per iteration (rows from the fresh `--list`, match by path and title then stem, carry over `w` and `k`, unmatched rows get `sc: null`, never inherit a sibling's score) and the publish checks (patch `DATA` and the per-layer notes in one asserting script, grep the saved file for the new numbers, then publish).
+- **`read-pass-brief`:** the scorer and classifier with C2 verdicts (Mode A is step 2, Mode B the step 4 rescore of changed specs). **`apply-pass-brief`:** one coder per journey (re-bucketing, C2 splits, trims, quality fixes, unit moves); the step 4 residual pass reuses it with only the remaining rows. **`classifier-brief`:** reclassification only, for example after a rebase. Not a template: an end-check script calling Playwright directly (validate through the context task, step 7).
+- **`costs-and-sizing`:** approximate times and spend from the first run on about 3,100 Playwright tests.
 
 ## Dispatch hygiene (every agent)
-- Fill every `{{...}}` placeholder of a brief, then grep the filled brief for a leftover `{{` or `LIST` before sending. A `<...>` in a brief is a format description and stays.
-- Give each agent a unique report path in its own task line, never in a shared round note.
-- State the agent's file ownership and its forbidden files.
-- Readers append one line per test after each spec. The main session parse-checks every JSONL output at the merge.
-- On a spend-limit stop, resume the same agents with SendMessage: their work is saved in the worktree. Then size the next waves smaller.
-
-## Costs and sizing (approximate, from the first run on about 3,100 Playwright tests)
-This section moved to `references/corpus/costs-and-sizing` (rules include: Final layout; A read wave; C2 analysis; Re-bucketing 20 journeys; An apply or split wave; Context regrouping). Read it before working on this topic.
+- Fill every `{{...}}` placeholder, then grep the filled brief for a leftover `{{` or `LIST` before sending (a `<...>` is a format description and stays).
+- Give each agent a unique report path in its own task line, never a shared round note, and state its file ownership and forbidden files.
+- Readers append one line per test after each spec; the main session parse-checks every JSONL output at the merge.
+- On a spend-limit stop, resume the same agents with SendMessage (their work is saved in the worktree), then size the next waves smaller.
