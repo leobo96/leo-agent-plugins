@@ -3,6 +3,21 @@
 ## Unreleased: triage-inbox runs to completion
 The triage-inbox skill now investigates every row before its first report and asks nothing mid-run: reference data and a customer's own records are read read-only in the same run, a staging reproduction and a recompute of any moving number are required checks, resolved rows and created issues follow autonomy rules (log-only rows resolved in the monitor, one parent issue per run with sub-issues, specs with a "Next concrete steps" section). The Intercom adapter pulls only `Dev ticket` tickets (`fin tickets search`) and records where the customer's text lives; the root-cause checks moved to `references/triage-inbox-execution.md` to keep `SKILL.md` under 9.5 KB.
 
+## Unreleased: simplification umbrella 8
+The QA test-suite-audit rubric, calibration and class definitions now live once in `references/corpus/rubric-and-classes.md`; `corpus-mode.md`, the read-pass and classifier briefs (which tell their subagents to read it, via a `{{skill dir}}` placeholder) and the refresh procedure point to it instead of repeating them.
+
+## Unreleased: simplification umbrella 7
+Condensed the remaining pre-launch sweep lanes (motion, forms, marketing, stability and states, mobile, content and leftovers, theming) and the baseline reference, and the QA test-suite-audit `corpus-mode.md` (its moved-section stubs became one reference list), `layer-placement-mode.md` and `import-time-mode.md`. Check IDs, severities, hunt lines and hard values are kept. The QA corpus briefs stay as they are: they are pasted into subagents that do not load `corpus-mode.md`, so their repeated rubric and class text is deliberate.
+
+## Unreleased: simplification umbrella 6
+The identical `skips/prompt.md` files that spanned plugins (3 across leo-adapters and leo-platform, 4 across leo-admin, leo-registry and leo-shared) are symlinks to `scripts/evals/shared/skips-prompt-1.md` and `skips-prompt-2.md`. `claude plugin eval` follows the links; if a packaging step does not, copy the shared file back into the case folder.
+
+## Unreleased: simplification umbrella 5
+The `skips/prompt.md` of `leo-prod-ops-triage-inbox` and `leo-prod-ops-triage-pr-comments` are symlinks to the identical file of `leo-prod-ops-triage-dependabot` (`claude plugin eval` still passes). Other duplicate groups span plugins, and a link into another plugin would break when plugins are packaged separately, so they stay as copies; `NOTICE.md` files stay real files.
+
+## Unreleased: simplification umbrella 4
+Merged the critique-review `scoring-canvas`, `scoring-static` and `scoring-built-ui` files into `scoring-modes.md` (references updated) and condensed the security-rules SKILL.md. `claude plugin eval` trigger cases pass 3/3 for critique-review, visual-foundations, pre-launch-sweep, extract-components, prototype-design and typescript-rules; the typescript-rules `quality` case scores 0.00 before and after this work (the skill is not loaded for a code-only prompt).
+
 ## Unreleased: simplification umbrella 3
 Condensed the pre-launch sweep accessibility and performance lanes (same checks, IDs, severities and hunts; shorter wording and fewer code samples).
 

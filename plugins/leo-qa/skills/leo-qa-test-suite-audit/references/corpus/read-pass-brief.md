@@ -16,27 +16,7 @@ You score and classify Playwright tests **by reading them**. Never write or run 
   - Open every helper, page object and fixture a test's outcome depends on (`{{shared helpers dir}}`, `{{fixtures dir}}`).
   - A test inside a `describe` with `test.use`/`beforeEach` counts the shared setup.
 
-**Rubric (0-2 each, 10 max):**
-- **C1 visible outcome:** asserts what the user sees. A URL is a 2 only when the destination is the claim. A request spy needs a visible outcome beside it.
-- **C2 one real behavior:** one claim per test, and the title states it.
-- **C3 hermetic:** every external is mocked; no real clock or network.
-- **C4 deterministic:** no `.first()/.last()/.nth()` without a stated source-checked reason, no toPass/poll, no regex or retyped names, no CSS where a role fits, no bare or unexplained timeouts.
-- **C5 right level:** not better at unit or component; geometry and layout belong in cosmetic.
-
-**Calibration:**
-- A timeout that is a named constant imported from `{{timeouts module}}` is explained and costs no C4 point. Only a bare number, or one with no stated why, costs. A local constant with a why-comment also costs nothing.
-- A positional pick with a source-checked comment costs nothing.
-- Tracking specs score on the event contract (exact name and properties, after a flush), not on a visible result.
-
-**Classes (decided; do not re-decide):**
-- **core:** the main happy path of ONE user goal (goal = spec name). Exactly one core test per goal; for `.t0`/`@critical` specs, it is the test carrying the critical claim.
-- **extra (default):** edge cases and UX around a goal.
-- **cosmetic:** layout, geometry, computed style, paint, skeleton timing, DOM position.
-- **analytics:** events and vendor calls leaving the app.
-- **unit:** pure logic, a payload or a count that vitest can assert once extracted.
-- **component:** one component's attribute, label, field state or DOM count.
-- **harness:** tests of the test harness.
-- An attribute that IS the user-visible outcome (a link's destination) is not demoted. Default to extra when unsure.
+**Rubric, calibration and classes:** read `{{skill dir}}/references/corpus/rubric-and-classes.md` first and apply it exactly (C1-C5 scored 0-2, the timeout and positional-pick calibration, the class definitions). Named timeouts come from `{{timeouts module}}`.
 
 **C2 verdict (Mode A):**
 - `KEEP`: one claim. Quote it.
@@ -55,5 +35,5 @@ You score and classify Playwright tests **by reading them**. Never write or run 
 
 **Final reply (one paragraph):**
 - Tests scored, how many are at 10, and rows per spec versus `test()` count.
-- Whether you opened the helpers for every spec.
+- Whether you opened the helpers for every spec, and that you read `rubric-and-classes.md`.
 - Any spec you could not read in full.

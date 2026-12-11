@@ -20,4 +20,4 @@ Every finding: rule ID and its owning skill, element, evidence, fix, confidence.
 The UI parts of `leo-eng-reviewer` (the retired frontend audit and UI-done checks are folded in). Until each check has a home here, keep running `leo-eng-reviewer`, which stays for backend and non-UI diffs.
 
 ## Score
-See `scoring-built-ui`. Baseline file: `leo-design-baseline.json` with `"reviewer": "ui"`. Not comparable with canvas scores.
+See `scoring-modes` (Built UI). Baseline file: `leo-design-baseline.json` with `"reviewer": "ui"`. Not comparable with canvas scores.
