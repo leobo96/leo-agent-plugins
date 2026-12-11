@@ -53,7 +53,6 @@ The tech lead names exactly one role per issue, loads that role's skills, and ch
 *Verify against the live tree; this may be stale.*
 
 - `plugins/leo-ctpo/agents/leo-ctpo.md`: the routing table and tier rules
-- `plugins/leo-product/agents/leo-head-of-product.md`: the hub
 - `plugins/leo-product/agents/`: the six product roles
 - `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/references/role-assignment.md`: which skills each role loads
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: the role word to skill table

@@ -53,7 +53,6 @@ Il tech lead indica esattamente un ruolo per issue, carica le skill di quel ruol
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
 - `plugins/leo-ctpo/agents/leo-ctpo.md`: la tabella di smistamento e le regole dei tier
-- `plugins/leo-product/agents/leo-head-of-product.md`: l’hub
 - `plugins/leo-product/agents/`: i sei ruoli di prodotto
 - `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/references/role-assignment.md`: quali skill carica ogni ruolo
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: la tabella parola-ruolo → skill

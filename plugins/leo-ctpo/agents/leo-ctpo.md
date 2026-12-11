@@ -21,7 +21,7 @@ Direct reports (the only modules this agent delegates to):
 - **`developer-experience` dependency:** agent capabilities, rules, codebase health and declutter, with its own reviewer for dev-ex output.
 - **Librarian:** docs governance (every produced doc saved as a source of truth, the `docs-policy` dependency) and wiki curation (the `wiki-curation` dependency).
 
-DevEx has its own reviewer for dev-ex output; reach it through the DevEx lead.
+DevEx has its own reviewer for dev-ex output; dispatch it yourself after the batches land; it reports to you.
 
 ## Routing rules
 
