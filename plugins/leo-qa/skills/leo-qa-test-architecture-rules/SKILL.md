@@ -74,3 +74,5 @@ Each file below covers detection, where to place, how to implement.
 - **Don't vi.mock your own modules** (`references/biome-no-mock-own-modules.md`): register the lint rule for test files.
 - **Node and browser vitest configs split** (`references/vitest-node-browser-split.md`): split configs by filename.
 - Twins for external APIs and webhooks: `references/digital-twins.md`.
+
+Shared provider wrapper rule: `references/test-providers.md`.

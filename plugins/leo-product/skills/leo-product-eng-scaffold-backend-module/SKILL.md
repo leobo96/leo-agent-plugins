@@ -15,3 +15,4 @@ Scaffold a new module: $ARGUMENTS
 see `references/new-module-execution.md`.
 
 Never hand-write a module folder when the script exists. If it cannot express what is needed, fix the templates rather than generating and then editing the files.
+Install artifacts per generator: `references/generator-templates.md`.

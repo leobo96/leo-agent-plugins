@@ -48,4 +48,6 @@ Read the matching reference before the task:
 - **Write or update stories** (states, play functions, mocks): `references/write-stories.md`
 - **Run story tests** with accessibility checks: `references/test-stories.md`
 - **Show components rendered** for review: `references/ui-review.md`
+- **Hand UI over for review** (canvas vs Storybook links): `references/review-workflow.md`
+- Shared provider wrapper for stories and component tests: `references/test-providers.md`.
 - `references/glossary-module.md`: detecting and templating the per-module glossary const and its test.
