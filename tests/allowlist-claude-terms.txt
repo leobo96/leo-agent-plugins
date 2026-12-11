@@ -6,4 +6,3 @@ plugins/leo-registry/skills/leo-registry-repo-concepts/references/concepts.md
 plugins/leo-guardians/hooks/guards/leo-require-ask-user-question.sh
 plugins/leo-dev-ex/skills/leo-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py
 scripts/setup/settings/leo-settings.template.json
-plugins/leo-adapters/skills/leo-adapters-intercom/SKILL.md

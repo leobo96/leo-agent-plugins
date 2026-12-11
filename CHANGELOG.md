@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: triage-inbox runs to completion
+The triage-inbox skill now investigates every row before its first report and asks nothing mid-run: reference data and a customer's own records are read read-only in the same run, a staging reproduction and a recompute of any moving number are required checks, resolved rows and created issues follow autonomy rules (log-only rows resolved in the monitor, one parent issue per run with sub-issues, specs with a "Next concrete steps" section). The Intercom adapter pulls only `Dev ticket` tickets (`fin tickets search`) and records where the customer's text lives; the root-cause checks moved to `references/triage-inbox-execution.md` to keep `SKILL.md` under 9.5 KB.
+
 ## Unreleased: simplification umbrella 9
 Reverted the cross-plugin `skips/prompt.md` symlinks of umbrella 6: in an isolated copy of one plugin the link dangled and `claude plugin eval` could not load the case ("Couldn't load 1 case file"). The seven files are real copies again and `scripts/evals/shared/` is gone. Links inside one plugin (the two leo-prod-ops ones) resolve in isolation and stay.
 
