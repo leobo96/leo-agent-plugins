@@ -5,3 +5,4 @@ docs/*
 .DS_Store
 plugins/*/evals/results/
 *.bak-*
+.env

@@ -23,5 +23,5 @@ The token is a personal access token (`pat...`) in `~/.config/airtable/token` (m
 
 ## Mechanics
 - Always use internal ids (`app...`, `tbl...`, `fld...`, `rec...`), fetched from the list calls, never guessed names.
-- Page with `offset` from the response until it is absent. Reads are allowlisted (`GET` only); every write prompts and needs the user's go for the base and table.
+- Page with `offset` from the response until it is absent: pass it back as `&offset=<value>` with the same `pageSize` (verified with `pageSize=1`). Reads are allowlisted (`GET` only); every write prompts and needs the user's go for the base and table.
 - Rate limit is 5 requests per second per base; on 429 wait 30 seconds.

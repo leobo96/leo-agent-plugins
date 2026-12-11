@@ -24,5 +24,5 @@ The token is a user token (`xoxp-`) or bot token (`xoxb-`) in `~/.config/slack/t
 ## Mechanics
 - Reads are allowlisted. Every write prompts, and a post needs the user's go for that exact text and channel.
 - Before posting to a channel the user did not name, read its topic and purpose through `conversations.info` and tell the user if they say the message belongs elsewhere.
-- Responses carry `"ok": true|false` and an `error` string; a false `ok` is a failure even with HTTP 200. Page with `response_metadata.next_cursor`.
+- Responses carry `"ok": true|false` and an `error` string; a false `ok` is a failure even with HTTP 200. Page with `response_metadata.next_cursor`: pass it back as `cursor=<value>` and stop when it is empty (verified on `conversations.list limit=1`). `search.messages` needs a user token with `search:read`; a stopword-only query such as `the` returns `total: 0`, so search a real word.
 - Keep names and contact details out of reports: cite the channel id and `ts`.
