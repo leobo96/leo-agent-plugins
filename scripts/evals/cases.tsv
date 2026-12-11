@@ -83,7 +83,10 @@ leo-shared	leo-shared-impersonate-role	should I impersonate the coder role mysel
 leo-adapters	leo-adapters-tracker	I need to read an issue and add a comment to it in our tracker without naming a vendor, which operations exist?	write a haiku about autumn
 leo-adapters	leo-adapters-support-inbox	which operations can a skill use to search support conversations and read help-center articles?	convert 30 Celsius to Fahrenheit
 leo-adapters	leo-adapters-error-monitor	which operations exist to search grouped errors and read one event from the error monitor?	what is the tallest mountain in Europe?
-leo-adapters	leo-adapters-linear	our Tracker is Linear: how do I connect its MCP server and which Linear tool serves list-statuses?	translate good morning to Italian
-leo-adapters	leo-adapters-intercom	our Support inbox is Intercom: which Intercom tool lists articles and what is not pre-approved?	what is 17 times 23?
-leo-adapters	leo-adapters-sentry	our Error monitoring is Sentry: which Sentry tool serves search-issues and which call always prompts?	name three primary colors
+leo-adapters	leo-adapters-linear	our Tracker is Linear: how do I connect its CLI and which Linear command serves list-statuses?	translate good morning to Italian
+leo-adapters	leo-adapters-intercom	our Support inbox is Intercom: which Intercom command lists articles and what is not pre-approved?	what is 17 times 23?
+leo-adapters	leo-adapters-sentry	our Error monitoring is Sentry: which Sentry command serves search-issues and which call always prompts?	name three primary colors
 leo-adapters	leo-adapters-launchdarkly	I need to change a LaunchDarkly flag so it serves 10 to everybody: which script does it and why not a progressive rollout?	name the capital of Peru
+leo-adapters	leo-adapters-context7	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
+leo-adapters	leo-adapters-slack	I need to read a Slack thread and post a reply without the Slack MCP: which script and method serve it?	name the capital of Peru
+leo-adapters	leo-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
