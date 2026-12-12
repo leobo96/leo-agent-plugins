@@ -132,3 +132,5 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
 - A core spec holds one test: when a rescore says «second test in a core spec», move the rest to the extra spec of the journey (add it to the `extra-*` glob in `contexts.json`) and keep the shared helpers in `_shared/`.
 - Before a field-error test claims «beside the field», check the product wires `aria-errormessage`; `toHaveAccessibleErrorMessage` fails on a plain text error, and then a dialog-scoped message with a Ceiling comment is the honest score.
 - A run command that expands an empty file list runs the whole suite and leaves servers behind: test the list is not empty (`test -s list && run $(cat list)`), and kill leftovers by PID.
+- A field found by `getByPlaceholder` gets a role locator with its accessible name, but read the input's `type` first: a `type="search"` input is a `searchbox`, not a `combobox`, and the wrong role times out at 90 s.
+- A rerun that prints a result right away may be the previous run's log: a busy dev-server port aborts the new run before it writes, so check the log's timestamp and the port (`lsof -iTCP:<port>`) before trusting «passed».
