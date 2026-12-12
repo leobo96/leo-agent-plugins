@@ -26,8 +26,8 @@ Best practice for the code behind a polished interface. This skill is a router: 
 
 ## Related skills
 - Animation decisions: `leo-product-design-ui-motion-rules`.
-- Visual rules (spacing, surfaces, polish details, marketing pages): `leo-product-design-visual-foundations-rules`.
-- Color and type: `leo-product-design-color-rules`, `leo-product-design-typography-rules`.
+- Visual rules (spacing, surfaces, polish details, marketing pages): the `visual-foundations` dependency.
+- Color and type: the `visual-color` dependency, the `visual-typography` dependency.
 - Review procedure for interface code: `references/code-review.md` in `leo-product-design-reviewer-critique-review`.
 - Load speed as users perceive it (loading states, prefetch, optimistic updates): `leo-product-eng-reviewer-frontend-load-speed`.
 

@@ -68,7 +68,7 @@ skill	leo-plannix:leo-px-prototype-with-votes	leo:leo-ui-prototype-design	word
 skill	leo-plannix:leo-px-e2e-refresh-audit	leo:leo-test-suite-audit	word
 skill	leo-plannix:leo-px-refactor-wealth-pillar	leo:leo-ddd-cqrs-backend	word
 skill	leo-pb	leo-rank-next-actions	word
-skill	leo-add-coding-rule	add-rule	word
+skill	leo-add-coding-rule	leo-dev-ex-add-skills-to-organization	word
 skill	leo-design-refs	leo-ui-prototype-design	word
 skill	leo-rebase-pr-stack	retarget-branch	word
 skill	leo-unattended-workflows	leo-agent-behavior-rules	word
@@ -98,7 +98,6 @@ command	leo-rank-next-actions	leo-whats-next	word
 command	leo-ship-feature-pr	leo-ship	word
 command	leo-write-handoff-note	leo-handoff	word
 
-skill	add-rule	leo-add-rule	word
 
 command	leo-backport-to-staging	leo-backport	word
 
@@ -160,3 +159,11 @@ skill	leo-shared-handoff	leo-comms-handoff	word
 skill	leo-shared-write-team-messages	leo-comms-write-team-messages	word
 skill	leo-shared-create-slides-artifact	leo-comms-create-slides-artifact	word
 skill	leo-product-eng-web-pre-launch-sweep	leo-qa-pre-launch-sweep	word
+skill	leo-product-design-color-rules	leo-visual-color-rules	word
+skill	leo-product-design-typography-rules	leo-visual-typography-rules	word
+skill	leo-product-design-visual-foundations-rules	leo-visual-foundations-rules	word
+skill	leo-dev-ex-add-skill-to-organization	leo-dev-ex-add-skills-to-organization	word
+skill	leo-dev-ex-fold-corpus-rules	leo-dev-ex-add-skills-to-organization	word
+skill	leo-dev-ex-add-rule	leo-dev-ex-add-skills-to-organization	word
+command	leo-add-skill-to-organization	leo-add-skills-to-organization	word
+command	leo-fold-corpus-rules	leo-add-skills-to-organization	word

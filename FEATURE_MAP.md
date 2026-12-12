@@ -46,7 +46,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Admin commands
 
-- **What:** 16 commands only the user can invoke: ship, promote, hotfix, backport, retarget, triage, add rule and more.
+- **What:** 19 commands only the user can invoke: ship, promote, hotfix, backport, retarget, triage, add rule, add skills, init product, init design and more.
 - **Surfaces:** `/leo-*` slash commands.
 - **Backend:** `plugins/leo-admin/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`leo-ship` is `leo-platform-ship`).
 - **Specs:** `plugins/leo-admin/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
@@ -66,7 +66,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Product team
 
 - **What:** PM, design and engineering roles: idea to PRD to tracker issues, canvas specs, prototypes, frontend and backend code, and their reviewers. Product roles report to the lead that dispatches them and never hand work to each other directly.
-- **Backend:** `plugins/leo-product/agents/*` (leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer), `plugins/leo-product/skills/*` (35 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
+- **Backend:** `plugins/leo-product/agents/*` (leo-pm, leo-pm-reviewer, leo-design, leo-design-reviewer, leo-design-prototype-builder, leo-design-prototype-reviewer, leo-eng, leo-eng-reviewer), `plugins/leo-product/skills/*` (31 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
 - **Specs:** `plugins/leo-product/evals`.
 - **Terms:** hand: a role bot; sidecar review: review that oversees work without being downstream of it.
 - **Entry points:** `plugins/leo-product/agents/leo-pm.md`, `plugins/leo-product/skills/leo-product-eng-coder-spec-driven/SKILL.md`.
@@ -75,7 +75,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Platform and release
 
 - **What:** the release manager: ship PRs, promotion, git-flow release, backport, retarget, schema migration, SST stage ops.
-- **Backend:** `plugins/leo-platform/agents/leo-platform.md`, `plugins/leo-platform/skills/*` (11 skills).
+- **Backend:** `plugins/leo-platform/agents/leo-platform.md`, `plugins/leo-platform/skills/*` (12 skills).
 - **Specs:** `plugins/leo-platform/evals`.
 - **Entry points:** `plugins/leo-platform/agents/leo-platform.md`, `plugins/leo-platform/skills/leo-platform-ship/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
@@ -83,7 +83,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Product operations
 
 - **What:** error-tracker triage, Dependabot triage, hotfixes, support articles.
-- **Backend:** `plugins/leo-prod-ops/agents/leo-product-maintain.md`, `plugins/leo-prod-ops/skills/*` (5 skills).
+- **Backend:** `plugins/leo-prod-ops/agents/leo-product-maintain.md`, `plugins/leo-prod-ops/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
 - **Entry points:** `plugins/leo-prod-ops/skills/leo-prod-ops-prod-error-triage/SKILL.md`, `plugins/leo-platform/skills/leo-platform-hotfix/SKILL.md`.
@@ -100,7 +100,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## DevEx
 
 - **What:** improves agent capabilities and codebase health: rules, enforcement discovery, declutter, session prompt audit.
-- **Backend:** `plugins/leo-dev-ex/agents/*` (leo-dev-ex, leo-dev-ex-reviewer), `plugins/leo-dev-ex/skills/*` (11 skills).
+- **Backend:** `plugins/leo-dev-ex/agents/*` (leo-dev-ex, leo-dev-ex-reviewer), `plugins/leo-dev-ex/skills/*` (8 skills).
 - **Specs:** `plugins/leo-dev-ex/evals`.
 - **Entry points:** `plugins/leo-dev-ex/agents/leo-dev-ex.md`, `plugins/leo-dev-ex/skills/leo-dev-ex-find-enforcement-opportunities/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
@@ -119,7 +119,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Soft skills
 
 - **What:** helpers outside the role hierarchy: feature map, dev servers, what's next, impersonating a role. Handoff, team messages and slides artifacts live in `leo-comms`.
-- **Backend:** `plugins/leo-shared/skills/*` (9 skills, including impersonating a role), `plugins/leo-comms/skills/*` (3 skills).
+- **Backend:** `plugins/leo-shared/skills/*` (7 skills, including impersonating a role), `plugins/leo-comms/skills/*` (3 skills).
 - **Entry points:** `plugins/leo-shared/skills/leo-shared-feature-map/SKILL.md`, `plugins/leo-comms/skills/leo-comms-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
@@ -130,6 +130,14 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Specs:** `plugins/leo-copywriter/evals`, `plugins/leo-copywriter/skills/leo-copywriter-copy-builder/eval`, `plugins/leo-copywriter/skills/leo-copywriter-copy-reviewer/eval`.
 - **Entry points:** `plugins/leo-copywriter/skills/leo-copywriter-copy-builder/SKILL.md`, `plugins/leo-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md`, `plugins/leo-copywriter/README.md`.
 - **Verified:** 2026-12-11 · confidence medium
+
+## Visual design (foundations, web, slides and review)
+
+- **What:** the visual foundations every surface shares (hierarchy, spacing, surfaces, color, typography) plus web design rules for landing, pricing, docs, blog and portfolio (surface modes, macrostructure, material inventory, tiered gates, anti-defaults; principles rewritten from Hallmark, Taste, Anthropic frontend-design and Impeccable with NOTICE attribution) and slide design rules for decks (sequence, action titles, diagrams, pacing, facts-only lint; baseline references moved from leo-comms, mechanisms rewritten from huashu-design), as a library extracted from leo-product; UI design stays in leo-product and comms keeps audience, message and artifact mechanics. The parallel visual reviewer judges web and slide output in a fresh context (modes before scoring, concept veto, detector taxonomy, seven-dimension critique); web and slide output is never self-scored.
+- **Backend:** `plugins/leo-visual/skills/*` (7 skills: `leo-visual-foundations-rules`, `leo-visual-color-rules`, `leo-visual-typography-rules`, `leo-visual-web-design-rules`, `leo-visual-slide-design-rules`, `leo-visual-reviewer-critique-review`, `leo-visual-init-design-context`).
+- **Specs:** `plugins/leo-visual/evals`.
+- **Entry points:** `plugins/leo-visual/README.md`, `plugins/leo-visual/skills/leo-visual-foundations-rules/SKILL.md`, `plugins/leo-visual/skills/leo-visual-web-design-rules/SKILL.md`, `plugins/leo-visual/skills/leo-visual-slide-design-rules/SKILL.md`, `plugins/leo-visual/skills/leo-visual-reviewer-critique-review/SKILL.md`, `plugins/leo-visual/skills/leo-visual-init-design-context/SKILL.md`.
+- **Verified:** 2026-12-12 · confidence medium
 
 ## Router, registry and personal preferences
 
@@ -143,7 +151,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Setup tool:** `scripts/setup/*`, with `leo-setup.py` (scan and apply), the orchestrator keys, install-prerequisites and tests.
 - **Rename tooling:** `scripts/leo-apply-renames.py`, `scripts/leo-renames.tsv`.
 - **Enforcement map:** `scripts/leo-enforcement-map.py`.
-- **Test suite:** `tests/run.sh`, `tests/lib.sh`, `tests/cases/*` (27 case files).
+- **Test suite:** `tests/run.sh`, `tests/lib.sh`, `tests/cases/*` (36 case files).
 - **Docs:** `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `FEATURE_MAP.md` (this file), `docs/raw_sources/*`, `docs/wiki/*`.
 - **Marketplace manifest:** `.claude-plugin/marketplace.json`.
 

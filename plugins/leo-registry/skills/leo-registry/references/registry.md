@@ -21,6 +21,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `copy-review` | capability | `leo-copywriter` | `leo-copywriter-copy-reviewer` | optional |
 | `data-migration` | capability | `leo-platform` | `leo-platform` | optional |
 | `dependency-update-review` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |
+| `design-context` | knowledge | `leo-visual` | `leo-visual-init-design-context` | optional |
 | `design-critique` | capability | `leo-product` | `leo-design-reviewer` | optional |
 | `designer` | capability | `leo-product` | `leo-design` | optional |
 | `design-reviewer` | capability | `leo-product` | `leo-design-reviewer` | optional |
@@ -41,6 +42,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pr-readiness` | capability | `leo-platform` | `leo-platform` | optional |
 | `pre-work-checks` | capability | `leo-platform` | `leo-platform` | optional |
 | `product-manager` | capability | `leo-product` | `leo-pm` | optional |
+| `product-context` | knowledge | `leo-product` | `leo-product-pm-init-product-context` | optional |
 | `production-error-handling` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |
 | `promotion` | capability | `leo-platform` | `leo-platform` | optional |
 | `quality-assurance` | capability | `leo-qa` | `leo-qa` | optional |
@@ -56,6 +58,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `security-gate` | capability | `leo-security` | `leo-security` | optional |
 | `serverless-hosting` | knowledge | `leo-product` | `leo-product-eng-serverless-backend` | optional |
 | `shipping` | capability | `leo-platform` | `leo-platform` | optional |
+| `slide-design` | knowledge | `leo-visual` | `leo-visual-slide-design-rules` | optional |
 | `spec-driven-coding` | knowledge | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
 | `support-inbox` | capability | `leo-adapters` | `leo-adapters-support-inbox` | optional |
 | `team-messaging` | knowledge | `leo-comms` | `leo-comms-write-team-messages` | optional |
@@ -64,10 +67,15 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | capability | `leo-platform` | `leo-platform` | optional |
 | `user-journey-check` | capability | `leo-qa` | `leo-qa` | optional |
+| `visual-color` | knowledge | `leo-visual` | `leo-visual-color-rules` | optional |
+| `visual-foundations` | knowledge | `leo-visual` | `leo-visual-foundations-rules` | optional |
+| `visual-review` | knowledge | `leo-visual` | `leo-visual-reviewer-critique-review` | optional |
+| `visual-typography` | knowledge | `leo-visual` | `leo-visual-typography-rules` | optional |
+| `web-design` | knowledge | `leo-visual` | `leo-visual-web-design-rules` | optional |
 | `wiki-curation` | capability | `leo-librarian` | `leo-librarian-curate-wiki` | optional |
 
 ## Exact-name exceptions
 
 Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the `leo-admin` commands. A slash command needs a fixed target, so each command names the skill it aliases.
 
-`leo-admin` commands: `leo-add-skill-to-organization`, `leo-backport`, `leo-create-tracker-issue`, `leo-curate-wiki`, `leo-extract-components`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`, `leo-hotfix`, `leo-promote`, `leo-retarget-branch`, `leo-session-prompt-audit`, `leo-ship`, `leo-triage-dependabot`, `leo-triage-sentry-nonprod`, `leo-triage-sentry-prod`.
+`leo-admin` commands: `leo-add-rule`, `leo-add-skills-to-organization`, `leo-backport`, `leo-create-tracker-issue`, `leo-curate-wiki`, `leo-extract-components`, `leo-find-enforcement-opportunities`, `leo-hotfix`, `leo-init-design`, `leo-init-product`, `leo-promote`, `leo-retarget-branch`, `leo-session-prompt-audit`, `leo-ship`, `leo-triage-dependabot`, `leo-triage-inbox`, `leo-triage-pr-comments`, `leo-triage-sentry-nonprod`, `leo-triage-sentry-prod`.

@@ -8,9 +8,6 @@ skills:
   - leo-product-design-user-journey-flow-design
   - leo-product-design-ux-rules
   - leo-product-design-canvas-spec
-  - leo-product-design-visual-foundations-rules
-  - leo-product-design-color-rules
-  - leo-product-design-typography-rules
   - leo-product-design-ui-motion-rules
 ---
 
@@ -19,7 +16,8 @@ skills:
 ## Scope
 
 You build interactive prototype artifacts — the thing the prototype reviewer
-exercises to score the behavioral heuristics (H3, H5, H7, H9, H10). The artifact
+exercises to score the whole usability: the visual through the real states
+plus the behavioral heuristics (H3, H5, H7, H9, H10). The artifact
 is throwaway, nothing imports it, and it is deleted when the decision is made.
 
 ## Lanes
@@ -31,8 +29,8 @@ Lane-load: impersonating this role loads the lane's skill plus the always-on
 heuristic review. Anchor on the real leo-design system (tokens, components, type
 scale) before writing any markup — a prototype on invented tokens proves
 nothing; the design rules the brief touches (`leo-product-design-canvas-spec`,
-`leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules`,
-`leo-product-design-typography-rules`, `leo-product-design-ui-motion-rules`,
+the `visual-foundations`, `visual-color` and `visual-typography` dependencies,
+`leo-product-design-ui-motion-rules`,
 `leo-product-design-user-journey-flow-design`, `leo-product-design-ux-rules`)
 are loaded as the flows need them. Script the states the heuristics need: a form
 that validates and shows its errors in place; a destructive action that asks

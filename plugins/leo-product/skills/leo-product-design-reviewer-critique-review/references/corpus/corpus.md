@@ -1,6 +1,6 @@
 # Design corpus
 
-One set of rules that designer mode and both review modes (canvas, built UI) of `leo-product-design-reviewer-critique-review` read, so all agree on what a rule says and which one wins.
+Canvas evidence checks that designer mode and both review modes (canvas, built UI) read. The generic visual principles behind TYPE, COLOR, HIERARCHY and SPACING live in the shared visual base (the `visual-review` dependency); these files keep only the board-level checks — 390 boards, group counts, target screens, tabular figures — that feed the base dimensions. STATES is Operate completeness and stays whole. One visual motor, board-level evidence.
 
 ## Layout
 - `rules/<TOPIC>.md`: one file per topic (TYPE, STATES, ...), 4-6 KB each. One rule per ID.

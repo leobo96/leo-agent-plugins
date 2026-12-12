@@ -6,9 +6,6 @@ tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSe
 skills:
   - leo-product-design-canvas-spec
   - leo-product-design-ui-motion-rules
-  - leo-product-design-visual-foundations-rules
-  - leo-product-design-color-rules
-  - leo-product-design-typography-rules
   - leo-product-design-ui-prototype-design
   - leo-product-design-user-journey-flow-design
   - leo-product-design-ux-rules
@@ -29,7 +26,7 @@ Lane-load: impersonating this role loads only the lane's skill (always-on: none)
 
 **UI motion:** `leo-product-design-ui-motion-rules`. Whether to animate, easing and duration, springs, press feedback, popovers, drawers, performance and reduced motion. Reviews come back as a Before, After, Why table.
 
-**Visual rules:** `leo-product-design-visual-foundations-rules` (hierarchy, spacing, states, surfaces, polish, marketing pages), `leo-product-design-color-rules` (OKLCH, contrast, dark mode), `leo-product-design-typography-rules` (type scale, wrapping, fonts). Load the one the question names.
+**Visual rules:** the `visual-foundations` dependency (hierarchy, spacing, surfaces, marketing pages), the `visual-color` dependency (OKLCH, contrast, dark mode) and the `visual-typography` dependency (type scale, wrapping, fonts), loaded through the registry. Load the one the question names.
 
 **Prototype leo-design:** `leo-product-design-ui-prototype-design`. Prototype a page or feature from meeting notes or requirements as a decision aid. A/B/C variants and votes. Reference designs before building.
 

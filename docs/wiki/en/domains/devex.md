@@ -8,13 +8,11 @@ The agents get better when their rules get better. DevEx is the role that edits 
 
 ## How it is built
 
-The DevEx plugin has eleven skills, named `leo-dev-ex-` plus the job:
+The DevEx plugin has eight skills, named `leo-dev-ex-` plus the job:
 
 | Job | What it does |
 |---|---|
-| Add rule | Adds one rule as one bullet in the right skill, including rules taken from PR review comments |
-| Add skill to organization | Assigns a skill to its plugin and role, after checking it is generic |
-| Fold corpus rules | Folds a collection of rules into skill references as generic rule docs |
+| Add skills to organization | The single knowledge-entry door, with four modes by input type: places a skill in the right plugin and role, folds a rule corpus into references, extracts knowledge from an external package by reformulating it with attribution, adds one rule as one bullet, including from PR review comments |
 | Find enforcement opportunities | Finds rules a lint rule or hook could enforce; reports only |
 | Skill policy and exec refactor | Moves mechanics out of a skill's rules file ([Policy and mechanism](../concepts/policy-and-mechanism.md)) |
 | Cut text | Shortens text without losing a fact |
@@ -29,7 +27,7 @@ Two agents do the work. The DevEx agent edits; the DevEx reviewer only reads, se
 ## Flows
 
 ### A review comment becomes a rule
-1. The leo-dev-ex-add-rule skill picks the target skill and section, and shows a dry run.
+1. The leo-dev-ex-add-skills-to-organization skill, in single-rule mode, picks the target skill and section, and shows a dry run.
 2. It edits the plugin source and the repo's copy, and never commits.
 3. If a machine can check the rule, the enforcement skill proposes a lint rule ([Lint and enforcement](../infrastructure/lint-and-enforcement.md)).
 

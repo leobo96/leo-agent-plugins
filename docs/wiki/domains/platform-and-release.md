@@ -18,13 +18,14 @@ flowchart TD
   ship --> promote["PR di promozione in bozza"]
 ```
 
-Il plugin di piattaforma ha undici skill, ognuna chiamata `leo-platform-` più il compito:
+Il plugin di piattaforma ha dodici skill, ognuna chiamata `leo-platform-` più il compito:
 
 | Compito | Quando usarla |
 |---|---|
 | Preflight checks | Iniziare o rilasciare un ticket: lavoro sovrapposto, base non aggiornata, account cloud, proprietà del worktree |
 | PR hygiene gate | Prima di aprire o aggiornare una PR; segnala e non corregge nulla |
 | Merge gate | Una PR ha bisogno di un verdetto: merge automatico, revisione umana o stop |
+| Hotfix | Correggere in produzione fuori dal flusso normale |
 | Ship | Fare il merge e pulire; i tier M e L richiedono il verdetto del merge gate e l’approvazione QA |
 | Promote | Aprire la PR di promozione in bozza tra branch di lunga durata, con un changelog per issue del tracker |
 | Backport | Riportare la base nel branch di integrazione dopo uno squash, un hotfix o un rilascio |
@@ -32,7 +33,7 @@ Il plugin di piattaforma ha undici skill, ognuna chiamata `leo-platform-` più i
 | Git flow release | Qualsiasi operazione git: commit, branch, worktree, comandi distruttivi |
 | Persisted schema migration | Cambiare una forma salvata, con una migrazione in più PR e controlli sicuri per il deploy |
 | SST stage ops | Rimuovere un export CloudFormation o un secret non collegato, o cancellare uno stage temporaneo |
-| Satellite app handoff | Una nuova web app compagna con indirizzo e accesso propri per ogni stage |
+| Satellite app linking | Una nuova web app compagna con indirizzo e accesso propri per ogni stage |
 
 ## Flussi
 

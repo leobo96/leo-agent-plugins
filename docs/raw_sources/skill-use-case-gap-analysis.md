@@ -53,7 +53,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `leo-dev-ex-add-rule` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
+| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `leo-dev-ex-add-skills-to-organization` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
 | Set context | Shape what agents know | `leo-shared-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
 | Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the platform. |
 
@@ -77,7 +77,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Agent PRs | Propose changes | `leo-dev-ex-add-rule` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
+| Agent PRs | Propose changes | `leo-dev-ex-add-skills-to-organization` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
 | Platform definition | Stored in code | — | GAP | No skill for managing the platform definition stored in code (self-improvement loop target). |
 
 **Gaps:** 1 (Factory definition); 1 partial (Agent PRs)
@@ -137,7 +137,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 1. **Set context** (Factory · Improve Factory) — `leo-shared-agent-behavior-rules` partially covers
 2. **DORA cycle time** (Factory · Watch Productivity) — `leo-qa-ci-failure-fixer` partially covers
-3. **Agent PRs** (Factory · Self-Improvement) — `leo-dev-ex-add-rule` partially covers
+3. **Agent PRs** (Factory · Self-Improvement) — `leo-dev-ex-add-skills-to-organization` partially covers
 4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `leo-platform-sst-stage-ops` partially covers
 
 ---
@@ -158,7 +158,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 |---|---|---|
 | `leo-shared-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
 | `leo-qa-ci-failure-fixer` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
-| `leo-dev-ex-add-rule` | Agent PRs | Frame as factory self-improvement PR generation |
+| `leo-dev-ex-add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
 | `leo-platform-sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
 
 ---

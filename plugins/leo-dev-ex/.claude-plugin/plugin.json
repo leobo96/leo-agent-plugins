@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-dev-ex",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
   "author": {
     "name": "Leo"

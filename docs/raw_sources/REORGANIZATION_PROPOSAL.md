@@ -37,12 +37,12 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-dev-ex-add-rule` | `leo-dev-ex-add-rule` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
+| `leo-dev-ex-add-skills-to-organization` | `leo-dev-ex-add-skills-to-organization` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
 | `leo-platform-backport` | `leo-platform-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
 | `leo-librarian-curate-wiki` | `leo-librarian-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-dev-ex-find-enforcement-opportunities` | `leo-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
-| `leo-shared-handoff` | `leo-shared-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
-| `leo-prod-ops-hotfix` | `leo-prod-ops-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
+| `leo-comms-handoff` | `leo-comms-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
+| `leo-platform-hotfix` | `leo-platform-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `leo-platform-pr-hygiene-gate` | `leo-platform-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
@@ -70,7 +70,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
 | `leo-product-eng-frontend-api-layer` | `leo-product-eng-frontend-api-layer` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
-| `leo-platform-satellite-app-handoff` | `leo-platform-satellite-app-handoff` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
+| `leo-platform-satellite-app-linking` | `leo-platform-satellite-app-linking` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
 | `leo-product-eng-react-component-rules` | `leo-product-eng-react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
 | `leo-product-eng-app-routing-rules` | `leo-product-eng-app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
 | `leo-product-design-ui-copy-rules` | `leo-product-design-ui-copy-rules` | Copy/i18n glossary, shadcn primitive wrappers, Italian copy. |
@@ -90,7 +90,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-platform-retarget-branch` | `leo-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 || `leo-shared-superpowers-stand-ins` | `leo-shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `leo-prod-ops-write-support-articles` | `leo-prod-ops-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
-| `leo-shared-write-team-messages` | `leo-shared-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
+| `leo-comms-write-team-messages` | `leo-comms-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
 ---

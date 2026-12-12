@@ -29,7 +29,7 @@ This skill writes leo-design documents only. It never edits application code. If
 - `references/canvas-spec-template.md` — the fill-in template
 - `references/component-token-conventions.md` — token naming rules shared with `leo-product:leo-product-eng-typescript-rules`
 - `references/design-brief.md` — shaping a confirmed brief before drawing, when the request is sparse
-- `references/design-md.md` — capturing the current visual system as DESIGN.md
+- Capturing the current visual system as DESIGN.md: the `design-context` dependency
 
 
 Exploring directions or variants before a spec: `references/direction-variants.md`.

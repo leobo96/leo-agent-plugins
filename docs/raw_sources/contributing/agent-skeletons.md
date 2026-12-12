@@ -66,3 +66,11 @@ the skill changed, it is contract; if it would go stale, it belongs in the skill
 An agent file names only its own plugin's skills (the `skills:` preload and the lanes).
 Anything from another module is reached through a registry alias, written as "the
 `<alias>` dependency" — never another plugin's name, never another plugin's skill.
+
+## Every agent is born with its reviewer
+
+Creating an agent means creating its parallel reviewer in the same phase —
+never a builder, designer or engineer agent without the reviewer that judges
+its output in a fresh context, and never as a later add-on. The same holds
+for builder/reviewer skill pairs in library plugins. An agent whose output
+nobody independent reviews is not done, however good its lanes look.

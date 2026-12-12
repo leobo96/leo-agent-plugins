@@ -1,6 +1,6 @@
 # Product team
 
-Eight agents and 33 skills turn an idea into a decided PRD, tracker issues, designs and code. Each output is checked by its own reviewer, and the tech lead reaches each role directly, impersonating it by default.
+Eight agents and 31 skills turn an idea into a decided PRD, tracker issues, designs and code. Each output is checked by its own reviewer, and the tech lead reaches each role directly, impersonating it by default.
 
 ## What it does
 
@@ -10,9 +10,9 @@ The product team is where features are decided and built. The PM turns an idea i
 
 | Role | Owns | Skills |
 |---|---|---|
-| PM | Ideas, PRDs and tracker work; never code | 5 |
+| PM | Ideas, PRDs, product context and tracker work; never code | 6 |
 | PM review | PRD quality, with findings graded P0 to P3 | 1 |
-| Designer | Canvas specs, prototypes, journeys, motion, UX rules | 9 |
+| Designer | Canvas specs, prototypes, journeys, motion, UX rules | 6 |
 | Design reviewer | Critique, scores, and whether a design is ready | 1 |
 | Prototypes | Interactive prototype builder and reviewer, with a mechanics ledger | shared |
 | Engineer | Backend and frontend implementation | 15 |
@@ -23,6 +23,8 @@ A caller declares an intent, for example convention audit or design critique, an
 Backend modules follow DDD and CQRS with constructor injection: aggregates, serializers, repositories, and command and query handlers. The serverless glue is Lambda, SST, Hono and DynamoDB, which is queried and never scanned. The frontend is React 19, TypeScript and Tailwind, with TanStack Query for the API layer, Storybook stories, and routing rules for TanStack Router and the Next.js Pages Router.
 
 The roles do not know each other: they cite one another only through intent aliases ("the coder", "the eng reviewer") and report only to the tech lead, with no direct peer-to-peer edges. The plugin depends only on the registry; rules from other workers, such as QA's test layers, are reached through knowledge aliases, while other roles' capabilities resolve to their agents.
+
+Interface design stays here, close to engineering and PM, while visual foundations, web design and slide design live in the visual library and are consumed through aliases. Product review is the visual review potentiated by the Operate lens, and when a prototype exists its reviewer exercises that same review on real states, owning the whole usability and visual score. Context is initialised in two layers: PM owns PRODUCT.md, the visual library owns DESIGN.md.
 
 The rules assume a few small shared utilities exist, such as a money primitive, a logger port and test providers. Setup installs them from templates.
 
@@ -50,6 +52,6 @@ The rules assume a few small shared utilities exist, such as a money primitive, 
 *Verify against the live tree; this may be stale.*
 
 - `plugins/leo-product/agents/`: the eight agents
-- `plugins/leo-product/skills/`: the 33 skills; the pre-launch sweep lives in QA as `leo-qa-pre-launch-sweep`
+- `plugins/leo-product/skills/`: the 31 skills; the pre-launch sweep lives in QA as `leo-qa-pre-launch-sweep`
 - `plugins/leo-product/evals/`: trigger cases for each skill
 - `docs/raw_sources/skills.md`: the skill list

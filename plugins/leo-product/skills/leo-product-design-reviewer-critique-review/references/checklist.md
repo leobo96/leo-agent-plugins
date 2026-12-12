@@ -1,6 +1,6 @@
-# Rendered lens checklist (10 craft categories, ~80 items)
+# Operate evidence checklist (~80 items feeding the visual base and the Operate lens)
 
-From gstack leo-design-review's methodology and hard rules (MIT, © 2026 Garry Tan). Apply on every screen in scope. Each finding: severity P0–P3 (SKILL.md section 3) + one of the 10 categories below, which are the craft categories scored in scoring.
+From gstack leo-design-review's methodology and hard rules (MIT, © 2026 Garry Tan). Apply on every screen in scope. Categories 1–4 and 6–7 gather evidence for the visual base dimensions (hierarchy/composition, typography, colour, density, affordance); categories 5, 8 and 10 and the goodwill/trunk checks feed the Operate lens. Findings carry severity P0–P3 plus dimension or heuristic — there is no separate craft-category score.
 
 ## Rendered leo-design-system probe
 
@@ -97,22 +97,12 @@ _Token contrast, focus rings, states, spacing/radius scales, motion timing and t
 - Instructions longer than one sentence mean the leo-design failed: flag both
 
 ## 9. AI slop
-Thresholds and the eyebrow rule (never earned back): `craft-floor.md`.
-The test: would a human designer at a respected studio ship this?
-- Purple/violet/indigo gradients, blue-to-purple schemes
-- The 3-column feature grid (icon-in-circle + bold title + 2 lines, ×3)
-- Icons in colored circles as decoration
-- Everything centered
-- One bubbly radius on everything
-- Decorative blobs, floating circles, wavy dividers
-- Emoji as leo-design elements
-- Colored side border above 1px on cards, list items, callouts or alerts
-- Generic hero copy ("Welcome to…", "Unlock the power of…")
-- Cookie-cutter section rhythm (hero → 3 features → testimonials → pricing → CTA)
-- system-ui as the primary display/body face
-- Gradient text; cream default palette; nested cards; shape-assembled illustrations; dark-mode glow; radial halo/spotlight; logo marquee; icon tile above every heading; italic serif display; hero eyebrow chip; kicker/eyebrow above a heading; marketing buzzwords; aphoristic cadence; oversized h1; theater phrases; flat type hierarchy
-- Judgment tells: gradient primary buttons; stock or gray-box hero; stacked rounded shadow cards as the whole layout; fake testimonials; headline-left/screenshot-right hero; only "Get started"/"Learn more" CTAs; three big round numbers under the hero; the hero-metric template (big number, small label, supporting stats); same-size icon-heading-text cards as the page structure; equal boxes for unequal content; frosted glass everywhere; generated doodles/mascots; every secondary action in a modal; sparklines/rings/fake avatars as filler; light/dark chosen by category; only the happy path designed
-- Polish-level (note, don't grade): monotonous spacing, bounce easing, pulsing dot, numbered section labels, em-dash overuse, extreme negative tracking, thin border + wide shadow, stripe/grid backgrounds, image hover zoom, monospace as costume, unthemed browser surfaces
+
+Judged by the shared visual base: detector taxonomy, cluster counting,
+reasoned ignores and slop grade live in the `visual-review` dependency.
+Do not maintain a second tell list here. Operate-only tells filed here:
+every secondary action hidden in a modal, and only the happy path
+designed (also a STATES completeness finding).
 
 ## 10. Performance as leo-design
 - LCP <2.0 s (apps), <1.5 s (informational)
@@ -140,16 +130,11 @@ The test: would a human designer at a respected studio ship this?
 7. Would it feel premium with all decorative shadows removed?
 
 ## Rules by mode
-**Landing (Persuade):** first viewport is one composition; brand > headline > body > CTA; expressive type, no default stacks; texture from the brand, never halo/spotlight/stripe/grid gradients; full-bleed hero; hero budget = brand, one headline, one sentence, one CTA group, one image; no cards in the hero; one job per section; one authored motion moment; CSS variables, one accent; product language; "if deleting 30% improves it, keep deleting".
 
-**App UI (Operate):** calm surface hierarchy, strong type, few colors; dense but readable, minimal chrome; workspace, navigation, secondary context, one accent; no dashboard-card mosaics, thick borders, decorative gradients, ornamental icons; utility copy (orientation, status, action); cards only when the card IS the interaction; section headings say what the area is or does.
-
-**Read:** 65-75ch, one column, headings closer to what follows; wayfinding (where am I, what's next, search); no hero or CTA theater on a docs index.
-
-**Experience:** the work fills the first viewport; one authored transition; never crop the artifact to fit a template.
-
-**Universal:** CSS variables for color; no default stack as the display voice; one job per section; cards earn their place; never body text <16px (or the system's app size) or <4.5:1; no placeholder-as-label; visited links distinct; headings sit closer to their own section.
-
-**Reflexes no detector catches:** shadows have an offset and soft blur (a zero-offset halo is decoration); secondary text on a colored surface is tinted from that hue, never gray; more space above a heading than below; light or dark comes from the use scene, never the category.
-
-**The three looks** (each fine only when the brief asks): (1) cream ground, high-contrast serif, terracotta/red accent; (2) near-black, one neon accent, glowing edges; (3) broadsheet hairlines, italic serif, tiny tracked mono labels. If the look could be guessed from the category alone, flag it.
+Mode criteria live in the visual base (Persuade, Read, Experience,
+Operate declared per section). Operate residue: calm surface hierarchy,
+dense but readable, minimal chrome; workspace, navigation and secondary
+context with one accent; no dashboard-card mosaics, thick borders,
+decorative gradients or ornamental icons; utility copy (orientation,
+status, action); cards only when the card IS the interaction; section
+headings say what the area is or does.

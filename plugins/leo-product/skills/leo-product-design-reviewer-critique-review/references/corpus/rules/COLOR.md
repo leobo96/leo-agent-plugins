@@ -32,7 +32,7 @@ Why: low contrast is unreadable in daylight.
 Check: R. Compute from the exact colors. The floor owns anything under 3:1 (P0, listed there only); this rule owns 3:1 to 4.5:1 (P1). A palette token that fails 4.5:1 as text is a corpus-conflict (COLOR-001 vs COLOR-004), scored for neither.
 Severity: P1 from 3:1 to 4.5:1.
 Fix: darken the text.
-Source: leo-product-design-color-rules.
+Source: the `visual-color` dependency.
 
 ## COLOR-005 Consistent neutral temperature
 Rule: neutrals are all warm or all cool across boards; a mix is the problem, a single cool or warm family is not.

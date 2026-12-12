@@ -1,6 +1,6 @@
 # Scoring system
 
-One number out of 100, built from two lenses that measure different things, gated by a floor. Show every step of the arithmetic in the report.
+One number out of 100: usability U from the Operate lens and visual V from the shared visual base, gated by a floor. No second visual motor. Show every step of the arithmetic in the report.
 
 ## 1. The floor (gate)
 
@@ -25,35 +25,27 @@ Nielsen's 10 heuristics, each 0–4 (guide in usability). U = total / applicable
 - A finding lowers the heuristic it violates: a P0 or P1 caps that heuristic at 2, a P2 at 3.
 - Anchors: 4 = genuinely excellent, nothing to add; 3 = good, minor gaps; 2 = partial, real gaps; 1 = mostly failing; 0 = absent. Most real interfaces land at 50–80%.
 
-## 3. Craft C (from gstack leo-design-review)
+## 3. Visual V (from the shared visual base)
 
-Ten categories, each starts at A. Each P0 or P1 in the category drops one letter, each P2 half a letter, P3 nothing; floor F.
+V is the seven-dimension score of the `visual-review` dependency, applied
+in Operate mode (affordance 25, density 20, hierarchy 15, composition 15,
+typography 10, colour 10, brand 5), with its detector taxonomy, tiered
+gates, facts-only lint and finding caps (P0/P1 cap a dimension at 2, P2
+at 3). This skill does not re-derive visual rules: corpus board checks,
+checklist evidence and craft-floor thresholds feed findings into the base
+dimensions; they never form a second visual score. The AI slop grade is
+the base detector-cluster grade (A–F), reported on its own.
 
-Letter → points: A 100 · A− 95 · B+ 90 · B 85 · B− 80 · C+ 75 · C 70 · C− 65 · D+ 60 · D 55 · F 40.
-(Half-letter steps: A → B+ is "half"; two halves make a letter.)
-
-Measurable thresholds for these categories are in `craft-floor.md` (C1-C8): a miss is P1 in its category, P2 when isolated to one element.
-
-| Category | Weight |
-|---|---|
-| Visual hierarchy & composition | 15% |
-| Typography | 15% |
-| Spacing & layout | 15% |
-| Color & contrast | 10% |
-| Interaction states | 10% |
-| Responsive | 10% |
-| Content & microcopy | 10% |
-| AI slop | 5% |
-| Motion | 5% |
-| Performance as leo-design | 5% |
-
-C = Σ weight × points. A category with nothing to judge (no motion at all and none needed) scores A, not n/a; missing motion that IS needed is a finding.
-
-**AI slop grade** = the AI slop category's letter, reported on its own with a one-line verdict.
+Operate-only checks that are not visual dimensions — interaction-state
+completeness, responsive behaviour at real widths, motion, performance as
+design, microcopy — file findings under the dimension or heuristic they
+hurt (affordance, density, H1/H5/H9) and cap through severity. Completeness
+and PRD traceability likewise cap and block through severity, with no
+score of their own.
 
 ## 4. Design score and verdict
 
-**Design score = round(0.5 × U + 0.5 × C)**, then **min(score, 59) if any P0**.
+**Design score = round(0.5 × U + 0.5 × V)**, then **min(score, 59) if any P0**.
 
 | Score | Band |
 |---|---|
@@ -75,19 +67,19 @@ Prototype ceiling: a clickable prototype rarely exceeds ~90 because some heurist
 
 ```json
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "date": "YYYY-MM-DD",
   "target": "<url or path>",
-  "lenses": ["rendered", "usability", "code"],
+  "lenses": ["visual-base", "usability", "code"], "mode": "Operate",
   "independent": true,
   "designScore": 74,
   "usability": { "total": 29, "max": 40, "pct": 72.5, "na": [] },
-  "craft": { "pct": 75.5, "grades": { "hierarchy": "C+", "typography": "A" } },
-  "aiSlop": "B+",
+  "visual": { "pct": 75, "dimensions": { "hierarchy": 3, "brand": 2, "composition": 3, "typography": 3, "density": 2, "colour": 4, "affordance": 3 } },
+  "aiSlop": "B",
   "floor": { "F1": "pass", "F2": "fail" },
   "verdict": "Blocked",
   "findings": [{ "id": "F-001", "severity": "P0", "lens": ["C"], "category": "color", "rule": "F3-contrast", "title": "..." }]
 }
 ```
 
-Regression: compare with the newest older baseline for the same target. Report the score delta, per-category deltas, findings new and resolved (match on `rule` + screen). Scores from runs with different lenses are not comparable; say so instead of printing a delta.
+Regression: compare with the newest older baseline for the same target. Report the score delta, per-dimension and per-heuristic deltas, findings new and resolved (match on `rule` + screen). Scores from runs with different lenses are not comparable; say so instead of printing a delta.

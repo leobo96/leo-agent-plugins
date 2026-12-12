@@ -26,7 +26,7 @@ Judge in the section order of `ui-review-standards.md` (interaction correctness,
 
 ## Where precise values come from
 
-Cite the owning skill instead of inventing a number: `leo-product-eng-frontend-craft-rules` (targets, focus, keyboard, labels, validation timing, errors, performance), `leo-product-design-color-rules` (contrast, tokens), `leo-product-design-ui-motion-rules` (easing, duration), `leo-product-design-typography-rules`, `leo-product-design-visual-foundations-rules` (surfaces, polish), `leo-product-eng-react-component-rules` (component API), `references/unslop-design.md` (AI slop), `leo-product-design-ui-copy-rules` (copy). Without those skills, cite WCAG or the design system instead.
+Cite the owning skill instead of inventing a number: `leo-product-eng-frontend-craft-rules` (targets, focus, keyboard, labels, validation timing, errors, performance), the `visual-color` dependency (contrast, tokens), `leo-product-design-ui-motion-rules` (easing, duration), the `visual-typography` dependency, the `visual-foundations` dependency (surfaces, polish), `leo-product-eng-react-component-rules` (component API), `references/unslop-design.md` (AI slop), `leo-product-design-ui-copy-rules` (copy). Without those skills, cite WCAG or the design system instead.
 
 ## Output and merge with a design review
 

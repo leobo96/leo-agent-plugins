@@ -11,7 +11,7 @@ A finding is a place where the code violates one of these. Rank by the priority 
 - Nothing important lives behind hover alone. Hover is an enhancement; touch and keyboard users never see it.
 - Disabled controls look disabled and are actually unfocusable-or-explained, not just visually greyed while still firing.
 
-## Accessibility floor · see `leo-product-eng-frontend-craft-rules`, `leo-product-design-color-rules`
+## Accessibility floor · see `leo-product-eng-frontend-craft-rules`, the `visual-color` dependency
 
 - Tap targets are ≥ 44×44px, or have an expanded hit area via padding or a pseudo-element.
 - Every icon-only button has an accessible name (`aria-label` or visually-hidden text).
@@ -21,7 +21,7 @@ A finding is a place where the code violates one of these. Rank by the priority 
 - Text contrast passes its threshold — 4.5:1 for body, 3:1 for large text (WCAG), or the equivalent APCA level. Check both themes.
 - Inputs are ≥ 16px font size so iOS Safari doesn't zoom on focus.
 
-## Layout stability · see `leo-product-design-visual-foundations-rules`
+## Layout stability · see the `visual-foundations` dependency
 
 - Dynamic content causes no layout shift. Reserve space for async data, images (width/height or aspect-ratio), and anything that appears after load.
 - Changing numbers use `font-variant-numeric: tabular-nums` so they don't jitter the layout.
@@ -38,14 +38,14 @@ A finding is a place where the code violates one of these. Rank by the priority 
 - Animate `transform` and `opacity` only. Layout properties off the GPU are a performance finding.
 - Rapidly-triggered or gesture motion (toasts, toggles, drawers, drags) is interruptible — transitions or springs that retarget, not `@keyframes` restarting from zero.
 
-## Spacing & hierarchy · see `leo-product-design-visual-foundations-rules`
+## Spacing & hierarchy · see the `visual-foundations` dependency
 
 - Spacing follows a consistent scale, not arbitrary one-off values.
 - Edges align. Optical alignment beats mathematical when they disagree.
 - One clear primary action per view; secondary actions are visually quieter.
 - Restraint: if everything is emphasized, nothing is. Fewer borders, fewer shadows, fewer competing focal points.
 
-## Typography · see `leo-product-design-typography-rules`
+## Typography · see the `visual-typography` dependency
 
 - A small, sane type scale; sizes come from it, not from arbitrary pixel values.
 - Body line length caps around 60–75 characters; body leading 1.5–1.6, headings tighter (~1.1).
@@ -53,7 +53,7 @@ A finding is a place where the code violates one of these. Rank by the priority 
 - `font-synthesis: none` so a missing weight or italic fails visibly instead of faking it.
 - Negative tracking on large headings; slight positive tracking on small uppercase labels; body needs neither.
 
-## Surface & depth · see `leo-product-design-visual-foundations-rules`, `leo-product-design-color-rules`
+## Surface & depth · see the `visual-foundations` dependency, the `visual-color` dependency
 
 - Shadows and borders read as one elevation system, not a grab-bag of values.
 - Nested rounded elements use concentric radii: inner radius = outer radius − padding.
@@ -74,7 +74,7 @@ A finding is a place where the code violates one of these. Rank by the priority 
 - No render storms — animation runs off refs/motion values, not state updates per frame; no CSS variable on a shared parent driving many children.
 - Nothing expensive blocks first paint.
 
-## Final polish · see `leo-product-design-visual-foundations-rules`
+## Final polish · see the `visual-foundations` dependency
 
 - Custom `::selection` where the default clashes.
 - Custom scrollbars only inside small scoped elements, never the whole page.

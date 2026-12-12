@@ -2,7 +2,7 @@
 
 Take one described piece of UI (a toast, the pricing card, an onboarding flow), build several genuinely different versions behind a live picker the user flips at full size, then write down what they picked and rejected and delete the prototype.
 
-This belongs to exploration: a rough description and a decision nobody has made yet. If the user has decided, build one thing. It does not review existing UI (`leo-product-design-reviewer-critique-review`) or polish a finished component (`leo-product-design-visual-foundations-rules`).
+This belongs to exploration: a rough description and a decision nobody has made yet. If the user has decided, build one thing. It does not review existing UI (`leo-product-design-reviewer-critique-review`) or polish a finished component (the `visual-foundations` dependency).
 
 ## Posture and hard rules
 
@@ -25,14 +25,14 @@ The value is **divergence**: three tints of one idea teach nothing. Each variant
 
 | Brief involves | Load |
 | --- | --- |
-| Text as the design (headlines, editorial, docs, data tables, a type scale) | `leo-product-design-typography-rules` |
-| Palette, accent, theme, dark mode, contrast | `leo-product-design-color-rules` |
-| Cards, modals, dropdowns, elevation, borders, glass, hero, pricing table, landing page, blog | `leo-product-design-visual-foundations-rules` |
+| Text as the design (headlines, editorial, docs, data tables, a type scale) | the `visual-typography` dependency |
+| Palette, accent, theme, dark mode, contrast | the `visual-color` dependency |
+| Cards, modals, dropdowns, elevation, borders, glass, hero, pricing table, landing page, blog | the `visual-foundations` dependency |
 | Motion (entrances, exits, gestures, drag, press and hover feedback) | `leo-product-design-ui-motion-rules` |
 | Inputs, buttons, validation, signup, checkout, settings, long lists, heavy media | `leo-product-eng-frontend-craft-rules` |
 | The API of the component being promoted (Phase 7 only) | `leo-product-eng-react-component-rules` |
 
-Every run: `leo-product-design-visual-foundations-rules` before building (hierarchy, spacing, restraint), and it and `leo-product-eng-frontend-craft-rules` again before the user sees the picker. If a skill is not installed, say so and proceed; do not invent its rules. Done when you can name each loaded skill and the dimension it owns in this run.
+Every run: the `visual-foundations` dependency before building (hierarchy, spacing, restraint), and it and `leo-product-eng-frontend-craft-rules` again before the user sees the picker. If a skill is not installed, say so and proceed; do not invent its rules. Done when you can name each loaded skill and the dimension it owns in this run.
 
 **Phase 4, directions.** Default 3 variants, up to 5 when asked or the space is wide. List each with a name that describes the direction ("Quiet", "Editorial", "Playful", "Dense", never "Option A") and its axis. Two directions that differ only in accent color or copy are one direction: replace one.
 

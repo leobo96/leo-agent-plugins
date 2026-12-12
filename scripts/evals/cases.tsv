@@ -2,12 +2,10 @@ leo-shared	leo-shared-agent-behavior-rules	i need a big refactor of the whole au
 leo-shared	leo-shared-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
 leo-registry	leo-registry-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
 leo-ctpo	leo-ctpo-assign-issue	here are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
-leo-dev-ex	leo-dev-ex-add-rule	add a rule to our skills: never use single-letter variable names	write a haiku about the sea
-leo-dev-ex	leo-dev-ex-add-skill-to-organization	i wrote a new skill, which plugin and role agent should own it?	list three uses of the SQL GROUP BY clause
+leo-dev-ex	leo-dev-ex-add-skills-to-organization	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
 leo-dev-ex	leo-dev-ex-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
 leo-dev-ex	leo-dev-ex-command-to-skill-alias	convert the /leo-ship user command into a skill with an alias command	explain what a closure is in JavaScript
 leo-dev-ex	leo-dev-ex-find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
-leo-dev-ex	leo-dev-ex-fold-corpus-rules	fold this folder of rule docs into the owning skills as references	what is a prime number?
 leo-dev-ex	leo-dev-ex-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
 leo-dev-ex	leo-dev-ex-repo-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
 leo-dev-ex	leo-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
@@ -29,15 +27,18 @@ leo-prod-ops	leo-prod-ops-prod-error-triage	triage the unresolved production Sen
 leo-prod-ops	leo-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
 leo-prod-ops	leo-prod-ops-write-support-articles	write a support-center article so the inbox AI agent can auto-answer the recurring password-reset tickets	what is an adjective?
 leo-product	leo-product-design-canvas-spec	spec a canvas component for a pricing card before implementation: slots, props, variants	how many minutes are in a day?
-leo-product	leo-product-design-color-rules	migrate our hex palette to OKLCH and check APCA contrast in dark mode	what is the capital of Japan?
+leo-visual	leo-visual-color-rules	migrate our hex palette to OKLCH and check APCA contrast in dark mode	what is the capital of Japan?
 leo-product	leo-product-design-reviewer-critique-review	give me a UI review and score of this checkout screen, is it ready?	what is 7 times 8?
-leo-product	leo-product-design-typography-rules	pick a type scale and fix line length and leading for our blog text	name the days of the week in French
+leo-visual	leo-visual-typography-rules	pick a type scale and fix line length and leading for our blog text	name the days of the week in French
 leo-product	leo-product-design-ui-copy-rules	review the UI copy on this settings page and fix the tone, in Italian	what is the chemical symbol for gold?
 leo-product	leo-product-design-ui-motion-rules	this drawer animation feels off, review easing, duration and reduced motion	what is a noun?
 leo-product	leo-product-design-ui-prototype-design	prototype a dashboard page from these meeting notes with A/B/C variants to vote on	how far is the moon?
 leo-product	leo-product-design-user-journey-flow-design	design the user journey flow for onboarding with states and edge cases before any code	what does CPU stand for?
 leo-product	leo-product-design-ux-rules	review this add/edit/remove entity form for empty states, validation and destructive action patterns	who painted the Mona Lisa?
-leo-product	leo-product-design-visual-foundations-rules	this screen looks off, audit hierarchy, spacing and radii	how many continents are there?
+leo-visual	leo-visual-foundations-rules	this screen looks off, audit hierarchy, spacing and radii	how many continents are there?
+leo-visual	leo-visual-web-design-rules	design a landing page and pricing page for our product, plus the docs and blog index	redesign the settings dashboard form and its empty states
+leo-visual	leo-visual-slide-design-rules	design a slide deck for the quarterly review and restyle the handoff presentation	build a landing page with pricing and a blog index
+leo-visual	leo-visual-reviewer-critique-review	critique our landing page, audit this slide deck, and score the visual layer of this settings dashboard	give the full product verdict on this dashboard: task completion, empty states and PRD completeness
 leo-product	leo-product-eng-app-routing-rules	add a new route with a layout guard in our TanStack Router code-based route tree	what is the opposite of hot?
 leo-product	leo-product-eng-auth	implement email and password sign-in with two-factor using Better Auth	what is the currency of Canada?
 leo-product	leo-product-eng-coder-spec-driven	implement a new endpoint that returns a customer's invoices; research first, write a spec, then implement and verify	how many legs does a spider have?
@@ -90,3 +91,5 @@ leo-adapters	leo-adapters-launchdarkly	I need to change a LaunchDarkly flag so i
 leo-adapters	leo-adapters-context7	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
 leo-adapters	leo-adapters-slack	I need to read a Slack thread and post a reply without the Slack MCP: which script and method serve it?	name the capital of Peru
 leo-adapters	leo-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
+leo-product	leo-product-pm-init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy
+leo-visual	leo-visual-init-design-context	initialize DESIGN.md for this app from the existing CSS tokens, with named rules and validated contrast pairings	critique this slide deck and tell me if it ships

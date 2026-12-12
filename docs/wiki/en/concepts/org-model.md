@@ -1,6 +1,6 @@
 # Org model
 
-The fifteen plugins model a small software company laid out as a star. A tech lead sizes and routes every change, reaches each role directly by impersonating it by default, and QA, security, platform and product ops stand beside the product team as independent checkers and operators.
+The sixteen plugins model a small software company laid out as a star. A tech lead sizes and routes every change, reaches each role directly by impersonating it by default, and QA, security, platform and product ops stand beside the product team as independent checkers and operators.
 
 ## What it does
 
@@ -10,7 +10,7 @@ One rule shapes everything else: **workers do not know each other.** The PM does
 
 ## How it is built
 
-Every plugin is a module of one of three kinds. In role modules (tech lead, product, QA, security, platform, product ops and DevEx) the agent is the interface: a caller declares an intent, for example "quality gate", and the registry alias resolves it to the role's agent, never to one of its skills. Skills are the role's private implementation, reached through the lanes its agent file declares. In library modules (shared, adapters, registry, comms, admin, librarian and copywriter) there is no agent facade: the interface is the skill, port or command the alias names. leo-guardians is the enforced case: hooks and lint rules that act on their own and expose nothing to call.
+Every plugin is a module of one of three kinds. In role modules (tech lead, product, QA, security, platform, product ops and DevEx) the agent is the interface: a caller declares an intent, for example "quality gate", and the registry alias resolves it to the role's agent, never to one of its skills. Skills are the role's private implementation, reached through the lanes its agent file declares. In library modules (shared, adapters, registry, comms, admin, librarian, copywriter and visual) there is no agent facade: the interface is the skill, port or command the alias names. leo-guardians is the enforced case: hooks and lint rules that act on their own and expose nothing to call.
 
 The same role interface has two transports. Impersonation is the default: the tech lead resolves the intent through the registry, loads only the lane's skill plus the role's always-on skills, adopts its contract and closes with its report. Spawning a subagent is the motivated exception, only for independence, real parallelism, context protection, or tool restrictions the harness must enforce. A reviewer or gate is never impersonated by the session that produced the work it judges.
 
@@ -23,7 +23,7 @@ flowchart TD
   guardians["leo-guardians (enforced)"] -.->|hooks and lint| router
 ```
 
-The org has three tiers. The first holds libraries and the enforced module: leo-comms and leo-librarian for communication and documentation, leo-guardians for hooks and lint. The second tier is the tech lead, leo-ctpo, which sizes each change as tier S, M or L and routes it. The third tier is the product roles plus the independent workers: QA, security, platform and product ops. QA and security stay outside the product team, so the team that builds a change never signs it off. Outside the tiers sit DevEx, which is a role, and the shared, admin, registry, adapters and copywriter libraries.
+The org has three tiers. The first holds libraries and the enforced module: leo-comms and leo-librarian for communication and documentation, leo-guardians for hooks and lint. The second tier is the tech lead, leo-ctpo, which sizes each change as tier S, M or L and routes it. The third tier is the product roles plus the independent workers: QA, security, platform and product ops. QA and security stay outside the product team, so the team that builds a change never signs it off. Outside the tiers sit DevEx, which is a role, and the shared, admin, registry, adapters, copywriter and visual libraries. The last of these is the visual communication library: foundations shared by every surface, web design, slide design, the parallel visual reviewer and design-context initialisation, while product and interface design stays with the product team.
 
 The product team has no single facade: the interface is the sub-role's agent, PM, designer, engineer and their reviewers, including the prototype builder and reviewer. The tech lead reaches each one directly, one at a time, and each reports back to it. There are no direct peer-to-peer edges among product roles: the PM never dispatches the designer and the engineer never dispatches the design reviewer.
 

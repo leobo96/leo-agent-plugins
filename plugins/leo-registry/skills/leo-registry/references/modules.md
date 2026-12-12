@@ -29,7 +29,7 @@ Depends on: `leo-registry`
 
 ## `leo-comms` (library)
 
-Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts.
+Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts (audience, message and artifact mechanics; slide design itself is consumed through the `slide-design` dependency).
 
 - skill `leo-comms-create-slides-artifact`
 - skill `leo-comms-handoff`
@@ -52,13 +52,11 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 
 - agent `leo-dev-ex-reviewer`
 - agent `leo-dev-ex`
-- skill `leo-dev-ex-add-rule`
-- skill `leo-dev-ex-add-skill-to-organization`
+- skill `leo-dev-ex-add-skills-to-organization`
 - skill `leo-dev-ex-analytics-tracking-audit`
 - skill `leo-dev-ex-command-to-skill-alias`
 - skill `leo-dev-ex-cut-text`
 - skill `leo-dev-ex-find-enforcement-opportunities`
-- skill `leo-dev-ex-fold-corpus-rules`
 - skill `leo-dev-ex-monorepo-health-check`
 - skill `leo-dev-ex-repo-declutter-cleanup`
 - skill `leo-dev-ex-session-prompt-audit`
@@ -127,15 +125,12 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 - agent `leo-eng`
 - agent `leo-pm`
 - skill `leo-product-design-canvas-spec`
-- skill `leo-product-design-color-rules`
 - skill `leo-product-design-reviewer-critique-review`
-- skill `leo-product-design-typography-rules`
 - skill `leo-product-design-ui-copy-rules`
 - skill `leo-product-design-ui-motion-rules`
 - skill `leo-product-design-ui-prototype-design`
 - skill `leo-product-design-user-journey-flow-design`
 - skill `leo-product-design-ux-rules`
-- skill `leo-product-design-visual-foundations-rules`
 - skill `leo-product-eng-app-routing-rules`
 - skill `leo-product-eng-auth`
 - skill `leo-product-eng-coder-spec-driven`
@@ -156,9 +151,24 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 - skill `leo-product-pm-create-tracker-issue`
 - skill `leo-product-pm-email-practices`
 - skill `leo-product-pm-idea-to-prd`
+- skill `leo-product-pm-init-product-context`
 - skill `leo-product-pm-plg`
 - skill `leo-product-pm-prd-to-tracker-work`
 - skill `leo-product-pm-reviewer`
+
+Depends on: `leo-registry`
+
+## `leo-visual` (library)
+
+Visual design shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode), typography rules (type scale, leading, fonts), web design rules (surface modes, macrostructure, gates for landing/pricing/docs/blog/portfolio) and slide design rules (sequence, action titles, diagrams, pacing, facts-only lint for decks) and the parallel visual reviewer that is the shared visual critique base for every surface (modes Persuade/Read/Experience/Operate declared before scoring, detector taxonomy, seven-dimension critique); product review potentiates it with an Operate lens in leo-product, and the DESIGN.md init skill that records a project's visual identity layer from its real code.
+
+- skill `leo-visual-foundations-rules`
+- skill `leo-visual-color-rules`
+- skill `leo-visual-typography-rules`
+- skill `leo-visual-web-design-rules`
+- skill `leo-visual-slide-design-rules`
+- skill `leo-visual-reviewer-critique-review`
+- skill `leo-visual-init-design-context`
 
 Depends on: `leo-registry`
 

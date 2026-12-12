@@ -58,7 +58,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-coding-principles | leo-product-eng-coding-principles |
 | leo-scaffold-backend-module | leo-product-eng-scaffold-backend-module |
 | leo-extract-components | leo-product-eng-extract-components |
-| leo-satellite-app-handoff | leo-platform-satellite-app-handoff |
+| leo-satellite-app-handoff | leo-platform-satellite-app-linking |
 | leo-ci-failure-fixer | leo-qa-ci-failure-fixer |
 | leo-preflight-checks | leo-platform-preflight-checks |
 | leo-pr-hygiene-gate | leo-platform-pr-hygiene-gate |
@@ -74,14 +74,14 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-retarget-branch | leo-platform-retarget-branch |
 | leo-persisted-schema-migration | leo-platform-persisted-schema-migration |
 | leo-sst-stage-ops | leo-platform-sst-stage-ops |
-| leo-add-rule | leo-dev-ex-add-rule |
+| leo-add-rule | leo-dev-ex-add-skills-to-organization |
 | leo-find-enforcement-opportunities | leo-dev-ex-find-enforcement-opportunities |
-| leo-fold-corpus-rules | leo-dev-ex-fold-corpus-rules |
+| leo-add-skills-to-organization | leo-dev-ex-add-skills-to-organization |
 | leo-session-prompt-audit | leo-dev-ex-session-prompt-audit |
 | leo-monorepo-health-check | leo-dev-ex-monorepo-health-check |
 | leo-repo-declutter-cleanup | leo-dev-ex-repo-declutter-cleanup |
 | leo-analytics-tracking-audit | leo-dev-ex-analytics-tracking-audit |
-| leo-hotfix | leo-prod-ops-hotfix |
+| leo-hotfix | leo-platform-hotfix |
 | leo-prod-error-triage | leo-prod-ops-prod-error-triage |
 | leo-nonprod-error-triage | leo-prod-ops-nonprod-error-triage |
 | leo-triage-dependabot | leo-prod-ops-triage-dependabot |

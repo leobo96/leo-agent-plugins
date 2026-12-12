@@ -56,7 +56,7 @@
 **Files:**
 - Move: `plugins/leo-constitution/skills/leo-constitution-repo-concepts/` → `plugins/leo-composition-root/skills/leo-composition-root-repo-concepts/` (SKILL.md, `eval/`, `references/concepts.md`, `references/harness-mapping.md`)
 - Move: `plugins/leo-constitution/evals/leo-constitution-repo-concepts/` → `plugins/leo-composition-root/evals/leo-composition-root-repo-concepts/`
-- Modify: skill frontmatter `name`; `scripts/setup/leo-setup.py:247,266`; `scripts/setup/leo-prereqs.py:149`; `tests/cases/24-generic-skills-name-concepts-not-product.sh:8`; `tests/cases/26-vocabulary.sh`; `tests/cases/32-optional-vocabulary.sh`; `tests/allowlist-claude-terms.txt`; `scripts/evals/cases.tsv:3`; `plugins/leo-constitution/skills/leo-constitution-agent-behavior-rules/` (its mention); `plugins/leo-dev-ex/skills/leo-dev-ex-add-skill-to-organization/references/` (its mention); `registry.md` row `repo-vocabulary`; `docs/` mentions outside `raw_sources` history.
+- Modify: skill frontmatter `name`; `scripts/setup/leo-setup.py:247,266`; `scripts/setup/leo-prereqs.py:149`; `tests/cases/24-generic-skills-name-concepts-not-product.sh:8`; `tests/cases/26-vocabulary.sh`; `tests/cases/32-optional-vocabulary.sh`; `tests/allowlist-claude-terms.txt`; `scripts/evals/cases.tsv:3`; `plugins/leo-constitution/skills/leo-constitution-agent-behavior-rules/` (its mention); `plugins/leo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/` (its mention); `registry.md` row `repo-vocabulary`; `docs/` mentions outside `raw_sources` history.
 - Test: `tests/cases/26-vocabulary.sh` (existing) plus a new check in case 34.
 
 **Interfaces:**

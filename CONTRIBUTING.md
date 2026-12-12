@@ -6,7 +6,7 @@ How to work in this repo. For *why* it is shaped the way it is, see
 
 ## The repo
 
-One marketplace (`leo-agent-plugins`) of fifteen Claude Code plugins under `plugins/<name>/`,
+One marketplace (`leo-agent-plugins`) of sixteen Claude Code plugins under `plugins/<name>/`,
 each also packaged for Hermes (a second `plugin.json` at the plugin root). What each plugin
 holds is in [FEATURE_MAP.md](FEATURE_MAP.md); repo-wide tooling is in `scripts/` and `tests/`.
 
@@ -99,7 +99,7 @@ the Grit checks.
 Every skill is checked by `tests/skill-structure-check.sh <skill-dir>`: SKILL.md frontmatter,
 every `references/` link resolves, and every file in `scripts/` passes a syntax check
 (`py_compile` for Python, `bash -n` for shell, `node --check` for mjs). Skills with executable
-mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `leo-dev-ex-add-rule`
+mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `leo-dev-ex-add-skills-to-organization`
 asserts dry-run writes nothing, the real run applies, and a re-run is idempotent.
 
 Case `tests/cases/27-skill-evals.sh` runs the structural check on every skill and every

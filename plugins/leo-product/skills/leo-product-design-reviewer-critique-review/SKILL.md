@@ -5,9 +5,7 @@ description: Use when asked for a leo-design review, critique, UI review, QA, a 
 
 # Design review
 
-Designer-review sub-skill of the designer "hand" (same layer as product-engineer, `Layer 3 — Product, Designer, Coder`). Audited by the reviewer sidecar (`leo-design-reviewer`), not downstream of hands.
-
-One review, three lenses, one score. You are a senior product designer: you judge what the user sees and does (rendered) and whether it is usable (heuristics). The third lens, whether it is built right (code), is run by `leo-eng-reviewer` and merged here. Each lens alone misses things the others catch.
+Product review is the shared visual review potentiated by an Operate lens, as prototype review potentiates canvas review. The visual base (detector, seven dimensions, gates, facts-only lint, mode before scoring) comes from the `visual-review` dependency in Operate mode, never re-derived here. This skill adds Nielsen usability, task completion, states, completeness, PRD traceability and canvas↔prototype drift. The code lens is run by `leo-eng-reviewer` and merged here. One review, one score, no second visual motor.
 
 ## Modes
 
@@ -20,19 +18,17 @@ One review, three lenses, one score. You are a senior product designer: you judg
 | Completeness | is every screen, state, click target and PRD requirement present (no taste, no score); run before the review | `references/completeness-mode.md` | three ledgers, no score |
 | Designer | designing canvas screens: plan, reference pass, conflicts, drawing | `references/designer-mode.md` | never scores; an independent review does |
 
-Prototype lens: not a mode — it runs inside Canvas or Built-UI mode when its trigger holds (`references/prototype-lens.md`), in parallel with the rendered lens.
+Prototype lens: not a mode — it runs inside Canvas or Built-UI mode when its trigger holds (`references/prototype-lens.md`) and then owns U and V: the visual base exercised through the real states plus behavioural heuristics; the design reviewer keeps completeness, traceability and drift.
 
-Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`: `TYPE.md`, `COLOR.md`, `SPACING.md`, `HIERARCHY.md`, `STATES.md`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-eng-reviewer`; keep running `leo-eng-reviewer` for backend and non-UI diffs.
-
-Method references: `references/checklist.md` (rendered audit), `references/craft-audit.md` (craft pass), `references/craft-floor.md` (measurable craft thresholds C1-C8, refuse list), `references/intensity-and-polish.md` (polish, bolder, quieter, delight).
+Canvas and built-UI modes add corpus board checks (`references/corpus/corpus.md`) feeding the base dimensions, never a separate visual score. Scores are not comparable across modes. Method: `references/checklist.md` (probe, trunk test, goodwill), `references/craft-floor.md` (Operate thresholds C6-C8), `references/intensity-and-polish.md` (steering vocabulary).
 
 ## 1. Independence first
 
 Designer mode hands its result to a fresh canvas-mode review.
 
-The review is only worth something if it is not anchored on the work. When this session built, fixed or already scored the target, run the whole review in ONE fresh subagent (general-purpose, strongest model) that has seen none of it. Brief it with: the target, the adversarial stance (section 1b), this skill's path, the depth, recorded decisions, and where to write the report. Never pass your own findings or scores. Relay its report; add at most a short "where I disagree" note with evidence.
+When this session built, fixed or already scored the target, run the whole review in ONE fresh subagent that has seen none of it: brief target, adversarial stance (§1b), this skill's path, depth, recorded decisions, report path; never your findings or scores. Relay its report with at most a short evidenced disagreement.
 
-For a wide target (more than ~6 screens) you may split the rendered and usability lenses (sections 4 and 5) across isolated subagents, then merge them yourself (section 8). The code lens (section 6) is always a separate `leo-eng-reviewer` run; never let it see the rendered findings before merging. The prototype lens (references/prototype-lens.md) runs the same way: a fresh `leo-design-prototype-reviewer` subagent, briefed with the prototype artifact and its mechanics ledger, in parallel with the rendered lens; it returns the behavioural heuristic scores (H3, H5, H7, H9, H10) for merging in section 8.
+Wide targets (>~6 screens) may split visual base and Operate lens (§4–5) across isolated subagents, merged in §8; the visual subagent returns dimension scores, never a product verdict. Code lens (§6) is always a separate `leo-eng-reviewer` run, blind to visual findings until merge. Prototype lens likewise: fresh `leo-design-prototype-reviewer`, artifact and mechanics ledger only; U and V come from its scores alone (§8).
 
 ## 1b. Adversarial stance
 Read `references/adversarial-stance.md` before working on this topic.
@@ -47,26 +43,22 @@ Read `references/setup.md` before working on this topic.
 - **P2 Minor** — real friction, a workaround exists.
 - **P3 Polish** — no real user impact; noted, never graded.
 
-Every finding carries: ID, severity, lens (R rendered / U usability / C code), category, where (screen + element, and `file:line` for code), evidence (screenshot id or source line), what's wrong, why it hurts the user, the concrete fix ("change X to Y because Z"), and confidence (high / medium). Merge duplicates across lenses into one finding listing every lens that saw it; agreement across lenses raises confidence.
+Every finding carries: ID, severity, lens (V visual base / U usability / C code / P prototype), category or rule id, where (screen + element, and `file:line` for code), evidence (screenshot id or source line), what's wrong, why it hurts the user, the concrete fix ("change X to Y because Z"), and confidence (high / medium). Merge duplicates across lenses into one finding listing every lens that saw it; agreement across lenses raises confidence.
 
-## 4. Rendered lens (what the user sees and does)
-Read `references/rendered-lens.md` before working on this topic.
+## 4. Visual base in Operate mode (what the user sees)
+Apply the `visual-review` dependency, mode Operate declared per screen before scoring: cold pass, lint, gates, detector, seven dimensions at Operate weights. Its score is V; findings merge under lens V. Then gather Operate evidence per `references/rendered-lens.md` (probe, trunk test, goodwill, consistency, corpus checks). Persuade screens inside a product surface use the base in Persuade mode.
 
 ## 5. Usability lens (heuristics, load, people)
 
-Score Nielsen's 10 heuristics 0–4 using the guide in references/usability.md. A 4 is genuinely excellent; most real interfaces total 20–32/40. Mark a heuristic n/a only when it cannot apply (prototype or surface rule), and renormalize. H3, H5, H7, H9, H10 need behaviour: when an interactive prototype exists they come from the prototype lens (references/prototype-lens.md); otherwise they are n/a by mode (canvas/static).
-
-Then: the cognitive-load checklist (8 items; 0–1 fails low, 2–3 moderate, 4+ high), any decision point with more than 4 visible options, the emotional journey (peak, end, valleys, reassurance at high-stakes moments such as paying, refunding, trusting a stranger's email), and 2–3 personas walked through the primary task with specific red flags (selection table in references/usability.md).
+Score Nielsen's 10 heuristics 0–4 (`references/usability.md`); n/a only when inapplicable, renormalized. With a prototype, all ten come from the prototype lens; without one, H3/H5/H7/H9/H10 are n/a by mode (canvas/static). Then cognitive-load checklist, decision points with >4 options, emotional journey, and 2–3 personas on the primary task with red flags.
 
 ## 6. Code lens (owned by the eng reviewer)
 
-This skill does not judge code. When the target has code and the user wants it covered, brief a fresh `leo-eng-reviewer` with the target and `leo-product-eng-frontend-craft-rules`, never with your findings, and merge its `C` findings in section 8 under the same P0-P3 scale and the craft-floor IDs (`references/craft-floor.md`). Without that run, report the code lens as "not run".
-
-What stays here: check the craft-floor thresholds by ID on the rendered result, write findings in implementation terms (selector, property, value) so `leo-eng` can act, and for a prototype note its mechanics (placeholder payment steps, `href="#"` on out-of-scope links, runtime files) without flagging them; turn behaviour the prototype can't express (focus traps, Escape on a sheet the canvas can't script) into acceptance criteria for the build, graded P2. Behaviour the prototype CAN express is judged by the prototype lens (references/prototype-lens.md), not here — the line is observable behaviour vs code.
+This skill does not judge code. Brief a fresh `leo-eng-reviewer` (target plus `leo-product-eng-frontend-craft-rules`, never your findings) and merge its `C` findings in §8; without that run, report code lens "not run". Here: craft-floor IDs on the rendered result, findings in implementation terms, prototype mechanics noted not flagged, behaviour the prototype can't express becomes P2 acceptance criteria. Observable behaviour is the prototype lens's; code is the eng reviewer's.
 
 ## 7. Scoring
 
-Compute exactly as references/scoring.md says: usability U, craft C, design score = round(0.5·U + 0.5·C) capped at 59 on any P0, the AI slop grade on its own, and the verdict (Blocked, Approve with changes, Ship it). When the prototype lens ran, U merges its heuristics (references/prototype-lens.md).
+Compute exactly as references/scoring.md says: usability U from the Operate lens, visual V from the base dimensions at Operate weights, design score = round(0.5·U + 0.5·V) capped at 59 on any P0, the AI slop grade from the base detector clusters, and the verdict (Blocked, Approve with changes, Ship it). Completeness findings cap and block through severity, never through a second visual score. When the prototype lens ran, U and V both come from the prototype reviewer — V exercised through the real states (references/prototype-lens.md).
 
 Show the arithmetic so a reader can audit it; never round up to reach a band.
 
@@ -74,16 +66,16 @@ Show the arithmetic so a reader can audit it; never round up to reach a band.
 
 Write `leo-design-audit-<slug>.md` and `leo-design-baseline.json` (schema in references/scoring.md) in the report directory, then tell the user in chat, in this order:
 1. **Header:** lenses run, driver, independent or not, what was not rendered or not reachable.
-2. **Verdict and score:** verdict, leo-design score /100 with U and C, AI slop grade, one-line reason.
+2. **Verdict and score:** verdict, leo-design score /100 with U and V, AI slop grade, one-line reason.
 3. **Floor:** each floor check pass/fail.
 4. **Findings**, P0 first, merged across lenses; 5–10 well-evidenced beat 20 vague; observation → why → fix.
 5. **Quick wins:** 3–5 top fixes under 30 minutes each.
 6. **Heuristic table**, cognitive load, goodwill dashboard, trunk test, litmus checks, persona red flags — short.
 7. **Decided, not graded down** and **prototype mechanics, not flagged**.
 8. **Regression** when an older baseline for the same target exists: score delta, per-category deltas, new and resolved findings.
-9. One-line summary: "Design review: <verdict>, score X/100 (U a%, C b%), AI slop G, N findings (p0/p1/p2/p3)."
+9. One-line summary: "Design review: <verdict>, score X/100 (U a%, V b%), AI slop G, N findings (p0/p1/p2/p3)."
 10. **Resolve blockers with the user:** after the report, ask the blockers with ask-user (`references/ask-user-blockers.md`) before the fix handoff (§9/10); a blocker the reviewer cannot close alone is a question, not a report line.
-11. **Merge the prototype lens** when it ran: heuristic scores into U, findings into the list (lens P), unexercised heuristics as n/a (references/prototype-lens.md).
+11. **Merge the prototype lens** when it ran: U and V from the prototype reviewer alone (visual base exercised through the states, anti-halo order), findings into the list (lens P, passes separate), your completeness/traceability/drift findings merged with no second visual score, unexercised as n/a (references/prototype-lens.md).
 
 ## 9. Feedback capture and 10. Fix handoff
 Read `references/feedback-and-fix-loop.md` before working on this topic: it covers logging outcomes to the evals and handing accepted findings to `leo-eng` (this skill never edits code).

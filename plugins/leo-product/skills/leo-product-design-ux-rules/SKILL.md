@@ -58,6 +58,11 @@ description: Use when building or reviewing user-facing forms, entity add/edit/r
 
 ## Consistency test
 - **Before shipping a new surface, diff its interactions against the reference surface.** The same user action (add, edit, remove, resolve-empty, continue) must look and behave the same everywhere; divergence needs a written exception.
+## Operate surfaces and interface polish
+- App UI, tools, dashboards (task-focused surfaces): read `references/operate-surfaces.md`.
+- Something feels unfinished (font smoothing, layout shift, hit areas, z-index, scrollbars, truncation, empty states, flash on refresh): read `references/interface-polish.md`.
+- Visual foundations, color and typography load through the `visual-foundations`, `visual-color` and `visual-typography` dependencies.
+
 ## Adapting a screen to another context
 - Desktop to mobile, tablet, desktop, print or slow connections: read `references/adapt-contexts.md`.
 - A screen feels cluttered or complex, simplify it: `references/distill.md`.

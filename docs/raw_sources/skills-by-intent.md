@@ -12,6 +12,7 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 | I want to... | Skill |
 |---|---|
 | Turn a product or marketing idea into a PRD | `leo-product-pm-idea-to-prd` |
+| Initialise a project's PRODUCT.md context layer | `leo-product-pm-init-product-context` |
 | Turn a PRD into tracker work | `leo-product-pm-prd-to-tracker-work` |
 | Write one tracker issue (engineer view, then agent context) | `leo-product-pm-create-tracker-issue` |
 | Plan product-led growth for a feature | `leo-product-pm-plg` |
@@ -26,7 +27,11 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 | Design an interaction flow or user journey | `leo-product-design-user-journey-flow-design` |
 | Prototype a page from notes or requirements | `leo-product-design-ui-prototype-design` |
 | Review or critique a screen, flow or prototype | `leo-product-design-reviewer-critique-review` |
-| Check design rules: UX, visuals, colour, type, motion, copy | `leo-product-design-ux-rules`, `-visual-foundations-rules`, `-color-rules`, `-typography-rules`, `-ui-motion-rules`, `-ui-copy-rules` |
+| Design a landing, pricing, docs, blog or portfolio page | `leo-visual-web-design-rules` |
+| Design or restyle a slide deck or presentation | `leo-visual-slide-design-rules` |
+| Review or critique a landing page, slide deck, or the visual layer of an app screen | `leo-visual-reviewer-critique-review` |
+| Initialise a project's DESIGN.md from its real tokens | `leo-visual-init-design-context` |
+| Check design rules: UX, visuals, colour, type, motion, copy | `leo-product-design-ux-rules`, `leo-visual-foundations-rules`, `leo-visual-color-rules`, `leo-visual-typography-rules`, `leo-product-design-ui-motion-rules`, `leo-product-design-ui-copy-rules` |
 
 ## Build (engineering)
 
@@ -105,9 +110,10 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Add a rule to a skill | `leo-dev-ex-add-rule` |
-| Place a new skill in a plugin and role | `leo-dev-ex-add-skill-to-organization` |
-| Fold a corpus of rules into skills | `leo-dev-ex-fold-corpus-rules` |
+| Add a rule to a skill | `leo-dev-ex-add-skills-to-organization` |
+| Place a new skill in a plugin and role | `leo-dev-ex-add-skills-to-organization` |
+| Fold a corpus of rules into skills | `leo-dev-ex-add-skills-to-organization` |
+| Extract knowledge from an external package | `leo-dev-ex-add-skills-to-organization` |
 | Cut text without losing facts | `leo-dev-ex-cut-text` |
 | Split a skill's policy from its execution | `leo-dev-ex-skill-policy-exec-refactor` |
 | Convert a command to a skill alias | `leo-dev-ex-command-to-skill-alias` |

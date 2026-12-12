@@ -183,7 +183,7 @@ the one home of the classification, and test 34 reads it from there.
   (`leo-pm`, `leo-design`, `leo-eng`, and their reviewers), and `leo-dev-ex` pairs its
   doer with a read-only reviewer agent.
 - **Library** (`leo-shared`, `leo-adapters`, `leo-registry`, `leo-comms`, `leo-admin`,
-  `leo-librarian`, `leo-copywriter`): no agent facade, fake or otherwise. The interface is
+  `leo-librarian`, `leo-copywriter`, `leo-visual`): no agent facade, fake or otherwise. The interface is
   the skill or port an alias names — a procedure to load, a port to call, a command to
   invoke — and a capability alias into a library module resolves to that skill.
 - **Enforced** (`leo-guardians`): hooks and lint rules that act on their own. It exposes
@@ -246,7 +246,7 @@ work notes; housed here for now, intended to move to its own repository later).
 
 - `leo-pm-reviewer` — sidecar PRD quality review. Shares no skills with PM.
 - `leo-design-reviewer` — design critique. Shares design skills with the designer.
-- `leo-design-prototype-reviewer` — prototype critique against the builder's mechanics ledger.
+- `leo-design-prototype-reviewer` — prototype critique against the builder's mechanics ledger; when a prototype exists it owns the whole usability score (visual through the real states plus behavioural heuristics), the design reviewer keeping completeness, traceability and drift.
 - `leo-eng-reviewer` — convention audit. Shares eng skills with `leo-eng`.
 
 Reviewers are the independence case of the two transports: spawned or run in a fresh

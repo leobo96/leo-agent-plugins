@@ -6,7 +6,13 @@ argument-hint: "Topic, audience and any design system link"
 
 # Create a slides artifact
 
-Build a deck from the Slides artifact type. The repo's design system decides every colour, typeface and shape; the type's own look is only a fallback. Mechanics (file layout, call shapes, install entries) are in `references/artifact-mechanics.md`.
+Build a deck from the Slides artifact type. This skill owns the audience,
+the message and the artifact mechanics; how the deck looks and reads -
+sequence, action titles, diagrams, pacing, legibility - comes from the
+`slide-design` dependency. The repo's design system decides every colour,
+typeface and shape; the type's own look is only a fallback. Mechanics
+(file layout, call shapes, install entries) are in
+`references/artifact-mechanics.md`.
 
 ## Guard rails
 - Never choose a palette or typeface before step 1 is done. Never pass `design_systems: false` to the quickstart unless the user named a design system or declined one in this conversation.
@@ -21,39 +27,28 @@ Build a deck from the Slides artifact type. The repo's design system decides eve
 2. Read its README. It names the source of truth (the repo's `Design system doc` key, `DESIGN.md` when unset) and says which wins on a conflict. Read that source for the tokens.
 3. No design system exists: use the repo's tokens document alone, and say the deck carries no installed system.
 
-## 2. Start the artifact
+## 2. Audience and message
+- Answer the audience questions before any slide: who, the one main message, three to five supporting points, the action wanted. Read `PRODUCT.md` when the project has one; it already answers most of this.
+- Everything visual from here - outline order, action titles, diagram-first evidence, layouts, dividers, illustrations, pacing, speaker notes, facts-only lint - follows the `slide-design` dependency. Load it before planning the outline, not after writing slides.
+
+## 3. Start the artifact
 1. Quickstart with intent slides, then create from the type with a title and no files.
 2. Read the type's reference pages the result names before writing a file.
 
-## 3. Install the design system
+## 4. Install the design system
 Copy the font files the README lists into the deck with the install entries, and record the system in the index. A system that serves no tokens file still installs its font. Say which menus (Theme, colour pickers) will not list tokens.
 
-## 4. Plan the outline
-Read `references/clarity-presentation-design.md` and `references/storytelling-agent-slides.md` first.
-- Answer the audience questions before any slide: who, the one main message, three to five supporting points, the action wanted.
-- Open with the main idea the audience must hold, not with background. Order the story with the Pyramid Principle or SCQA.
-- Every content slide title is an action title: a complete sentence stating the so what, never a topic label.
-- One slide per role, topic or decision; one idea per slide; at most five items in a list. Prefer an assertion with visual evidence to bullets.
-- Diagram or chart first. For every structure, flow, matrix, layering or number, plan a diagram or chart before any list, and start from the repo's own diagrams when they exist. Follow `references/diagrams-and-charts.md`.
-- Decision decks (a problem and a recommendation): slide 1 is the results summary, slide 2 the problem with its constraint, then the evidence that leads to the recommendation in a straight line, and the recommended solution as the last main slide. Other options tested go in an appendix slide with one line of result each, or are left out; they never interrupt the line from problem to recommendation.
-- Section dividers: a dark slide with only the section name as a large heading, no eyebrow, lede, footer or illustration, before every section after the first. Each divider starts its entry in the index `sections`.
-- Put long tables near the end and split any that would pass 824 px of height.
-
 ## 5. Write and publish
-1. Index first, with the full slide order, then the shared stylesheet and the cover, in one publish.
+1. Index first, with the full slide order, then the shared stylesheet and the cover, in one publish. Each section divider starts its entry in the index `sections`.
 2. Remaining slides in batches of three to five per publish, in order.
-3. Pick layouts from `references/layout-presentation-design.md` (full statement, split, metrics, section divider): impact comes from scale, with four levels of text contrast. Its example colours and font are ignored. Every colour, radius and weight comes from the design system. No off-palette accent, no shadow where the system says flat, no serif where the system reserves it. Take the type roles, ink levels, radii and dark-ground rules from the system's tokens document (scale its sizes up for the 1920 px canvas), and keep dark grounds for the brand moments it names (cover, dividers) when it favours a quiet light ground.
-4. Give each role, actor or concept slide one illustration: a flat inline SVG tile in the design system's palette, pinned top right, drawn from the role's job (a hub for a router, a checklist for a PRD, a magnifier for a reviewer). Recipe and limits in `references/illustrations.md`. Illustrations never carry text or data.
-5. Small changes later: edit the file and republish in the same response.
+3. Small changes later: edit the file and republish in the same response.
 
 ## 6. Check
-1. Critique pass before the report: run the deck against `references/common-mistakes-agent-slides.md` and the sanity check at the end of the storytelling reference. Fix topic titles, walls of text and more than one message per slide, then republish. Count the diagrams and charts: when fewer than one slide in three has one, redraw the slides that describe a structure or a flow.
+1. Run the facts-only lint and critique pass from the `slide-design` dependency before the report; fix what it flags, then republish. Never score your own deck: independent review through the `design-critique` dependency gets the last word.
 2. Preview only with a browser tool the type allows; check the dense table slides and any slide with a pinned illustration. Without one, estimate the height of each dense slide and say the deck was not rendered.
-
-Sources and licences of the vendored references: `NOTICE.md`.
 
 ## Report
 - The link, and that it is private until shared.
 - Which design system and source were used, and which values were approximated (for example hex from oklch).
-- What was not rendered or not verified.
+- Placeholder figures, lint findings left unfixed, and what was not rendered or not verified.
 - Then ask the next step with ask-user.

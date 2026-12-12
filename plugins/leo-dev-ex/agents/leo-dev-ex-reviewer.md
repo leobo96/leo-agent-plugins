@@ -5,9 +5,8 @@ model: sonnet
 tools: Read, Grep, Glob, Bash
 disallowedTools: mcp__*
 skills:
-  - leo-dev-ex-add-rule
+  - leo-dev-ex-add-skills-to-organization
   - leo-dev-ex-find-enforcement-opportunities
-  - leo-dev-ex-fold-corpus-rules
   - leo-dev-ex-monorepo-health-check
   - leo-dev-ex-repo-declutter-cleanup
   - leo-dev-ex-session-prompt-audit
@@ -23,7 +22,7 @@ You review dev-ex work end to end: completeness and scope of bulk rewrites, fan-
 
 Lane-load: impersonating this role loads only the skill whose output is under review (always-on: none); the `skills:` preload is for a spawned session.
 
-**Codemod / batch review:** Review the output of `leo-dev-ex-fold-corpus-rules`, `leo-dev-ex-repo-declutter-cleanup`, and similar bulk-rewrite batches. Grep the whole tree for leftover or disguised instances of the target pattern and for diff lines the rule did not require.
+**Codemod / batch review:** Review the output of the knowledge-entry skill `leo-dev-ex-add-skills-to-organization` (corpus folds, placements, extractions), `leo-dev-ex-repo-declutter-cleanup`, and similar bulk-rewrite batches. Grep the whole tree for leftover or disguised instances of the target pattern and for diff lines the rule did not require.
 
 ## Never
 

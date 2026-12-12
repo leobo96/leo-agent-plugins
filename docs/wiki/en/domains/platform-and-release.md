@@ -18,13 +18,14 @@ flowchart TD
   ship --> promote["Draft promotion PR"]
 ```
 
-The platform plugin has eleven skills, each named `leo-platform-` plus the job:
+The platform plugin has twelve skills, each named `leo-platform-` plus the job:
 
 | Job | Use it when |
 |---|---|
 | Preflight checks | Starting or shipping a ticket: overlapping work, a stale base, the cloud account, worktree ownership |
 | PR hygiene gate | Before opening or updating a PR; it reports and fixes nothing |
 | Merge gate | A PR needs one verdict: auto-merge, human review or stop |
+| Hotfix | Fix production outside the normal flow |
 | Ship | Merging and cleaning up; tiers M and L need the merge-gate verdict and QA sign-off |
 | Promote | Opening the draft promotion PR between long-lived branches, with a changelog by tracker issue |
 | Backport | Merging the base back into the integration branch after a squash, hotfix or release |
@@ -32,7 +33,7 @@ The platform plugin has eleven skills, each named `leo-platform-` plus the job:
 | Git flow release | Any git operation: commits, branches, worktrees, destructive commands |
 | Persisted schema migration | Changing a stored shape, as a multi-PR migration with deploy-safe gates |
 | SST stage ops | Removing a CloudFormation export or an unbound secret, or wiping a throwaway stage |
-| Satellite app handoff | A new companion web app with its own address and sign-in per stage |
+| Satellite app linking | A new companion web app with its own address and sign-in per stage |
 
 ## Flows
 

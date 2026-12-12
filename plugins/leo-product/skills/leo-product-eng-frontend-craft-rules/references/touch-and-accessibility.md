@@ -238,4 +238,4 @@ Feedback components (errors, confirmations, status) must be visible directly on 
 - **Tooltips with no delay** — flicker on across the page as the cursor passes; or with a delay on every tooltip in a row, making toolbars feel sluggish (use the warm state).
 - **Submenus that close mid-flight** — no diagonal safe area.
 
-Design twin: `leo-product-design-visual-foundations-rules` (finishing details).
+Design twin: the `visual-foundations` dependency (finishing details).

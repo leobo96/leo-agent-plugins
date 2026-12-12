@@ -7,6 +7,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | Skill | Plugin | Role |
 |---|---|---|
 | `leo-product-pm-idea-to-prd` | leo-product | leo-pm |
+| `leo-product-pm-init-product-context` | leo-product | leo-pm |
 | `leo-product-pm-prd-to-tracker-work` | leo-product | leo-pm |
 | `leo-product-pm-create-tracker-issue` | leo-product | leo-pm |
 | `leo-product-pm-reviewer` | leo-product | leo-pm |
@@ -17,9 +18,15 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-product-design-canvas-spec` | leo-product | leo-design |
 | `leo-product-design-ui-motion-rules` | leo-product | leo-design |
 | `leo-product-design-ui-prototype-design` | leo-product | leo-design |
-| `leo-product-design-visual-foundations-rules` | leo-product | leo-design |
-| `leo-product-design-color-rules` | leo-product | leo-design |
-| `leo-product-design-typography-rules` | leo-product | leo-design |
+| `leo-visual-foundations-rules` | leo-visual | library (visual foundations) |
+| `leo-visual-color-rules` | leo-visual | library (visual foundations) |
+| `leo-visual-typography-rules` | leo-visual | library (visual foundations) |
+| `leo-visual-web-design-rules` | leo-visual | library (web design) |
+| `leo-visual-slide-design-rules` | leo-visual | library (slide design) |
+| `leo-visual-reviewer-critique-review` | leo-visual | library (visual review) |
+| `leo-visual-init-design-context` | leo-visual | library (DESIGN.md init) |
+| `leo-init-product` (alias command) | leo-admin | leo-pm |
+| `leo-init-design` (alias command) | leo-admin | library (DESIGN.md init) |
 | `leo-product-design-user-journey-flow-design` | leo-product | leo-design |
 | `leo-product-design-ux-rules` | leo-product | leo-design |
 | `leo-product-design-reviewer-critique-review` | leo-product | leo-design-reviewer |
@@ -96,12 +103,11 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-platform-retarget-branch` | leo-platform | platform |
 | `leo-platform-persisted-schema-migration` | leo-platform | platform |
 | `leo-platform-sst-stage-ops` | leo-platform | platform |
-| `leo-dev-ex-add-rule` | leo-dev-ex | DevEx |
+| `leo-dev-ex-add-skills-to-organization` | leo-dev-ex | DevEx |
 | `leo-dev-ex-cut-text` | leo-dev-ex | DevEx |
-| `leo-dev-ex-add-skill-to-organization` | leo-dev-ex | DevEx |
-| `leo-add-skill-to-organization` (alias command) | leo-admin | DevEx |
+| `leo-add-skills-to-organization` (alias command) | leo-admin | DevEx |
+| `leo-add-rule` (alias command) | leo-admin | DevEx |
 | `leo-dev-ex-find-enforcement-opportunities` | leo-dev-ex | DevEx |
-| `leo-dev-ex-fold-corpus-rules` | leo-dev-ex | DevEx |
 | `leo-dev-ex-monorepo-health-check` | leo-dev-ex | DevEx |
 | `leo-dev-ex-repo-declutter-cleanup` | leo-dev-ex | DevEx |
 | `leo-dev-ex-session-prompt-audit` | leo-dev-ex | DevEx |
@@ -121,7 +127,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-copywriter-copy-builder` | leo-copywriter | Personal copy |
 | `leo-copywriter-copy-reviewer` | leo-copywriter | Personal copy |
 
-Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-prod-ops-nonprod-error-triage` and `leo-prod-ops-prod-error-triage`, and `leo-add-skill-to-organization` aliases `leo-dev-ex-add-skill-to-organization`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-prod-ops-triage-inbox` and `leo-prod-ops-triage-pr-comments`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`, `leo-fold-corpus-rules`.
+Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-prod-ops-nonprod-error-triage` and `leo-prod-ops-prod-error-triage`, `leo-add-skills-to-organization` and `leo-add-rule` alias `leo-dev-ex-add-skills-to-organization` (the latter its add-one-rule mode). `leo-init-product` and `leo-init-design` alias `leo-product-pm-init-product-context` and `leo-visual-init-design-context`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-prod-ops-triage-inbox` and `leo-prod-ops-triage-pr-comments`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`.
 
 ## Skill notes
 
@@ -137,12 +143,12 @@ Every command in `plugins/leo-admin/commands/` is a thin alias of a skill. `leo-
 - **Working style:** `leo-product-eng-coding-principles`, `leo-qa-debug-bug-fix-verification` (QA), `leo-shared-agent-behavior-rules`, `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-shared-engineer-roles`.
 - **Session:** capture learnings (see `leo-shared-agent-behavior-rules` for session reflection).
 - **Feature work:** `leo-product-design-ui-prototype-design` (after `leo-product-pm-idea-to-prd`, before `leo-product-pm-prd-to-tracker-work`).
-- **Orchestration and review:** `leo-shared-routing` (long-form steps of the orchestrator agent), `leo-dev-ex-add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them).
+- **Orchestration and review:** `leo-shared-routing` (long-form steps of the orchestrator agent), `leo-dev-ex-add-skills-to-organization` (the knowledge-entry skill: place skills, fold corpora, extract external packages, add one rule).
 - **Test corpus and strategy:** `leo-qa-test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
 - **Setup:** `scripts/setup/leo-setup.py` (vocabulary keys, prerequisites and plugins; a tool, not a plugin skill).
 - **Superpowers fallback:** `leo-shared-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
 - **Coders:** `leo-product-eng-coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
-- **Craft rules (vendored from the emil-* skills, Emil Kowalski's design-engineering practice):** `leo-product-eng-frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `leo-product-design-visual-foundations-rules` (hierarchy, spacing, states, surfaces, polish, marketing pages), `leo-product-design-color-rules`, `leo-product-design-typography-rules`, `leo-qa-pre-launch-sweep` (QA). Merged into existing skills as references: component API into `leo-product-eng-react-component-rules`, animation guide into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules`, live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`.
+- **Craft rules (vendored from the emil-* skills, Emil Kowalski's design-engineering practice):** `leo-product-eng-frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `leo-visual-foundations-rules` (hierarchy, spacing, states, surfaces, polish), `leo-visual-color-rules`, `leo-visual-typography-rules`, `leo-qa-pre-launch-sweep` (QA). Merged into existing skills as references: component API into `leo-product-eng-react-component-rules`, animation guide into `leo-product-design-ui-motion-rules`, unslop-writing into `leo-product-design-ui-copy-rules`, live variant picker into `leo-product-design-ui-prototype-design`, unslop-design into `leo-product-design-reviewer-critique-review`.
 - **Design references:** `leo-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
 - **Wiki curation:** `leo-librarian-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `leo-curate-wiki`; governed by `leo-librarian-docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
 - **Ported from `~/.claude`:** `leo-product-eng-extract-components` (extract, set up and audit a component library; long detail in references); the `leo-ctpo-manager-onboard` skill (in `leo-shared`) layers a personal orchestrator on a repo's own one.
@@ -165,7 +171,7 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 - **5-ship:** `leo-platform-git-flow-release` (platform), `leo-platform-backport` (platform), `leo-platform-retarget-branch` (platform); `leo-platform-ship`, `leo-platform-promote` (platform — release manager); `leo-qa-sign-off` (QA — independent sign-off before ship)
 - **6-maintain:** `leo-librarian-curate-wiki`, `leo-platform-hotfix` (prod-ops); `leo-qa-ci-failure-fixer`, `leo-platform-sst-stage-ops` (platform)
 - **7-analysis:** `leo-product-eng-extract-components`, `leo-dev-ex-repo-declutter-cleanup` (dev-ex), `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-qa-test-suite-audit`, `leo-dev-ex-analytics-tracking-audit`, `leo-librarian-docs-governance` (librarian)
-- **8-agent-improvement:** `leo-dev-ex-add-rule` (dev-ex), `leo-shared-agent-behavior-rules`, `leo-dev-ex-session-prompt-audit` (dev-ex), `leo-dev-ex-find-enforcement-opportunities` (dev-ex)
+- **8-agent-improvement:** `leo-dev-ex-add-skills-to-organization` (dev-ex), `leo-shared-agent-behavior-rules`, `leo-dev-ex-session-prompt-audit` (dev-ex), `leo-dev-ex-find-enforcement-opportunities` (dev-ex)
 
 ## Deleted plugins
 
