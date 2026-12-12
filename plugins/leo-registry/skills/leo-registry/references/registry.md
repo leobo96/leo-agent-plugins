@@ -20,7 +20,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `copy-build` | capability | `leo-copywriter` | `leo-copywriter-copy-builder` | optional |
 | `copy-review` | capability | `leo-copywriter` | `leo-copywriter-copy-reviewer` | optional |
 | `data-migration` | capability | `leo-platform` | `leo-platform` | optional |
-| `dependency-update-review` | capability | `leo-prod-ops` | `leo-prod-ops-triage-dependabot` | optional |
+| `dependency-update-review` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |
 | `design-critique` | capability | `leo-product` | `leo-product-design-reviewer-critique-review` | optional |
 | `designer` | capability | `leo-product` | `leo-design` | optional |
 | `design-reviewer` | capability | `leo-product` | `leo-design-reviewer` | optional |
@@ -41,7 +41,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pr-readiness` | capability | `leo-platform` | `leo-platform` | optional |
 | `pre-work-checks` | capability | `leo-platform` | `leo-platform` | optional |
 | `product-manager` | capability | `leo-product` | `leo-pm` | optional |
-| `production-error-handling` | capability | `leo-prod-ops` | `leo-prod-ops-prod-error-triage` | optional |
+| `production-error-handling` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |
 | `promotion` | capability | `leo-platform` | `leo-platform` | optional |
 | `quality-assurance` | capability | `leo-qa` | `leo-qa` | optional |
 | `quality-gate` | capability | `leo-qa` | `leo-qa` | optional |
