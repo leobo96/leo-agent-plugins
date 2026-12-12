@@ -36,7 +36,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `local-servers` | knowledge | `leo-shared` | `leo-shared-dev-servers` | optional |
 | `maintainer` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |
 | `owner-preferences` | knowledge | `leo-admin` | `leo-admin-preferences` | optional |
-| `pipeline-repair` | capability | `leo-qa` | `leo-qa-ci-failure-fixer` | optional |
+| `pipeline-repair` | capability | `leo-qa` | `leo-qa` | optional |
 | `platform-operator` | capability | `leo-platform` | `leo-platform` | optional |
 | `pr-readiness` | capability | `leo-platform` | `leo-platform` | optional |
 | `pre-work-checks` | capability | `leo-platform` | `leo-platform` | optional |
@@ -44,7 +44,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `production-error-handling` | capability | `leo-prod-ops` | `leo-prod-ops-prod-error-triage` | optional |
 | `promotion` | capability | `leo-platform` | `leo-platform` | optional |
 | `quality-assurance` | capability | `leo-qa` | `leo-qa` | optional |
-| `quality-gate` | capability | `leo-qa` | `leo-qa-sign-off` | optional |
+| `quality-gate` | capability | `leo-qa` | `leo-qa` | optional |
 | `registry` | knowledge | `leo-registry` | `leo-registry` | required |
 | `repo-vocabulary` | knowledge | `leo-registry` | `leo-registry-repo-concepts` | required |
 | `role-playing` | knowledge | `leo-shared` | `leo-shared-impersonate-role` | optional |
@@ -53,7 +53,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `satellite-app-handoff` | capability | `leo-platform` | `leo-platform` | optional |
 | `secure-coding` | knowledge | `leo-product` | `leo-product-eng-security-rules` | optional |
 | `security-assurance` | capability | `leo-security` | `leo-security` | optional |
-| `security-gate` | capability | `leo-security` | `leo-security-sign-off` | optional |
+| `security-gate` | capability | `leo-security` | `leo-security` | optional |
 | `serverless-hosting` | knowledge | `leo-product` | `leo-product-eng-serverless-backend` | optional |
 | `shipping` | capability | `leo-platform` | `leo-platform` | optional |
 | `spec-driven-coding` | knowledge | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
@@ -63,7 +63,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `tracker` | capability | `leo-adapters` | `leo-adapters-tracker` | optional |
 | `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | capability | `leo-platform` | `leo-platform` | optional |
-| `user-journey-check` | capability | `leo-qa` | `leo-qa-journey-walk` | optional |
+| `user-journey-check` | capability | `leo-qa` | `leo-qa` | optional |
 | `wiki-curation` | capability | `leo-librarian` | `leo-librarian-curate-wiki` | optional |
 
 ## Exact-name exceptions

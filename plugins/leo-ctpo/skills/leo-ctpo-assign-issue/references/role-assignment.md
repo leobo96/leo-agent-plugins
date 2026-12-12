@@ -6,7 +6,7 @@ Resolve every role to its agent definition in the registry; this file names no i
 
 | Role | Owns |
 |---|---|
-| QA | independent verification and the blocking sign-off (the `quality-gate` dependency) |
+| QA | independent verification and the blocking sign-off (the `quality-gate` dependency, spawned or a fresh session, never the producer or repairer) |
 | Security | security sweep and sign-off gate for a security-relevant change |
 | Platform manager | devops, infrastructure, release, ship, promotion |
 | Product maintainer | error-tracker triage, Dependabot, support ops |

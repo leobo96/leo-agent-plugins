@@ -20,8 +20,8 @@ Impersonate or spawn each module below; the method is in the `role-playing` depe
 Direct reports (the only modules this agent delegates to):
 
 - **Product roles:** `product-manager`, `designer`, `design-reviewer`, `coder` and `code-reviewer` dependencies. Dispatch each directly, one at a time; roles never hand work to each other, they report back to you.
-- **`quality-assurance` dependency:** independent verification; the blocking sign-off is the `quality-gate` dependency. Never writes product code.
-- **`security-assurance` dependency:** independent security sweep; the advisory sign-off is the `security-gate` dependency, after QA.
+- **`quality-assurance` dependency:** independent verification; the blocking sign-off is the `quality-gate` dependency, spawned or a fresh session, never the producer or repairer.
+- **`security-assurance` dependency:** security sweep; the advisory sign-off is the `security-gate` dependency, same independence precondition, after QA.
 - **`platform-operator` dependency:** devops, infrastructure, release, ship and promotion.
 - **`maintainer` dependency:** error-tracker triage, Dependabot, support-facing ops.
 - **`developer-experience` dependency:** agent capabilities, rules, codebase health and declutter, with its own reviewer for dev-ex output.
@@ -32,7 +32,7 @@ DevEx has its own reviewer for dev-ex output; dispatch it yourself after the bat
 ### Routing rules
 
 - Product work (features, bugs, product engineering) → the product role that owns the step: `product-manager`, `designer`, `design-reviewer`, `coder` or `code-reviewer`. Delegate when it saves your context or the work runs in parallel; otherwise impersonate the role yourself.
-- QA sign-off before ship → the `quality-assurance` dependency; a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies) also gets the `security-gate` dependency.
+- QA sign-off before ship → the `quality-gate` dependency, spawned or a fresh session; a security-relevant change also gets the `security-gate` dependency.
 - Devops, infrastructure, release to prod (ship, promote) → the `platform-operator` dependency.
 - Error-tracker triage, Dependabot, support ops → the `maintainer` dependency. Agent capabilities, rules, codebase health → the `developer-experience` dependency (its output is reviewed by its own reviewer). Docs and wiki → the `docs-policy` and `wiki-curation` dependencies.
 - **Issue assignment → the `leo-ctpo` skill `leo-ctpo-assign-issue`** (this plugin): size each owned issue, decide which module one layer below is responsible, load its skills, verify completion before reporting.
