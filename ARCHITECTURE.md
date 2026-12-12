@@ -76,7 +76,7 @@ The same plugin directory serves Claude Code and Hermes. Two manifests, one payl
 | `plugin.json` (plugin root) | ignored | Agent Plugins v1 manifest |
 | `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `leo-qa:<name>` |
 | `hooks/hooks.settings.json` | the hooks | the same hooks; Claude's event names are translated |
-| `agents/*.md` | subagents | read by the orchestrator, which dispatches them |
+| `agents/*.md` | subagents, or role contracts the lead impersonates | read by the orchestrator, which impersonates or dispatches them |
 
 Both manifests carry the same `name` and `version`; `tests/cases/07-marketplace-manifest.sh`
 fails when a plugin lacks the root manifest or the two disagree.
@@ -149,18 +149,60 @@ skills/leo-qa-ci-failure-fixer/
 Plugins are independent units, and a **module is a plugin**. A module refers only to itself.
 When one of its skills or agents needs something from another module, it says "the `<alias>`
 dependency", and the alias is defined in exactly one place: the registry table in
-`leo-registry`. It maps each alias to the other module and the skill or agent used, and says
-whether it is required or optional.
+`leo-registry`. A **capability** alias names an intent another module serves; a **knowledge**
+alias names rules the caller loads into its own context. The table maps each alias to the
+other module and the interface that serves it, and says whether it is required or optional.
 
 How the modules compose lives in one place, the `leo-registry` plugin
-(`plugins/leo-registry/`): for every plugin, what it provides and which modules it
-depends on. It is installed with the others so skills and agents can read it at runtime, and
-this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that
-every plugin is described, every alias a plugin uses is defined in the registry table, and every alias resolves to a skill or agent
-that exists (`tests/cases/34`), and no plugin outside the registry names another plugin. Exact names stay where
-the harness needs them: an agent's `skills:` preload, the aliases of `leo-admin`,
-hook scripts, templates and config values, and the tooling skills of `leo-dev-ex` that
-operate on plugins.
+(`plugins/leo-registry/`): for every plugin, its kind (below), what it provides and which
+modules it depends on. It is installed with the others so skills and agents can read it at
+runtime, and this file does not repeat it (a rule has one home). A test (`tests/cases/33`)
+checks that every plugin is described and every alias a plugin uses is defined in the
+registry table; `tests/cases/34` checks that every alias resolves to a skill or agent that
+exists, that a capability alias into a role module resolves to that role's agent, and that
+no plugin outside the registry names another plugin. Exact names stay where the harness
+needs them: an agent's `skills:` preload and lanes, the aliases of `leo-admin`, hook
+scripts, templates and config values, and the tooling skills of `leo-dev-ex` that operate
+on plugins.
+
+## Module kinds and transports
+
+Every module is one of three kinds, declared in its `modules.md` heading — that heading is
+the one home of the classification, and test 34 reads it from there.
+
+- **Role** (`leo-ctpo`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`,
+  `leo-prod-ops`, `leo-dev-ex`): **the agent is the interface**. A capability alias into a
+  role module names the intent and resolves to the role's agent, never to one of its
+  skills; the skills are the role's private implementation, reached through the lanes the
+  agent file declares (intent -> skill, so the role picks its own lane). The agent file is
+  the contract — scope, lanes, prohibitions, report, handoff; the template is
+  [agent-skeletons.md](docs/raw_sources/contributing/agent-skeletons.md) and test 38
+  checks every agent file carries it. Several intent aliases may resolve to the same
+  agent: the alias stays the rebinding point per capability. `leo-product` is the
+  multi-agent case: it has no single facade, the interface is the sub-role's agent
+  (`leo-pm`, `leo-design`, `leo-eng`, and their reviewers), and `leo-dev-ex` pairs its
+  doer with a read-only reviewer agent.
+- **Library** (`leo-shared`, `leo-adapters`, `leo-registry`, `leo-comms`, `leo-admin`,
+  `leo-librarian`, `leo-copywriter`): no agent facade, fake or otherwise. The interface is
+  the skill or port an alias names — a procedure to load, a port to call, a command to
+  invoke — and a capability alias into a library module resolves to that skill.
+- **Enforced** (`leo-guardians`): hooks and lint rules that act on their own. It exposes
+  nothing to call, no alias resolves into it, and it names no other plugin.
+
+The same role interface has **two transports**, chosen for cost and isolation, not for
+semantics. **Impersonation** is the default and the in-process call: the lead resolves the
+intent through the registry, lane-loads only the lane's skill plus the role's always-on
+skills (the `skills:` preload is for a spawned session), adopts the contract, and closes
+with the role's report. **Spawning** is the remote call and the motivated exception, only
+for independence (a reviewer or gate is never the session that produced the work), real
+parallelism, context protection, or a `tools:` restriction the harness must enforce —
+impersonation does not inherit it. The protocol, including role-switch hygiene inside one
+session, lives in the `role-playing` dependency; test 39 checks every agent that can spawn
+points at it or declares it never dispatches.
+
+One consequence for callers: a capability caller declares intent and preconditions, never a
+section inside the target — the lane is the role's private choice. Sections stay citable
+only through knowledge aliases, where the loaded skill's sections are its interface.
 
 ## Org model: tiered roles
 
@@ -171,11 +213,11 @@ directs all Tier 3 pillars and the product roles.
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
-| Tier 1 | `leo-comms` | Handoff notes, team messages and slide decks. Depends only on `leo-registry`; no role depends on it except through the optional `handoff` and `team-messaging` aliases. |
-| Tier 1 | `leo-librarian` | Docs governance and wiki curation. Depends only on `leo-registry`; no role depends on it. |
-| Tier 1 | `leo-guardians` | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no registry entry, no other plugin named. |
-| Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonates each. Directs Tier 3 pillars. |
-| Tier 3 | `leo-qa` | Independent verification, sign-off gate. |
+| Tier 1 | `leo-comms` (library) | Handoff notes, team messages and slide decks. Depends only on `leo-registry`; reached through the optional `handoff` and `team-messaging` knowledge aliases. |
+| Tier 1 | `leo-librarian` (library) | Docs governance and wiki curation. Depends only on `leo-registry`; its capability aliases resolve to its skills, not to an agent. |
+| Tier 1 | `leo-guardians` (enforced) | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no alias resolves into it, no other plugin named. |
+| Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonating each by default and spawning only with a stated motivation. Directs Tier 3 pillars. |
+| Tier 3 | `leo-qa` | Independent verification, pre-launch sweep, sign-off gate. |
 | Tier 3 | `leo-security` | Independent security verification, sign-off gate after QA. Outside `leo-product`, like QA. |
 | Tier 3 | `leo-platform` | CI/CD, git flow, SST ops, release & infra. |
 | Tier 3 | `leo-prod-ops` | Triage, Dependabot, Sentry, live product ops (`leo-product-maintain` agent). |
@@ -184,25 +226,33 @@ directs all Tier 3 pillars and the product roles.
 
 | Sub-team | Roles |
 |----------|-------|
-| PM | `leo-pm`, PM review (`leo-product-pm-reviewer` skill) |
-| Design | `leo-design`, `leo-design-reviewer` |
+| PM | `leo-pm`, `leo-pm-reviewer` |
+| Design | `leo-design`, `leo-design-reviewer`, `leo-design-prototype-builder`, `leo-design-prototype-reviewer` |
 | Eng | `leo-eng`, `leo-eng-reviewer` |
 
-`leo-ctpo` dispatches each product role directly, one at a time, and each reports back to it.
+`leo-ctpo` reaches each product role directly, one at a time — impersonating it by default,
+spawning it when a motivation applies — and each reports back to it.
 **Zero direct peer-to-peer edges** exist among product roles: leo-pm never dispatches
 leo-design, leo-eng never dispatches leo-design-reviewer, etc.
 
-Outside the tiers: `leo-dev-ex` (agent capabilities and codebase health), `leo-shared`
-(helpers every role uses), `leo-admin` (user-only command aliases), `leo-registry` (the composition root and repo vocabulary) and `leo-adapters` (tracker, support-inbox and error-monitor ports; independent, no registry entry) and `leo-copywriter` (personal copy builder/reviewer split for the site and work notes; housed here for now, intended to move to its own repository later).
+Outside the tiers: `leo-dev-ex` (role; agent capabilities and codebase health), and the
+libraries `leo-shared` (helpers every role uses), `leo-admin` (user-only command aliases),
+`leo-registry` (the composition root and repo vocabulary), `leo-adapters` (tracker,
+support-inbox and error-monitor ports; depends on nothing, callers reach its ports through
+the registry) and `leo-copywriter` (personal copy builder/reviewer split for the site and
+work notes; housed here for now, intended to move to its own repository later).
 
 ### Sidecar reviewers
 
-- `leo-product-pm-reviewer` (skill) — sidecar PRD quality review. Shares no skills with PM.
+- `leo-pm-reviewer` — sidecar PRD quality review. Shares no skills with PM.
 - `leo-design-reviewer` — design critique. Shares design skills with the designer.
+- `leo-design-prototype-reviewer` — prototype critique against the builder's mechanics ledger.
 - `leo-eng-reviewer` — convention audit. Shares eng skills with `leo-eng`.
 
-Reviewers never write code or merge. Output is audit reports + fix recommendations,
-consumed by the doer. Report the verdict to the dispatching lead when review is complete.
+Reviewers are the independence case of the two transports: spawned or run in a fresh
+session, never impersonated by the session that produced the work they judge. They never
+write code or merge. Output is audit reports + fix recommendations, consumed by the doer.
+Report the verdict to the dispatching lead when review is complete.
 
 ### Diagram sources
 
@@ -212,4 +262,4 @@ consumed by the doer. Report the verdict to the dispatching lead when review is 
 
 
 ### Dependency layers
-The module graph is a star: every plugin depends on `leo-registry` and on nothing else, except `leo-guardians` and `leo-adapters`, which are independent, and the registry depends on nothing (tested). Plugins also use knowledge aliases that the registry resolves into `leo-shared` (ten of eleven do); that use is optional, goes through the registry and is not a declared dependency, so `leo-shared` is a shared base, not a second root. Dependency is separate from control. Who directs whom is unchanged: `leo-ctpo` delegates to `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product`, `leo-prod-ops` and `leo-librarian`, and `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-shared`, reached through registry aliases.
+The module graph is a star: every plugin depends on `leo-registry` and on nothing else, except `leo-guardians` and `leo-adapters`, which depend on nothing, and the registry depends on nothing (tested). Plugins also use knowledge aliases that the registry resolves into `leo-shared`; that use is optional, goes through the registry and is not a declared dependency, so `leo-shared` is a shared base, not a second root. Dependency is separate from control. Who directs whom is unchanged: `leo-ctpo` delegates to the role modules `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product` and `leo-prod-ops` — impersonating their agents by default — and reaches the `leo-librarian` library through its skill aliases, while `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-shared`, reached through registry aliases.
