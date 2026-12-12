@@ -14,7 +14,7 @@
       "name": "leo-shared",
       "source": "./plugins/leo-shared",
       "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.",
-      "version": "0.9.0"
+      "version": "0.10.0"
     },
     {
       "name": "leo-comms",
@@ -32,55 +32,55 @@
       "name": "leo-admin",
       "source": "./plugins/leo-admin",
       "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
-      "version": "0.4.2"
+      "version": "0.5.0"
     },
     {
       "name": "leo-ctpo",
       "source": "./plugins/leo-ctpo",
       "description": "Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.",
-      "version": "0.10.0"
+      "version": "0.11.0"
     },
     {
       "name": "leo-product",
       "source": "./plugins/leo-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
-      "version": "0.6.6"
+      "version": "0.7.0"
     },
     {
       "name": "leo-prod-ops",
       "source": "./plugins/leo-prod-ops",
       "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
-      "version": "0.3.6"
+      "version": "0.4.0"
     },
     {
       "name": "leo-qa",
       "source": "./plugins/leo-qa",
       "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
-      "version": "0.6.7"
+      "version": "0.7.0"
     },
     {
       "name": "leo-security",
       "source": "./plugins/leo-security",
       "description": "Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.",
-      "version": "0.3.5"
+      "version": "0.4.0"
     },
     {
       "name": "leo-platform",
       "source": "./plugins/leo-platform",
       "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
-      "version": "0.4.5"
+      "version": "0.5.0"
     },
     {
       "name": "leo-dev-ex",
       "source": "./plugins/leo-dev-ex",
       "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
-      "version": "0.4.5"
+      "version": "0.5.0"
     },
     {
       "name": "leo-registry",
       "source": "./plugins/leo-registry",
       "description": "Registry and repo vocabulary: the alias table that binds every dependency alias to a plugin, the modules map, and the repo concepts and keys. Depends on nothing; every other plugin depends on it.",
-      "version": "0.1.1"
+      "version": "0.2.0"
     },
     {
       "name": "leo-adapters",
