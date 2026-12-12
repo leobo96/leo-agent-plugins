@@ -1,6 +1,6 @@
 # leo-agent-plugins
 
-Fourteen plugins that make a coding agent work like a small software company. A tech lead sizes and routes each change, a product team designs and builds it, and independent checkers sign it off before it ships.
+Fifteen plugins that make a coding agent work like a small software company. A tech lead sizes and routes each change, a product team designs and builds it, and independent checkers sign it off before it ships.
 
 The plugins serve several repos at once, so skills speak in concepts and each repo supplies its own facts. Hooks block the few mistakes that are too costly to leave to memory. This wiki is curated from `docs/raw_sources/` and the plugins' own skills and agents.
 

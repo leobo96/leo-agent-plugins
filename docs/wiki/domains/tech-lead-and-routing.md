@@ -21,23 +21,23 @@ flowchart TD
 
 Il tier S è al massimo tre file in un modulo, senza nuove astrazioni, dipendenze, schemi o modifiche all’infrastruttura, con la modifica esatta già nota. Qualsiasi modifica alla logica backend, a uno schema o a un handler è almeno tier M. Il tier M è un modulo con un approccio noto. Il tier L è una funzionalità o una questione di design aperta, e viene rilasciato come una PR ombrello con una sotto-PR per ogni attività.
 
-I tier M e L iniziano con un piano in cinque punti: ambito, l’architettura più un’alternativa, il cambiamento di comportamento, i test e come il lavoro si divide in PR. Prima del primo agente di supporto di qualsiasi tipo, ricerca compresa, scegli un budget: configurazione migliore, prudente, completo, oppure faccio da solo. Una preferenza salvata risponde alla domanda al posto tuo.
+I tier M e L iniziano con un piano in cinque punti: ambito, l’architettura più un’alternativa, il cambiamento di comportamento, i test e come il lavoro si divide in PR. Impersonare un ruolo non richiede budget; prima del primo spawn di qualsiasi tipo, ricerca compresa, scegli un budget: configurazione migliore, prudente, completo, oppure faccio da solo impersonando lane per lane. Una preferenza salvata risponde alla domanda al posto tuo.
 
-Il tech lead delega solo ai suoi riporti diretti: l’head of product (che agisce come il ruolo di prodotto necessario), la piattaforma per rilascio e infrastruttura, product ops per lo smistamento, QA e sicurezza per le approvazioni, DevEx per la salute degli agenti e il librarian per la documentazione. Non incarica mai direttamente designer, revisore design, programmatore o revisore eng. Poiché i collaboratori non si conoscono, un brief porta anche la skill esatta per ogni parola di ruolo che il loro lavoro nomina, per esempio “il quality gate”. Il tech lead la ricava dalla tabella `registry.md`. Ogni brief indica l’obiettivo, i file esatti, i criteri di accettazione e ciò che non deve cambiare, e chiede i file modificati, i controlli eseguiti e i rischi aperti. Gli hook bloccano gli errori tipici, come un `git add` generico, `pkill` o un merge con la CI in corso, così l’agente impara a fare giusto al primo colpo.
+Il tech lead raggiunge direttamente ogni ruolo: PM, designer, ingegnere e i loro revisori, la piattaforma per rilascio e infrastruttura, product ops per lo smistamento, QA e sicurezza per le approvazioni e DevEx per la salute degli agenti; il librarian è una libreria e si raggiunge con i suoi alias skill. Impersonare è il trasporto di default, con lane-load; spawnare richiede una motivazione dichiarata: indipendenza, parallelismo reale, protezione del contesto o restrizioni di tool da imporre. Poiché i collaboratori non si conoscono, un brief dichiara intenti e precondizioni, per esempio “il quality gate”, e l’alias nel registry li risolve all’agente del ruolo, mai a una sua skill. Ogni brief indica l’obiettivo, i file esatti, i criteri di accettazione e ciò che non deve cambiare, e chiede i file modificati, i controlli eseguiti e i rischi aperti. Gli hook bloccano gli errori tipici, come un `git add` generico, `pkill` o un merge con la CI in corso, così l’agente impara a fare giusto al primo colpo.
 
 ## Flussi
 
 ### Assegnazione delle issue
 1. Dimensiona ogni issue di competenza.
 2. Indica esattamente un ruolo responsabile, e perché.
-3. Carica le skill di quel ruolo prima che agisca.
+3. Impersona quel ruolo caricando solo la lane necessaria, oppure spawnandolo con una motivazione dichiarata.
 4. Scrivi il brief, poi verifica che il lavoro sia completo prima di riportare.
 
 ### Scrivere il brief per un collaboratore
 1. Il tech lead deve rilasciare una PR di tier M.
-2. Cerca “quality gate” e “security gate” in `registry.md` e trova le skill di sign-off di QA e sicurezza.
-3. Invia la piattaforma con l’obiettivo, i file, i criteri e le due skill nominate.
-4. Se un nome manca, la piattaforma salta il controllo e lo dice nel report, e il tech lead decide come procedere.
+2. “Quality gate” e “security gate” si risolvono in `registry.md` agli agenti QA e sicurezza, non alle loro skill di sign-off.
+3. I due gate girano in sessione fresca per indipendenza, e i verdetti tornano al tech lead.
+4. Solo con i verdetti il tech lead impersona o spawna la piattaforma per il rilascio.
 
 ### Integrare l’orchestratore di un repo
 Alcuni repo hanno regole di orchestrazione proprie. La skill leo-ctpo-manager-onboard trova i conflitti tra quelle e le regole personali, chiede come risolverli uno per uno e salva le risposte nella skill del repo.
@@ -48,6 +48,6 @@ Alcuni repo hanno regole di orchestrazione proprie. La skill leo-ctpo-manager-on
 
 - `plugins/leo-ctpo/agents/leo-ctpo.md`: tier, smistamento, budget e report
 - `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: assegnazione delle issue
-- `plugins/leo-shared/skills/leo-shared-routing/references/`: un file per argomento, dai tier a git, più `registry.md`
-- `plugins/leo-ctpo/`: quale plugin offre cosa
+- `plugins/leo-shared/skills/leo-shared-routing/references/`: un file per argomento, dai tier a git
+- `plugins/leo-registry/skills/leo-registry/references/`: registry degli alias e mappa dei moduli
 - `scripts/setup/settings/leo-settings.template.json`: rende il tech lead l’agente predefinito

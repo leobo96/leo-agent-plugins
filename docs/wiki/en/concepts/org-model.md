@@ -1,60 +1,58 @@
 # Org model
 
-The fourteen plugins model a small software company laid out as a star. A tech lead sizes and routes every change and is the only one that knows every worker, the head of product is the only channel inside the product team, and QA, security, platform and product ops stand beside it as independent checkers.
+The fifteen plugins model a small software company laid out as a star. A tech lead sizes and routes every change, reaches each role directly by impersonating it by default, and QA, security, platform and product ops stand beside the product team as independent checkers and operators.
 
 ## What it does
 
 When you ask an agent for a change, it does not do everything itself. It acts like a company with roles. A tech lead decides how big the change is and who should do it. A product team turns ideas into specs, designs and code. Independent checkers sign off before anything ships. Each role has one job and a fixed set of skills, so a reviewer never grades its own work and a designer never writes production code.
 
-One rule shapes everything else: **workers do not know each other.** The PM does not send work to the designer, a reviewer does not send fixes to the coder, and the platform plugin does not know a QA skill exists. Each worker knows only its own plugin, the shared rules and its manager, which it reports to. Everything goes through the manager, which decides who acts next.
+One rule shapes everything else: **workers do not know each other.** The PM does not send work to the designer, a reviewer does not send fixes to the coder, and the platform plugin does not know a QA skill exists. Each worker knows only its own plugin and the shared rules, and reports to the tech lead, which decides who acts next.
 
 ## How it is built
+
+Every plugin is a module of one of three kinds. In role modules (tech lead, product, QA, security, platform, product ops and DevEx) the agent is the interface: a caller declares an intent, for example "quality gate", and the registry alias resolves it to the role's agent, never to one of its skills. Skills are the role's private implementation, reached through the lanes its agent file declares. In library modules (shared, adapters, registry, comms, admin, librarian and copywriter) there is no agent facade: the interface is the skill, port or command the alias names. leo-guardians is the enforced case: hooks and lint rules that act on their own and expose nothing to call.
+
+The same role interface has two transports. Impersonation is the default: the tech lead resolves the intent through the registry, loads only the lane's skill plus the role's always-on skills, adopts its contract and closes with its report. Spawning a subagent is the motivated exception, only for independence, real parallelism, context protection, or tool restrictions the harness must enforce. A reviewer or gate is never impersonated by the session that produced the work it judges.
 
 ```mermaid
 flowchart TD
   router["Tech lead (leo-ctpo)"]
-  router -->|directs| hop["Head of product (hub)"]
-  router -->|directs| pillars["QA, security, platform, product ops"]
-  hop <-->|"directs, hears back"| product["PM, design, design reviewer,<br/>eng, eng reviewer"]
-  const["leo-shared"] -.->|shared rules| hop
-  const -.-> pillars
+  router -->|impersonates or spawns| product["Product team<br/>PM, design, eng and reviewers"]
+  router -->|impersonates or spawns| pillars["QA, security, platform, product ops"]
+  registry["Registry: alias, intent → agent or skill"] -.-> router
+  guardians["leo-guardians (enforced)"] -.->|hooks and lint| router
 ```
 
-The org has three tiers. The base tier is shared by everyone: leo-shared carries the always-on rules and the repo vocabulary and depends on nothing, leo-shared holds helpers every role uses, leo-guardians carries the hooks and lint rules, and leo-ctpo lists which plugin provides what. Nothing depends on guardians or personal.
+The org has three tiers. The first holds libraries and the enforced module: leo-comms and leo-librarian for communication and documentation, leo-guardians for hooks and lint. The second tier is the tech lead, leo-ctpo, which sizes each change as tier S, M or L and routes it. The third tier is the product roles plus the independent workers: QA, security, platform and product ops. QA and security stay outside the product team, so the team that builds a change never signs it off. Outside the tiers sit DevEx, which is a role, and the shared, admin, registry, adapters and copywriter libraries.
 
-The second tier is the tech lead, leo-ctpo, which sizes each change as tier S, M or L and routes it. The third tier is the product hub plus the independent workers: QA, security, platform, product ops, DevEx and the librarian. QA and security stay outside the product team, so the team that builds a change never signs it off.
+The product team has no single facade: the interface is the sub-role's agent, PM, designer, engineer and their reviewers, including the prototype builder and reviewer. The tech lead reaches each one directly, one at a time, and each reports back to it. There are no direct peer-to-peer edges among product roles: the PM never dispatches the designer and the engineer never dispatches the design reviewer.
 
-Three reviewers work as sidecars rather than as a step after the work: the design reviewer, the eng reviewer and PM review. They report verdicts to the hub, never to the role whose work they judged. leo-admin sits outside the tiers and holds the slash commands and preferences of one person.
-
-How does a worker use another role's rule without knowing that role? It names the rule in plain words, for example "the quality gate", and the exact skill arrives in the manager's brief. The tech lead translates each word into a skill with the `registry.md` table. If the brief does not name it, the worker skips that step and says so in its report. A test stops any worker plugin from declaring a dependency on another worker.
-
-There are no exceptions to the hub rule. Even the tech lead reaches a product role only through the hub. For a code change and its review, the tech lead dispatches the head of product acting as the engineer, then acting as the eng reviewer. The hub impersonates the role and loads that role's skills first.
+Reviewers work as sidecars rather than as a step after the work: PM review, design critique, prototype critique and the eng convention audit. They are the independence case of the two transports, so they run spawned or in a fresh session and report verdicts to the tech lead, never to the role whose work they judged.
 
 ## Flows
 
 ### A feature from idea to ship
-1. You ask for a feature. The tech lead sizes it and routes it to the head of product (`plugins/leo-ctpo/agents/leo-ctpo.md`).
-2. The hub directs the PM, who turns the idea into a PRD and the PRD into tracker issues, then reports back.
-3. When an issue needs design, the hub directs the designer, then the design reviewer audits the result.
-4. The hub directs the engineer, then the eng reviewer reviews the diff. Fixes go back through the hub.
+1. You ask for a feature. The tech lead sizes it and reaches the PM (`plugins/leo-ctpo/agents/leo-ctpo.md`).
+2. The PM turns the idea into a PRD and the PRD into tracker issues, then reports back.
+3. When an issue needs design, the tech lead impersonates the designer; the design reviewer audits the result in a fresh session.
+4. The tech lead impersonates the engineer for implementation; the eng reviewer reviews the diff spawned. Fixes go back through the tech lead.
 5. QA signs off, and security too for auth, personal-data or dependency changes. Platform ships.
 
 ### When a skill names another role
-1. The tech lead must ship a PR. It looks up "quality gate" in `registry.md` and finds QA's sign-off skill.
-2. It dispatches platform with the brief: "the quality gate is QA's sign-off skill".
-3. Platform's ship skill only says "check the quality gate verdict", reads the brief and finds the name.
-4. Platform reports back to the tech lead. Without the name in the brief, it skips the check and flags it.
+1. A ship skill only says "check the quality gate verdict".
+2. The quality gate alias resolves in the registry to the QA agent, not to its sign-off skill.
+3. The gate runs in a fresh session, because whoever produced or repaired the work cannot sign it off.
+4. The verdict returns to the tech lead, which decides whether to ship.
 
 ### Issue assignment
-The tech lead names exactly one role per issue, loads that role's skills, and checks the work is complete before reporting. The steps are in the leo-ctpo-assign-issue skill.
+The tech lead names exactly one role per issue, impersonates it loading only the needed lane or spawns it with a stated motivation, and checks the work is complete before reporting. The steps are in the leo-ctpo-assign-issue skill.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-ctpo/agents/leo-ctpo.md`: the routing table and tier rules
-- `plugins/leo-product/agents/`: the six product roles
-- `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/references/role-assignment.md`: which skills each role loads
-- `plugins/leo-registry/skills/leo-registry/references/registry.md`: the role word to skill table
-- `plugins/leo-ctpo/`: the list of modules and each plugin's dependencies
-- `ARCHITECTURE.md`, "Org model" and "Dependency layers" sections, and the raw source `docs/raw_sources/communication.md`
+- `plugins/leo-ctpo/agents/leo-ctpo.md`: routing, tiers and the agent budget
+- `plugins/leo-product/agents/`: the eight product agents
+- `plugins/leo-registry/skills/leo-registry/references/registry.md`: the alias table, intent → agent or skill
+- `plugins/leo-registry/skills/leo-registry/references/modules.md`: each module's kind and contents
+- `ARCHITECTURE.md`, "Module kinds and transports", "Org model" and "Dependency layers" sections
