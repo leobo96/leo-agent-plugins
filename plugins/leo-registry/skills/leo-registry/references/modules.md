@@ -1,8 +1,8 @@
 # Modules
 
-A module is a plugin. Each section lists what the module provides (its agents and skills; each one's own description says when to use it) and which modules it depends on. Aliases resolve in `registry.md`; this file only describes the composition.
+A module is a plugin, of one of three kinds, declared in its heading. A **role** module's interface is its agent (or agents): capability aliases that resolve into it name the agent, and its skills are the role's private implementation. A **library** module has no agent facade: its interface is the skill or port an alias names. An **enforced** module exposes nothing to call: hooks and lint rules act on their own. Each section lists what the module provides (its agents and skills; each one's own description says when to use it) and which modules it depends on. Aliases resolve in `registry.md`; this file only describes the composition.
 
-## `leo-adapters`
+## `leo-adapters` (library)
 
 Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry, Context7, Slack, Airtable) that binds a port to that product's CLI CLI commands live only here.
 
@@ -19,7 +19,7 @@ Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error 
 
 Depends on: none (independent; callers reach its ports through the registry)
 
-## `leo-admin`
+## `leo-admin` (library)
 
 Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.
 
@@ -27,7 +27,7 @@ Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote,
 
 Depends on: `leo-registry`
 
-## `leo-comms`
+## `leo-comms` (library)
 
 Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts.
 
@@ -37,7 +37,7 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 
 Depends on: `leo-registry`
 
-## `leo-copywriter`
+## `leo-copywriter` (library)
 
 Copywriting skills for Leo's personal surfaces, as a builder/reviewer split: a copy builder that drafts from a brief and claim ledger, and one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score), each with one reference per content type. Scope today is personal-site copy and work notes. Housed in leo-agent-plugins for now; intended to move to its own repository later.
 
@@ -46,7 +46,7 @@ Copywriting skills for Leo's personal surfaces, as a builder/reviewer split: a c
 
 Depends on: `leo-registry`
 
-## `leo-dev-ex`
+## `leo-dev-ex` (role)
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
 
@@ -65,7 +65,13 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 
 Depends on: `leo-registry`
 
-## `leo-librarian`
+## `leo-guardians` (enforced)
+
+Session and tool hooks, workflow guards and Biome lint plugins. No skills, no agents, no registry entry: nothing calls it, it acts on tool calls, lint and test. Independent: it names no other module and no alias resolves into it.
+
+Depends on: none (independent)
+
+## `leo-librarian` (library)
 
 Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.
 
@@ -74,13 +80,14 @@ Librarian skills: docs governance — every doc produced is saved in docs/raw_so
 
 Depends on: `leo-registry`
 
-## `leo-platform`
+## `leo-platform` (role)
 
 Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.
 
 - agent `leo-platform`
 - skill `leo-platform-backport`
 - skill `leo-platform-git-flow-release`
+- skill `leo-platform-hotfix`
 - skill `leo-platform-merge-gate`
 - skill `leo-platform-persisted-schema-migration`
 - skill `leo-platform-pr-hygiene-gate`
@@ -93,23 +100,26 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 
 Depends on: `leo-registry`
 
-## `leo-prod-ops`
+## `leo-prod-ops` (role)
 
-Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.
+Product operate & support skills: support articles, error tracker triage, Dependabot, inbox and PR-comment triage — codebase-wide audits and cleanups.
 
 - agent `leo-product-maintain`
-- skill `leo-platform-hotfix`
 - skill `leo-prod-ops-nonprod-error-triage`
 - skill `leo-prod-ops-prod-error-triage`
 - skill `leo-prod-ops-triage-dependabot`
+- skill `leo-prod-ops-triage-inbox`
+- skill `leo-prod-ops-triage-pr-comments`
 - skill `leo-prod-ops-write-support-articles`
 
 Depends on: `leo-registry`
 
-## `leo-product`
+## `leo-product` (role)
 
 Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
 
+- agent `leo-design-prototype-builder`
+- agent `leo-design-prototype-reviewer`
 - agent `leo-design-reviewer`
 - agent `leo-pm-reviewer`
 - agent `leo-design`
@@ -153,7 +163,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 
 Depends on: `leo-registry`
 
-## `leo-qa`
+## `leo-qa` (role)
 
 Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.
 
@@ -167,7 +177,7 @@ Quality assurance skills: independent verification before completion, test archi
 
 Depends on: `leo-registry`
 
-## `leo-registry`
+## `leo-registry` (library)
 
 Registry and repo vocabulary: the alias table that binds every dependency alias to a plugin, the modules map, and the repo concepts and keys. Depends on nothing; every other plugin depends on it.
 
@@ -176,7 +186,7 @@ Registry and repo vocabulary: the alias table that binds every dependency alias 
 
 Depends on: no other module.
 
-## `leo-ctpo`
+## `leo-ctpo` (role)
 
 Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.
 
@@ -186,7 +196,7 @@ Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates co
 
 Depends on: `leo-registry`
 
-## `leo-security`
+## `leo-security` (role)
 
 Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.
 
@@ -196,7 +206,7 @@ Security verification skills: pre-launch security sweep, independent security si
 
 Depends on: `leo-registry`
 
-## `leo-shared`
+## `leo-shared` (library)
 
 Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.
 
