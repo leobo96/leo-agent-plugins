@@ -15,13 +15,13 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `change-propagation` | capability | `leo-platform` | `leo-platform` | optional |
 | `code-reviewer` | capability | `leo-product` | `leo-eng-reviewer` | optional |
 | `coder` | capability | `leo-product` | `leo-eng` | optional |
-| `component-extraction` | capability | `leo-product` | `leo-product-eng-extract-components` | optional |
-| `convention-audit` | capability | `leo-product` | `leo-product-eng-reviewer-convention-audit` | optional |
+| `component-extraction` | capability | `leo-product` | `leo-eng` | optional |
+| `convention-audit` | capability | `leo-product` | `leo-eng-reviewer` | optional |
 | `copy-build` | capability | `leo-copywriter` | `leo-copywriter-copy-builder` | optional |
 | `copy-review` | capability | `leo-copywriter` | `leo-copywriter-copy-reviewer` | optional |
 | `data-migration` | capability | `leo-platform` | `leo-platform` | optional |
 | `dependency-update-review` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |
-| `design-critique` | capability | `leo-product` | `leo-product-design-reviewer-critique-review` | optional |
+| `design-critique` | capability | `leo-product` | `leo-design-reviewer` | optional |
 | `designer` | capability | `leo-product` | `leo-design` | optional |
 | `design-reviewer` | capability | `leo-product` | `leo-design-reviewer` | optional |
 | `developer-experience` | capability | `leo-dev-ex` | `leo-dev-ex` | optional |
@@ -30,8 +30,8 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `error-monitor` | capability | `leo-adapters` | `leo-adapters-error-monitor` | optional |
 | `handoff` | knowledge | `leo-comms` | `leo-comms-handoff` | optional |
 | `interface-copy` | knowledge | `leo-product` | `leo-product-design-ui-copy-rules` | optional |
-| `issue-creation` | capability | `leo-product` | `leo-product-pm-create-tracker-issue` | optional |
-| `launch-readiness` | capability | `leo-product` | `leo-product-eng-web-pre-launch-sweep` | optional |
+| `issue-creation` | capability | `leo-product` | `leo-pm` | optional |
+| `launch-readiness` | capability | `leo-qa` | `leo-qa` | optional |
 | `library-docs` | capability | `leo-adapters` | `leo-adapters-context7` | optional |
 | `local-servers` | knowledge | `leo-shared` | `leo-shared-dev-servers` | optional |
 | `maintainer` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |

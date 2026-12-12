@@ -9,6 +9,7 @@ skills:
   - leo-qa-test-architecture-rules
   - leo-qa-test-suite-audit
   - leo-qa-journey-walk
+  - leo-qa-pre-launch-sweep
   - leo-qa-ci-failure-fixer
 ---
 
@@ -27,7 +28,7 @@ Lane-load: impersonating this role loads only the lane's skill (always-on: none)
 - **Test layers, spies and mocks, result-over-interaction style:** `leo-qa-test-architecture-rules`.
 - **Test suite audit and speed:** `leo-qa-test-suite-audit`.
 - **Journey walks on a deployed stage:** `leo-qa-journey-walk`.
-- **Pre-launch sweep:** the whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch. This lane is QA's; the sweep is an independent check, not the coder's self-review.
+- **Pre-launch sweep:** `leo-qa-pre-launch-sweep`. The whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch; an independent check, not the coder's self-review.
 - **Failing CI on a PR or branch:** `leo-qa-ci-failure-fixer`.
 
 ## Never

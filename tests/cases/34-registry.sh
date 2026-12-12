@@ -17,14 +17,27 @@ for l in open(reg):
         a,t,p,n,need=m.groups()
         if a in rows: print("alias twice: "+a)
         rows[a]=(t,p,n.strip('`'),need)
+# module kinds are declared once, in the modules.md headings
+kinds={}
+mod=src+'/plugins/leo-registry/skills/leo-registry/references/modules.md'
+for l in open(mod):
+    m=re.match(r'## `(leo-[a-z-]+)` \((role|library|enforced)\)',l)
+    if m: kinds[m.group(1)]=m.group(2)
 for a,(t,p,n,need) in rows.items():
     if n=='-' or not target_ok(p,n):
         print(f"target missing: {a} -> {p}/{n}")
+    # a capability into a role module names the agent interface, never a skill
+    if t=='capability' and kinds.get(p)=='role' and not os.path.isfile(f'{src}/plugins/{p}/agents/{n}.md'):
+        print(f"capability bypass: {a} -> {p}/{n} (role module, target is not an agent)")
+    if p not in kinds:
+        print(f"module kind undeclared: {p} (alias {a})")
 PY
 }
 PROBLEMS="$(registry_problems)"
 check "every registry target exists" "$(printf '%s' "$PROBLEMS" | grep -E '^target missing' | tr '\n' ';')" ""
 check "no alias resolves to two targets" "$(printf '%s' "$PROBLEMS" | grep -E '^alias twice' | tr '\n' ';')" ""
+check "capability aliases into role modules target the agent" "$(printf '%s' "$PROBLEMS" | grep -E '^capability bypass' | tr '\n' ';')" ""
+check "every alias target plugin declares its module kind" "$(printf '%s' "$PROBLEMS" | grep -E '^module kind undeclared' | tr '\n' ';')" ""
 # the vocabulary lives in the registry plugin; its old name appears nowhere outside history
 check "vocabulary skill lives in the registry plugin" "$(test -d "$SRC/plugins/leo-registry/skills/leo-registry-repo-concepts" || echo missing)" ""
 check "the old vocabulary skill name is gone" "$(grep -rl 'leo-shared-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(leo-renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""

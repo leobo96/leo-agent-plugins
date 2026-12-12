@@ -63,7 +63,7 @@ leo-product	leo-product-pm-reviewer	review this PRD for quality and acceptance c
 leo-qa	leo-qa-ci-failure-fixer	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
 leo-qa	leo-qa-debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
 leo-qa	leo-qa-journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
-leo-product	leo-product-eng-web-pre-launch-sweep	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies
+leo-qa	leo-qa-pre-launch-sweep	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies
 leo-qa	leo-qa-sign-off	sign off this PR before shipping to prod: is it tested and safe to release?	what is the largest country by area?
 leo-qa	leo-qa-test-architecture-rules	restructure these vitest tests: choose the right layer and fix the mocks and spies	what is the plural of child?
 leo-qa	leo-qa-test-suite-audit	our test suite is slow and flaky, audit it and speed up CI	what is the capital of Peru?

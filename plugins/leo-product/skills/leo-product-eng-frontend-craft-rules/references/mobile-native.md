@@ -1,6 +1,6 @@
 # Feeling Native On Mobile
 
-Remove, one by one, the tells that make a web app feel like a website on a phone: viewport, touch, scroll, safe areas, the keyboard, the browser chrome. Motion design is `leo-product-design-ui-motion-rules`; a whole-app pre-launch pass is `leo-product-eng-web-pre-launch-sweep`, which runs a subset of this as its mobile lane. The CSS below is plain CSS; write it in the project's styling system. The values matter, the syntax doesn't.
+Remove, one by one, the tells that make a web app feel like a website on a phone: viewport, touch, scroll, safe areas, the keyboard, the browser chrome. Motion design is `leo-product-design-ui-motion-rules`; a whole-app pre-launch pass is the `launch-readiness` dependency, which runs a subset of this as its mobile lane. The CSS below is plain CSS; write it in the project's styling system. The values matter, the syntax doesn't.
 
 ## Rules
 

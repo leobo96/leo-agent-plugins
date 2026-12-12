@@ -52,7 +52,7 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 | Write or restructure tests | `leo-qa-test-architecture-rules` |
 | Audit or speed up a test suite | `leo-qa-test-suite-audit` |
 | Walk a purchase, sign-up or invite journey | `leo-qa-journey-walk` |
-| Sweep a web app before launch (UX lens) | `leo-product-eng-web-pre-launch-sweep` |
+| Sweep a web app before launch (UX lens) | `leo-qa-pre-launch-sweep` |
 | Sweep a release before launch (security lens) | `leo-security-pre-launch-sweep` |
 | Sign off before shipping | `leo-qa-sign-off`, then `leo-security-sign-off` for security-relevant changes |
 
@@ -129,8 +129,8 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 ## Naming issues resolved (#179, 2026-12-10)
 
-- The UX pre-launch sweep is `leo-product-eng-web-pre-launch-sweep`; the security one keeps its name,
-  because its plugin prefix already says which lens it covers.
+- The UX pre-launch sweep is `leo-qa-pre-launch-sweep` (QA's launch-readiness lane); the security
+  one is `leo-security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
 - The satellite-app skill is `leo-platform-satellite-app-linking`, so it no longer collides with
   `leo-comms-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-platform-hotfix` lives in `leo-platform` (it was `leo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->

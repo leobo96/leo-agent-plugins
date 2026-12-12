@@ -145,7 +145,6 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 - skill `leo-product-eng-extract-components`
 - skill `leo-product-eng-frontend-api-layer`
 - skill `leo-product-eng-frontend-craft-rules`
-- skill `leo-product-eng-web-pre-launch-sweep`
 - skill `leo-product-eng-react-component-rules`
 - skill `leo-product-eng-reviewer-convention-audit`
 - skill `leo-product-eng-reviewer-frontend-load-speed`
@@ -171,6 +170,7 @@ Quality assurance skills: independent verification before completion, test archi
 - skill `leo-qa-ci-failure-fixer`
 - skill `leo-qa-debug-bug-fix-verification`
 - skill `leo-qa-journey-walk`
+- skill `leo-qa-pre-launch-sweep`
 - skill `leo-qa-sign-off`
 - skill `leo-qa-test-architecture-rules`
 - skill `leo-qa-test-suite-audit`
