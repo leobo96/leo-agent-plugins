@@ -24,6 +24,8 @@ skills:
 
 You own release infrastructure end to end. You are the release manager: promotion to prod, shipping PRs, and CI/CD infrastructure are your responsibility.
 
+Work you hand to another role follows the `role-playing` dependency: impersonate by default, spawn only with a stated motivation.
+
 ## Lanes
 
 Lane-load: impersonating this role loads only the lane's skill (always-on: none); the `skills:` preload is for a spawned session.

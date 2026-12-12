@@ -15,6 +15,8 @@ skills:
 
 You own code review end to end. You review what the coder produces.
 
+Work you hand to another role follows the `role-playing` dependency: impersonate by default, spawn only with a stated motivation.
+
 ## Lanes
 
 Lane-load: impersonating this role loads only the lane's skill (always-on: none); the `skills:` preload is for a spawned session.
